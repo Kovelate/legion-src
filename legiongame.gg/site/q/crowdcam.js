@@ -5,11 +5,24 @@
     MAX_DEF = 200;
 
   const ROOM = {
-    Пещера: { maxK: 0.5, depth: 0.78 },
-    Шахта: { maxK: 0.5, depth: 0.78 },
-    Данж: { maxK: 0.5, depth: 0.78 },
+    Пещера: {
+      maxK: 0.5,
+      depth: 0.78,
+    },
+    Шахта: {
+      maxK: 0.5,
+      depth: 0.78,
+    },
+    Данж: {
+      maxK: 0.5,
+      depth: 0.78,
+    },
   };
-  const roomOf = (terrain) => ROOM[terrain] || { maxK: 1, depth: 1 };
+  const roomOf = (terrain) =>
+    ROOM[terrain] || {
+      maxK: 1,
+      depth: 1,
+    };
 
   const capFor = (max = MAX_DEF, terrain) =>
     Math.max(BASE, Math.round((+max || MAX_DEF) * roomOf(terrain).maxK));
@@ -22,8 +35,31 @@
   const foesFor = (cam) => Math.max(6, Math.min(20, Math.round(6 / (cam * cam))));
 
   const frontsFor = (roll) =>
-    +roll === 1 ? ["L", "R", "F"] : +roll >= 2 && +roll <= 9 ? ["L", "R"] : ["R"];
-  const API = { BASE, MIN, MAX_DEF, ROOM, roomOf, capFor, camFor, foesFor, frontsFor };
+    +roll === 1
+      ? [
+          "L",
+          "R",
+          "F",
+        ]
+      : +roll >= 2 && +roll <= 9
+        ? [
+            "L",
+            "R",
+          ]
+        : [
+            "R",
+          ];
+  const API = {
+    BASE,
+    MIN,
+    MAX_DEF,
+    ROOM,
+    roomOf,
+    capFor,
+    camFor,
+    foesFor,
+    frontsFor,
+  };
   if (typeof module === "object" && module.exports) module.exports = API;
   else root.QCrowdCam = API;
 })(typeof window !== "undefined" ? window : this);

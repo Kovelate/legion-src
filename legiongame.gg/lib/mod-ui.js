@@ -2,7 +2,14 @@
   const esc = (s) =>
     String(s ?? "").replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
   const when = (t) =>
     t
@@ -15,7 +22,12 @@
         })
       : "";
   const hm = (t) =>
-    t ? new Date(t).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : "";
+    t
+      ? new Date(t).toLocaleTimeString("ru-RU", {
+          hour: "2-digit",
+          minute: "2-digit",
+        })
+      : "";
   const day = (t) =>
     t
       ? new Date(t).toLocaleDateString("ru-RU", {
@@ -50,15 +62,29 @@
     twmodoff: "снят модератор Twitch",
     twmodon: "возвращён модератор Twitch",
   };
-  const ROOM = { city: "Город", trade: "Торговля", mine: "Шахта", dm: "Личные" };
-  const ROLE = { pa: "админ игры", owner: "стример", admin: "админ канала", mod: "модератор" };
+  const ROOM = {
+    city: "Город",
+    trade: "Торговля",
+    mine: "Шахта",
+    dm: "Личные",
+  };
+  const ROLE = {
+    pa: "админ игры",
+    owner: "стример",
+    admin: "админ канала",
+    mod: "модератор",
+  };
   const SPAM = {
     mass: "рассылка",
     net: "сеть ботов",
     known: "известный спам",
     ad: "реклама контактов",
   };
-  const XK = { trade: "обмен", fcoin: "монета дня", auction: "аукцион" };
+  const XK = {
+    trade: "обмен",
+    fcoin: "монета дня",
+    auction: "аукцион",
+  };
   const ERR = {
     no_rights: "Нет доступа.",
     cabinet_closed: "Окно модерации пока открыто только каналам-тестерам.",
@@ -68,41 +94,140 @@
   };
 
   const TABS = [
-    ["mod", "Модерация"],
-    ["req", "Запросы на снятие блокировки"],
-    ["com", "Сообщество"],
-    ["log", "Журнал"],
-    ["sus", "Подозрительные", "pa"],
-    ["claw", "Изъятие", "own"],
+    [
+      "mod",
+      "Модерация",
+    ],
+    [
+      "req",
+      "Запросы на снятие блокировки",
+    ],
+    [
+      "com",
+      "Сообщество",
+    ],
+    [
+      "log",
+      "Журнал",
+    ],
+    [
+      "sus",
+      "Подозрительные",
+      "pa",
+    ],
+    [
+      "claw",
+      "Изъятие",
+      "own",
+    ],
   ];
-  const ICO = { mod: "🛡", req: "📨", com: "👥", log: "📜", sus: "🤖", claw: "💰", chat: "💬" };
+  const ICO = {
+    mod: "🛡",
+    req: "📨",
+    com: "👥",
+    log: "📜",
+    sus: "🤖",
+    claw: "💰",
+    chat: "💬",
+  };
 
   const STEPS = [
-    { op: "purge", t: "Удалить сообщения" },
-    { op: "mute", min: 1, t: "Мут 1 мин" },
-    { op: "mute", min: 5, t: "Мут 5 мин" },
-    { op: "mute", min: 10, t: "Мут 10 мин" },
-    { op: "mute", min: 30, t: "Мут 30 мин" },
-    { op: "mute", min: 60, t: "Мут 1 ч" },
-    { op: "mute", min: 360, t: "Мут 6 ч" },
-    { op: "mute", min: 1440, t: "Мут 24 ч" },
-    { op: "mute", min: 10080, t: "Мут 7 дней" },
-    { op: "ban", t: "Бан чата" },
+    {
+      op: "purge",
+      t: "Удалить сообщения",
+    },
+    {
+      op: "mute",
+      min: 1,
+      t: "Мут 1 мин",
+    },
+    {
+      op: "mute",
+      min: 5,
+      t: "Мут 5 мин",
+    },
+    {
+      op: "mute",
+      min: 10,
+      t: "Мут 10 мин",
+    },
+    {
+      op: "mute",
+      min: 30,
+      t: "Мут 30 мин",
+    },
+    {
+      op: "mute",
+      min: 60,
+      t: "Мут 1 ч",
+    },
+    {
+      op: "mute",
+      min: 360,
+      t: "Мут 6 ч",
+    },
+    {
+      op: "mute",
+      min: 1440,
+      t: "Мут 24 ч",
+    },
+    {
+      op: "mute",
+      min: 10080,
+      t: "Мут 7 дней",
+    },
+    {
+      op: "ban",
+      t: "Бан чата",
+    },
   ];
   const MUTES = [
-    [5, "5 мин"],
-    [30, "30 мин"],
-    [60, "1 ч"],
-    [360, "6 ч"],
-    [1440, "24 ч"],
-    [10080, "7 дней"],
+    [
+      5,
+      "5 мин",
+    ],
+    [
+      30,
+      "30 мин",
+    ],
+    [
+      60,
+      "1 ч",
+    ],
+    [
+      360,
+      "6 ч",
+    ],
+    [
+      1440,
+      "24 ч",
+    ],
+    [
+      10080,
+      "7 дней",
+    ],
   ];
   const BAN_H = [
-    [1, "1 ч"],
-    [24, "24 ч"],
-    [168, "7 дней"],
-    [720, "30 дней"],
-    [0, "навсегда"],
+    [
+      1,
+      "1 ч",
+    ],
+    [
+      24,
+      "24 ч",
+    ],
+    [
+      168,
+      "7 дней",
+    ],
+    [
+      720,
+      "30 дней",
+    ],
+    [
+      0,
+      "навсегда",
+    ],
   ];
   const WAIT_MS = 4000;
   const NICK_COLORS = [
@@ -124,7 +249,15 @@
     "#ffcdd2",
   ];
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     let s = "";
     try {
@@ -336,7 +469,9 @@
     document.body.classList.remove("mw-on");
     if (w.from && w.from.isConnected)
       try {
-        w.from.focus({ preventScroll: true });
+        w.from.focus({
+          preventScroll: true,
+        });
       } catch (e) {
         console.warn("[модерация] фокус", e);
       }
@@ -346,7 +481,9 @@
     if (W) {
       if (o.l) {
         tab("mod");
-        card({ l: o.l });
+        card({
+          l: o.l,
+        });
       }
       return true;
     }
@@ -417,7 +554,10 @@
       const x = e.target.closest("[data-open]");
       if (x && W) {
         tab("mod");
-        card({ l: x.dataset.open, uid: x.dataset.uid });
+        card({
+          l: x.dataset.open,
+          uid: x.dataset.uid,
+        });
       }
     });
 
@@ -427,7 +567,9 @@
       const b = e.target.closest("b[data-nick]");
       if (b) {
         tab("mod");
-        card({ l: b.dataset.nick });
+        card({
+          l: b.dataset.nick,
+        });
       }
     });
     cl.addEventListener("contextmenu", (e) => {
@@ -448,9 +590,14 @@
     });
     chat(true);
     tab(window.matchMedia("(max-width: 720px)").matches ? "chat" : "mod");
-    if (o.l) card({ l: o.l });
+    if (o.l)
+      card({
+        l: o.l,
+      });
     try {
-      el.querySelector(".mw-x").focus({ preventScroll: true });
+      el.querySelector(".mw-x").focus({
+        preventScroll: true,
+      });
     } catch (e) {
       console.warn("[модерация] фокус", e);
     }
@@ -541,11 +688,30 @@
   function massHtml() {
     if (!W || W.me.role === "mod") return "";
     const opts = [
-      ["chatban", "Бан чата"],
-      ["mute:1440", "Мут 24 ч"],
-      ["mute:10080", "Мут 7 дней"],
-      ...BAN_H.map(([h, t]) => ["cban:" + h, "Тюрьма " + t]),
-      ...(W.me.role === "pa" ? [["pban", "Бан во всей игре"]] : []),
+      [
+        "chatban",
+        "Бан чата",
+      ],
+      [
+        "mute:1440",
+        "Мут 24 ч",
+      ],
+      [
+        "mute:10080",
+        "Мут 7 дней",
+      ],
+      ...BAN_H.map(([h, t]) => [
+        "cban:" + h,
+        "Тюрьма " + t,
+      ]),
+      ...(W.me.role === "pa"
+        ? [
+            [
+              "pban",
+              "Бан во всей игре",
+            ],
+          ]
+        : []),
     ];
     return `<details class="mw-mass"><summary>Массово - до 50 ников</summary>
       <form data-f="mass"><textarea name="list" rows="3" placeholder="ники через пробел, запятую или с новой строки" aria-label="Список ников"></textarea>
@@ -560,7 +726,15 @@
     const body = {
       list: f.elements.list.value,
       op: op0,
-      ...(op0 === "mute" ? { min: n } : op0 === "cban" ? { hours: n } : {}),
+      ...(op0 === "mute"
+        ? {
+            min: n,
+          }
+        : op0 === "cban"
+          ? {
+              hours: n,
+            }
+          : {}),
       reason: String(f.elements.reason.value || "").trim(),
       dry: !go,
     };
@@ -597,7 +771,9 @@
   const tabApiPost = (path, body) =>
     modc(W.ctx.ch, path, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify(body),
     });
   async function restr() {
@@ -641,7 +817,11 @@
             )
             .join("")
         : '<li class="mw-muted">Никого не нашли. Ник - с начала, Twitch ID - целиком.</li>';
-      if (j.list.length === 1) card({ uid: j.list[0].uid, l: j.list[0].login });
+      if (j.list.length === 1)
+        card({
+          uid: j.list[0].uid,
+          l: j.list[0].login,
+        });
     } catch (e) {
       box.innerHTML = `<li class="mw-muted">${esc(e.message)}</li>`;
     }
@@ -659,7 +839,10 @@
       if (!W || seq !== W.seq) return;
       W.card = c;
       box.innerHTML = cardHtml(c);
-      box.scrollIntoView({ block: "start", behavior: "smooth" });
+      box.scrollIntoView({
+        block: "start",
+        behavior: "smooth",
+      });
     } catch (e) {
       if (W && seq === W.seq) box.innerHTML = `<p class="mw-muted">${esc(e.message)}</p>`;
     }
@@ -673,18 +856,33 @@
     if (mine || chan) return `<p class="mw-muted">${mine ? "Это вы." : "Это хозяин канала."}</p>`;
     const chat = ctx.role()
       ? [
-          ["purge", "Удалить сообщения"],
-          ...MUTES.map(([k, t]) => ["mute:" + k, "Мут " + t]),
-          ["ban", "Бан чата"],
+          [
+            "purge",
+            "Удалить сообщения",
+          ],
+          ...MUTES.map(([k, t]) => [
+            "mute:" + k,
+            "Мут " + t,
+          ]),
+          [
+            "ban",
+            "Бан чата",
+          ],
         ]
       : [];
 
     const acc = (me.role === "mod" ? BAN_H.filter(([h]) => h && h <= (me.maxH || 24)) : BAN_H).map(
-      ([h, t]) => ["cban:" + h, "Тюрьма " + t],
+      ([h, t]) => [
+        "cban:" + h,
+        "Тюрьма " + t,
+      ],
     );
     const all =
       me.role === "pa" && !c.now.pban
-        ? BAN_H.map(([h, t]) => ["pban:" + h, "Бан во всей игре " + t])
+        ? BAN_H.map(([h, t]) => [
+            "pban:" + h,
+            "Бан во всей игре " + t,
+          ])
         : [];
     const grp = (name, L) =>
       L.length
@@ -808,7 +1006,12 @@
       mb = W.el.querySelector(".mw-more");
     if (!f || !box) return;
     const p = new URLSearchParams();
-    for (const k of ["src", "login", "by", "h"]) {
+    for (const k of [
+      "src",
+      "login",
+      "by",
+      "h",
+    ]) {
       const v = String(f.elements[k].value || "").trim();
       if (v) p.set(k, v);
     }
@@ -831,12 +1034,16 @@
     const r = await fetch(`/c/${encodeURIComponent(W.ctx.ch)}/api/mod/act`, {
       method: "POST",
       credentials: "same-origin",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify(body),
     });
     const j = await r.json().catch(() => ({}));
     return r.ok && j.ok !== false
-      ? { ok: true }
+      ? {
+          ok: true,
+        }
       : {
           ok: false,
           error:
@@ -864,9 +1071,17 @@
     b.disabled = true;
     let ok = false;
     try {
-      if (a === "unban" || a === "unmod") ok = await ctx.act(a, { login: l, n: l, sure: true });
+      if (a === "unban" || a === "unmod")
+        ok = await ctx.act(a, {
+          login: l,
+          n: l,
+          sure: true,
+        });
       else if (a === "cunban" || a === "punban") {
-        const r = await modAct({ op: a === "cunban" ? "unban" : "punban", login: l });
+        const r = await modAct({
+          op: a === "cunban" ? "unban" : "punban",
+          login: l,
+        });
         ok = r.ok;
         if (!ok) window.LGSiteUi.toast(r.error || "Не вышло", true);
       }
@@ -875,7 +1090,10 @@
     }
     if (ok) {
       restr();
-      if (W && W.card && W.card.login === l) card({ l });
+      if (W && W.card && W.card.login === l)
+        card({
+          l,
+        });
     }
   }
 
@@ -897,7 +1115,11 @@
       label = f.querySelector('[data-v="act"]').selectedOptions[0].textContent;
     if (
       (k === "ban" || k === "cban" || k === "pban") &&
-      !(await window.LGSiteUi.ask({ title: `${label} - «${l}»?`, yes: label, danger: true }))
+      !(await window.LGSiteUi.ask({
+        title: `${label} - «${l}»?`,
+        yes: label,
+        danger: true,
+      }))
     )
       return;
     const btn = f.querySelector("button");
@@ -906,12 +1128,27 @@
       err = "";
     try {
       if (k === "purge" || k === "mute" || k === "ban")
-        ok = await W.ctx.act(k, { login: l, n: l, min: k === "mute" ? n : undefined, sure: true });
+        ok = await W.ctx.act(k, {
+          login: l,
+          n: l,
+          min: k === "mute" ? n : undefined,
+          sure: true,
+        });
       else {
         const r = await modAct(
           k === "cban"
-            ? { op: "ban", login: l, hours: n, reason: why }
-            : { op: "pban", login: l, hours: n, reason: why },
+            ? {
+                op: "ban",
+                login: l,
+                hours: n,
+                reason: why,
+              }
+            : {
+                op: "pban",
+                login: l,
+                hours: n,
+                reason: why,
+              },
         );
         ok = r.ok;
         err = r.error || "";
@@ -923,7 +1160,10 @@
     if (ok) {
       restr();
       setTimeout(() => {
-        if (W && W.card && W.card.login === l) card({ l });
+        if (W && W.card && W.card.login === l)
+          card({
+            l,
+          });
       }, 600);
     }
   }
@@ -951,10 +1191,16 @@
         .replace(/^@/, "")
         .toLowerCase();
       if (l)
-        W.ctx.act("mod", { login: l, n: l, sure: true }).then(() => {
-          f.reset();
-          restr();
-        });
+        W.ctx
+          .act("mod", {
+            login: l,
+            n: l,
+            sure: true,
+          })
+          .then(() => {
+            f.reset();
+            restr();
+          });
     }
   }
 
@@ -973,7 +1219,9 @@
       post: (path, body) =>
         modc(W.ctx.ch, path, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+          },
           body: JSON.stringify(body || {}),
         }),
       modAct,
@@ -998,29 +1246,83 @@
 
 (() => {
   const WHAT = [
-    ["coins", "монеты"],
-    ["items", "вещи"],
-    ["ore", "руда"],
-    ["mine-week", "вклад недели в шахте"],
-    ["board", "места в итогах недели"],
-    ["hall", "доска почёта Ратуши"],
+    [
+      "coins",
+      "монеты",
+    ],
+    [
+      "items",
+      "вещи",
+    ],
+    [
+      "ore",
+      "руда",
+    ],
+    [
+      "mine-week",
+      "вклад недели в шахте",
+    ],
+    [
+      "board",
+      "места в итогах недели",
+    ],
+    [
+      "hall",
+      "доска почёта Ратуши",
+    ],
   ];
   const SRC = [
-    ["mine", "шахта"],
-    ["hall", "Ратуша"],
-    ["auction", "аукцион"],
-    ["trade", "обмен"],
-    ["friend", "монета дня"],
-    ["quest", "поход"],
-    ["shop", "лавка"],
-    ["ach", "достижения"],
-    ["other", "прочее"],
+    [
+      "mine",
+      "шахта",
+    ],
+    [
+      "hall",
+      "Ратуша",
+    ],
+    [
+      "auction",
+      "аукцион",
+    ],
+    [
+      "trade",
+      "обмен",
+    ],
+    [
+      "friend",
+      "монета дня",
+    ],
+    [
+      "quest",
+      "поход",
+    ],
+    [
+      "shop",
+      "лавка",
+    ],
+    [
+      "ach",
+      "достижения",
+    ],
+    [
+      "other",
+      "прочее",
+    ],
   ];
   const SRC_RU = Object.fromEntries([
     ...SRC,
-    ["admin", "ведущий"],
-    ["store", "склад"],
-    ["chain", "пришло по цепочке"],
+    [
+      "admin",
+      "ведущий",
+    ],
+    [
+      "store",
+      "склад",
+    ],
+    [
+      "chain",
+      "пришло по цепочке",
+    ],
   ]);
   const HOW = {
     "auction-sell": "аукцион",
@@ -1028,13 +1330,19 @@
     trade: "обмен",
     friend: "монета дня",
   };
-  const W_ON = { on: " (надета)", vault: " (склад)" };
+  const W_ON = {
+    on: " (надета)",
+    vault: " (склад)",
+  };
 
   window.LGModWin.addTab("claw", {
     render(box, api) {
       const { esc, when } = api,
         pa = api.me.role === "pa";
-      const S = { plan: null, q: null };
+      const S = {
+        plan: null,
+        q: null,
+      };
       const num = (n) => (Number(n) || 0).toLocaleString("ru-RU");
       const nick = (l) => api.nick(l);
       box.innerHTML = `<h2>Изъятие</h2>
@@ -1043,12 +1351,30 @@
           <label class="mw-claw-w">Ники<input name="logins" placeholder="ник1, ник2 (до 50)" autocomplete="off" required></label>
           <div class="mw-claw-row"><span class="mw-claw-l">За какое время</span>
             <select name="days" aria-label="Период">${[
-              [1, "сутки"],
-              [3, "3 дня"],
-              [7, "7 дней"],
-              [14, "14 дней"],
-              [30, "30 дней"],
-              ["", "свои даты"],
+              [
+                1,
+                "сутки",
+              ],
+              [
+                3,
+                "3 дня",
+              ],
+              [
+                7,
+                "7 дней",
+              ],
+              [
+                14,
+                "14 дней",
+              ],
+              [
+                30,
+                "30 дней",
+              ],
+              [
+                "",
+                "свои даты",
+              ],
             ]
               .map(([v, t]) => `<option value="${v}"${v === 7 ? " selected" : ""}>${t}</option>`)
               .join("")}</select>
@@ -1068,15 +1394,24 @@
         box.querySelector(".mw-claw-dates").hidden = f.days.value !== "";
       });
       const query = () => {
-        const all = [...f.querySelectorAll('input[name="what"]')],
-          src = [...f.querySelectorAll('input[name="src"]')];
+        const all = [
+            ...f.querySelectorAll('input[name="what"]'),
+          ],
+          src = [
+            ...f.querySelectorAll('input[name="src"]'),
+          ];
         const pick = (L) =>
           L.every((x) => x.checked) ? [] : L.filter((x) => x.checked).map((x) => x.value);
         return {
           logins: f.logins.value,
           ...(f.days.value
-            ? { days: +f.days.value }
-            : { from: f.from.value.trim(), to: f.to.value.trim() }),
+            ? {
+                days: +f.days.value,
+              }
+            : {
+                from: f.from.value.trim(),
+                to: f.to.value.trim(),
+              }),
           what: pick(all),
           src: pick(src),
           follow: f.follow.checked,
@@ -1099,7 +1434,10 @@
         }
         busy("Смотрю журнал за период… (до полуминуты: спрашиваю комнаты каналов)");
         try {
-          const r = await api.post("/trace", { ...q, toMode });
+          const r = await api.post("/trace", {
+            ...q,
+            toMode,
+          });
           if (api.alive(box)) out.innerHTML = traceHtml(r);
         } catch (e) {
           if (api.alive(box)) fail(e);
@@ -1159,7 +1497,10 @@
         }
         busy("Считаю план… (до полуминуты)");
         try {
-          const r = await api.post("/claw", { ...q, dry: true });
+          const r = await api.post("/claw", {
+            ...q,
+            dry: true,
+          });
           if (!api.alive(box)) return;
           S.plan = r;
           S.q = q;
@@ -1177,7 +1518,20 @@
         return `<tr${x.done ? ' class="mw-claw-dim"' : ""}><td>${nick(x.l)}${x.recv ? `<div class="mw-when">получил от ${x.recv.map(esc).join(", ")}</div>` : ""}${x.done ? `<div class="mw-when">уже изъято этой операцией${x.done.undone ? ", отменено" : ""}</div>` : ""}${x.overlap.length ? '<div class="mw-tag warn">уже изымали за этот период</div>' : ""}</td>
           <td class="n">${num(x.before)} → <b class="${x.after < 0 ? "mw-claw-neg" : ""}">${num(x.after)}</b>${x.after < 0 ? '<div class="mw-when">уйдёт в долг</div>' : ""}</td>
           <td>${x.items.length ? x.items.map((i) => "«" + esc(i.name) + "»" + (W_ON[i.w] || "")).join(", ") : "-"}${x.itemsMiss.length ? `<div class="mw-when">уже нет у героя: ${x.itemsMiss.length}</div>` : ""}</td>
-          <td>${[ore, x.bagC ? "монеты сумки " + num(x.bagC) : "", x.wk ? `вклад недели ${num(x.wk)} → 0` : "", x.hist.length ? "итоги недель: " + x.hist.length : "", x.hall ? `доска Ратуши ${num(x.donors)} → ${num(Math.max(0, x.donors - x.hall))}` : ""].filter(Boolean).map(esc).join("<br>") || "-"}</td></tr>`;
+          <td>${
+            [
+              ore,
+              x.bagC ? "монеты сумки " + num(x.bagC) : "",
+              x.wk ? `вклад недели ${num(x.wk)} → 0` : "",
+              x.hist.length ? "итоги недель: " + x.hist.length : "",
+              x.hall
+                ? `доска Ратуши ${num(x.donors)} → ${num(Math.max(0, x.donors - x.hall))}`
+                : "",
+            ]
+              .filter(Boolean)
+              .map(esc)
+              .join("<br>") || "-"
+          }</td></tr>`;
       }
       function planHtml(r) {
         const s = r.sum,
@@ -1232,7 +1586,12 @@
         btn.disabled = true;
         busy("Изымаю через комнаты каналов…");
         try {
-          const x = await api.post("/claw", { ...S.q, dry: false, id: r.id, again });
+          const x = await api.post("/claw", {
+            ...S.q,
+            dry: false,
+            id: r.id,
+            again,
+          });
           if (!api.alive(box)) return;
           S.plan = x;
           out.innerHTML = planHtml(x);
@@ -1252,7 +1611,9 @@
           return;
         if (btn) btn.disabled = true;
         try {
-          const x = await api.post("/claw-undo", { id });
+          const x = await api.post("/claw-undo", {
+            id,
+          });
           if (!api.alive(box)) return;
           out.innerHTML = `<h3>Откат ${esc(x.id)}</h3>${x.chans.map((c) => `<div class="mw-claw-ch"><div class="mw-claw-chh">Канал <b>${esc(c.ch)}</b>${c.error ? ` <span class="mw-claw-err">${esc(c.error)}</span>` : ""}</div><ul class="mw-claw-flow">${c.hero.map((h) => `<li>${nick(h.l)}: ${h.again ? "уже возвращено" : `вернулось монет ${num(h.coins)}, вещей ${h.items}`}</li>`).join("")}${c.mine.map((m) => `<li>шахта, ${nick(m.l)}: ${m.again ? "уже возвращено" : esc(m.sum || "нечего")}</li>`).join("")}</ul></div>`).join("")}`;
           ops();
@@ -1299,24 +1660,60 @@
 
 (() => {
   const SCOPES = [
-    ["channel", "Мой канал"],
-    ["others", "Другие стримеры"],
-    ["all", "Вся игра"],
+    [
+      "channel",
+      "Мой канал",
+    ],
+    [
+      "others",
+      "Другие стримеры",
+    ],
+    [
+      "all",
+      "Вся игра",
+    ],
   ];
   const SECS = [
-    ["mods", "Модераторы"],
-    ["admins", "Админы"],
-    ["streamers", "Стримеры"],
-    ["players", "Игроки"],
+    [
+      "mods",
+      "Модераторы",
+    ],
+    [
+      "admins",
+      "Админы",
+    ],
+    [
+      "streamers",
+      "Стримеры",
+    ],
+    [
+      "players",
+      "Игроки",
+    ],
   ];
-  const SRC = { site: "назначен на сайте", chat: "модератор чата", twitch: "модератор Twitch" };
-  const ROLE = { pa: "админ игры", admin: "админ канала", mod: "модератор" };
+  const SRC = {
+    site: "назначен на сайте",
+    chat: "модератор чата",
+    twitch: "модератор Twitch",
+  };
+  const ROLE = {
+    pa: "админ игры",
+    admin: "админ канала",
+    mod: "модератор",
+  };
 
   window.LGModWin.addTab("com", {
     render(box, api) {
       const esc = api.esc,
         pa = api.me.role === "pa";
-      const S = { scope: "channel", sec: "mods", q: "", ch: "", next: null, seq: 0 };
+      const S = {
+        scope: "channel",
+        sec: "mods",
+        q: "",
+        ch: "",
+        next: null,
+        seq: 0,
+      };
       box.innerHTML = `<h2>Сообщество</h2>
         ${pa ? `<div class="mw-com-seg" role="tablist" aria-label="Чьи игроки">${SCOPES.map(([k, t]) => `<button type="button" role="tab" data-scope="${k}">${esc(t)}</button>`).join("")}</div>` : ""}
         <div class="mw-com-ch" hidden></div>
@@ -1378,7 +1775,10 @@
       }
       async function load(add) {
         const seq = ++S.seq;
-        const p = new URLSearchParams({ scope: S.scope, sec: S.sec });
+        const p = new URLSearchParams({
+          scope: S.scope,
+          sec: S.sec,
+        });
         if (S.q) p.set("q", S.q);
         if (S.ch) p.set("ch", S.ch);
         if (add && S.next) p.set("after", S.next);
@@ -1466,7 +1866,10 @@
             });
             say(ok ? `${a.dataset.l} больше не модератор чата` : "Не вышло", !ok);
           } else {
-            await api.post("/team", { uid: a.dataset.uid, off: a.dataset.off === "1" });
+            await api.post("/team", {
+              uid: a.dataset.uid,
+              off: a.dataset.off === "1",
+            });
             say(
               a.dataset.off === "1"
                 ? "Права модератора Twitch на сайте сняты"
@@ -1493,7 +1896,11 @@
             .replace(/^@/, "")
             .toLowerCase();
           if (!l) return;
-          const ok = await api.ctx.act("mod", { login: l, n: l, sure: true });
+          const ok = await api.ctx.act("mod", {
+            login: l,
+            n: l,
+            sure: true,
+          });
           say(ok ? `${l} - модератор чата` : "Не вышло", !ok);
           if (ok) {
             f.reset();
@@ -1513,10 +1920,25 @@
 })();
 
 (() => {
-  const KR = { chat: "бан чата", channel: "тюрьма канала", platform: "бан во всей игре" };
-  const ST = { new: "новое", lifted: "бан снят", rejected: "отказано" };
-  const RK = { dm: "личка", name: "название гильдии", chat: "чат гильдии" };
-  const S = { sec: "ap", st: "new" };
+  const KR = {
+    chat: "бан чата",
+    channel: "тюрьма канала",
+    platform: "бан во всей игре",
+  };
+  const ST = {
+    new: "новое",
+    lifted: "бан снят",
+    rejected: "отказано",
+  };
+  const RK = {
+    dm: "личка",
+    name: "название гильдии",
+    chat: "чат гильдии",
+  };
+  const S = {
+    sec: "ap",
+    st: "new",
+  };
 
   function render(box, api) {
     const esc = api.esc;
@@ -1609,7 +2031,15 @@
       const tk = e.target.closest('[data-op="take"]');
       if (tk) {
         const li = tk.closest("[data-rp]");
-        act({ src: li.dataset.src, id: li.dataset.rp, op: "take" }, tk, "/reports");
+        act(
+          {
+            src: li.dataset.src,
+            id: li.dataset.rp,
+            op: "take",
+          },
+          tk,
+          "/reports",
+        );
       }
     });
     box.addEventListener("submit", (e) => {
@@ -1626,7 +2056,15 @@
           f.elements.answer.focus();
           return;
         }
-        act({ id: li.dataset.ap, op, answer }, btn, "/appeals");
+        act(
+          {
+            id: li.dataset.ap,
+            op,
+            answer,
+          },
+          btn,
+          "/appeals",
+        );
       } else {
         const li = f.closest("[data-rp]");
         act(
@@ -1661,15 +2099,26 @@
     }
     load();
   }
-  window.LGModWin.addTab("req", { render });
+  window.LGModWin.addTab("req", {
+    render,
+  });
 })();
 
 (() => {
   const SEEN_KEY = "lgModSusSeen";
   const SUBS = [
-    ["bots", "Боты"],
-    ["repeat", "Частые нарушители"],
-    ["links", "Связи"],
+    [
+      "bots",
+      "Боты",
+    ],
+    [
+      "repeat",
+      "Частые нарушители",
+    ],
+    [
+      "links",
+      "Связи",
+    ],
   ];
   const KIND = {
     mute: "мут",
@@ -1680,7 +2129,12 @@
     pban: "бан во всей игре",
     spam: "спам-фильтр",
   };
-  const S = { sub: "bots", all: false, days: 30, seq: 0 };
+  const S = {
+    sub: "bots",
+    all: false,
+    days: 30,
+    seq: 0,
+  };
   const seenGet = () => {
     try {
       return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || "[]"));
@@ -1691,7 +2145,14 @@
   };
   const seenPut = (set) => {
     try {
-      localStorage.setItem(SEEN_KEY, JSON.stringify([...set].slice(-500)));
+      localStorage.setItem(
+        SEEN_KEY,
+        JSON.stringify(
+          [
+            ...set,
+          ].slice(-500),
+        ),
+      );
     } catch (e) {
       console.warn("[модерация] список просмотренных не сохранился", e);
     }
@@ -1704,7 +2165,14 @@
       <div class="mw-sus-subs" role="tablist" aria-label="Что показать">${SUBS.map(([k, t]) => `<button type="button" role="tab" data-sub="${k}" aria-selected="${S.sub === k}">${esc(t)}</button>`).join("")}</div>
       <form class="mw-f mw-sus-f">
         <select name="ch" aria-label="Канал"><option value="">этот канал</option><option value="*"${S.all ? " selected" : ""}>все каналы</option></select>
-        <select name="days" aria-label="За какое время" ${S.sub === "repeat" ? "" : "hidden"}>${[7, 30, 90, 180].map((d) => `<option value="${d}"${S.days === d ? " selected" : ""}>${d} дн.</option>`).join("")}</select>
+        <select name="days" aria-label="За какое время" ${S.sub === "repeat" ? "" : "hidden"}>${[
+          7,
+          30,
+          90,
+          180,
+        ]
+          .map((d) => `<option value="${d}"${S.days === d ? " selected" : ""}>${d} дн.</option>`)
+          .join("")}</select>
         <button type="submit">Показать</button>
       </form>
       <div class="mw-sus-out"><p class="mw-muted">Загрузка…</p></div>`;
@@ -1836,5 +2304,7 @@
     return out.join("");
   }
 
-  window.LGModWin.addTab("sus", { render });
+  window.LGModWin.addTab("sus", {
+    render,
+  });
 })();

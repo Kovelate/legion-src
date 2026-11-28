@@ -26,7 +26,10 @@
         k = 1 - jit + r() * jit * 2;
       let py = cy + Math.sin(a) * ry * k;
       if (flat && py > cy + ry * 0.6) py = cy + ry * 0.6;
-      pts.push([cx + Math.cos(a) * rx * k, py]);
+      pts.push([
+        cx + Math.cos(a) * rx * k,
+        py,
+      ]);
     }
     let d = "";
     for (let i = 0; i < n; i++) {
@@ -110,8 +113,16 @@
   const LAYERS = [
     {
       from: 1,
-      rock: ["#a08a72", "#c0aa90", "#73624f"],
-      hard: ["#7e7468", "#9c9284", "#57504a"],
+      rock: [
+        "#a08a72",
+        "#c0aa90",
+        "#73624f",
+      ],
+      hard: [
+        "#7e7468",
+        "#9c9284",
+        "#57504a",
+      ],
       floor: "#5e4c40",
       floorL: "#725e4e",
       wall: "#3e3240",
@@ -120,8 +131,16 @@
     },
     {
       from: 10,
-      rock: ["#8e8c94", "#b0aeb8", "#62606a"],
-      hard: ["#666874", "#848694", "#45464f"],
+      rock: [
+        "#8e8c94",
+        "#b0aeb8",
+        "#62606a",
+      ],
+      hard: [
+        "#666874",
+        "#848694",
+        "#45464f",
+      ],
       floor: "#4a4650",
       floorL: "#5c5864",
       wall: "#2e2c3a",
@@ -129,8 +148,16 @@
     },
     {
       from: 30,
-      rock: ["#5e5a72", "#7c7894", "#3e3a50"],
-      hard: ["#45425a", "#5e5a78", "#2c2a3c"],
+      rock: [
+        "#5e5a72",
+        "#7c7894",
+        "#3e3a50",
+      ],
+      hard: [
+        "#45425a",
+        "#5e5a78",
+        "#2c2a3c",
+      ],
       floor: "#34303e",
       floorL: "#46405a",
       wall: "#1e1a2a",
@@ -139,8 +166,16 @@
     },
   ];
   const ASH = {
-    rock: ["#5c4c4a", "#7a6662", "#3e3232"],
-    hard: ["#3a3338", "#524850", "#262126"],
+    rock: [
+      "#5c4c4a",
+      "#7a6662",
+      "#3e3232",
+    ],
+    hard: [
+      "#3a3338",
+      "#524850",
+      "#262126",
+    ],
     floor: "#2e2224",
     floorL: "#3e2e30",
     wall: "#1e1416",
@@ -150,8 +185,16 @@
 
   const BIO = {
     forest: {
-      rock: ["#7e7a5a", "#9e9a72", "#56523a"],
-      hard: ["#5e6248", "#7a7e60", "#3e4230"],
+      rock: [
+        "#7e7a5a",
+        "#9e9a72",
+        "#56523a",
+      ],
+      hard: [
+        "#5e6248",
+        "#7a7e60",
+        "#3e4230",
+      ],
       floor: "#3e3a28",
       floorL: "#56502e",
       wall: "#22301e",
@@ -161,8 +204,16 @@
       wd: "roots",
     },
     taiga: {
-      rock: ["#8a949a", "#aeb8be", "#5e686e"],
-      hard: ["#68727a", "#86909a", "#454e56"],
+      rock: [
+        "#8a949a",
+        "#aeb8be",
+        "#5e686e",
+      ],
+      hard: [
+        "#68727a",
+        "#86909a",
+        "#454e56",
+      ],
       floor: "#3c4248",
       floorL: "#5a646c",
       wall: "#1e2a30",
@@ -171,30 +222,62 @@
       wd: "icicles",
     },
     ice: {
-      rock: ["#9cc0d8", "#d6ecf8", "#6a90a8"],
-      hard: ["#7aa0c0", "#b0d0e8", "#4a7090"],
+      rock: [
+        "#9cc0d8",
+        "#d6ecf8",
+        "#6a90a8",
+      ],
+      hard: [
+        "#7aa0c0",
+        "#b0d0e8",
+        "#4a7090",
+      ],
       floor: "#3a5468",
       floorL: "#5a7a90",
       wall: "#1a2c3e",
       wallL: "#2e4a62",
-      kinds: ["slab", "boulder", "slab"],
+      kinds: [
+        "slab",
+        "boulder",
+        "slab",
+      ],
       deco: "snow",
       wd: "icicles",
     },
     meadow: {
-      rock: ["#c8b890", "#e4d6b0", "#988a66"],
-      hard: ["#a89a78", "#c4b896", "#7a6e54"],
+      rock: [
+        "#c8b890",
+        "#e4d6b0",
+        "#988a66",
+      ],
+      hard: [
+        "#a89a78",
+        "#c4b896",
+        "#7a6e54",
+      ],
       floor: "#6a5a40",
       floorL: "#7e6c4e",
       wall: "#4a3e2e",
       wallL: "#62543e",
-      kinds: ["layered", "boulder", "slab"],
+      kinds: [
+        "layered",
+        "boulder",
+        "slab",
+      ],
       deco: "grass",
       wd: "roots",
     },
     swamp: {
-      rock: ["#4e5a46", "#6a7860", "#323a2c"],
-      hard: ["#3a4436", "#56624e", "#232a20"],
+      rock: [
+        "#4e5a46",
+        "#6a7860",
+        "#323a2c",
+      ],
+      hard: [
+        "#3a4436",
+        "#56624e",
+        "#232a20",
+      ],
       floor: "#2a3024",
       floorL: "#3a4232",
       wall: "#161c14",
@@ -205,8 +288,16 @@
       pud: "#3a5a4a",
     },
     blight: {
-      rock: ["#4e3e5a", "#6e5a7e", "#2e2238"],
-      hard: ["#3a2c46", "#54426a", "#1e1428"],
+      rock: [
+        "#4e3e5a",
+        "#6e5a7e",
+        "#2e2238",
+      ],
+      hard: [
+        "#3a2c46",
+        "#54426a",
+        "#1e1428",
+      ],
       floor: "#241a2c",
       floorL: "#342640",
       wall: "#140e1a",
@@ -215,8 +306,16 @@
       wd: "spores",
     },
     coast: {
-      rock: ["#7a8a90", "#9aaab0", "#525e64"],
-      hard: ["#5e6e76", "#7a8c94", "#3c484e"],
+      rock: [
+        "#7a8a90",
+        "#9aaab0",
+        "#525e64",
+      ],
+      hard: [
+        "#5e6e76",
+        "#7a8c94",
+        "#3c484e",
+      ],
       floor: "#5a5440",
       floorL: "#7a7258",
       wall: "#22343a",
@@ -226,24 +325,49 @@
       pud: "#4a8ab0",
     },
     desert: {
-      rock: ["#d09a5a", "#e8b878", "#a06a3a"],
-      hard: ["#b07a44", "#cc9660", "#7e5028"],
+      rock: [
+        "#d09a5a",
+        "#e8b878",
+        "#a06a3a",
+      ],
+      hard: [
+        "#b07a44",
+        "#cc9660",
+        "#7e5028",
+      ],
       floor: "#8a6038",
       floorL: "#a87a4a",
       wall: "#5a3a22",
       wallL: "#7a5232",
-      kinds: ["layered", "slab", "layered", "boulder"],
+      kinds: [
+        "layered",
+        "slab",
+        "layered",
+        "boulder",
+      ],
       deco: "sand",
       wd: "strata",
     },
     ruin: {
-      rock: ["#9a948a", "#bab4aa", "#6a645a"],
-      hard: ["#7a746a", "#968f84", "#4e4840"],
+      rock: [
+        "#9a948a",
+        "#bab4aa",
+        "#6a645a",
+      ],
+      hard: [
+        "#7a746a",
+        "#968f84",
+        "#4e4840",
+      ],
       floor: "#4a4640",
       floorL: "#5e5a52",
       wall: "#2a2824",
       wallL: "#3e3a34",
-      kinds: ["slab", "slab", "boulder"],
+      kinds: [
+        "slab",
+        "slab",
+        "boulder",
+      ],
       deco: "carved",
       wd: "bricks",
     },
@@ -267,7 +391,12 @@
         : `<path d="M${f1(x - w * 0.8)} ${f1(y - h * 0.8)} q${f1(w * 0.4)} ${f1(-h * 0.3)} ${f1(w * 0.9)} ${f1(-h * 0.26)} q${f1(w * 0.5)} ${f1(h * 0.04)} ${f1(w * 0.6)} ${f1(h * 0.24)} q${f1(-w * 0.3)} ${f1(h * 0.1)} ${f1(-w * 0.6)} 0 q${f1(-w * 0.4)} ${f1(h * 0.14)} ${f1(-w * 0.9)} ${f1(h * 0.02)} Z" fill="#5f9e3a" ${O(3)}/><path d="M${f1(x - w * 0.6)} ${f1(y - h * 0.64)} q2 10 -2 18 M${f1(x + w * 0.3)} ${f1(y - h * 0.7)} q3 12 0 20" stroke="#5f9e3a" stroke-width="${f1(3 * s)}" fill="none"/>`;
     if (k === "grass")
       return (
-        [-0.9, -0.5, 0.7, 1.0]
+        [
+          -0.9,
+          -0.5,
+          0.7,
+          1.0,
+        ]
           .map(
             (dx) =>
               `<path d="M${f1(x + dx * w)} ${f1(y - 2)} l${f1(-6 * s)} ${f1(-16 * s)} M${f1(x + dx * w)} ${f1(y - 2)} l${f1(1 * s)} ${f1(-20 * s)} M${f1(x + dx * w)} ${f1(y - 2)} l${f1(7 * s)} ${f1(-14 * s)}" stroke="#7fae4a" stroke-width="${f1(3.5 * s)}" stroke-linecap="round"/>`,
@@ -279,10 +408,22 @@
       );
     if (k === "spores")
       return [
-        [-0.6, 0.7],
-        [0.5, 0.9],
-        [0.1, 1.2],
-        [0.9, 0.4],
+        [
+          -0.6,
+          0.7,
+        ],
+        [
+          0.5,
+          0.9,
+        ],
+        [
+          0.1,
+          1.2,
+        ],
+        [
+          0.9,
+          0.4,
+        ],
       ]
         .map(
           ([dx, dy], i) =>
@@ -292,8 +433,14 @@
     if (k === "shells")
       return (
         [
-          [-0.7, 0],
-          [0.6, -2],
+          [
+            -0.7,
+            0,
+          ],
+          [
+            0.6,
+            -2,
+          ],
         ]
           .map(
             ([dx, dy]) =>
@@ -339,12 +486,30 @@
     if (kind === "slab") {
       const top = y - h * 1.25,
         pts = [
-          [x - w, y - 4 * s],
-          [x - w * 1.05, y - h * 0.7],
-          [x - w * 0.4, top],
-          [x + w * 0.55, top + 10 * s],
-          [x + w * 1.05, y - h * 0.55],
-          [x + w * 0.9, y - 2 * s],
+          [
+            x - w,
+            y - 4 * s,
+          ],
+          [
+            x - w * 1.05,
+            y - h * 0.7,
+          ],
+          [
+            x - w * 0.4,
+            top,
+          ],
+          [
+            x + w * 0.55,
+            top + 10 * s,
+          ],
+          [
+            x + w * 1.05,
+            y - h * 0.55,
+          ],
+          [
+            x + w * 0.9,
+            y - 2 * s,
+          ],
         ];
       g += `<path d="M${pts.map((p) => `${f1(p[0])} ${f1(p[1])}`).join(" L")} Z" fill="${C[0]}" ${O(4.5)}/>`;
       g += `<path d="M${f1(pts[1][0])} ${f1(pts[1][1])} L${f1(pts[2][0])} ${f1(pts[2][1])} L${f1(pts[3][0])} ${f1(pts[3][1])} L${f1(x + w * 0.1)} ${f1(y - h * 0.62)} Z" fill="${C[1]}" ${O(3)}/>`;
@@ -374,10 +539,15 @@
       w = 54 * s,
       h = 64 * s;
     let g = "";
-    const spots = Array.from({ length: rare ? 3 : 5 }, () => [
-      x + (r() - 0.5) * w * 1.4,
-      y - h * (0.25 + r() * 0.6),
-    ]);
+    const spots = Array.from(
+      {
+        length: rare ? 3 : 5,
+      },
+      () => [
+        x + (r() - 0.5) * w * 1.4,
+        y - h * (0.25 + r() * 0.6),
+      ],
+    );
     if (res === "coal")
       for (const [px, py] of spots)
         g += `<path d="M${f1(px - 9 * s)} ${f1(py + 4 * s)} L${f1(px - 3 * s)} ${f1(py - 9 * s)} L${f1(px + 9 * s)} ${f1(py - 3 * s)} L${f1(px + 5 * s)} ${f1(py + 8 * s)} Z" fill="${c}" ${O(2.5)}/><path d="M${f1(px - 3 * s)} ${f1(py - 6 * s)} l${f1(5 * s)} ${f1(2 * s)}" stroke="#6a6a7a" stroke-width="${f1(2.5 * s)}"/>`;
@@ -391,13 +561,33 @@
     } else if (res === "crystal" || res === "obsidian" || res === "glass" || rare) {
       const sh = rare
         ? [
-            [-0.45, 1.25, -20],
-            [-0.05, 1.7, -4],
-            [0.4, 1.35, 16],
+            [
+              -0.45,
+              1.25,
+              -20,
+            ],
+            [
+              -0.05,
+              1.7,
+              -4,
+            ],
+            [
+              0.4,
+              1.35,
+              16,
+            ],
           ]
         : [
-            [-0.4, 0.8, -18],
-            [0.3, 0.9, 14],
+            [
+              -0.4,
+              0.8,
+              -18,
+            ],
+            [
+              0.3,
+              0.9,
+              14,
+            ],
           ];
       for (const [dx, hh, rot] of sh) {
         const bx = x + dx * w,
@@ -491,10 +681,16 @@
 
       for (let gy = 0; gy <= GH; gy += 2) {
         const y = Y0 + gy * RH;
-        for (const x of [SIDE * 0.5, W - SIDE * 0.5])
+        for (const x of [
+          SIDE * 0.5,
+          W - SIDE * 0.5,
+        ])
           s += `<path d="M${x} ${y + 20} V${y - 110}" stroke="${TIMBER}" stroke-width="16"/><path d="M${x} ${y + 20} V${y - 110}" stroke="${INK}" stroke-width="2.5" opacity=".4"/>`;
         if (gy % 4 === 0)
-          for (const x of [SIDE * 0.5 - 4, W - SIDE * 0.5 + 4])
+          for (const x of [
+            SIDE * 0.5 - 4,
+            W - SIDE * 0.5 + 4,
+          ])
             s += `<circle cx="${x}" cy="${y - 80}" r="110" fill="url(#cwGlow)"/><path d="M${x - 14} ${y - 96} h28 l-5 28 h-18 Z" fill="${GLOW}" ${O(3.5)}/>`;
       }
     }
@@ -535,14 +731,32 @@
         `<rect x="${nx - 120}" y="${ny - 40}" width="240" height="74" rx="8" fill="${TIMBER}" ${O(5)}/><rect x="${nx - 132}" y="${ny - 56}" width="264" height="22" rx="6" fill="${TIMBER_D}" ${O(4)}/>` +
         `<path d="M${nx + 60} ${ny - 56} V${ny - 120} M${nx + 30} ${ny - 112} H${nx + 90}" stroke="#c8a050" stroke-width="5"/><path d="M${nx + 18} ${ny - 112} l12 24 h-24 Z M${nx + 102} ${ny - 112} l-12 24 h24 Z" fill="#ffcf3a" ${O(2.5)}/>` +
         `<rect x="${nx - 110}" y="${ny - 96}" width="70" height="40" fill="#a0703a" ${O(4)}/>` +
-        [0, 1, 2, 3]
+        [
+          0,
+          1,
+          2,
+          3,
+        ]
           .map(
             (k) =>
-              `<path d="${blob(nx - 96 + k * 14, ny - 98, 9, 7, r, 6, 0.3)}" fill="${["#c8643a", "#24232a", "#ffcf3a", "#eef3fa"][k]}" ${O(2)}/>`,
+              `<path d="${blob(nx - 96 + k * 14, ny - 98, 9, 7, r, 6, 0.3)}" fill="${
+                [
+                  "#c8643a",
+                  "#24232a",
+                  "#ffcf3a",
+                  "#eef3fa",
+                ][k]
+              }" ${O(2)}/>`,
           )
           .join("") +
         `<path d="M${nx - 150} ${ny - 220} h300 v40 h-300 Z" fill="#b5332a" ${O(4)}/>` +
-        [0, 1, 2, 3, 4]
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+        ]
           .map(
             (k) =>
               `<path d="M${nx - 150 + k * 60} ${ny - 180} q30 24 60 0" fill="${k % 2 ? "#f3efd8" : "#b5332a"}" ${O(3)}/>`,
@@ -559,7 +773,11 @@
       y: by,
       svg:
         `<path d="M${bx - 50} ${by} V${by - 150} M${bx + 50} ${by} V${by - 150}" stroke="${TIMBER_D}" stroke-width="10"/><rect x="${bx - 72}" y="${by - 196}" width="144" height="100" rx="8" fill="#c49a62" ${O(5)}/>` +
-        [0, 1, 2]
+        [
+          0,
+          1,
+          2,
+        ]
           .map(
             (k) =>
               `<rect x="${bx - 60 + k * 42}" y="${by - 186 + (k % 2) * 8}" width="34" height="44" fill="#f3efd8" ${O(2.5)} transform="rotate(${(k - 1) * 6} ${bx - 43 + k * 42} ${by - 164})"/>`,
@@ -575,10 +793,24 @@
       y: cy,
       svg:
         `<path d="M${cx - 80} ${cy - 70} h160 l-14 62 h-132 Z" fill="#6a6a78" ${O(5)}/><circle cx="${cx - 44}" cy="${cy}" r="15" fill="#3a3a44" ${O(4)}/><circle cx="${cx + 44}" cy="${cy}" r="15" fill="#3a3a44" ${O(4)}/>` +
-        [0, 1, 2, 3, 4]
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+        ]
           .map(
             (k) =>
-              `<path d="${blob(cx - 56 + k * 28, cy - 74 - (k % 2) * 8, 17, 12, r)}" fill="${["#c8643a", "#24232a", "#ffcf3a", "#eef3fa", "#a08a72"][k]}" ${O(3)}/>`,
+              `<path d="${blob(cx - 56 + k * 28, cy - 74 - (k % 2) * 8, 17, 12, r)}" fill="${
+                [
+                  "#c8643a",
+                  "#24232a",
+                  "#ffcf3a",
+                  "#eef3fa",
+                  "#a08a72",
+                ][k]
+              }" ${O(3)}/>`,
           )
           .join(""),
     });
@@ -593,23 +825,41 @@
         y: fy,
         svg:
           `<path d="M${fx + 70} ${fy} V${fy - 190}" stroke="${TIMBER_D}" stroke-width="10"/><path d="M${fx + 40} ${fy - 180} H${fx + 110}" stroke="${TIMBER_D}" stroke-width="8"/>` +
-          [fx + 44, fx + 104]
+          [
+            fx + 44,
+            fx + 104,
+          ]
             .map(
               (x) =>
                 `<circle cx="${x}" cy="${fy - 150}" r="34" fill="url(#cwGlow)"/><path d="M${x - 11} ${fy - 172} h22 l-4 28 h-14 Z" fill="${GLOW}" ${O(3)}/>`,
             )
             .join("") +
           `<rect x="${fx + 96}" y="${fy - 44}" width="64" height="44" fill="#a0703a" ${O(4)}/>` +
-          [0, 1]
+          [
+            0,
+            1,
+          ]
             .map(
               (k) =>
                 `<path d="M${fx + 104 + k * 26} ${fy - 44} q12 -22 24 0 Z" fill="#ffcf3a" ${O(2.5)}/>`,
             )
             .join(""),
       });
-      lampNpc = { x: fx + 215, y: fy + 10, name: "Фонарщик" };
+      lampNpc = {
+        x: fx + 215,
+        y: fy + 10,
+        name: "Фонарщик",
+      };
     }
-    return { props: out, npc: { x: nx - 150, y: ny + 70, name: "Скупщик Гром" }, lampNpc };
+    return {
+      props: out,
+      npc: {
+        x: nx - 150,
+        y: ny + 70,
+        name: "Скупщик Гром",
+      },
+      lampNpc,
+    };
   }
 
   const { FOOT, ZONE, feet, free, route, segHit } = MW;
@@ -634,7 +884,10 @@
       const c = F.cells[i],
         p = cellXY(i),
         r = rng(i * 131 + F.n * 977);
-      cells.push({ i, ...p });
+      cells.push({
+        i,
+        ...p,
+      });
 
       if (heaps.has(i)) {
         props.push({
@@ -658,9 +911,22 @@
         svg += `<ellipse cx="${p.x}" cy="${f1(p.y)}" rx="62" ry="18" fill="#ffe27a" opacity=".16"/><ellipse cx="${p.x}" cy="${f1(p.y)}" rx="62" ry="18" fill="none" stroke="#ffe27a" stroke-width="4" stroke-dasharray="12 8"/>`;
       if (c.t === "wall") {
         svg += A
-          ? A.wall(p.x, p.y, (o.rockPal && o.rockPal(c, L)) || [L.wall, L.wallL], r)
+          ? A.wall(
+              p.x,
+              p.y,
+              (o.rockPal && o.rockPal(c, L)) || [
+                L.wall,
+                L.wallL,
+              ],
+              r,
+            )
           : pillar(p.x, p.y, L, r);
-        props.push({ x: p.x, y: p.y, i, svg });
+        props.push({
+          x: p.x,
+          y: p.y,
+          i,
+          svg,
+        });
         continue;
       }
       const rel = Math.max(0, (c.lv || F.n) - F.n),
@@ -671,7 +937,17 @@
         if (gem)
           svg += `<ellipse cx="${p.x}" cy="${f1(p.y - 50)}" rx="58" ry="50" fill="none" stroke="${RES[c.r] || "#fff"}" stroke-width="3" stroke-dasharray="4 10" stroke-opacity=".7"/>`;
 
-        const ck = [F.biome, F.n, F.gem, i, c.t, c.r, c.lv, pal.join(","), L.deco || ""].join("|");
+        const ck = [
+          F.biome,
+          F.n,
+          F.gem,
+          i,
+          c.t,
+          c.r,
+          c.lv,
+          pal.join(","),
+          L.deco || "",
+        ].join("|");
         let b = ART_CACHE.get(ck);
         if (b == null) {
           if (c.t === "chest") b = A.chest(p.x, p.y, s, pal, r);
@@ -679,10 +955,32 @@
             const kinds = L.kinds
               ? L.kinds
               : L.moss
-                ? ["boulder", "mossy", "slab", "layered", "boulder"]
-                : ["boulder", "slab", "layered", "boulder"];
+                ? [
+                    "boulder",
+                    "mossy",
+                    "slab",
+                    "layered",
+                    "boulder",
+                  ]
+                : [
+                    "boulder",
+                    "slab",
+                    "layered",
+                    "boulder",
+                  ];
             const kind = kinds[Math.floor(r() * kinds.length)];
-            b = A.rock({ ...c, b: baseRes }, kind, p.x, p.y, s, pal, r);
+            b = A.rock(
+              {
+                ...c,
+                b: baseRes,
+              },
+              kind,
+              p.x,
+              p.y,
+              s,
+              pal,
+              r,
+            );
             if (L.deco && kind !== "mossy") b += decoOn(L.deco, p.x, p.y, s, r);
             if (c.t === "ore" || c.t === "rare")
               b += A.ore(c.r, p.x, p.y, s * (gem ? 1.12 : 1), r, c.t === "rare", gem);
@@ -692,19 +990,38 @@
         }
 
         const bd = A.badge(p.x + 28, p.y - 8, c.lv || F.n, c.t, !fr.has(i));
-        badges.push({ x: p.x, y: 1e6 + p.y, svg: bd });
+        badges.push({
+          x: p.x,
+          y: 1e6 + p.y,
+          svg: bd,
+        });
         rk[i] = b + bd;
         svg += `<g class="rk">${b}</g>`;
       } else if (c.t === "chest") svg += chestPile(p.x, p.y, s, L, r);
       else {
         const kinds =
           c.t === "hard"
-            ? ["slab", "layered", "slab"]
+            ? [
+                "slab",
+                "layered",
+                "slab",
+              ]
             : L.kinds
               ? L.kinds
               : L.moss
-                ? ["boulder", "mossy", "slab", "layered", "boulder"]
-                : ["boulder", "slab", "layered", "boulder"];
+                ? [
+                    "boulder",
+                    "mossy",
+                    "slab",
+                    "layered",
+                    "boulder",
+                  ]
+                : [
+                    "boulder",
+                    "slab",
+                    "layered",
+                    "boulder",
+                  ];
         const kind = kinds[Math.floor(r() * kinds.length)];
         const gem = c.t === "rare" && F.gem && c.r === F.gem;
         if (gem)
@@ -716,7 +1033,12 @@
       }
       if (!A) svg += lvBadge(p.x + 40 * s, p.y - 8, c.lv || F.n, c.t === "rare");
       if (prog[i] > 0) svg += bar(p.x, p.y - 96 * s, prog[i]);
-      props.push({ x: p.x, y: p.y, i, svg });
+      props.push({
+        x: p.x,
+        y: p.y,
+        i,
+        svg,
+      });
     }
     let E;
     if (A) {
@@ -726,7 +1048,12 @@
         E = A.entry(F, L, rng(F.n * 29 + 3), o);
         ART_CACHE.set(ek, E);
       }
-      E = { ...E, props: E.props.map((x) => ({ ...x })) };
+      E = {
+        ...E,
+        props: E.props.map((x) => ({
+          ...x,
+        })),
+      };
     } else E = entryProps(F, L, rng(F.n * 29 + 3), o);
     props.push(...E.props, ...badges);
     const ex = SIDE + (F.exit % GW) * CW + CW / 2;
@@ -753,8 +1080,14 @@
       rk,
       npc: E.npc,
       lampNpc: E.lampNpc,
-      entry: { x: W / 2, y: H - 90 },
-      exit: { x: ex, y: TOP - 60 },
+      entry: {
+        x: W / 2,
+        y: H - 90,
+      },
+      exit: {
+        x: ex,
+        y: TOP - 60,
+      },
       cellAt,
       cellXY,
     };

@@ -44,7 +44,9 @@
   }
 
   function projectAll(o) {
-    const by = { ...(o.by || {}) },
+    const by = {
+        ...(o.by || {}),
+      },
       left = Math.max(0, +o.left || 0),
       dig = (o.dig || []).filter(([, p]) => p > 0);
     const sum = dig.reduce((a, x) => a + x[1], 0);
@@ -63,10 +65,29 @@
   function project(o) {
     const me = String(o.me || ""),
       dig = (o.dig || []).filter(([, p]) => p > 0);
-    if (me && !dig.some(([l]) => l === me) && o.pw > 0) dig.push([me, +o.pw]);
-    return projectAll({ ...o, dig, ok: o.ok ? new Set([...o.ok, me]) : null })[me] || {};
+    if (me && !dig.some(([l]) => l === me) && o.pw > 0)
+      dig.push([
+        me,
+        +o.pw,
+      ]);
+    return (
+      projectAll({
+        ...o,
+        dig,
+        ok: o.ok
+          ? new Set([
+              ...o.ok,
+              me,
+            ])
+          : null,
+      })[me] || {}
+    );
   }
-  return { splitShards, project, projectAll };
+  return {
+    splitShards,
+    project,
+    projectAll,
+  };
 });
 
 ((root, factory) => {
@@ -82,14 +103,22 @@
     return Math.floor((c > 0 && u >= c - CAP_EPS ? Math.max(u, c) : u) / 60000 + 1e-9);
   }
 
-  const coins = (x) => ({ c: Math.floor(x), cx: r2(x) });
+  const coins = (x) => ({
+    c: Math.floor(x),
+    cx: r2(x),
+  });
 
   const qpView = (k, p) => (k === "res" ? Math.floor(p * 100 + 1e-6) : Math.floor(p));
 
   function perMin(dg) {
     const u = Math.max(0, +dg.r || 0) * Math.max(0, +dg.s || 0),
       w0 = u / (+dg.k || 1);
-    return { u, w0, coin: w0 * (+dg.c || 0), xp: Math.max(w0, 1) * (+dg.x || 0) };
+    return {
+      u,
+      w0,
+      coin: w0 * (+dg.c || 0),
+      xp: Math.max(w0, 1) * (+dg.x || 0),
+    };
   }
 
   const minOf = (dg, now) => Math.max(0, Math.min(+now || 0, +dg.e || 0) - (+dg.t || 0)) / 60000;
@@ -126,26 +155,49 @@
     const dg = me && me.dr;
     if (!dg || typeof dg !== "object" || !dg.b) return me;
     const g = grow(dg, now),
-      o = { ...me };
+      o = {
+        ...me,
+      };
     o.day = dayMin(g.d, dg.cp);
-    if (me.bag) o.bag = { ...me.bag, ...coins(g.c) };
+    if (me.bag)
+      o.bag = {
+        ...me.bag,
+        ...coins(g.c),
+      };
     if (me.mx) {
       const need = +me.mx.need || 0;
-      o.mx = { ...me.mx, xp: Math.floor(need > 0 ? Math.min(need, g.m) : g.m) };
+      o.mx = {
+        ...me.mx,
+        xp: Math.floor(need > 0 ? Math.min(need, g.m) : g.m),
+      };
     }
     if (dg.w) o.wk = Math.round(g.u);
-    if (me.news && g.n != null) o.news = { ...me.news, ...coins(g.n) };
+    if (me.news && g.n != null)
+      o.news = {
+        ...me.news,
+        ...coins(g.n),
+      };
     if (me.q) {
-      const q = { ...me.q },
+      const q = {
+          ...me.q,
+        },
         it = (L) => (x) => {
           const v = x && !x.done ? g.qp[L + ":" + x.id] : undefined;
-          return v != null ? { ...x, p: qpView(x.k, Math.min(+x.g || 0, v)) } : x;
+          return v != null
+            ? {
+                ...x,
+                p: qpView(x.k, Math.min(+x.g || 0, v)),
+              }
+            : x;
         };
       if (Array.isArray(me.q.d)) q.d = me.q.d.map(it("d"));
       if (Array.isArray(me.q.w)) q.w = me.q.w.map(it("w"));
       if (me.q.c && g.cm != null) {
         const m = Math.floor(g.cm);
-        q.c = { ...me.q.c, me: m };
+        q.c = {
+          ...me.q.c,
+          me: m,
+        };
         if (m >= (+me.q.c.min || 0)) q.c.ok = 1;
         else delete q.c.ok;
       }
@@ -153,7 +205,15 @@
     }
     return o;
   }
-  return { view, grow, perMin, dayMin, coins, qpView, CAP_EPS };
+  return {
+    view,
+    grow,
+    perMin,
+    dayMin,
+    coins,
+    qpView,
+    CAP_EPS,
+  };
 });
 
 ((root, factory) => {
@@ -161,16 +221,32 @@
   if (typeof module === "object" && module.exports) module.exports = M;
   else root.LGMineDelta = M;
 })(typeof self !== "undefined" ? self : this, () => {
-  const MAPS = ["bl", "dg"];
-  const SKIP = new Set(["dug", "bl", "dg", "fl", "dl", "town", "gv"]);
-  const FSKIP = new Set(["c"]);
+  const MAPS = [
+    "bl",
+    "dg",
+  ];
+  const SKIP = new Set([
+    "dug",
+    "bl",
+    "dg",
+    "fl",
+    "dl",
+    "town",
+    "gv",
+  ]);
+  const FSKIP = new Set([
+    "c",
+  ]);
   const same = (a, b) => a === b || JSON.stringify(a) === JSON.stringify(b);
   const own = (o) => (o && typeof o === "object" ? o : {});
 
   function fields(a, b, skip) {
     const k = {},
       gone = [];
-    for (const key of new Set([...Object.keys(own(a)), ...Object.keys(own(b))])) {
+    for (const key of new Set([
+      ...Object.keys(own(a)),
+      ...Object.keys(own(b)),
+    ])) {
       if (skip.has(key)) continue;
       const x = a[key],
         y = b[key];
@@ -180,19 +256,34 @@
       }
       if (!same(x, y)) k[key] = y;
     }
-    return { k: Object.keys(k).length ? k : null, x: gone.length ? gone : null };
+    return {
+      k: Object.keys(k).length ? k : null,
+      x: gone.length ? gone : null,
+    };
   }
 
   function flDiff(a, b) {
     if (same(a, b)) return null;
     if (!a || !b || !Array.isArray(a.c) || !Array.isArray(b.c))
-      return { all: b == null ? null : b };
+      return {
+        all: b == null ? null : b,
+      };
     const f = {},
       F = fields(a, b, FSKIP);
     if (F.k) f.k = F.k;
     if (F.x) f.x = F.x;
-    const ra = new Map(a.c.map((r) => [r[0], r])),
-      rb = new Map(b.c.map((r) => [r[0], r]));
+    const ra = new Map(
+        a.c.map((r) => [
+          r[0],
+          r,
+        ]),
+      ),
+      rb = new Map(
+        b.c.map((r) => [
+          r[0],
+          r,
+        ]),
+      );
     const c = [],
       cx = [];
     for (const [i, r] of rb) if (!ra.has(i) || !same(ra.get(i), r)) c.push(r);
@@ -204,14 +295,23 @@
   function flApply(fl, f) {
     if (!f) return fl;
     if ("all" in f) return f.all;
-    const out = { ...own(fl) };
+    const out = {
+      ...own(fl),
+    };
     if (f.x) for (const key of f.x) delete out[key];
     if (f.k) Object.assign(out, f.k);
     if (f.c || f.cx) {
-      const m = new Map((Array.isArray(out.c) ? out.c : []).map((r) => [r[0], r]));
+      const m = new Map(
+        (Array.isArray(out.c) ? out.c : []).map((r) => [
+          r[0],
+          r,
+        ]),
+      );
       for (const i of f.cx || []) m.delete(i);
       for (const r of f.c || []) m.set(r[0], r);
-      out.c = [...m.values()].sort((p, q) => p[0] - q[0]);
+      out.c = [
+        ...m.values(),
+      ].sort((p, q) => p[0] - q[0]);
     }
     return out;
   }
@@ -219,12 +319,29 @@
     if (!f1) return f2;
     if (!f2) return f1;
     if ("all" in f2) return f2;
-    if ("all" in f1) return { all: flApply(f1.all, f2) };
+    if ("all" in f1)
+      return {
+        all: flApply(f1.all, f2),
+      };
     const out = {},
-      K = merge({ k: f1.k, x: f1.x }, { k: f2.k, x: f2.x });
+      K = merge(
+        {
+          k: f1.k,
+          x: f1.x,
+        },
+        {
+          k: f2.k,
+          x: f2.x,
+        },
+      );
     if (K.k) out.k = K.k;
     if (K.x) out.x = K.x;
-    const m = new Map((f1.c || []).map((r) => [r[0], r])),
+    const m = new Map(
+        (f1.c || []).map((r) => [
+          r[0],
+          r,
+        ]),
+      ),
       gone = new Set(f1.cx || []);
     for (const i of f2.cx || []) {
       m.delete(i);
@@ -234,8 +351,14 @@
       m.set(r[0], r);
       gone.delete(r[0]);
     }
-    if (m.size) out.c = [...m.values()];
-    if (gone.size) out.cx = [...gone];
+    if (m.size)
+      out.c = [
+        ...m.values(),
+      ];
+    if (gone.size)
+      out.cx = [
+        ...gone,
+      ];
     return out;
   }
 
@@ -243,7 +366,10 @@
     const d = {};
     const k = {},
       gone = [];
-    for (const key of new Set([...Object.keys(own(a)), ...Object.keys(own(b))])) {
+    for (const key of new Set([
+      ...Object.keys(own(a)),
+      ...Object.keys(own(b)),
+    ])) {
       if (SKIP.has(key)) continue;
       const x = a[key],
         y = b[key];
@@ -263,7 +389,10 @@
         const ch = [];
         for (let i = 0; i < db.length; i++)
           if (da.charCodeAt(i) !== db.charCodeAt(i)) {
-            ch.push([i, db[i]]);
+            ch.push([
+              i,
+              db[i],
+            ]);
             if (ch.length > db.length / 8) break;
           }
         d.dug = ch.length > db.length / 8 ? db : ch;
@@ -273,7 +402,10 @@
       const x = own(a[m]),
         y = own(b[m]),
         o = {};
-      for (const key of new Set([...Object.keys(x), ...Object.keys(y)])) {
+      for (const key of new Set([
+        ...Object.keys(x),
+        ...Object.keys(y),
+      ])) {
         if (!(key in y)) o[key] = null;
         else if (!same(x[key], y[key])) o[key] = y[key];
       }
@@ -288,7 +420,9 @@
 
   function apply(st, d) {
     if (!d) return st;
-    const out = { ...st };
+    const out = {
+      ...st,
+    };
     if (d.x) for (const key of d.x) delete out[key];
     if (d.k) for (const [key, v] of Object.entries(d.k)) out[key] = v;
     if (d.dug != null) {
@@ -301,7 +435,9 @@
     }
     for (const m of MAPS) {
       if (!d[m]) continue;
-      const o = { ...own(out[m]) };
+      const o = {
+        ...own(out[m]),
+      };
       for (const [key, v] of Object.entries(d[m])) {
         if (v === null) delete o[key];
         else o[key] = v;
@@ -317,10 +453,17 @@
     if (!d2) return d1;
     const out = {};
     const x2 = new Set(d2.x || []),
-      k = { ...(d1.k || {}) };
+      k = {
+        ...(d1.k || {}),
+      };
     for (const key of x2) delete k[key];
     Object.assign(k, d2.k || {});
-    const x = [...new Set([...(d1.x || []).filter((key) => !(d2.k && key in d2.k)), ...x2])];
+    const x = [
+      ...new Set([
+        ...(d1.x || []).filter((key) => !(d2.k && key in d2.k)),
+        ...x2,
+      ]),
+    ];
     if (Object.keys(k).length) out.k = k;
     if (x.length) out.x = x;
     if (d1.dug != null || d2.dug != null) {
@@ -333,15 +476,26 @@
       } else {
         const m = new Map(d1.dug || []);
         for (const [i, c] of d2.dug) m.set(i, c);
-        out.dug = [...m];
+        out.dug = [
+          ...m,
+        ];
       }
     }
-    for (const m of MAPS) if (d1[m] || d2[m]) out[m] = { ...(d1[m] || {}), ...(d2[m] || {}) };
+    for (const m of MAPS)
+      if (d1[m] || d2[m])
+        out[m] = {
+          ...(d1[m] || {}),
+          ...(d2[m] || {}),
+        };
     if (d1.f || d2.f) out.f = flMerge(d1.f, d2.f);
     return out;
   }
 
-  return { diff, apply, merge };
+  return {
+    diff,
+    apply,
+    merge,
+  };
 });
 
 (() => {
@@ -358,7 +512,15 @@
     LK_MISS_MS = 5 * 60000;
   const lkDue = () => !!S && S.lkWant.size > 0 && Date.now() - S.lkAt >= LK_GAP_MS;
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     let s = "";
     try {
@@ -383,7 +545,11 @@
     try {
       const a = new Uint8Array(8);
       crypto.getRandomValues(a);
-      return [...a].map((b) => b.toString(16).padStart(2, "0")).join("");
+      return [
+        ...a,
+      ]
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
     } catch (e) {
       return (Date.now().toString(36) + Math.random().toString(36).slice(2, 12))
         .replace(/[^a-z0-9]/g, "")
@@ -428,7 +594,11 @@
         chest: "окаменевший сундук",
         prize: "окаменевший сундук",
       },
-      sp: { vein: "богатая жила", flood: "затопленная штольня", den: "логово крота" },
+      sp: {
+        vein: "богатая жила",
+        flood: "затопленная штольня",
+        den: "логово крота",
+      },
     },
   };
   const tx = () => CT.mine;
@@ -563,7 +733,17 @@
   const whenMsk = (t) => {
     const d = mskD(t),
       p2 = (x) => String(x).padStart(2, "0");
-    return `${["вс", "пн", "вт", "ср", "чт", "пт", "сб"][d.getUTCDay()]} ${p2(d.getUTCDate())}.${p2(d.getUTCMonth() + 1)} в ${hmMsk(t)}`;
+    return `${
+      [
+        "вс",
+        "пн",
+        "вт",
+        "ср",
+        "чт",
+        "пт",
+        "сб",
+      ][d.getUTCDay()]
+    } ${p2(d.getUTCDate())}.${p2(d.getUTCMonth() + 1)} в ${hmMsk(t)}`;
   };
   const dayHM = (st) => (st && +st.nd > 0 ? hmMsk(st.nd) : "00:00");
   const nextMine = (st) =>
@@ -624,13 +804,22 @@
 
   const digSpot = (i) => MW().digSpot(S.dug, i);
 
-  const ft = () => (S && S.ft) || GX().feet({ lamp: true });
+  const ft = () =>
+    (S && S.ft) ||
+    GX().feet({
+      lamp: true,
+    });
   const freePt = (p, stop = true) => GX().free(p.x, p.y, ft(), stop);
   const zoneY = () => (V3() ? Infinity : CW().Y0 + GH * CW().RH);
 
   const spawnPt = () => {
     const h = hashL(X.login());
-    return V3() ? GX().spawn(h % 21) : freePt({ x: 290 + (h % 110), y: 2372 + ((h >>> 7) % 60) });
+    return V3()
+      ? GX().spawn(h % 21)
+      : freePt({
+          x: 290 + (h % 110),
+          y: 2372 + ((h >>> 7) % 60),
+        });
   };
   const inZone = (c) => (V3() ? GX().inHall(c) : c >= GW * GH);
 
@@ -638,7 +827,9 @@
     if (V3()) {
       const g = GX(),
         inH = (p) => g.inHall(g.cellAt(p.x, p.y)),
-        out = [pts[0]];
+        out = [
+          pts[0],
+        ];
       for (let k = 1; k < pts.length; k++) {
         const a = out[out.length - 1],
           b = pts[k];
@@ -652,7 +843,9 @@
         (p, k) =>
           !(k > 0 && k < pts.length - 1 && p.y >= yb && pts[k - 1].y >= yb && pts[k + 1].y >= yb),
       ),
-      out = [q[0]];
+      out = [
+        q[0],
+      ];
     for (let k = 1; k < q.length; k++) out.push(...CW().route(out[out.length - 1], q[k], ft()));
     return out;
   }
@@ -675,7 +868,16 @@
       <div class="mn-hat" role="status" hidden></div>
       <div class="mn-zoom" role="group" aria-label="Масштаб"><button type="button" class="btn ghost sm" data-mn-z="-1" aria-label="Отдалить">−</button><button type="button" class="btn ghost sm" data-mn-z="1" aria-label="Приблизить">+</button></div>
       <div class="mn-other" hidden><p>Шахта открыта в другой вкладке или окне - копать можно только в одной. Работой управляет та вкладка.</p><div class="mn-btns"><button type="button" class="btn primary" data-mn-here>Копать здесь</button><button type="button" class="btn ghost mn-exit" data-mn-exit>В город</button></div></div>
-      <div class="mn-tip" role="status" hidden></div>${window.LGChat ? window.LGChat.html({ name: "Чат шахты", ph: "Написать в чат шахты…", log: "Журнал", logTitle: "Твой журнал в шахте" }) : ""}`;
+      <div class="mn-tip" role="status" hidden></div>${
+        window.LGChat
+          ? window.LGChat.html({
+              name: "Чат шахты",
+              ph: "Написать в чат шахты…",
+              log: "Журнал",
+              logTitle: "Твой журнал в шахте",
+            })
+          : ""
+      }`;
     host().appendChild(el);
     document.body.classList.add("mn-on");
     S = {
@@ -734,7 +936,14 @@
     el.querySelector(".mn-other [data-mn-exit]").onclick = exit;
     el.querySelector("[data-mn-board]").onclick = () => {
       try {
-        board({ api: X.api, login: X.login, mines: X.mines || (() => []) }, C);
+        board(
+          {
+            api: X.api,
+            login: X.login,
+            mines: X.mines || (() => []),
+          },
+          C,
+        );
       } catch (e) {}
     };
 
@@ -873,7 +1082,9 @@
           base: "/api/mine/chat",
           say: "/api/mine/chat/say",
           key: "lgMineChat",
-          win: { key: "lgMineChatWin" },
+          win: {
+            key: "lgMineChatWin",
+          },
           name: "Чат шахты",
           ph: "Написать в чат шахты…",
           where: "в чате шахты",
@@ -927,7 +1138,15 @@
     if (!S) return;
     liftMenu(false);
     try {
-      X.api("/api/mine/leave" + q(), out === true ? { out: 1, sid: S.sid || undefined } : {});
+      X.api(
+        "/api/mine/leave" + q(),
+        out === true
+          ? {
+              out: 1,
+              sid: S.sid || undefined,
+            }
+          : {},
+      );
     } catch (e) {}
     cancelAnimationFrame(S.raf);
     clearInterval(S.pollT);
@@ -1056,9 +1275,18 @@
   }
 
   async function enter(again, ride) {
-    const start = again && S.pos ? { x: S.pos.x, y: S.pos.y } : spawnPt();
+    const start =
+      again && S.pos
+        ? {
+            x: S.pos.x,
+            y: S.pos.y,
+          }
+        : spawnPt();
     const me0 = S;
-    const r = await X.api("/api/mine/enter" + q(), { ...start, tab: TAB });
+    const r = await X.api("/api/mine/enter" + q(), {
+      ...start,
+      tab: TAB,
+    });
     if (!S || S !== me0) return;
 
     if (r && !r.ok && r.error === "mine_closed") {
@@ -1097,7 +1325,11 @@
     }
     S.entN = 0;
     S.sid = r.sid || "";
-    if (!again) S.pos = { x: start.x, y: start.y };
+    if (!again)
+      S.pos = {
+        x: start.x,
+        y: start.y,
+      };
     hereOf(r);
     presence(r, true);
     clk(r);
@@ -1154,8 +1386,16 @@
       const U = window.LGSiteUi;
       pollB =
         U && U.backoff
-          ? U.backoff({ steps: U.POLL_STEPS, jitter: 0.5, up: true })
-          : { next: () => 10000, peek: () => 10000, reset() {} };
+          ? U.backoff({
+              steps: U.POLL_STEPS,
+              jitter: 0.5,
+              up: true,
+            })
+          : {
+              next: () => 10000,
+              peek: () => 10000,
+              reset() {},
+            };
     }
     if (!full && !force && polling && !lkDue() && Date.now() < pollAt) return;
 
@@ -1179,7 +1419,9 @@
           ? `&v=${encodeURIComponent(st0.v)}&f=${encodeURIComponent(floorKey(st0))}`
           : "";
 
-    const lk = [...S.lkWant].slice(0, 60);
+    const lk = [
+      ...S.lkWant,
+    ].slice(0, 60);
     S.lkWant.clear();
     if (lk.length) {
       S.lkAt = Date.now();
@@ -1278,7 +1520,10 @@
   function chainTake(d) {
     const MD = window.LGMineDelta;
     if (d.st) {
-      S.ch = { q: +d.q, st: d.st };
+      S.ch = {
+        q: +d.q,
+        st: d.st,
+      };
       S.chWait = false;
       return d.st;
     }
@@ -1296,8 +1541,16 @@
       return null;
     }
     const st = MD.apply(S.ch.st, d.d || null);
-    S.ch = { q: +d.q, st };
-    return d.dl !== undefined ? { ...st, dl: d.dl } : st;
+    S.ch = {
+      q: +d.q,
+      st,
+    };
+    return d.dl !== undefined
+      ? {
+          ...st,
+          dl: d.dl,
+        }
+      : st;
   }
   function hereOf(d) {
     if (!S || !d || d.here == null) return;
@@ -1332,7 +1585,10 @@
       S.bodyHtml = "";
       try {
         if (window.LGMineBiome) window.LGMineBiome.off(S);
-        for (const d of [...S.heroes.children]) d.remove();
+        for (const d of [
+          ...S.heroes.children,
+        ])
+          d.remove();
         if (S.F && S.st) {
           draw();
           panel();
@@ -1418,7 +1674,11 @@
     }
 
     if (!st.fl) {
-      if (S.st && S.st.fl && S.st.seed === st.seed && S.st.n === st.n) st = { ...st, fl: S.st.fl };
+      if (S.st && S.st.fl && S.st.seed === st.seed && S.st.n === st.n)
+        st = {
+          ...st,
+          fl: S.st.fl,
+        };
       else {
         if (!S.full) {
           S.full = true;
@@ -1491,7 +1751,10 @@
           Date.now() - S.left.at < 30 * 60000
         ) {
           S.left.sent = Date.now();
-          X.api("/api/mineStop", { c: C, sid: S.sid });
+          X.api("/api/mineStop", {
+            c: C,
+            sid: S.sid,
+          });
         }
       } else if (S.myI >= 0 || Date.now() - S.left.at > 30 * 60000) S.left = null;
       else if (Date.now() - S.left.at > 3000) S.left.ok = true;
@@ -1553,7 +1816,9 @@
       S.newsShown = true;
       NEWS_SEEN[C] = newsKey(S.me.news);
       try {
-        X.api("/api/mineSeen", { c: C });
+        X.api("/api/mineSeen", {
+          c: C,
+        });
       } catch (e) {}
     }
   }
@@ -1568,7 +1833,10 @@
       m = null;
     }
     if (m && m.news) {
-      S.me = { ...S.me, news: m.news };
+      S.me = {
+        ...S.me,
+        news: m.news,
+      };
       newsCheck();
     }
   }
@@ -1578,7 +1846,10 @@
       c = W.cellXY(b.i),
       cell = S.F.cells[b.i],
       col = (CW().RES || {})[cell.r] || "#9a8e80",
-      deb = (S.Wd && S.Wd.debris) || ["#8e7f70", "#8e7f70"];
+      deb = (S.Wd && S.Wd.debris) || [
+        "#8e7f70",
+        "#8e7f70",
+      ];
 
     if (!b.mine) {
       if (!inCam(c.x, c.y, 120)) return;
@@ -1659,7 +1930,12 @@
       "ruby",
       "runestone",
     ]),
-    SFX_RARE = new Set(["gold", "crystal", "silver", "relic"]);
+    SFX_RARE = new Set([
+      "gold",
+      "crystal",
+      "silver",
+      "relic",
+    ]);
 
   const SFX_SVG = {
     gem: '<path class="b" d="M12 1.6 20.6 9 12 22.4 3.4 9Z"/><path class="l" d="M12 1.6 3.4 9h8.6Z"/><path class="d" d="M12 9h8.6L12 22.4Z"/><path class="ln" d="M3.4 9h17.2M12 9v13.4M7.2 9 12 1.6l4.8 7.4"/><path class="sp" d="M19.6 1.4l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9Z"/>',
@@ -1701,7 +1977,17 @@
     if (!(S && S.me && S.me.fx && S.me.fx.sh)) return "";
     const loot = lootT && g && g.loot ? Object.entries(g.loot).filter(([, v]) => v > 0) : [];
     if (!loot.length && !(cell.r && mineGot)) return "";
-    const res = loot.length ? loot.map(([k, v]) => [k, v]) : [[cell.r, g.q]];
+    const res = loot.length
+      ? loot.map(([k, v]) => [
+          k,
+          v,
+        ])
+      : [
+          [
+            cell.r,
+            g.q,
+          ],
+        ];
 
     let room =
         document.visibilityState === "visible" &&
@@ -1743,8 +2029,14 @@
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       const t = actx.currentTime;
       for (const [f, d] of [
-        [880, 0],
-        [1320, 0.09],
+        [
+          880,
+          0,
+        ],
+        [
+          1320,
+          0.09,
+        ],
       ]) {
         const o = actx.createOscillator(),
           g = actx.createGain();
@@ -1791,10 +2083,14 @@
     d.querySelector("[data-ok]").onclick = () => {
       w.remove();
       NEWS_SEEN[C] = newsKey(nw);
-      X.api("/api/mineSeen", { c: C });
+      X.api("/api/mineSeen", {
+        c: C,
+      });
     };
     try {
-      d.querySelector("[data-ok]").focus({ preventScroll: true });
+      d.querySelector("[data-ok]").focus({
+        preventScroll: true,
+      });
     } catch (e) {}
   }
 
@@ -1851,7 +2147,10 @@
         ? (c, L) =>
             c.t === "wall"
               ? BP.wall
-                ? [BP.wall, art.mix(BP.wall, "#ffffff", 0.18)]
+                ? [
+                    BP.wall,
+                    art.mix(BP.wall, "#ffffff", 0.18),
+                  ]
                 : null
               : c.t === "hard"
                 ? BP.hard || BP.rock
@@ -1868,7 +2167,11 @@
       art,
       rockPal,
     });
-    if (pickOn() && Wd.lampNpc) Wd.lampNpc = { ...Wd.lampNpc, name: SUP };
+    if (pickOn() && Wd.lampNpc)
+      Wd.lampNpc = {
+        ...Wd.lampNpc,
+        name: SUP,
+      };
     S.Wd = Wd;
     S.svg.setAttribute("viewBox", `${Wd.VX0} 0 ${Wd.VW} ${Wd.H}`);
     S.svg.setAttribute("width", Wd.VW);
@@ -1885,7 +2188,17 @@
       if (!n) return "";
       const nk = 0.8,
         sv = still(
-          X.doodle(seed, n.look || { look: { hat: "none" }, minerHat: true }, "happy", "peace"),
+          X.doodle(
+            seed,
+            n.look || {
+              look: {
+                hat: "none",
+              },
+              minerHat: true,
+            },
+            "happy",
+            "peace",
+          ),
         );
       lbl.push(
         `<span class="mn-lbl" data-for="${id}" style="left:${n.x}px;top:${(n.y - 170 * nk - 2).toFixed(0)}px">${esc(n.name)}</span>`,
@@ -1986,7 +2299,9 @@
     const deep3 = S.st.deep || S.st.n,
       onDeep = S.st.n >= deep3;
 
-    const Lf = S.st.lift || { st: "dig" },
+    const Lf = S.st.lift || {
+        st: "dig",
+      },
       lch = !onDeep
         ? `этажи 1-${deep3}`
         : Lf.st === "fund"
@@ -2032,13 +2347,20 @@
       dark: S.dark,
       lampMan: true,
       trader: pickOn(),
-      lift: { ...(S.st.lift || {}), deep: S.st.deep || S.st.n },
+      lift: {
+        ...(S.st.lift || {}),
+        deep: S.st.deep || S.st.n,
+      },
     });
     if (Wd.lampNpc)
       Wd.lampNpc = {
         ...Wd.lampNpc,
         name: pickOn() ? SUP : "Фонарщик",
-        ...(pickOn() && A.TRADER_LOOK ? { look: A.TRADER_LOOK } : {}),
+        ...(pickOn() && A.TRADER_LOOK
+          ? {
+              look: A.TRADER_LOOK,
+            }
+          : {}),
       };
     S.Wd = Wd;
     S.svg.setAttribute("viewBox", `0 0 ${Wd.W} ${Wd.H}`);
@@ -2081,7 +2403,17 @@
       if (!n) return "";
       const nk = 0.8,
         sv = still(
-          X.doodle(seed, n.look || { look: { hat: "none" }, minerHat: true }, "happy", "peace"),
+          X.doodle(
+            seed,
+            n.look || {
+              look: {
+                hat: "none",
+              },
+              minerHat: true,
+            },
+            "happy",
+            "peace",
+          ),
         );
       lbl.push(
         `<span class="mn-lbl" data-for="${id}" style="left:${n.x}px;top:${(n.y - 170 * nk - 2).toFixed(0)}px">${esc(n.name)}</span>`,
@@ -2142,22 +2474,39 @@
       (S.el.querySelector(".mn-tl") || S.el).appendChild(el);
     }
     const me = S.pos ? GX().cellAt(S.pos.x, S.pos.y) : null,
-      k = [S.svgKey, me].join("|");
+      k = [
+        S.svgKey,
+        me,
+      ].join("|");
     if (el.dataset.k === k) return;
     el.dataset.k = k;
     el.innerHTML = '<div class="mn-mm-t">Карта этажа</div>' + S.m3.minimap(me);
   }
 
   function occlude(Wd, props, npcs) {
-    S.ft = GX().feet({ lamp: !!Wd.lampNpc });
+    S.ft = GX().feet({
+      lamp: !!Wd.lampNpc,
+    });
     for (const e of S.heroes.querySelectorAll(".mn-oc")) e.remove();
     const box = (k) => {
       const f = GX().FOOT.find((x) => x.k === k);
-      return f ? [f.s[0] - 60, f.z - 340, f.s[2] - f.s[0] + 120, f.s[3] - f.z + 360] : null;
+      return f
+        ? [
+            f.s[0] - 60,
+            f.z - 340,
+            f.s[2] - f.s[0] + 120,
+            f.s[3] - f.z + 360,
+          ]
+        : null;
     };
     let h = "";
     for (const o of [
-      ...props.filter((p) => p.obj).map((p) => ({ k: p.obj, svg: p.svg })),
+      ...props
+        .filter((p) => p.obj)
+        .map((p) => ({
+          k: p.obj,
+          svg: p.svg,
+        })),
       ...npcs,
     ]) {
       const b = box(o.k),
@@ -2186,7 +2535,10 @@
       ? `${from}Спуск на этаж ${n + 1} откроется, когда выкопают все камни этажа (осталось ${left})`
       : `${from}Этаж расчищен - спуск на этаж ${n + 1} начнётся сам`;
   }
-  const NPC_OBJ = { buy: "buyer", lamp: "lamp" };
+  const NPC_OBJ = {
+    buy: "buyer",
+    lamp: "lamp",
+  };
 
   const GLOW =
     '<defs><filter id="mnGlow" x="-12%" y="-12%" width="124%" height="124%"><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/><feFlood flood-color="#ffe27a"/><feComposite in2="d" operator="in" result="o"/><feGaussianBlur in="o" stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
@@ -2267,7 +2619,13 @@
       const h = X.hero(),
         m = h && h.mn && h.mn[C];
       if (m && m.dr && (!S.me || !S.me.dr || +m.dr.t > +S.me.dr.t))
-        S.me = S.me && S.me.qq && !m.qq ? { ...m, qq: S.me.qq } : m;
+        S.me =
+          S.me && S.me.qq && !m.qq
+            ? {
+                ...m,
+                qq: S.me.qq,
+              }
+            : m;
     } catch (e) {}
     if (meNow()) panel();
   }
@@ -2284,7 +2642,12 @@
     }
   }, 20000);
 
-  const hx2 = (c) => [1, 3, 5].map((k) => parseInt(c.slice(k, k + 2), 16));
+  const hx2 = (c) =>
+    [
+      1,
+      3,
+      5,
+    ].map((k) => parseInt(c.slice(k, k + 2), 16));
   const mixC = (a, b, k) => {
     const A = hx2(a),
       B = hx2(b);
@@ -2331,7 +2694,10 @@
       c = W.cellXY(i),
       cell = S.F.cells[i],
       sc = 1.0 + Math.max(0, (cell.lv || S.F.n) - S.F.n) * 0.1;
-    S.nowA = { x: c.x, y: c.y - 70 * sc };
+    S.nowA = {
+      x: c.x,
+      y: c.y - 70 * sc,
+    };
     const t = blockTitle(cell),
       T = t[0].toUpperCase() + t.slice(1),
       nt = el.querySelector("[data-mn-nt]");
@@ -2358,7 +2724,11 @@
       a = S.nowA;
     if (!el || !a || el.hidden) return;
 
-    if (!S.nowWH) S.nowWH = [el.offsetWidth, el.offsetHeight];
+    if (!S.nowWH)
+      S.nowWH = [
+        el.offsetWidth,
+        el.offsetHeight,
+      ];
     const [w, h] = S.nowWH,
       vw = vSize().w,
       x = Math.max(4, Math.min(vw - w - 4, S.tx + a.x * S.z - w / 2)),
@@ -2368,10 +2738,19 @@
   async function stopDig() {
     if (S.myI < 0 || S.stopping) return;
     S.stopping = 1;
-    S.left = { i: S.myI, at: Date.now() };
-    S.want = { i: -1, at: Date.now() };
+    S.left = {
+      i: S.myI,
+      at: Date.now(),
+    };
+    S.want = {
+      i: -1,
+      at: Date.now(),
+    };
     S.qq = [];
-    const r = await X.api("/api/mineStop", { c: C, sid: S.sid });
+    const r = await X.api("/api/mineStop", {
+      c: C,
+      sid: S.sid,
+    });
     if (!S) return;
     S.stopping = 0;
     if (r && r.ok) {
@@ -2395,7 +2774,13 @@
     const myQ = (S.me && S.me.qq) || S.qq || [];
     const m3 = V3() && S.m3 ? S.m3 : null,
       inV = (i) => !m3 || i === S.myI || m3.cellIn(i);
-    const key = JSON.stringify([st.bl, S.myI, myQ, S.dark, m3 ? m3.viewKey() : ""]);
+    const key = JSON.stringify([
+      st.bl,
+      S.myI,
+      myQ,
+      S.dark,
+      m3 ? m3.viewKey() : "",
+    ]);
     if (key === S.barKey) return;
     S.barKey = key;
 
@@ -2466,7 +2851,16 @@
       }
 
       for (const b of S.digL)
-        rkWant.push(["r" + b.i, [b.x, b.y, b.s, b.n > 0 ? 1 : 0].join("|"), b]);
+        rkWant.push([
+          "r" + b.i,
+          [
+            b.x,
+            b.y,
+            b.s,
+            b.n > 0 ? 1 : 0,
+          ].join("|"),
+          b,
+        ]);
     }
     barsSync(A, rkWant, want);
     const dk = S.digL.map((b) => b.i).join(",");
@@ -2486,7 +2880,9 @@
     const host = S.bars,
       have = new Map(),
       reset = !!S.barReset;
-    for (const el of [...host.childNodes]) {
+    for (const el of [
+      ...host.childNodes,
+    ]) {
       if (el.nodeType === 1 && el.classList.contains("mna-defs")) continue;
       if (reset || !el._bk) {
         el.remove();
@@ -2518,9 +2914,15 @@
         have.delete(k);
         continue;
       }
-      const frag = parse(A.digging(S.Wd.rk, [b]));
+      const frag = parse(
+        A.digging(S.Wd.rk, [
+          b,
+        ]),
+      );
 
-      for (const d of [...frag.querySelectorAll(".mna-defs")]) {
+      for (const d of [
+        ...frag.querySelectorAll(".mna-defs"),
+      ]) {
         let keep = host.querySelector(":scope > .mna-defs");
         if (!keep) {
           keep = d;
@@ -2528,7 +2930,9 @@
           continue;
         }
         const kd = keep.querySelector("defs") || keep;
-        for (const s of [...(d.querySelector("defs") || d).children])
+        for (const s of [
+          ...(d.querySelector("defs") || d).children,
+        ])
           if (!s.id || !kd.querySelector(`[id="${CSS.escape(s.id)}"]`)) kd.appendChild(s);
         d.remove();
       }
@@ -2581,7 +2985,12 @@
   });
   const lookKey = (v) => {
     try {
-      return JSON.stringify([v && v.lk, v && v.g, v && v.gh, v && v.pk]);
+      return JSON.stringify([
+        v && v.lk,
+        v && v.g,
+        v && v.gh,
+        v && v.pk,
+      ]);
     } catch (e) {
       return "";
     }
@@ -2603,14 +3012,20 @@
         DA && (dig || mine)
           ? DA.digFig(login, v, {
               minerHat: heroOf(v).minerHat,
-              ...(v && v.pk != null ? { pick: v.pk } : {}),
+              ...(v && v.pk != null
+                ? {
+                    pick: v.pk,
+                  }
+                : {}),
             })
           : "";
     const fig =
       df && dig
         ? ""
         : X.fig
-          ? X.fig(login, v, { minerHat: heroOf(v).minerHat })
+          ? X.fig(login, v, {
+              minerHat: heroOf(v).minerHat,
+            })
           : still(X.doodle(login, heroOf(v), "walk", "peace"));
     d.innerHTML = `<div class="mn-fig${df ? " has-d" : ""}">${fig}${df}</div>${dig || mine ? "" : `<span class="mn-nm2">${esc(login)}</span>`}`;
     d.dataset.lk = lookKey(v);
@@ -2636,13 +3051,18 @@
     }
   }
 
-  const HERO_KEEP = new Set(["mn-off", "nb"]);
+  const HERO_KEEP = new Set([
+    "mn-off",
+    "nb",
+  ]);
   function heroCls(d, cls) {
     const want = "mn-h " + cls,
       keep =
         d.dataset.k === "me" || !/(^| )dig( |$)/.test(cls)
           ? []
-          : [...d.classList].filter((c) => HERO_KEEP.has(c)),
+          : [
+              ...d.classList,
+            ].filter((c) => HERO_KEEP.has(c)),
       to = keep.length ? want + " " + keep.join(" ") : want;
     if (d.className !== to) {
       d.className = to;
@@ -2717,10 +3137,22 @@
           r = GX().cellXY(i),
           dx = r.x - c.x;
         const OFF = [
-          [-24, 0],
-          [24, 4],
-          [-8, 22],
-          [14, -16],
+          [
+            -24,
+            0,
+          ],
+          [
+            24,
+            4,
+          ],
+          [
+            -8,
+            22,
+          ],
+          [
+            14,
+            -16,
+          ],
         ];
         const up = Math.abs(dx) < 20 && r.y < c.y;
         ls.forEach((l, j) => {
@@ -2745,7 +3177,10 @@
     if (showOthers)
       for (const [l, o] of S.others) {
         if (digging.has(l) || l === me) continue;
-        const p = walkPt({ x: o.tx, y: o.ty });
+        const p = walkPt({
+          x: o.tx,
+          y: o.ty,
+        });
         const d = put("w:" + l, l, o.v, "walk" + (o.tx < o.x - 2 ? " fl" : ""), p.x, p.y);
         if (d.dataset.mv !== String(o.t0)) {
           d.dataset.mv = String(o.t0);
@@ -2813,7 +3248,11 @@
   }
 
   function vSize(fresh) {
-    if (fresh || !S.vsz) S.vsz = { w: S.view.clientWidth, h: S.view.clientHeight };
+    if (fresh || !S.vsz)
+      S.vsz = {
+        w: S.view.clientWidth,
+        h: S.view.clientHeight,
+      };
     if (!S.viewRo && window.ResizeObserver) {
       S.viewRo = new ResizeObserver(() => {
         if (S) S.vsz = null;
@@ -2839,9 +3278,20 @@
           : h.look;
       return {
         lk: cur || null,
-        g: { ...(h.gear || {}), ...(lampOn() ? { h: "miner" } : {}) },
+        g: {
+          ...(h.gear || {}),
+          ...(lampOn()
+            ? {
+                h: "miner",
+              }
+            : {}),
+        },
         gh: h.ghost ? 1 : 0,
-        ...(pickOn() && S.me && S.me.pkx ? { pk: S.me.pkx.lv } : {}),
+        ...(pickOn() && S.me && S.me.pkx
+          ? {
+              pk: S.me.pkx.lv,
+            }
+          : {}),
       };
     } catch (e) {
       return null;
@@ -2856,16 +3306,29 @@
     }
     const el = Date.now() - o.t0 + (o.dt || 0);
     if (!(el < o.dur) || !d.animate) return;
-    const from = walkPt({ x: o.x, y: o.y }, false),
-      to = walkPt({ x: o.tx, y: o.ty }),
+    const from = walkPt(
+        {
+          x: o.x,
+          y: o.y,
+        },
+        false,
+      ),
+      to = walkPt({
+        x: o.tx,
+        y: o.ty,
+      }),
       a = cellOfPt(from.x, from.y),
       b = cellOfPt(to.x, to.y);
-    let pts = [from];
+    let pts = [
+      from,
+    ];
     const pth = a >= 0 && b >= 0 && a !== b ? pathTo(a, b) : null;
     if (pth) for (const i of pth.slice(1, -1)) pts.push(centerOf(i));
     pts.push(to);
     pts = way(pts);
-    const L = [0];
+    const L = [
+      0,
+    ];
     for (let k = 1; k < pts.length; k++)
       L.push(L[k - 1] + Math.hypot(pts[k].x - pts[k - 1].x, pts[k].y - pts[k - 1].y));
     const tot = L[L.length - 1];
@@ -2877,7 +3340,10 @@
           transform: `translate(${q.x.toFixed(1)}px, ${q.y.toFixed(1)}px)`,
           offset: L[k] / tot,
         })),
-        { duration: dur, easing: "linear" },
+        {
+          duration: dur,
+          easing: "linear",
+        },
       );
       d._a.currentTime = Math.min(el, dur - 1);
     } catch (e) {
@@ -2904,7 +3370,10 @@
       }
     }
     ev.sort((p, q) => p[0] - q[0]);
-    ev.push([dur, Math.round(pts[pts.length - 1].y)]);
+    ev.push([
+      dur,
+      Math.round(pts[pts.length - 1].y),
+    ]);
     let z = Math.round(pts[0].y);
     for (const [t, zz] of ev) {
       if (t <= el) z = zz;
@@ -2920,14 +3389,21 @@
   }
   function posOf(o) {
     const t = Math.min(1, (Date.now() - o.t0 + (o.dt || 0)) / Math.max(1, o.dur));
-    return { x: o.x + (o.tx - o.x) * t, y: o.y + (o.ty - o.y) * t };
+    return {
+      x: o.x + (o.tx - o.x) * t,
+      y: o.y + (o.ty - o.y) * t,
+    };
   }
   function presence(d, snap) {
     if (!d) return;
     if (snap) S.others.clear();
     for (const a of d.a || [])
       S.others.set(a.l, {
-        v: { lk: a.lk, g: a.g, gh: a.gh },
+        v: {
+          lk: a.lk,
+          g: a.g,
+          gh: a.gh,
+        },
         lk: a.lk,
         x: a.x,
         y: a.y,
@@ -2953,7 +3429,16 @@
 
     for (const [l, v] of d.u || []) {
       const o = S.others.get(l);
-      if (o && v) S.others.set(l, { ...o, v: { lk: v.lk, g: v.g, gh: v.gh }, lk: v.lk });
+      if (o && v)
+        S.others.set(l, {
+          ...o,
+          v: {
+            lk: v.lk,
+            g: v.g,
+            gh: v.gh,
+          },
+          lk: v.lk,
+        });
     }
     for (const l of d.g || []) S.others.delete(l);
     if (d.n != null && S.nOthers !== d.n) {
@@ -2981,14 +3466,22 @@
       tip("Туда не пройти — сначала расчисти путь");
       return false;
     }
-    const pts = [S.pos, ...p.slice(1).map(centerOf)];
+    const pts = [
+      S.pos,
+      ...p.slice(1).map(centerOf),
+    ];
     if (pt) pts.push(pt);
     S.path = pts.length > 1 ? way(pts).slice(1) : [];
     S.then = then || null;
     const last = S.path.length ? S.path[S.path.length - 1] : S.pos;
     npcGo(last);
     try {
-      X.api("/api/mine/go" + q(), { x: last.x, y: last.y, fx: S.pos.x, fy: S.pos.y });
+      X.api("/api/mine/go" + q(), {
+        x: last.x,
+        y: last.y,
+        fx: S.pos.x,
+        fy: S.pos.y,
+      });
     } catch (e) {}
     if (!S.path.length) {
       S.path = null;
@@ -3001,14 +3494,38 @@
   }
 
   const KW_D = {
-    KeyW: [0, -1],
-    ArrowUp: [0, -1],
-    KeyS: [0, 1],
-    ArrowDown: [0, 1],
-    KeyA: [-1, 0],
-    ArrowLeft: [-1, 0],
-    KeyD: [1, 0],
-    ArrowRight: [1, 0],
+    KeyW: [
+      0,
+      -1,
+    ],
+    ArrowUp: [
+      0,
+      -1,
+    ],
+    KeyS: [
+      0,
+      1,
+    ],
+    ArrowDown: [
+      0,
+      1,
+    ],
+    KeyA: [
+      -1,
+      0,
+    ],
+    ArrowLeft: [
+      -1,
+      0,
+    ],
+    KeyD: [
+      1,
+      0,
+    ],
+    ArrowRight: [
+      1,
+      0,
+    ],
   };
 
   const KW_TAP = 36,
@@ -3040,7 +3557,12 @@
     );
 
   function kwDirs() {
-    const ks = [...KW.keys.keys(), ...[...KW.tap.keys()].filter((k) => !KW.keys.has(k))];
+    const ks = [
+      ...KW.keys.keys(),
+      ...[
+        ...KW.tap.keys(),
+      ].filter((k) => !KW.keys.has(k)),
+    ];
     let dx = 0,
       dy = 0;
     for (const k of ks) {
@@ -3058,7 +3580,10 @@
       const hor = !!d[0],
         sg = d[0] || d[1];
       if ((hor ? Math.sign(dx) : Math.sign(dy)) === sg && !out.some((o) => o.hor === hor))
-        out.push({ hor, sg });
+        out.push({
+          hor,
+          sg,
+        });
     }
     return out.length ? out : null;
   }
@@ -3069,7 +3594,10 @@
       const L = centerOf(c);
       return Math.abs(x - L.x) < 1.5 || Math.abs(y - L.y) < 1.5;
     }
-    const f = freePt({ x, y });
+    const f = freePt({
+      x,
+      y,
+    });
     return Math.hypot(f.x - x, f.y - y) < 1;
   };
 
@@ -3088,17 +3616,31 @@
       const nx = x + (o.hor ? o.sg * left : 0),
         ny = y + (o.hor ? 0 : o.sg * left);
       if (kwFree(nx, ny)) {
-        S.pos = { x: nx, y: ny };
+        S.pos = {
+          x: nx,
+          y: ny,
+        };
         return left;
       }
 
       const k = left * 0.7;
-      for (const sd of KW.side ? [KW.side, -KW.side] : [1, -1]) {
+      for (const sd of KW.side
+        ? [
+            KW.side,
+            -KW.side,
+          ]
+        : [
+            1,
+            -1,
+          ]) {
         const px = x + (o.hor ? o.sg * k : sd * k),
           py = y + (o.hor ? sd * k : o.sg * k);
         if (kwFree(px, py)) {
           KW.side = sd;
-          S.pos = { x: px, y: py };
+          S.pos = {
+            x: px,
+            y: py,
+          };
           return left;
         }
       }
@@ -3110,7 +3652,10 @@
         const px = o.hor ? x : x + Math.sign(off) * m,
           py = o.hor ? y + Math.sign(off) * m : y;
         if (m > 0.01 && kwFree(px, py)) {
-          S.pos = { x: px, y: py };
+          S.pos = {
+            x: px,
+            y: py,
+          };
           return m;
         }
       }
@@ -3136,7 +3681,10 @@
     else y = to;
     const c2 = cellOfPt(x, y);
     if (c2 < 0 || !walkable(c2) || (inZone(c2) && !kwFree(x, y))) return 0;
-    S.pos = { x, y };
+    S.pos = {
+      x,
+      y,
+    };
     return Math.hypot(x - x0, y - y0);
   }
 
@@ -3184,10 +3732,18 @@
     clearTimeout(KW.t);
     KW.t = 0;
     const from = KW.sent;
-    KW.sent = { x, y };
+    KW.sent = {
+      x,
+      y,
+    };
     KW.at = Date.now();
     try {
-      X.api("/api/mine/go" + q(), { x, y, fx: from.x, fy: from.y });
+      X.api("/api/mine/go" + q(), {
+        x,
+        y,
+        fx: from.x,
+        fy: from.y,
+      });
     } catch (e) {
       console.warn("[шахта] шаг", e);
     }
@@ -3220,7 +3776,10 @@
       S.then = null;
       S.sel = -1;
       if (!KW.sent || Date.now() - KW.at > KW_GO * 4)
-        KW.sent = { x: Math.round(S.pos.x), y: Math.round(S.pos.y) };
+        KW.sent = {
+          x: Math.round(S.pos.x),
+          y: Math.round(S.pos.y),
+        };
     }
     const x0 = S.pos.x,
       len = SPEED * dt;
@@ -3279,7 +3838,10 @@
       e.preventDefault();
       if (KW.keys.has(e.code)) return;
       KW.tap.delete(e.code);
-      KW.keys.set(e.code, { x: S.pos.x, y: S.pos.y });
+      KW.keys.set(e.code, {
+        x: S.pos.x,
+        y: S.pos.y,
+      });
       kwRun();
     });
     document.addEventListener("keyup", (e) => {
@@ -3319,11 +3881,17 @@
           dy = p.y - S.pos.y,
           L = Math.hypot(dx, dy);
         if (L <= left) {
-          S.pos = { x: p.x, y: p.y };
+          S.pos = {
+            x: p.x,
+            y: p.y,
+          };
           S.path.shift();
           left -= L;
         } else {
-          S.pos = { x: S.pos.x + (dx / L) * left, y: S.pos.y + (dy / L) * left };
+          S.pos = {
+            x: S.pos.x + (dx / L) * left,
+            y: S.pos.y + (dy / L) * left,
+          };
           left = 0;
         }
       }
@@ -3346,7 +3914,10 @@
 
   function worldPt(e) {
     const r = S.view.getBoundingClientRect();
-    return { x: (e.clientX - r.left - S.tx) / S.z, y: (e.clientY - r.top - S.ty) / S.z };
+    return {
+      x: (e.clientX - r.left - S.tx) / S.z,
+      y: (e.clientY - r.top - S.ty) / S.z,
+    };
   }
   function click(e) {
     if (!S.st || !S.pos) return;
@@ -3398,22 +3969,42 @@
     const sp = digSpot(S.myI),
       rc = GX().cellXY(S.myI);
     if (c === sp && !(at && Math.hypot(at.x - rc.cx, at.y - rc.cy) > MW().REACH)) return;
-    S.left = { i: S.myI, at: Date.now() };
-    S.want = { i: -1, at: Date.now() };
+    S.left = {
+      i: S.myI,
+      at: Date.now(),
+    };
+    S.want = {
+      i: -1,
+      at: Date.now(),
+    };
     S.myI = -1;
     S.qq = [];
-    X.api("/api/mineStop", { c: C, sid: S.sid });
+    X.api("/api/mineStop", {
+      c: C,
+      sid: S.sid,
+    });
     heroes();
     panel();
     tip("Герой отошёл от камня и отложил кирку");
   }
 
   const bwOf = (pt, tr) => ({
-    ...(pt ? { pt: [Math.round(pt.x), Math.round(pt.y)] } : {}),
+    ...(pt
+      ? {
+          pt: [
+            Math.round(pt.x),
+            Math.round(pt.y),
+          ],
+        }
+      : {}),
     tl: tele(tr === false),
   });
 
-  const TL = { ti: 0, rv: 0, on: false };
+  const TL = {
+    ti: 0,
+    rv: 0,
+    on: false,
+  };
   const tlIn = (e) => {
     if (e.isTrusted) TL.ti++;
   };
@@ -3422,14 +4013,24 @@
     TL.on = true;
     TL.ti = 0;
     TL.rv = 0;
-    document.addEventListener("pointerdown", tlIn, { capture: true, passive: true });
-    document.addEventListener("keydown", tlIn, { capture: true, passive: true });
+    document.addEventListener("pointerdown", tlIn, {
+      capture: true,
+      passive: true,
+    });
+    document.addEventListener("keydown", tlIn, {
+      capture: true,
+      passive: true,
+    });
   }
   function tlOff() {
     if (!TL.on) return;
     TL.on = false;
-    document.removeEventListener("pointerdown", tlIn, { capture: true });
-    document.removeEventListener("keydown", tlIn, { capture: true });
+    document.removeEventListener("pointerdown", tlIn, {
+      capture: true,
+    });
+    document.removeEventListener("keydown", tlIn, {
+      capture: true,
+    });
   }
   const natv = (f) => {
     try {
@@ -3444,7 +4045,10 @@
 
   function tlHp() {
     try {
-      for (const k of ["hidden", "visibilityState"]) {
+      for (const k of [
+        "hidden",
+        "visibilityState",
+      ]) {
         if (Object.getOwnPropertyDescriptor(document, k)) return 1;
         const d = Object.getOwnPropertyDescriptor(Document.prototype, k);
         if (!d || !natv(d.get)) return 1;
@@ -3507,11 +4111,31 @@
     const pi = tlPi(),
       o = {
         ti: TL.ti,
-        ...(ut ? { ut: 1 } : {}),
-        ...(TL.rv ? { rv: 1 } : {}),
-        ...(tlHp() ? { hp: 1 } : {}),
-        ...(ghostM() ? { gm: 1 } : {}),
-        ...(pi ? { pi } : {}),
+        ...(ut
+          ? {
+              ut: 1,
+            }
+          : {}),
+        ...(TL.rv
+          ? {
+              rv: 1,
+            }
+          : {}),
+        ...(tlHp()
+          ? {
+              hp: 1,
+            }
+          : {}),
+        ...(ghostM()
+          ? {
+              gm: 1,
+            }
+          : {}),
+        ...(pi
+          ? {
+              pi,
+            }
+          : {}),
       };
     TL.ti = 0;
     TL.rv = 0;
@@ -3522,7 +4146,10 @@
     if (S.myI < 0) return false;
     if (i === S.myI) return true;
     const cur = ((S.me && S.me.qq) || S.qq || []).filter((x) => x !== i);
-    const qq = [...cur, i].slice(-2);
+    const qq = [
+      ...cur,
+      i,
+    ].slice(-2);
     const sp = centerOf(digSpot(S.myI) ?? cellOfPt(S.pos.x, S.pos.y));
     const r = await X.api("/api/mineDig", {
       i: S.myI,
@@ -3539,7 +4166,11 @@
       return true;
     }
     S.qq = qq;
-    if (S.me) S.me = { ...S.me, qq };
+    if (S.me)
+      S.me = {
+        ...S.me,
+        qq,
+      };
     S.barKey = "";
     bars();
     tip(`В очереди камней: ${qq.length} — герой возьмёт их сам, когда докопает этот`);
@@ -3559,7 +4190,10 @@
     const sp = digSpot(i);
     if (sp == null) return tip("Не подойти");
 
-    S.want = { i, at: Date.now() };
+    S.want = {
+      i,
+      at: Date.now(),
+    };
     S.qq = [];
     S.left = null;
     walkTo(sp, async () => {
@@ -3571,7 +4205,11 @@
         sid: S.sid,
         x: at.x,
         y: at.y,
-        ...(V3() && S.st ? { n: S.st.n } : {}),
+        ...(V3() && S.st
+          ? {
+              n: S.st.n,
+            }
+          : {}),
         ...bwOf(pt, tr),
       });
       if (!S) return;
@@ -3586,10 +4224,16 @@
       }
 
       if (S.want && S.want.i < 0) {
-        X.api("/api/mineStop", { c: C, sid: S.sid });
+        X.api("/api/mineStop", {
+          c: C,
+          sid: S.sid,
+        });
         return;
       }
-      S.want = { i, at: Date.now() };
+      S.want = {
+        i,
+        at: Date.now(),
+      };
       S.myI = i;
       S.barKey = "";
       bars();
@@ -3629,7 +4273,10 @@
     liftMenu(false);
     S.el.dataset.ride = f < ((st && st.n) || f) ? "up" : "dn";
     rideCover(true, `Лифт едет на этаж ${f}…`);
-    const r = await X.api("/api/mineRide", { c: CB(), n: f });
+    const r = await X.api("/api/mineRide", {
+      c: CB(),
+      n: f,
+    });
     if (!S || S !== me0) return;
     S.busyOp = 0;
     if (!r || !r.ok) {
@@ -3672,7 +4319,12 @@
   function rideGo(f, k) {
     const from = C,
       me0 = S;
-    S.ride = { f, k, from, at: Date.now() };
+    S.ride = {
+      f,
+      k,
+      from,
+      at: Date.now(),
+    };
 
     S.path = null;
     S.then = null;
@@ -3718,7 +4370,15 @@
   async function liftFund(coins, lines) {
     if (S.busyOp) return;
     S.busyOp = 1;
-    const r = await X.api("/api/mineLift", { c: CB(), coins, ...(lines ? { lines } : {}) });
+    const r = await X.api("/api/mineLift", {
+      c: CB(),
+      coins,
+      ...(lines
+        ? {
+            lines,
+          }
+        : {}),
+    });
     if (!S) return;
     S.busyOp = 0;
     if (!r || !r.ok) {
@@ -3737,7 +4397,9 @@
     return m >= 60 ? `${Math.floor(m / 60)} ч ${m % 60} мин` : `${m} мин`;
   };
   function liftHtml(st) {
-    const L = st.lift || { st: "dig" },
+    const L = st.lift || {
+        st: "dig",
+      },
       deep = st.deep || st.n,
       money = (n) => (X.money ? X.money(n) : String(n));
     const fl = [];
@@ -3754,7 +4416,11 @@
       const ore = oreRows(st, "data-mn-lore");
       stage = `<p>Шахта лифта найдена! Скидываемся на этаж ${deep + 1} - монетами и рудой (руда - по цене скупщика, уходит в казну Ратуши).</p>
         <div class="mn-lbar" role="progressbar" aria-valuemin="0" aria-valuemax="${L.need}" aria-valuenow="${L.c}"><i style="width:${p.toFixed(1)}%"></i><span>${money(L.c || 0)} из ${money(L.need || 0)}</span></div>
-        <div class="mn-btns">${[100, 500, 1000]
+        <div class="mn-btns">${[
+          100,
+          500,
+          1000,
+        ]
           .filter((v) => v < left)
           .map(
             (v) =>
@@ -3776,7 +4442,16 @@
   async function drillFund(k, coins, lines) {
     if (S.busyOp) return;
     S.busyOp = 1;
-    const r = await X.api("/api/mineDrill", { c: CB(), k, coins, ...(lines ? { lines } : {}) });
+    const r = await X.api("/api/mineDrill", {
+      c: CB(),
+      k,
+      coins,
+      ...(lines
+        ? {
+            lines,
+          }
+        : {}),
+    });
     if (!S) return;
     S.busyOp = 0;
     if (!r || !r.ok) {
@@ -3846,7 +4521,10 @@
     }
 
     if (dt >= 0 && dt < ORE_ASK_MIN) return;
-    S.oreAsk = { uid, at: Date.now() };
+    S.oreAsk = {
+      uid,
+      at: Date.now(),
+    };
     oreRedraw();
     const x = X;
     setTimeout(() => {
@@ -3862,7 +4540,11 @@
       left = Math.max(0, need - c);
     const ore = oreRows(st, oreAttr, maxOre);
     return `<div class="mn-lbar" role="progressbar" aria-valuemin="0" aria-valuemax="${need}" aria-valuenow="${c}"><i style="width:${p.toFixed(1)}%"></i><span>${money(c)} из ${money(need)}</span></div>
-      <div class="mn-btns">${[100, 500, 1000]
+      <div class="mn-btns">${[
+        100,
+        500,
+        1000,
+      ]
         .filter((v) => v < left)
         .map(
           (v) => `<button type="button" class="btn ghost sm" ${attr}="${v}">${money(v)}</button>`,
@@ -3907,7 +4589,12 @@
     el.querySelectorAll("[data-mn-dore]").forEach((b) => {
       b.onclick = () => {
         const k = S.drillK,
-          ln = [[b.dataset.mnDore, +b.dataset.q]];
+          ln = [
+            [
+              b.dataset.mnDore,
+              +b.dataset.q,
+            ],
+          ];
         oreAsk(b.dataset.mnDore, () => drillFund(k, 0, ln));
       };
     });
@@ -3919,7 +4606,12 @@
     });
     el.querySelectorAll("[data-mn-lore]").forEach((b) => {
       b.onclick = () => {
-        const ln = [[b.dataset.mnLore, +b.dataset.q]];
+        const ln = [
+          [
+            b.dataset.mnLore,
+            +b.dataset.q,
+          ],
+        ];
         oreAsk(b.dataset.mnLore, () => liftFund(0, ln));
       };
     });
@@ -3958,16 +4650,30 @@
     if (S.lmK === "shaft") {
       if (!S.m3 || !(S.F.shaft >= 0)) return null;
       const p = S.m3.G.cellXY(S.F.shaft);
-      return { x: p.cx, up: p.cy - 90, dn: p.cy + 50 };
+      return {
+        x: p.cx,
+        up: p.cy - 90,
+        dn: p.cy + 50,
+      };
     }
     if (S.lmK === "drill") {
       const d = (S.st.drills || []).find((x) => x[0] === S.drillK);
       if (!d || !S.m3) return null;
       const p = S.m3.G.cellXY(d[2]);
-      return { x: p.cx, up: p.y - (96 + Math.max(1, d[4]) * 26) - 18, dn: p.y + 34 };
+      return {
+        x: p.cx,
+        up: p.y - (96 + Math.max(1, d[4]) * 26) - 18,
+        dn: p.y + 34,
+      };
     }
     const L = S.Wd && S.Wd.props && S.Wd.props.find((q) => q.obj === "lift");
-    return L ? { x: L.x, up: L.y - 160, dn: L.y + 14 } : null;
+    return L
+      ? {
+          x: L.x,
+          up: L.y - 160,
+          dn: L.y + 14,
+        }
+      : null;
   }
   function liftPlace() {
     const m = S && S.lm;
@@ -4081,7 +4787,12 @@
       const o = e.target.closest("[data-mn-dore]");
       if (o) {
         const k = S.drillK,
-          ln = [[o.dataset.mnDore, +o.dataset.q]];
+          ln = [
+            [
+              o.dataset.mnDore,
+              +o.dataset.q,
+            ],
+          ];
         oreAsk(o.dataset.mnDore, () => drillFund(k, 0, ln));
         return;
       }
@@ -4091,7 +4802,10 @@
       liftMenu(false);
       if (k === "tolift") {
         const [hx, hy] = GX().hall,
-          at = freePt({ x: GX().liftX || hx + 326, y: hy + 200 });
+          at = freePt({
+            x: GX().liftX || hx + 326,
+            y: hy + 200,
+          });
         leaveRock(cellOfPt(at.x, at.y), at);
         walkTo(cellOfPt(at.x, at.y), null, at);
         return;
@@ -4104,7 +4818,10 @@
     liftPlace();
     if (kind !== "drill") {
       const first = m.querySelector("button");
-      if (first) first.focus({ preventScroll: true });
+      if (first)
+        first.focus({
+          preventScroll: true,
+        });
     }
   }
   function openPanel(kind) {
@@ -4124,10 +4841,19 @@
   }
 
   const NPC_FAR = 2.5 * 128,
-    NPC_AT = { buy: "buyer", lamp: "lamp" };
+    NPC_AT = {
+      buy: "buyer",
+      lamp: "lamp",
+    };
   function npcArm(kind) {
     const k = NPC_AT[kind];
-    S.npcAt = k ? { kind, at: frontOf(k), on: false } : null;
+    S.npcAt = k
+      ? {
+          kind,
+          at: frontOf(k),
+          on: false,
+        }
+      : null;
   }
 
   function npcGo(to) {
@@ -4174,7 +4900,12 @@
 
   const frontOf = (k) => {
     const f = GX().FOOT.find((x) => x.k === k);
-    return f && f.at ? freePt({ x: f.at[0], y: f.at[1] }) : spawnPt();
+    return f && f.at
+      ? freePt({
+          x: f.at[0],
+          y: f.at[1],
+        })
+      : spawnPt();
   };
 
   function bindHover() {
@@ -4199,7 +4930,10 @@
             (k === "buyer" ? ',[data-npc="buy"]' : k === "lamp" ? ',[data-npc="lamp"]' : ""),
         ),
       ];
-      if (!cur.length) cur = [t];
+      if (!cur.length)
+        cur = [
+          t,
+        ];
       for (const g of cur) g.classList.add("hl");
       const h = S.labels.querySelector(".mn-hl");
       if (!h) return;
@@ -4373,8 +5107,17 @@
   const resList = (b) => {
     const r = (b && b.r) || {},
       p = (b && b.p) || {};
-    return [...new Set([...Object.keys(r), ...Object.keys(p)])]
-      .map((k) => [k, +r[k] || 0, +p[k] || 0])
+    return [
+      ...new Set([
+        ...Object.keys(r),
+        ...Object.keys(p),
+      ]),
+    ]
+      .map((k) => [
+        k,
+        +r[k] || 0,
+        +p[k] || 0,
+      ])
       .filter(([, n, x]) => n > 0 || x > 0);
   };
   const gotText = (v, k) => {
@@ -4445,9 +5188,18 @@
       gt = ce.querySelector('[data-cn="gt"]');
 
     const vals = [
-        ["here", all],
-        ["w", w],
-        ["g", g],
+        [
+          "here",
+          all,
+        ],
+        [
+          "w",
+          w,
+        ],
+        [
+          "g",
+          g,
+        ],
       ],
       el = (k) => ce.querySelector(`[data-cn="${k}"]`);
     const diff =
@@ -4488,8 +5240,15 @@
       me = S.me || {
         day: 0,
         cap: 480,
-        bag: { c: 0, r: {} },
-        mx: { lv: 1, xp: 0, need: 60 },
+        bag: {
+          c: 0,
+          r: {},
+        },
+        mx: {
+          lv: 1,
+          xp: 0,
+          need: 60,
+        },
         wk: 0,
       };
     const setT = (sel, t) => {
@@ -4519,20 +5278,36 @@
       hh = Math.floor((left % 864e5) / 36e5);
     setT('[data-mn="reset"]', left > 0 ? `новая шахта через ${dd ? dd + " д " : ""}${hh} ч` : "");
     cnt();
-    const bag = me.bag || { c: 0, r: {} },
+    const bag = me.bag || {
+        c: 0,
+        r: {},
+      },
       res = resList(bag);
 
     const bagHtml = buyerOn()
       ? `<div class="mn-bag mb-earn"><div class="mn-bag-c"><span>Оплата за работу — сразу в кошелёк, после каждого камня</span><b>${coins(bag.cx != null ? bag.cx : bag.c)}</b></div>${res.length ? `<p class="mb-wait">Сумка и склад полны — ждёт в шахте: ${res.map(([k, n, p]) => `${esc(resName(k))} ${esc(qty(n, p))}`).join(", ")}. Освободи место — перенесём сами.</p>` : ""}</div>`
       : `<div class="mn-bag"><div class="mn-bag-c"><span>Заработок — выдаст ${esc(tx().seller.split(" ")[0].toLowerCase())}</span><b>${coins(bag.cx != null ? bag.cx : bag.c)}</b></div>${res.length ? `<ul class="mn-res">${res.map(([k, n, p]) => `<li><i style="background:${(CW().RES || {})[k] || "#999"}"></i><span>${esc(resName(k))}</span><b>${esc(qty(n, p))}</b></li>`).join("")}</ul>${res.some(([, , p]) => p) ? '<p class="muted mn-osk">100 осколков - 1 шт.; скупщик сложит сам и примет остаток</p>' : ""}` : `<p class="muted">${esc(tx().bagEmpty)}</p>`}</div>`;
-    const mx = me.mx || { lv: 1, xp: 0, need: 60 };
-    const q = me.q || { d: [], w: [] };
+    const mx = me.mx || {
+      lv: 1,
+      xp: 0,
+      need: 60,
+    };
+    const q = me.q || {
+      d: [],
+      w: [],
+    };
 
     if (S.claimed && Date.now() - S.claimed > 60000) S.claimed = 0;
 
     const qc = qcOf(me),
       qcReady = !!(qc && qc.done && qc.ok && !qc.cl);
-    const canClaim = !S.claimed && ([...q.d, ...q.w].some((x) => x.done && !x.cl) || qcReady);
+    const canClaim =
+      !S.claimed &&
+      ([
+        ...q.d,
+        ...q.w,
+      ].some((x) => x.done && !x.cl) ||
+        qcReady);
 
     const quests = mine2On() ? questsHtml(q, qc) : questsOld(q, qc, canClaim);
     const have = lampHave();
@@ -4588,7 +5363,9 @@
 
     const tp = document.createElement("template");
     tp.innerHTML = body;
-    const nw = [...tp.content.children],
+    const nw = [
+        ...tp.content.children,
+      ],
       parts = nw.map((n) => n.outerHTML);
     if (
       !first &&
@@ -4634,14 +5411,20 @@
         if (S.busyOp) return;
         S.busyOp = 1;
         b5.disabled = true;
-        const r = await X.api("/api/mineClaim", { c: C });
+        const r = await X.api("/api/mineClaim", {
+          c: C,
+        });
         if (!S) return;
         S.busyOp = 0;
         if (r && r.ok) {
           S.claimed = Date.now();
           tip("Награда за поручения — монеты придут через пару секунд");
           if (S.me && S.me.q) {
-            for (const x of [...S.me.q.d, ...S.me.q.w]) if (x.done) x.cl = 1;
+            for (const x of [
+              ...S.me.q.d,
+              ...S.me.q.w,
+            ])
+              if (x.done) x.cl = 1;
             const qc0 = qcOf(S.me);
             if (S.me.q.c && qc0 && qc0.done && qc0.ok) S.me.q.c.cl = 1;
           }
@@ -4663,7 +5446,9 @@
         if (S.busyOp) return;
         S.busyOp = 1;
         b6.disabled = true;
-        const r = await X.api("/api/mineLamp", { c: C });
+        const r = await X.api("/api/mineLamp", {
+          c: C,
+        });
         if (!S) return;
         S.busyOp = 0;
         if (r && r.ok) {
@@ -4686,8 +5471,23 @@
     if (!c) return null;
     const sh = S && S.st && S.st.qc;
     if (sh && (c.w == null || sh.w === c.w))
-      return { ...c, p: sh.p, n: sh.n, ...(sh.done ? { done: 1 } : {}) };
-    return c.p != null ? c : { ...c, p: 0, n: 0 };
+      return {
+        ...c,
+        p: sh.p,
+        n: sh.n,
+        ...(sh.done
+          ? {
+              done: 1,
+            }
+          : {}),
+      };
+    return c.p != null
+      ? c
+      : {
+          ...c,
+          p: 0,
+          n: 0,
+        };
   }
   const pc1 = (a, b) => (b ? Math.min(100, (a / b) * 100) : 100).toFixed(1);
   function wgDraw(me, mx, bag, res, canClaim) {
@@ -4789,8 +5589,14 @@
   function boardHtml(st, me, quests) {
     const tab = S.qTab === "hon" ? "hon" : "q";
     const tabs = `<div class="sp-tabs mn-bt" role="tablist" aria-label="Доска">${[
-      ["q", "Поручения"],
-      ["hon", "Доска почёта"],
+      [
+        "q",
+        "Поручения",
+      ],
+      [
+        "hon",
+        "Доска почёта",
+      ],
     ]
       .map(
         ([k, t]) =>
@@ -4838,7 +5644,12 @@
   function qCoins(n, cls, lbl = "награда") {
     const P = window.LGSiteUi.moneyParts
       ? window.LGSiteUi.moneyParts(n)
-      : [["b", Math.max(0, Math.floor(+n || 0))]];
+      : [
+          [
+            "b",
+            Math.max(0, Math.floor(+n || 0)),
+          ],
+        ];
     return `<span class="mn-qc2${cls ? " " + cls : ""}" role="img" aria-label="${esc(lbl + " " + qPlain(n))}" title="${esc(qPlain(n))}">${P.map(([k, v]) => `<i class="mn-cn ${k}"></i>${v}`).join(" ")}</span>`;
   }
 
@@ -4855,12 +5666,23 @@
     t = qUp(String(t || "").replace(/^Общее поручение шахты:\s*/, ""));
     const k = t.indexOf(" - "),
       tail = k > 0 ? t.slice(k + 3) : "";
-    if (tail && !/\d/.test(tail)) return [t.slice(0, k), qUp(tail)];
+    if (tail && !/\d/.test(tail))
+      return [
+        t.slice(0, k),
+        qUp(tail),
+      ];
     const c = t.indexOf(": "),
       head = c > 0 ? t.slice(0, c) : "",
       rest = c > 0 ? t.slice(c + 2) : "";
-    if (head && !/\d/.test(head) && rest.length > 28) return [head, qUp(rest)];
-    return [t, ""];
+    if (head && !/\d/.test(head) && rest.length > 28)
+      return [
+        head,
+        qUp(rest),
+      ];
+    return [
+      t,
+      "",
+    ];
   }
   const qPct = (p, g) =>
     Math.max(0, Math.min(100, ((+p || 0) / Math.max(1, +g || 0)) * 100)).toFixed(1);
@@ -4868,7 +5690,10 @@
   function qRow(id, t, more, p, g, c, st) {
     const [nm, tail] = qSplit(t),
       open = !!(S.qOpen && S.qOpen.has(id)),
-      det = [tail, ...more].filter(Boolean);
+      det = [
+        tail,
+        ...more,
+      ].filter(Boolean);
     const tag =
       st === "ok"
         ? '<b class="mn-qs-st">готово</b>'
@@ -4885,15 +5710,40 @@
     return `<li class="mn-qs-r ${st}${open ? " open" : ""}"><button type="button" class="mn-qs-h" data-mn-qx="${esc(id)}" aria-expanded="${open}" title="${esc(nm)}"><span class="mn-qs-t">${esc(nm)}</span>${qCoins(c, st === "cl" ? "mute" : "")}${bar}${tag}</button>${open && det.length ? `<p class="mn-qs-d">${det.map(esc).join("<br>")}</p>` : ""}</li>`;
   }
   function questsHtml(q, qc) {
-    const ord = { ok: 0, go: 1, no: 2, cl: 3 },
+    const ord = {
+        ok: 0,
+        go: 1,
+        no: 2,
+        cl: 3,
+      },
       stOf = (x) => (x.cl ? "cl" : x.done ? "ok" : "go");
 
     const sec = (title, list, pre) => {
       const rows = list
-        .map((x, k) => ({ x, k, s: stOf(x) }))
+        .map((x, k) => ({
+          x,
+          k,
+          s: stOf(x),
+        }))
         .sort((a, b) => ord[a.s] - ord[b.s] || a.k - b.k);
       const n = list.filter((x) => x.done).length;
-      return `<section class="mn-qs-s"><h4>${title}<small>${n} из ${list.length}</small></h4><ul>${rows.map(({ x, s }) => qRow(pre + (x.id || x.t), x.t, x.h ? [`Где: ${x.h}`] : [], x.p, x.g, x.c, s)).join("")}</ul></section>`;
+      return `<section class="mn-qs-s"><h4>${title}<small>${n} из ${list.length}</small></h4><ul>${rows
+        .map(({ x, s }) =>
+          qRow(
+            pre + (x.id || x.t),
+            x.t,
+            x.h
+              ? [
+                  `Где: ${x.h}`,
+                ]
+              : [],
+            x.p,
+            x.g,
+            x.c,
+            s,
+          ),
+        )
+        .join("")}</ul></section>`;
     };
     let cHtml = "";
     if (qc) {
@@ -4902,7 +5752,10 @@
       const info = `Награда - каждому с вкладом от ${qc.min}; твой вклад ${qc.me}${qc.ok ? " - хватает" : ` - ещё ${Math.max(0, qc.min - qc.me)}`}; участников ${qc.n || 0}`;
       cHtml = `<section class="mn-qs-s mn-qs-c"><h4>Общее поручение шахты</h4><ul>${qRow("#c", qc.t, [], qc.p, qc.g, qc.c, s)}</ul><p class="mn-qs-i${qc.ok ? " ok" : ""}">${esc(info)}</p></section>`;
     }
-    const ready = [...q.d, ...q.w].filter((x) => x.done && !x.cl),
+    const ready = [
+        ...q.d,
+        ...q.w,
+      ].filter((x) => x.done && !x.cl),
       cOk = !!(qc && qc.done && qc.ok && !qc.cl);
     const nR = ready.length + (cOk ? 1 : 0),
       sum = ready.reduce((a, x) => a + (+x.c || 0), 0) + (cOk ? +qc.c || 0 : 0);
@@ -4913,17 +5766,30 @@
     return `<div class="mn-qs">${claim}${sec("На сегодня", q.d, "d:")}${sec("На неделю", q.w, "w:")}${cHtml}</div>`;
   }
 
-  const WIN_AT = { buy: "buyer", lamp: "lamp", quests: "board", lift: "lift" };
+  const WIN_AT = {
+    buy: "buyer",
+    lamp: "lamp",
+    quests: "board",
+    lift: "lift",
+  };
   function winAnchor(kind) {
     if (kind === "drill") {
       const d = S.st && (S.st.drills || []).find((x) => x[0] === S.drillK);
       if (!d || !S.m3) return null;
       const p = S.m3.G.cellXY(d[2]);
-      return { x: p.cx, up: p.y - (96 + Math.max(1, d[4]) * 26), dn: p.y + 34 };
+      return {
+        x: p.cx,
+        up: p.y - (96 + Math.max(1, d[4]) * 26),
+        dn: p.y + 34,
+      };
     }
     const f = WIN_AT[kind] && GX().FOOT.find((x) => x.k === WIN_AT[kind]);
     if (!f) return null;
-    return { x: (f.s[0] + f.s[2]) / 2, up: f.s[1] - 10, dn: f.z + 14 };
+    return {
+      x: (f.s[0] + f.s[2]) / 2,
+      up: f.s[1] - 10,
+      dn: f.z + 14,
+    };
   }
   function winPlace() {
     const m = S && S.el.querySelector(".mn-win");
@@ -4979,7 +5845,11 @@
     return {
       hero: h,
       items: h.items || [],
-      ...(+h.ob > 0 ? { obCap: +h.ob } : {}),
+      ...(+h.ob > 0
+        ? {
+            obCap: +h.ob,
+          }
+        : {}),
       pins: X.pins ? X.pins(h) : [],
     };
   };
@@ -5073,7 +5943,11 @@
     if (S && S.bag) S.bag.update(bagData());
   }
 
-  const B = { lines: new Map(), wait: null, said: null };
+  const B = {
+    lines: new Map(),
+    wait: null,
+    said: null,
+  };
 
   const SH = 100;
   const oreItems = () => {
@@ -5092,8 +5966,15 @@
   };
 
   function buyTidy() {
-    const its = new Map(oreItems().map((it) => [it.uid, it]));
-    for (const [uid, q] of [...B.lines]) {
+    const its = new Map(
+      oreItems().map((it) => [
+        it.uid,
+        it,
+      ]),
+    );
+    for (const [uid, q] of [
+      ...B.lines,
+    ]) {
       const it = its.get(uid);
       if (!it) B.lines.delete(uid);
       else if (q > it.q) B.lines.set(uid, it.q);
@@ -5111,8 +5992,13 @@
     buyTidy();
     const P = st.bp || {},
       its = oreItems(),
-      lines = [...B.lines]
-        .map(([uid, q]) => [its.find((x) => x.uid === uid), q])
+      lines = [
+        ...B.lines,
+      ]
+        .map(([uid, q]) => [
+          its.find((x) => x.uid === uid),
+          q,
+        ])
         .filter(([it]) => it),
       price = priceOf(B.lines),
       wait = !!B.wait;
@@ -5156,10 +6042,18 @@
     const items = oreItems()
       .map((it) => {
         const on = B.lines.get(it.uid) || 0;
-        return on ? { ...it, q: it.q - on } : it;
+        return on
+          ? {
+              ...it,
+              q: it.q - on,
+            }
+          : it;
       })
       .filter((it) => it.q > 0);
-    return { hero: h, items };
+    return {
+      hero: h,
+      items,
+    };
   };
   function buyInv() {
     if (!S) return;
@@ -5191,7 +6085,10 @@
       variant: "full",
       mode: "pick",
       data: buyData(),
-      actions: { pick: (it) => buyPut(it), drop: (it) => buyPut(it) },
+      actions: {
+        pick: (it) => buyPut(it),
+        drop: (it) => buyPut(it),
+      },
       options: {
         header: false,
         vitals: false,
@@ -5205,7 +6102,9 @@
         dragRoot: S.el.querySelector(".mn-win"),
         dropSel: '[data-igdrop="buy"]',
         can: () => (B.wait ? "Скупщик считает прошлое" : true),
-        labels: { empty: "Руды в сумке нет - накопай в шахте или забери со склада." },
+        labels: {
+          empty: "Руды в сумке нет - накопай в шахте или забери со склада.",
+        },
         cardTip: X.cardTip ? (c, it) => X.cardTip(c, it, X.hero()) : null,
         tipHide: tipOff,
         say: (t) => tip(t),
@@ -5300,15 +6199,39 @@
     const li = f.closest("[data-mb-uid]"),
       uid = li && li.dataset.mbUid,
       it = uid && oreItems().find((x) => x.uid === uid);
-    if (!it) return { ok: false, error: "" };
+    if (!it)
+      return {
+        ok: false,
+        error: "",
+      };
     const t = String(f.value || "").trim(),
       mx = Math.floor(it.q / SH);
-    if (!t) return { ok: false, error: "" };
-    if (!/^\d+$/.test(t)) return { ok: false, error: "Только целые штуки: 1, 2, 5…" };
+    if (!t)
+      return {
+        ok: false,
+        error: "",
+      };
+    if (!/^\d+$/.test(t))
+      return {
+        ok: false,
+        error: "Только целые штуки: 1, 2, 5…",
+      };
     const n = Number(t);
-    if (n < 1) return { ok: false, error: "Хотя бы 1 шт. - или убери с прилавка (×)" };
-    if (n > mx) return { ok: false, error: `Столько нет: в сумке ${mx} шт.` };
-    return { ok: true, uid, q: n * SH };
+    if (n < 1)
+      return {
+        ok: false,
+        error: "Хотя бы 1 шт. - или убери с прилавка (×)",
+      };
+    if (n > mx)
+      return {
+        ok: false,
+        error: `Столько нет: в сумке ${mx} шт.`,
+      };
+    return {
+      ok: true,
+      uid,
+      q: n * SH,
+    };
   }
 
   function buyRedraw() {
@@ -5323,20 +6246,37 @@
       if (!b || a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) return false;
       if (a === f || !a.contains(f)) return true;
       if (a.childNodes.length !== b.childNodes.length) return false;
-      return [...a.childNodes].every((c, k) => same(c, b.childNodes[k]));
+      return [
+        ...a.childNodes,
+      ].every((c, k) => same(c, b.childNodes[k]));
     };
     if (!same(old, nw)) return false;
     const attrs = (a, b, keep) => {
-      for (const n of [...a.attributes])
+      for (const n of [
+        ...a.attributes,
+      ])
         if (!b.hasAttribute(n.name) && !keep.includes(n.name)) a.removeAttribute(n.name);
-      for (const n of [...b.attributes])
+      for (const n of [
+        ...b.attributes,
+      ])
         if (!keep.includes(n.name) && a.getAttribute(n.name) !== n.value)
           a.setAttribute(n.name, n.value);
     };
     const go = (a, b) => {
-      attrs(a, b, a === f ? ["value", "class"] : []);
+      attrs(
+        a,
+        b,
+        a === f
+          ? [
+              "value",
+              "class",
+            ]
+          : [],
+      );
       if (a === f) return;
-      [...a.childNodes].forEach((c, k) => {
+      [
+        ...a.childNodes,
+      ].forEach((c, k) => {
         const d = b.childNodes[k];
         if (c === f || (c.nodeType === 1 && c.contains(f))) go(c, d);
         else c.replaceWith(d.cloneNode(true));
@@ -5347,13 +6287,22 @@
   }
   async function buyGo() {
     buyTidy();
-    const lines = [...B.lines].filter(([, q]) => q > 0),
+    const lines = [
+        ...B.lines,
+      ].filter(([, q]) => q > 0),
       price = priceOf(lines);
     if (!lines.length || !(price > 0) || B.wait) return;
-    B.wait = { at: Date.now(), price };
+    B.wait = {
+      at: Date.now(),
+      price,
+    };
     S.bodyHtml = "";
     panel();
-    const r = await X.api("/api/mineBuy", { c: C, lines, price });
+    const r = await X.api("/api/mineBuy", {
+      c: C,
+      lines,
+      price,
+    });
     if (!S) return;
     if (!r || !r.ok) {
       B.wait = null;
@@ -5380,7 +6329,12 @@
       if (mineW) B.wait = null;
       if (x.ok) {
         B.lines.clear();
-        if (r.t) B.said = { t: String(r.t), c: r.c || 0, at: Date.now() };
+        if (r.t)
+          B.said = {
+            t: String(r.t),
+            c: r.c || 0,
+            at: Date.now(),
+          };
         if (S && (!r.t || S.npcOpen !== "buy"))
           tip(
             `${tx().seller.split(" ")[1] || "Скупщик"} заплатил ${r.c || 0} — монеты в кошельке, руда ушла в казну Ратуши`,
@@ -5400,10 +6354,17 @@
     if (!x.ok && S) tip(x.error || "Не вышло");
   }
 
-  const PK = { tab: "pick", wait: null, no: new Set(), ladder: false };
+  const PK = {
+    tab: "pick",
+    wait: null,
+    no: new Set(),
+    ladder: false,
+  };
 
   function pickPay(s, opt, have, use) {
-    const out = { ...(s || {}) },
+    const out = {
+        ...(s || {}),
+      },
       used = {};
     for (const [r, a] of Object.entries(opt || {})) {
       if (!use.includes(r)) continue;
@@ -5417,7 +6378,10 @@
       out[r] = (out[r] || 0) + u;
       used[r] = u;
     }
-    return { s: out, used };
+    return {
+      s: out,
+      used,
+    };
   }
   const pkT = (x) => (x && Array.isArray(x.t) ? x.t : []);
   const pkName = (k) => {
@@ -5450,17 +6414,34 @@
   };
   function supHtml(st, have) {
     const x = (S.me && S.me.pkx) || null,
-      mx = (S.me && S.me.mx) || { lv: 1 },
+      mx = (S.me && S.me.mx) || {
+        lv: 1,
+      },
       h = (X.hero && X.hero()) || {},
       money = Math.max(0, Math.floor(+h.money || 0));
-    const tab = ["pick", "bag", "lamp"].includes(PK.tab) ? PK.tab : "pick",
+    const tab = [
+        "pick",
+        "bag",
+        "lamp",
+      ].includes(PK.tab)
+        ? PK.tab
+        : "pick",
       T = pkT(x),
       lv = x ? x.lv : 0,
       nx = lv + 1 < T.length ? lv + 1 : -1;
     const tabs = `<div class="sp-tabs" role="tablist" aria-label="Товары Снабженца">${[
-      ["pick", "Кирка"],
-      ["bag", "Рудная сумка"],
-      ["lamp", "Каска"],
+      [
+        "pick",
+        "Кирка",
+      ],
+      [
+        "bag",
+        "Рудная сумка",
+      ],
+      [
+        "lamp",
+        "Каска",
+      ],
     ]
       .map(
         ([k, t]) =>
@@ -5500,7 +6481,10 @@
       if (!x)
         body = '<p class="muted">Снабженец раскладывает товар - загляни через пару секунд.</p>';
       else {
-        const cur = T[lv] || ["Кирка", 1];
+        const cur = T[lv] || [
+          "Кирка",
+          1,
+        ];
 
         const now = `<div class="sp-now"><span class="sp-pic">${pkIcon(lv, 40)}</span><div><p class="sp-nm" title="${esc(cur[0])}">${esc(cur[0])}</p><p class="sp-mul">×${val(+cur[1])}${lv ? ` (${pct(+cur[1])})` : ""}</p></div></div>`;
         if (nx < 0)
@@ -5641,17 +6625,25 @@
         supGo("/api/minePick", {
           c: C,
           to: +bp.dataset.spPick,
-          use: [...el.querySelectorAll("[data-sp-use]:checked")].map((b) => b.dataset.spUse),
+          use: [
+            ...el.querySelectorAll("[data-sp-use]:checked"),
+          ].map((b) => b.dataset.spUse),
         });
     const bb = el.querySelector("[data-sp-bag]");
-    if (bb) bb.onclick = () => supGo("/api/mineOreBag", { c: C });
+    if (bb)
+      bb.onclick = () =>
+        supGo("/api/mineOreBag", {
+          c: C,
+        });
     el.querySelectorAll("[data-mn-pin]").forEach((b) => {
       b.onclick = () => pinSet(!pinOn());
     });
   }
   async function supGo(url, body) {
     if (PK.wait || S.busyOp) return;
-    PK.wait = { at: Date.now() };
+    PK.wait = {
+      at: Date.now(),
+    };
     S.bodyHtml = "";
     panel();
     const r = await X.api(url, body);
@@ -5676,14 +6668,30 @@
     if (PK.wait && (!PK.wait.id || PK.wait.id === x.id)) PK.wait = null;
     if (x.ok) {
       if (r.op === "minePick") {
-        if (S && S.me && S.me.pkx) S.me.pkx = { ...S.me.pkx, lv: r.to };
-        PK.say = { t: `Держи - ${pkName(r.to).toLowerCase()} кирка. Бей смело!`, at: Date.now() };
+        if (S && S.me && S.me.pkx)
+          S.me.pkx = {
+            ...S.me.pkx,
+            lv: r.to,
+          };
+        PK.say = {
+          t: `Держи - ${pkName(r.to).toLowerCase()} кирка. Бей смело!`,
+          at: Date.now(),
+        };
         tip(`Кирка улучшена: ${pkName(r.to)}`);
         if (S) heroes();
       } else {
         if (S && S.me && S.me.pkx && !S.me.pkx.ob)
-          S.me.pkx = { ...S.me.pkx, ob: { cap: S.me.pkx.obC || 10, used: 0 } };
-        PK.say = { t: "Рудная сумка твоя - руда теперь ляжет в неё.", at: Date.now() };
+          S.me.pkx = {
+            ...S.me.pkx,
+            ob: {
+              cap: S.me.pkx.obC || 10,
+              used: 0,
+            },
+          };
+        PK.say = {
+          t: "Рудная сумка твоя - руда теперь ляжет в неё.",
+          at: Date.now(),
+        };
         tip("Рудная сумка куплена");
       }
     } else if (S) tip(x.error || "Снабженец отказал");
@@ -5711,7 +6719,11 @@
   }
   async function wear(b, uid) {
     if (b) b.disabled = true;
-    const r = X.equip ? await X.equip(uid) : await X.api("/api/equip", { uid });
+    const r = X.equip
+      ? await X.equip(uid)
+      : await X.api("/api/equip", {
+          uid,
+        });
     if (!S) return;
     if (!r || !r.ok) {
       if (b) b.disabled = false;
@@ -5725,7 +6737,11 @@
   }
   async function takeOff(b, slot) {
     if (b) b.disabled = true;
-    const r = X.unequip ? await X.unequip(slot) : await X.api("/api/unequip", { slot });
+    const r = X.unequip
+      ? await X.unequip(slot)
+      : await X.api("/api/unequip", {
+          slot,
+        });
     if (!S) return;
     if (!r || !r.ok) {
       if (b) b.disabled = false;
@@ -5740,7 +6756,9 @@
   async function sell(e) {
     const b = e.currentTarget;
     b.disabled = true;
-    const r = await X.api("/api/mineSell", { c: C });
+    const r = await X.api("/api/mineSell", {
+      c: C,
+    });
     if (!S) return;
     if (!r || !r.ok) {
       b.disabled = false;
@@ -5748,11 +6766,22 @@
       return;
     }
     tip(`${tx().sold} — монеты придут через пару секунд`);
-    if (S.me) S.me = { ...S.me, bag: { c: 0, r: {}, p: {} } };
+    if (S.me)
+      S.me = {
+        ...S.me,
+        bag: {
+          c: 0,
+          r: {},
+          p: {},
+        },
+      };
     panel();
   }
 
-  const PRIZE_RU = { enchant_star: "Счастливая звезда", enchant_sphere: "Сфера сохранения" };
+  const PRIZE_RU = {
+    enchant_star: "Счастливая звезда",
+    enchant_sphere: "Сфера сохранения",
+  };
 
   const lootText = (s) =>
     Object.entries(s || {})
@@ -5801,12 +6830,22 @@
   function lgAll() {
     const L = S && S.me && Array.isArray(S.me.lg) ? S.me.lg : [];
     const loc = lgLocal().filter((e) => !L.some((x) => sameDug(x, e)));
-    return loc.length ? [...loc, ...L].sort((a, b) => (+b.at || 0) - (+a.at || 0)).slice(0, 12) : L;
+    return loc.length
+      ? [
+          ...loc,
+          ...L,
+        ]
+          .sort((a, b) => (+b.at || 0) - (+a.at || 0))
+          .slice(0, 12)
+      : L;
   }
 
   function myLog() {
     return lgAll()
-      .map((e) => ({ t: logLine(e || {}), at: +(e && e.at) || 0 }))
+      .map((e) => ({
+        t: logLine(e || {}),
+        at: +(e && e.at) || 0,
+      }))
       .filter((e) => e.t);
   }
   const logKey = () => {
@@ -5827,11 +6866,18 @@
   function lootOfCell(i) {
     const c = S.F && S.F.cells[i];
     if (!c) return {};
-    if (c.r && c.a > 0) return { [c.r]: Math.round(c.a * 100) };
+    if (c.r && c.a > 0)
+      return {
+        [c.r]: Math.round(c.a * 100),
+      };
     if (c.t === "chest" || c.t === "prize") {
       const ch = S.st && S.st.fl && S.st.fl.ch;
       const m = ch && (ch[i] || ch[String(i)]);
-      return m ? { ...m } : {};
+      return m
+        ? {
+            ...m,
+          }
+        : {};
     }
     return {};
   }
@@ -5839,16 +6885,36 @@
     const L = window.LGMineShares;
     if (!L || !S || !S.st || !S.F || i < 0 || S.dug[i]) return null;
     const loot = lootOfCell(i);
-    if (!Object.keys(loot).length) return { s: {}, exact: true, none: true };
+    if (!Object.keys(loot).length)
+      return {
+        s: {},
+        exact: true,
+        none: true,
+      };
     const me = S.me || {},
       ml = X.login(),
       st = S.st;
 
     if (me.ex && me.ex[1] === i && (!(st.fl && st.fl.v3) || me.ex[0] === st.n) && S.myI === i)
-      return { s: me.ex[2] || {}, exact: !((st.bl || {})[i] && st.bl[i][3] > 1), game: true };
+      return {
+        s: me.ex[2] || {},
+        exact: !((st.bl || {})[i] && st.bl[i][3] > 1),
+        game: true,
+      };
     const b = (st.bl || {})[i],
       pw = +me.pw || 1;
-    if (!b) return { s: L.project({ loot, by: {}, left: 1, dig: [], me: ml, pw }), exact: true };
+    if (!b)
+      return {
+        s: L.project({
+          loot,
+          by: {},
+          left: 1,
+          dig: [],
+          me: ml,
+          pw,
+        }),
+        exact: true,
+      };
     const [left, , rate, n, U = 0, P = 0, pd = 0] = b,
       age = Math.max(0, (srvNow() - (st.at || srvNow())) / 60000),
       l2 = Math.max(0, left - rate * age);
@@ -5860,11 +6926,29 @@
       mine = S.myI === i;
 
     const oP = Math.max(0, P - (mine ? pw : 0)),
-      by = { "~": U + done * (oP / Math.max(1e-9, P || 1)) },
-      dig = oP > 0 ? [["~", oP]] : [];
+      by = {
+        "~": U + done * (oP / Math.max(1e-9, P || 1)),
+      },
+      dig =
+        oP > 0
+          ? [
+              [
+                "~",
+                oP,
+              ],
+            ]
+          : [];
     if (mine) by[ml] = done * (pw / Math.max(1e-9, P || pw));
     return {
-      s: L.project({ loot, paid, by, left: l2, dig, me: ml, pw }),
+      s: L.project({
+        loot,
+        paid,
+        by,
+        left: l2,
+        dig,
+        me: ml,
+        pw,
+      }),
       exact: !(U > 0) && !(n - (mine ? 1 : 0) > 0),
     };
   }
@@ -5940,7 +7024,10 @@
     }
     const c = GX().cellXY(i),
       sc = 1.0 + Math.max(0, (cell.lv || S.F.n) - S.F.n) * 0.1;
-    S.exA = { x: c.x, y: c.y - 74 * sc };
+    S.exA = {
+      x: c.x,
+      y: c.y - 74 * sc,
+    };
     if (el.hidden) el.hidden = false;
     exPlace();
   }
@@ -5948,7 +7035,11 @@
     const el = S && S.el.querySelector(".mn-exh"),
       a = S && S.exA;
     if (!el || !a || el.hidden) return;
-    if (!S.exWH) S.exWH = [el.offsetWidth, el.offsetHeight];
+    if (!S.exWH)
+      S.exWH = [
+        el.offsetWidth,
+        el.offsetHeight,
+      ];
     const [w, h] = S.exWH,
       v = vSize(),
       top0 = (S.topPad || 0) + 4,
@@ -5981,7 +7072,9 @@
         S.hovI = i;
         exDraw();
       },
-      { passive: true },
+      {
+        passive: true,
+      },
     );
     S.view.addEventListener("pointerleave", () => {
       if (S && S.hovI >= 0) {
@@ -6023,7 +7116,16 @@
   function dugToast(b, cell, g) {
     const t = blockTitle(cell),
       head = cell.t === "chest" || cell.t === "prize" ? "Сундук вскрыт!" : `Выкопан: ${t}`;
-    const s = g && g.loot ? { ...g.loot } : g && cell.r && g.q > 0 ? { [cell.r]: g.q } : null;
+    const s =
+      g && g.loot
+        ? {
+            ...g.loot,
+          }
+        : g && cell.r && g.q > 0
+          ? {
+              [cell.r]: g.q,
+            }
+          : null;
     if (s && Object.keys(s).length) {
       lootToast(s, head, "Добыча - в сумке");
       (S.lgLocal || (S.lgLocal = [])).unshift({
@@ -6052,7 +7154,12 @@
       return;
     }
 
-    S.toastWant = { n: S.st.n, i: b.i, at: Date.now(), head };
+    S.toastWant = {
+      n: S.st.n,
+      i: b.i,
+      at: Date.now(),
+      head,
+    };
   }
 
   function toastFromLog() {
@@ -6107,7 +7214,10 @@
     w.style.bottom = "auto";
     w.style.maxHeight = Math.max(120, H - ny - 8) + "px";
     w.classList.add("mn-moved");
-    return { x: nx, y: ny };
+    return {
+      x: nx,
+      y: ny,
+    };
   }
   function winRestore(w, k) {
     if (winWide(w)) {
@@ -6216,7 +7326,14 @@
         e.stopPropagation();
         const on = !w.classList.contains("mn-fold");
         bagFold(w, on);
-        winMem("bagFold", on ? { on: 1 } : null);
+        winMem(
+          "bagFold",
+          on
+            ? {
+                on: 1,
+              }
+            : null,
+        );
         if (S.bag && !on) bagDraw();
         if (!winWide(w) && w.classList.contains("mn-moved")) {
           const r = w.getBoundingClientRect(),
@@ -6249,7 +7366,12 @@
 
   function winRefit() {
     if (!S) return;
-    for (const [sel, k] of [[".mn-inv2-w", "bag"]]) {
+    for (const [sel, k] of [
+      [
+        ".mn-inv2-w",
+        "bag",
+      ],
+    ]) {
       const w = S.el.querySelector(sel);
       if (w && w.classList.contains("mn-moved")) {
         if (winWide(w)) winRestore(w, k);
@@ -6270,7 +7392,14 @@
     return !!(v && v.on);
   };
   function pinSet(on) {
-    winMem("pickPin", on ? { on: 1 } : null);
+    winMem(
+      "pickPin",
+      on
+        ? {
+            on: 1,
+          }
+        : null,
+    );
     S.bodyHtml = "";
     panel();
     pinDraw();
@@ -6289,13 +7418,28 @@
     const T = pkT(x),
       lv = x.lv || 0,
       nx = lv + 1 < T.length ? lv + 1 : -1;
-    if (nx < 0) return { name: "", max: true, rows: [], ok: true };
+    if (nx < 0)
+      return {
+        name: "",
+        max: true,
+        rows: [],
+        ok: true,
+      };
     const N = T[nx],
-      mx = (S.me && S.me.mx) || { lv: 1 },
+      mx = (S.me && S.me.mx) || {
+        lv: 1,
+      },
       h = (X.hero && X.hero()) || {},
       money = Math.max(0, Math.floor(+h.money || 0)),
       hv = oreHave();
-    const rows = [["Горное дело", `ур. ${mx.lv || 1}`, `ур. ${N[2]}`, (mx.lv || 1) >= N[2]]];
+    const rows = [
+      [
+        "Горное дело",
+        `ур. ${mx.lv || 1}`,
+        `ур. ${N[2]}`,
+        (mx.lv || 1) >= N[2],
+      ],
+    ];
 
     if (N[3] > 0)
       rows.push([
@@ -6319,7 +7463,11 @@
         got >= need,
       ]);
     }
-    return { name: N[0], rows, ok: rows.every((q) => q[3]) };
+    return {
+      name: N[0],
+      rows,
+      ok: rows.every((q) => q[3]),
+    };
   }
   function pinDraw() {
     if (!S) return;
@@ -6477,7 +7625,10 @@
       const top0 = S.el.getBoundingClientRect().top,
         h = S.el.clientHeight;
       let top = h;
-      for (const e of [box, S.el.querySelector(".mn-zoom")])
+      for (const e of [
+        box,
+        S.el.querySelector(".mn-zoom"),
+      ])
         if (shown(e)) top = Math.min(top, e.getBoundingClientRect().top - top0);
       res = Math.max(0, Math.round(h - top + 6));
 
@@ -6518,8 +7669,21 @@
       S.chatFitT = setTimeout(chatFit, 30);
     });
     const box = S.el.querySelector(".cy-chat");
-    if (box) mo.observe(box, { attributes: true, attributeFilter: ["class", "hidden"] });
-    mo.observe(S.el, { attributes: true, attributeFilter: ["class", "data-m2"] });
+    if (box)
+      mo.observe(box, {
+        attributes: true,
+        attributeFilter: [
+          "class",
+          "hidden",
+        ],
+      });
+    mo.observe(S.el, {
+      attributes: true,
+      attributeFilter: [
+        "class",
+        "data-m2",
+      ],
+    });
     S.chatMo = mo;
   }
 
@@ -6697,7 +7861,9 @@
 
     const fingers = new Map();
     const pinchOf = () => {
-      const [a, b] = [...fingers.values()],
+      const [a, b] = [
+          ...fingers.values(),
+        ],
         r = v.getBoundingClientRect();
       return {
         d: Math.max(10, Math.hypot(a.x - b.x, a.y - b.y)),
@@ -6755,10 +7921,18 @@
       "pointerdown",
       (e) => {
         if (e.pointerType === "touch" && pzOn()) {
-          fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          fingers.set(e.pointerId, {
+            x: e.clientX,
+            y: e.clientY,
+          });
           if (fingers.size === 2) {
             const q = pinchOf();
-            S.pinch = { d0: q.d, zk0: S.zk || 1, mx: q.mx, my: q.my };
+            S.pinch = {
+              d0: q.d,
+              zk0: S.zk || 1,
+              mx: q.mx,
+              my: q.my,
+            };
             drag = null;
             dragOn(true);
             return;
@@ -6775,14 +7949,19 @@
           at: Date.now(),
         };
       },
-      { passive: true },
+      {
+        passive: true,
+      },
     );
 
     v.addEventListener(
       "pointermove",
       (e) => {
         if (fingers.has(e.pointerId)) {
-          fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          fingers.set(e.pointerId, {
+            x: e.clientX,
+            y: e.clientY,
+          });
           if (S.pinch) {
             if (!S.pinchRaf) S.pinchRaf = requestAnimationFrame(pinchFrame);
             return;
@@ -6806,7 +7985,9 @@
           apply();
         }
       },
-      { passive: true },
+      {
+        passive: true,
+      },
     );
     v.addEventListener("pointerup", (e) => {
       unfinger(e);
@@ -6873,7 +8054,9 @@
 
         zoomWheel(Math.exp(-Math.max(-120, Math.min(120, dy)) * 0.0018), mx, my);
       },
-      { passive: false },
+      {
+        passive: false,
+      },
     );
 
     S.el.addEventListener("contextmenu", (e) => {
@@ -6911,7 +8094,11 @@
             ? "Оплата за работу сразу приходит в кошелёк, а руда - в сумку героя. Продай её Скупщику Грому: монеты получишь ты, а руда уйдёт в казну Ратуши."
             : "Монеты и руда копятся в рудной сумке у скупщика. Сдай её: монеты получишь ты, а руда уйдёт в казну Ратуши.",
           "Редкая жила и окаменевший сундук дают бонус всем, кто их копал, а из сундука одному ещё может выпасть сфера или звезда.",
-          ...(v.v3 ? ["Из казны Ратуши стример и мэр улучшают здания города."] : []),
+          ...(v.v3
+            ? [
+                "Из казны Ратуши стример и мэр улучшают здания города.",
+              ]
+            : []),
         ],
       ],
       [
@@ -6995,12 +8182,30 @@
       Array.isArray(st.wka) && st.wka.length
         ? st.wka
         : [
-            [0, 0],
-            [10, 80],
-            [20, 200],
-            [30, 400],
-            [40, 550],
-            [60, 900],
+            [
+              0,
+              0,
+            ],
+            [
+              10,
+              80,
+            ],
+            [
+              20,
+              200,
+            ],
+            [
+              30,
+              400,
+            ],
+            [
+              40,
+              550,
+            ],
+            [
+              60,
+              900,
+            ],
           ];
     const week =
       wka
@@ -7008,7 +8213,13 @@
         .map(([f, c], k) => `${f}-й${k ? "" : " этаж"} - ${c}`)
         .join(", ") + " монет";
     const top = Array.isArray(pk.t) && pk.t.length ? +pk.t[pk.t.length - 1][1] : 1.7;
-    const qc = me.q && me.q.c ? { c: +me.q.c.c || 0, min: +me.q.c.min || 0 } : null;
+    const qc =
+      me.q && me.q.c
+        ? {
+            c: +me.q.c.c || 0,
+            min: +me.q.c.min || 0,
+          }
+        : null;
     const H = HELP({
       lampFrom: st.lampFrom || 4,
       darkFrom: st.darkFrom || 5,
@@ -7042,7 +8253,10 @@
       d.remove();
       document.removeEventListener("keydown", k2, true);
       try {
-        if (from && from.isConnected) from.focus({ preventScroll: true });
+        if (from && from.isConnected)
+          from.focus({
+            preventScroll: true,
+          });
       } catch (e) {}
     };
     const k2 = (e) => {
@@ -7060,7 +8274,9 @@
       b.onclick = shut;
     });
     try {
-      d.querySelector(".mn-help-x").focus({ preventScroll: true });
+      d.querySelector(".mn-help-x").focus({
+        preventScroll: true,
+      });
     } catch (e) {}
   }
 
@@ -7119,7 +8335,12 @@
         b.onclick = () => show(b.dataset.bt);
       });
     }
-    BD = { d, shut, show, mine: !!M };
+    BD = {
+      d,
+      shut,
+      show,
+      mine: !!M,
+    };
     show(c0 || (list[0] && list[0].id) || "home");
   }
 

@@ -4,14 +4,27 @@
   const esc = (s) =>
     String(s == null ? "" : s).replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
-  const NET = { ok: false, error: "Нет связи - попробуй ещё раз" };
+  const NET = {
+    ok: false,
+    error: "Нет связи - попробуй ещё раз",
+  };
   const j = (r) =>
     r
       .json()
       .then((x) => (window.LGSiteUi && window.LGSiteUi.withCode ? window.LGSiteUi.withCode(x) : x))
-      .catch(() => ({ ok: false, error: "не вышло" }));
+      .catch(() => ({
+        ok: false,
+        error: "не вышло",
+      }));
 
   const get = (v) =>
     fetch(base() + "/api/guildrun" + (v != null ? "?v=" + encodeURIComponent(v) : ""), {
@@ -24,7 +37,9 @@
     fetch(base() + "/api/guildrun/act", {
       method: "POST",
       credentials: "same-origin",
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": "application/json",
+      },
       body: JSON.stringify(b),
     }).then(j, () => NET);
   const style = () => {
@@ -39,7 +54,15 @@
     }
   };
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     const s = String(style() || "");
     return GST.includes(s) ? s : "legion";
@@ -63,20 +86,64 @@
     } catch (e) {}
     return "🥾";
   };
-  const STEP_ICO = { event: "❔", fight: "⚔️", boss: "💀" };
-  const EV_ICO = { traveler: "🧙", prisoner: "⛓️", fork: "🔀", chest: "🧰", trap: "🪤", camp: "🔥" };
+  const STEP_ICO = {
+    event: "❔",
+    fight: "⚔️",
+    boss: "💀",
+  };
+  const EV_ICO = {
+    traveler: "🧙",
+    prisoner: "⛓️",
+    fork: "🔀",
+    chest: "🧰",
+    trap: "🪤",
+    camp: "🔥",
+  };
   const SKY = {
-    forest: ["#9fd3ff", "#5b9a4a"],
-    taiga: ["#a9cbe8", "#3f6e46"],
-    meadow: ["#a8dcff", "#7fb85a"],
-    mount: ["#b8c8e0", "#7b7468"],
-    ash: ["#d8a98a", "#5a4a44"],
-    ice: ["#d6ecff", "#cfe3ef"],
-    swamp: ["#a7c0a0", "#4f6a3e"],
-    blight: ["#b39ac2", "#4d3d58"],
-    coast: ["#9fdcff", "#e6cf8f"],
-    desert: ["#ffe2a8", "#d9b46a"],
-    ruin: ["#c9c2b4", "#8a8270"],
+    forest: [
+      "#9fd3ff",
+      "#5b9a4a",
+    ],
+    taiga: [
+      "#a9cbe8",
+      "#3f6e46",
+    ],
+    meadow: [
+      "#a8dcff",
+      "#7fb85a",
+    ],
+    mount: [
+      "#b8c8e0",
+      "#7b7468",
+    ],
+    ash: [
+      "#d8a98a",
+      "#5a4a44",
+    ],
+    ice: [
+      "#d6ecff",
+      "#cfe3ef",
+    ],
+    swamp: [
+      "#a7c0a0",
+      "#4f6a3e",
+    ],
+    blight: [
+      "#b39ac2",
+      "#4d3d58",
+    ],
+    coast: [
+      "#9fdcff",
+      "#e6cf8f",
+    ],
+    desert: [
+      "#ffe2a8",
+      "#d9b46a",
+    ],
+    ruin: [
+      "#c9c2b4",
+      "#8a8270",
+    ],
   };
 
   let foesP = null;
@@ -141,7 +208,9 @@
     const Q = window.QBattle;
     if (Q && Q.foe && u.art) {
       try {
-        return `<svg viewBox="-110 -200 220 210" class="gr-foe-svg">${Q.foe(u.art, 0, 0, 0.9, { boss: !!u.boss })}</svg>`;
+        return `<svg viewBox="-110 -200 220 210" class="gr-foe-svg">${Q.foe(u.art, 0, 0, 0.9, {
+          boss: !!u.boss,
+        })}</svg>`;
       } catch (e) {}
     }
     return `<div class="gr-foe-fb">${u.boss ? "👹" : "👾"}</div>`;
@@ -167,14 +236,23 @@
 
   const UI = () => window.LGSiteUi || null;
   let boX = null;
-  const BO_STEPS = [5000, 10000, 30000, 60000];
+  const BO_STEPS = [
+    5000,
+    10000,
+    30000,
+    60000,
+  ];
 
   const FIGHT_MS = 750;
   const bo = () =>
     boX ||
     (boX =
       UI() && UI().backoff
-        ? UI().backoff({ steps: BO_STEPS, jitter: 0.5, up: true })
+        ? UI().backoff({
+            steps: BO_STEPS,
+            jitter: 0.5,
+            up: true,
+          })
         : (() => {
             let n = 0;
             return {
@@ -433,7 +511,15 @@
         return false;
       }
     }
-    const body = k === "will" ? { op: "will", on: b.dataset.on === "1" } : { op: k };
+    const body =
+      k === "will"
+        ? {
+            op: "will",
+            on: b.dataset.on === "1",
+          }
+        : {
+            op: k,
+          };
     const r = await act(body);
     if (r && r.ok && (k === "join" || k === "start")) {
       open();
@@ -488,7 +574,10 @@
     const L = d.last;
     if (L)
       h += `<p class="gl-note gr-last">Прошлая вылазка (${esc(fmtAt(L.at))}, «${esc(L.place || "")}»): ${L.failed ? `не состоялась - собралось ${L.n} из ${L.min}` : L.win ? `<b>пройдена</b>, в отряде ${L.n}` : `отряд отступил, в отряде ${L.n}`}.</p>`;
-    const Wl = d.weekly || { done: 0, max: 1 };
+    const Wl = d.weekly || {
+      done: 0,
+      max: 1,
+    };
     h += `<p class="gl-note gl-sm gr-daily">Вылазка гильдии - не чаще ${R.perWeek === 1 ? "1 раза" : R.perWeek + " раз"} в неделю. Личная награда - за ${Wl.max === 1 ? "одну вылазку" : Wl.max + " вылазки"} в неделю (на этой неделе: ${Math.min(Wl.done, Wl.max)} из ${Wl.max}${Wl.reset ? `, новая неделя - ${esc(fmtAt(Wl.reset))}` : ""}).</p>`;
     pane.innerHTML = h;
     pane.onclick = async (e) => {
@@ -521,7 +610,10 @@
         toast("Выбери день и время");
         return;
       }
-      const r = await act({ op: "plan", at });
+      const r = await act({
+        op: "plan",
+        at,
+      });
       if (r && r.ok) {
         S.form = false;
         toast(
@@ -578,7 +670,10 @@
     S.el = null;
     document.documentElement.classList.remove("gr-on");
     try {
-      if (window.LGGuilds && window.LGGuilds.open) window.LGGuilds.open({ view: "run" });
+      if (window.LGGuilds && window.LGGuilds.open)
+        window.LGGuilds.open({
+          view: "run",
+        });
     } catch (e) {}
   }
   function onKey(e) {
@@ -668,18 +763,24 @@
       return;
     }
     if (b.dataset.x === "start") {
-      await act({ op: "start" });
+      await act({
+        op: "start",
+      });
       paint();
       return;
     }
     if (b.dataset.x === "join") {
-      await act({ op: "join" });
+      await act({
+        op: "join",
+      });
       paint();
       return;
     }
     if (b.dataset.x === "leave") {
       if (!confirmLeave(b)) return;
-      await act({ op: "leave" });
+      await act({
+        op: "leave",
+      });
       close();
       return;
     }
@@ -688,14 +789,22 @@
       return;
     }
     if (b.dataset.v && run) {
-      await act({ op: "vote", i: run.i, choice: b.dataset.v });
+      await act({
+        op: "vote",
+        i: run.i,
+        choice: b.dataset.v,
+      });
       paint();
       return;
     }
     if (b.dataset.a && run && run.fight) {
       S.sel = b.dataset.a;
       paint();
-      await act({ op: "act", round: run.fight.round, action: b.dataset.a });
+      await act({
+        op: "act",
+        round: run.fight.round,
+        action: b.dataset.a,
+      });
       paint();
     }
   }
@@ -839,7 +948,17 @@
         fk = Math.max(2, Math.min(fu.length, K <= 5 ? 4 : 10)),
         fs = fu.slice(0, fk),
         frest = fu.slice(fk);
-      const sum = (a) => a.reduce((x, u) => [x[0] + u.hp, x[1] + u.hpMax], [0, 0]);
+      const sum = (a) =>
+        a.reduce(
+          (x, u) => [
+            x[0] + u.hp,
+            x[1] + u.hpMax,
+          ],
+          [
+            0,
+            0,
+          ],
+        );
       const [rh, rm] = sum(rest),
         alive = rest.filter((u) => u.hp > 0).length;
       P.innerHTML =
@@ -873,7 +992,12 @@
         );
       crowd(P, ps.length + (rest.length ? 1 : 0));
       crowd(F, fs.length + (frest.length ? 1 : 0));
-      S.shown = new Set([...ps, ...fs].map((u) => u.id));
+      S.shown = new Set(
+        [
+          ...ps,
+          ...fs,
+        ].map((u) => u.id),
+      );
       if (f.last && f.last.r !== S.lastRound) {
         S.lastRound = f.last.r;
         floaters(f.last);
@@ -894,7 +1018,10 @@
     }
   }
   function bars(f) {
-    for (const side of ["p", "f"]) {
+    for (const side of [
+      "p",
+      "f",
+    ]) {
       const x = S.el.querySelector(`[data-hpsum="${side}"] i`);
       if (!x) continue;
       const r = f.units.filter((u) => u.side === side && !(S.shown && S.shown.has(u.id)));
@@ -1010,7 +1137,11 @@
       S.data
         ? {
             run: S.data.run
-              ? { st: S.data.run.st, phase: S.data.run.phase, i: S.data.run.i }
+              ? {
+                  st: S.data.run.st,
+                  phase: S.data.run.phase,
+                  i: S.data.run.i,
+                }
               : null,
           }
         : null,

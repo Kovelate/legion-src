@@ -10,8 +10,16 @@
     sec = localStorage.getItem("lgAcS") || null;
   } catch {}
   const GLYPH = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ012345789Z:・=*+<>";
-  const TIER = ["бронза", "серебро", "золото"],
-    TROM = ["I", "II", "III"];
+  const TIER = [
+      "бронза",
+      "серебро",
+      "золото",
+    ],
+    TROM = [
+      "I",
+      "II",
+      "III",
+    ];
   const RAR = {
     О: "обычное",
     Н: "необычное",
@@ -34,90 +42,417 @@
   const TREE = {
     hero: {
       rows: [
-        { n: ["ГП-01", "ГП-02#0", "ГП-02#1", "ГП-02#2"] },
-        { n: ["ГП-06", "ГП-08"] },
-        { at: 1, n: ["ГП-23"] },
-        { n: ["ГП-13#0", "ГП-13#1", "ГП-13#2"] },
-        { n: ["ГП-19#0", "ГП-19#1", "ГП-19#2"] },
-        { n: ["ГП-22"] },
+        {
+          n: [
+            "ГП-01",
+            "ГП-02#0",
+            "ГП-02#1",
+            "ГП-02#2",
+          ],
+        },
+        {
+          n: [
+            "ГП-06",
+            "ГП-08",
+          ],
+        },
+        {
+          at: 1,
+          n: [
+            "ГП-23",
+          ],
+        },
+        {
+          n: [
+            "ГП-13#0",
+            "ГП-13#1",
+            "ГП-13#2",
+          ],
+        },
+        {
+          n: [
+            "ГП-19#0",
+            "ГП-19#1",
+            "ГП-19#2",
+          ],
+        },
+        {
+          n: [
+            "ГП-22",
+          ],
+        },
       ],
-      e: [["ГП-06", "ГП-23"]],
+      e: [
+        [
+          "ГП-06",
+          "ГП-23",
+        ],
+      ],
     },
     gear: {
       rows: [
-        { n: ["СЛ-01", "СЛ-02", "СЛ-04"] },
-        { n: ["СЛ-11#0", "СЛ-11#1", "СЛ-11#2"] },
-        { n: ["ЗМ-09", "ЗМ-08#0", "ЗМ-08#1", "ЗМ-08#2"] },
-        { n: ["ЗМ-01", "ЗМ-02#0", "ЗМ-02#1", "ЗМ-02#2"] },
-        { at: 1, n: ["ЗМ-04"] },
+        {
+          n: [
+            "СЛ-01",
+            "СЛ-02",
+            "СЛ-04",
+          ],
+        },
+        {
+          n: [
+            "СЛ-11#0",
+            "СЛ-11#1",
+            "СЛ-11#2",
+          ],
+        },
+        {
+          n: [
+            "ЗМ-09",
+            "ЗМ-08#0",
+            "ЗМ-08#1",
+            "ЗМ-08#2",
+          ],
+        },
+        {
+          n: [
+            "ЗМ-01",
+            "ЗМ-02#0",
+            "ЗМ-02#1",
+            "ЗМ-02#2",
+          ],
+        },
+        {
+          at: 1,
+          n: [
+            "ЗМ-04",
+          ],
+        },
       ],
-      e: [["ЗМ-01", "ЗМ-04"]],
+      e: [
+        [
+          "ЗМ-01",
+          "ЗМ-04",
+        ],
+      ],
     },
     fight: {
       rows: [
-        { n: ["ПБ-01", "ПБ-02#0", "ПБ-02#1", "ПБ-02#2"] },
-        { n: ["БО-03", "ПБ-03#0", "ПБ-03#1", "ПБ-03#2"] },
-        { n: ["БО-14#0", "БО-14#1", "БО-14#2"] },
-        { n: ["БО-16"] },
-        { n: ["КН-06#0", "КН-06#1", "КН-06#2"] },
+        {
+          n: [
+            "ПБ-01",
+            "ПБ-02#0",
+            "ПБ-02#1",
+            "ПБ-02#2",
+          ],
+        },
+        {
+          n: [
+            "БО-03",
+            "ПБ-03#0",
+            "ПБ-03#1",
+            "ПБ-03#2",
+          ],
+        },
+        {
+          n: [
+            "БО-14#0",
+            "БО-14#1",
+            "БО-14#2",
+          ],
+        },
+        {
+          n: [
+            "БО-16",
+          ],
+        },
+        {
+          n: [
+            "КН-06#0",
+            "КН-06#1",
+            "КН-06#2",
+          ],
+        },
       ],
       e: [
-        ["ПБ-01", "БО-03"],
-        ["БО-14#0", "БО-16"],
+        [
+          "ПБ-01",
+          "БО-03",
+        ],
+        [
+          "БО-14#0",
+          "БО-16",
+        ],
       ],
     },
     road: {
       rows: [
-        { n: ["ПБ-18#0", "ПБ-18#1", "ПБ-18#2"] },
-        { n: ["ЛС-19#0", "ЛС-19#1", "ЛС-19#2"] },
-        { n: ["ПБ-21#0", "ПБ-21#1", "ПБ-21#2"] },
-        { n: ["ПБ-22", "СП-08"], solo: true },
-        { n: ["ПБ-23#0", "ПБ-23#1", "СП-02"] },
-        { n: ["ПБ-24", "ПБ-20", "ДН-02"], solo: true },
+        {
+          n: [
+            "ПБ-18#0",
+            "ПБ-18#1",
+            "ПБ-18#2",
+          ],
+        },
+        {
+          n: [
+            "ЛС-19#0",
+            "ЛС-19#1",
+            "ЛС-19#2",
+          ],
+        },
+        {
+          n: [
+            "ПБ-21#0",
+            "ПБ-21#1",
+            "ПБ-21#2",
+          ],
+        },
+        {
+          n: [
+            "ПБ-22",
+            "СП-08",
+          ],
+          solo: true,
+        },
+        {
+          n: [
+            "ПБ-23#0",
+            "ПБ-23#1",
+            "СП-02",
+          ],
+        },
+        {
+          n: [
+            "ПБ-24",
+            "ПБ-20",
+            "ДН-02",
+          ],
+          solo: true,
+        },
       ],
       e: [
-        ["ПБ-21#0", "ПБ-22"],
-        ["ПБ-21#0", "СП-08"],
-        ["ПБ-23#0", "ПБ-24"],
+        [
+          "ПБ-21#0",
+          "ПБ-22",
+        ],
+        [
+          "ПБ-21#0",
+          "СП-08",
+        ],
+        [
+          "ПБ-23#0",
+          "ПБ-24",
+        ],
       ],
     },
     fair: {
       rows: [
-        { n: ["ЯТ-06#0", "ЯТ-06#1", "ЯТ-06#2"] },
-        { n: ["ЯТ-07", "ЯТ-16"] },
-        { n: ["ЯТ-10", "ХР-05"], solo: true },
+        {
+          n: [
+            "ЯТ-06#0",
+            "ЯТ-06#1",
+            "ЯТ-06#2",
+          ],
+        },
+        {
+          n: [
+            "ЯТ-07",
+            "ЯТ-16",
+          ],
+        },
+        {
+          n: [
+            "ЯТ-10",
+            "ХР-05",
+          ],
+          solo: true,
+        },
       ],
-      e: [["ЯТ-06#0", "ЯТ-07"]],
+      e: [
+        [
+          "ЯТ-06#0",
+          "ЯТ-07",
+        ],
+      ],
     },
 
     craft: {
       rows: [
-        { n: ["РМ-01", "РМ-02#0", "РМ-02#1", "РМ-02#2"] },
-        { n: ["РМ-05#0", "РМ-05#1", "РМ-05#2", "РМ-30"] },
-        { n: ["РМ-23#0", "РМ-23#1", "РМ-23#2", "РМ-23#3"] },
-        { n: ["РМ-03#0", "РМ-03#1", "РМ-03#2", "РМ-35"] },
-        { n: ["РМ-28#0", "РМ-28#1", "РМ-28#2", "РМ-29"], cut: [3] },
-        { n: ["РМ-24#0", "РМ-24#1", "РМ-24#2", "РМ-06"], cut: [3] },
-        { n: ["РМ-25#0", "РМ-25#1", "РМ-25#2", "РМ-34"], cut: [3] },
-        { n: ["РМ-07#0", "РМ-07#1", "РМ-07#2", "РМ-09"], cut: [3] },
-        { n: ["РМ-26#0", "РМ-26#1", "РМ-26#2", "РМ-10"], cut: [3] },
-        { n: ["РМ-08#0", "РМ-08#1", "РМ-08#2", "РМ-32"], cut: [3] },
-        { n: ["РМ-22#0", "РМ-22#1", "РМ-22#2"] },
-        { n: ["РМ-27#0", "РМ-27#1", "РМ-27#2"] },
-        { n: ["РМ-04#0", "РМ-04#1", "РМ-21#0", "РМ-21#1"], cut: [2] },
-        { n: ["РМ-31#0", "РМ-31#1", "РМ-33#0", "РМ-33#1"], cut: [2] },
+        {
+          n: [
+            "РМ-01",
+            "РМ-02#0",
+            "РМ-02#1",
+            "РМ-02#2",
+          ],
+        },
+        {
+          n: [
+            "РМ-05#0",
+            "РМ-05#1",
+            "РМ-05#2",
+            "РМ-30",
+          ],
+        },
+        {
+          n: [
+            "РМ-23#0",
+            "РМ-23#1",
+            "РМ-23#2",
+            "РМ-23#3",
+          ],
+        },
+        {
+          n: [
+            "РМ-03#0",
+            "РМ-03#1",
+            "РМ-03#2",
+            "РМ-35",
+          ],
+        },
+        {
+          n: [
+            "РМ-28#0",
+            "РМ-28#1",
+            "РМ-28#2",
+            "РМ-29",
+          ],
+          cut: [
+            3,
+          ],
+        },
+        {
+          n: [
+            "РМ-24#0",
+            "РМ-24#1",
+            "РМ-24#2",
+            "РМ-06",
+          ],
+          cut: [
+            3,
+          ],
+        },
+        {
+          n: [
+            "РМ-25#0",
+            "РМ-25#1",
+            "РМ-25#2",
+            "РМ-34",
+          ],
+          cut: [
+            3,
+          ],
+        },
+        {
+          n: [
+            "РМ-07#0",
+            "РМ-07#1",
+            "РМ-07#2",
+            "РМ-09",
+          ],
+          cut: [
+            3,
+          ],
+        },
+        {
+          n: [
+            "РМ-26#0",
+            "РМ-26#1",
+            "РМ-26#2",
+            "РМ-10",
+          ],
+          cut: [
+            3,
+          ],
+        },
+        {
+          n: [
+            "РМ-08#0",
+            "РМ-08#1",
+            "РМ-08#2",
+            "РМ-32",
+          ],
+          cut: [
+            3,
+          ],
+        },
+        {
+          n: [
+            "РМ-22#0",
+            "РМ-22#1",
+            "РМ-22#2",
+          ],
+        },
+        {
+          n: [
+            "РМ-27#0",
+            "РМ-27#1",
+            "РМ-27#2",
+          ],
+        },
+        {
+          n: [
+            "РМ-04#0",
+            "РМ-04#1",
+            "РМ-21#0",
+            "РМ-21#1",
+          ],
+          cut: [
+            2,
+          ],
+        },
+        {
+          n: [
+            "РМ-31#0",
+            "РМ-31#1",
+            "РМ-33#0",
+            "РМ-33#1",
+          ],
+          cut: [
+            2,
+          ],
+        },
       ],
-      e: [["РМ-22#0", "РМ-27#0"]],
+      e: [
+        [
+          "РМ-22#0",
+          "РМ-27#0",
+        ],
+      ],
     },
     soc: {
       rows: [
-        { n: ["СР-02#0", "СР-02#1", "СР-02#2"] },
-        { n: ["СР-03#0", "СР-03#1", "СР-03#2", "СР-04"] },
-        { at: 1, n: ["СР-05"] },
+        {
+          n: [
+            "СР-02#0",
+            "СР-02#1",
+            "СР-02#2",
+          ],
+        },
+        {
+          n: [
+            "СР-03#0",
+            "СР-03#1",
+            "СР-03#2",
+            "СР-04",
+          ],
+        },
+        {
+          at: 1,
+          n: [
+            "СР-05",
+          ],
+        },
       ],
       e: [
-        ["СР-03#2", "СР-04"],
-        ["СР-03#0", "СР-05"],
+        [
+          "СР-03#2",
+          "СР-04",
+        ],
+        [
+          "СР-03#0",
+          "СР-05",
+        ],
       ],
     },
   };
@@ -140,7 +475,13 @@
     return s;
   }
 
-  const LD_STEPS = [5000, 10000, 20000, 40000, 60000];
+  const LD_STEPS = [
+    5000,
+    10000,
+    20000,
+    40000,
+    60000,
+  ];
   let ldFails = 0,
     ldAt = 0;
   function load(X) {
@@ -169,10 +510,19 @@
     });
   }
   const tiersOf = (d) => (Array.isArray(d.tiers) ? d.tiers.length : 1);
-  const byId = () => Object.fromEntries((CAT.list || []).map((d) => [d.id, d]));
+  const byId = () =>
+    Object.fromEntries(
+      (CAT.list || []).map((d) => [
+        d.id,
+        d,
+      ]),
+    );
   const split = (k) => {
     const [id, t] = String(k).split("#");
-    return [id, t == null ? 0 : +t];
+    return [
+      id,
+      t == null ? 0 : +t,
+    ];
   };
 
   function nodeOf(k, D, ac) {
@@ -184,7 +534,13 @@
     const H = d.hidden ? ac.h && ac.h[id] : null;
     const enc = !!(d.sys && lk.has(d.sys) && !got),
       hid = !!(d.hidden && !H);
-    const steps = d.tiers || (d.need ? [d.need] : null),
+    const steps =
+        d.tiers ||
+        (d.need
+          ? [
+              d.need,
+            ]
+          : null),
       p = ac.p && ac.p[id] != null ? +ac.p[id] : null;
     return {
       k,
@@ -208,28 +564,58 @@
   }
 
   function layout(cat, D) {
-    const T = TREE[cat] || { rows: [], e: [] },
+    const T = TREE[cat] || {
+        rows: [],
+        e: [],
+      },
       pos = {},
       edges = [];
     const rows = T.rows
-      .map((r) => ({ ...r, n: r.n.filter((k) => D[split(k)[0]]) }))
+      .map((r) => ({
+        ...r,
+        n: r.n.filter((k) => D[split(k)[0]]),
+      }))
       .filter((r) => r.n.length);
 
     const placed = new Set(rows.flatMap((r) => r.n.map((k) => split(k)[0])));
     for (const d of CAT.list)
       if (d.cat === cat && !placed.has(d.id))
-        rows.push({ n: tiersOf(d) > 1 ? d.tiers.map((_, i) => d.id + "#" + i) : [d.id] });
+        rows.push({
+          n:
+            tiersOf(d) > 1
+              ? d.tiers.map((_, i) => d.id + "#" + i)
+              : [
+                  d.id,
+                ],
+        });
     let cols = 1;
     rows.forEach((r, y) =>
       r.n.forEach((k, i) => {
         const x = (r.at || 0) + i;
-        pos[k] = { x, y };
+        pos[k] = {
+          x,
+          y,
+        };
         cols = Math.max(cols, x + 1);
-        if (i && !r.solo && !(r.cut && r.cut.includes(i))) edges.push([r.n[i - 1], k]);
+        if (i && !r.solo && !(r.cut && r.cut.includes(i)))
+          edges.push([
+            r.n[i - 1],
+            k,
+          ]);
       }),
     );
-    for (const [a, b] of T.e || []) if (pos[a] && pos[b]) edges.push([a, b]);
-    return { pos, edges, cols, rows: rows.length };
+    for (const [a, b] of T.e || [])
+      if (pos[a] && pos[b])
+        edges.push([
+          a,
+          b,
+        ]);
+    return {
+      pos,
+      edges,
+      cols,
+      rows: rows.length,
+    };
   }
   const cx = (q) => q.x * CW + M / 2 + 4,
     cy = (q) => q.y * RH + M / 2 + 4;
@@ -317,7 +703,13 @@
       return `${close}<div class="ac-dt"><span class="ac-m enc big" aria-hidden="true"><span class="ac-g">${X.esc(scramble(nd.id, 3))}</span></span><div><h4 class="ac-enc-t">${X.esc(scramble(nd.id, 14))}</h4><p>Откроется позже · ${X.esc((CAT.sys && CAT.sys[nd.d.sys]) || "новая система")}</p></div></div>`;
     if (nd.hid)
       return `${close}<div class="ac-dt"><span class="ac-m hid big" aria-hidden="true"><span class="ac-q">?</span></span><div><h4>???</h4><p>Скрытое достижение — откроется, когда случится. Название и условие узнаешь, когда получишь.</p></div></div>`;
-    const steps = nd.d.tiers || (nd.d.need ? [nd.d.need] : null);
+    const steps =
+      nd.d.tiers ||
+      (nd.d.need
+        ? [
+            nd.d.need,
+          ]
+        : null);
 
     const unit = nd.d.unit ? " " + X.esc(nd.d.unit) : "";
     const prog =
@@ -333,7 +725,16 @@
     return `${close}<div class="ac-dt"><span class="ac-m big ${nd.got ? "got" : "next"}" data-r="${RCOL[nd.rar] || "common"}" aria-hidden="true"><span class="ac-e">${X.esc(nd.icon || "🏅")}</span></span>
       <div><h4>${X.esc(nd.name)}${nd.tw ? ` <em>${X.esc(nd.tw)}</em>` : ""}</h4><p class="ac-r" data-r="${RCOL[nd.rar] || "common"}">${RAR[nd.rar] || ""}</p></div></div>
       <p>${X.esc(nd.desc || "")}</p>${tiers}${prog}
-      <dl class="ac-dl"><div><dt>Награда</dt><dd>${nd.coins > 0 ? `+${nd.coins} бронзы` : "без монет"}</dd></div><div><dt>Получено</dt><dd>${nd.got ? (nd.at ? new Date(nd.at).toLocaleDateString("ru-RU", { day: "numeric", month: "long" }) : "да") : "ещё нет"}</dd></div></dl>
+      <dl class="ac-dl"><div><dt>Награда</dt><dd>${nd.coins > 0 ? `+${nd.coins} бронзы` : "без монет"}</dd></div><div><dt>Получено</dt><dd>${
+        nd.got
+          ? nd.at
+            ? new Date(nd.at).toLocaleDateString("ru-RU", {
+                day: "numeric",
+                month: "long",
+              })
+            : "да"
+          : "ещё нет"
+      }</dd></div></dl>
       ${nd.got ? `<button type="button" class="btn sm ghost" data-acpin="${X.esc(nd.id)}" aria-pressed="${shown}">${shown ? "Убрать из витрины" : "В витрину (до 3)"}</button>` : ""}`;
   }
   function html(h, X) {
@@ -355,7 +756,12 @@
       const ds = list.filter((d) => d.cat === k),
         all = ds.reduce((a, d) => a + tiersOf(d), 0),
         got = ds.reduce((a, d) => a + ((ac.g && ac.g[d.id]) || []).length, 0);
-      return [k, title, got, all];
+      return [
+        k,
+        title,
+        got,
+        all,
+      ];
     });
     const sh = (ac.sh || []).map((id) => D[id]).filter(Boolean),
       tl = ac.tl || [];
@@ -367,19 +773,45 @@
         <div class="ac-secs" role="tablist" aria-label="Разделы">${per.map(([k, title, got, all]) => `<button type="button" role="tab" data-acs="${X.esc(k)}" aria-selected="${sec === k}"><span>${X.esc(title)}</span><i class="bar"><i style="width:${all ? ((got / all) * 100).toFixed(1) : 0}%"></i></i><em>${got}/${all}</em></button>`).join("")}</div>
         <div class="ac-tools">
           <div class="filters" role="group" aria-label="Что показать">${[
-            ["all", "Все"],
-            ["got", "Открытые"],
-            ["prog", "В процессе"],
+            [
+              "all",
+              "Все",
+            ],
+            [
+              "got",
+              "Открытые",
+            ],
+            [
+              "prog",
+              "В процессе",
+            ],
           ]
             .map(
               ([k, l]) =>
                 `<button type="button" data-acf="${k}" aria-pressed="${flt === k}">${l}</button>`,
             )
             .join("")}</div>
-          <div class="ac-sh" aria-label="Витрина">${[0, 1, 2].map((i) => (sh[i] ? `<span class="ac-sb" title="${X.esc(nm(sh[i]))}">${X.esc(icon(sh[i]))}</span>` : '<span class="ac-sb empty" aria-hidden="true"></span>')).join("")}</div>
+          <div class="ac-sh" aria-label="Витрина">${[
+            0,
+            1,
+            2,
+          ]
+            .map((i) =>
+              sh[i]
+                ? `<span class="ac-sb" title="${X.esc(nm(sh[i]))}">${X.esc(icon(sh[i]))}</span>`
+                : '<span class="ac-sb empty" aria-hidden="true"></span>',
+            )
+            .join("")}</div>
           ${tl.length ? `<label class="ac-tt"><span class="muted">Титул</span><select data-actitle><option value="">—</option>${tl.map((t) => `<option${ac.t === t ? " selected" : ""}>${X.esc(t)}</option>`).join("")}</select></label>` : ""}
         </div>
-        <p class="ac-note muted">Счёт — с ${ac.since ? new Date(ac.since).toLocaleDateString("ru-RU", { day: "numeric", month: "long" }) : "открытия"}: прошлое не засчитывается.</p>
+        <p class="ac-note muted">Счёт — с ${
+          ac.since
+            ? new Date(ac.since).toLocaleDateString("ru-RU", {
+                day: "numeric",
+                month: "long",
+              })
+            : "открытия"
+        }: прошлое не засчитывается.</p>
       </header>
       <div class="ac-body"><div class="ac-brs">${cats.map(([k, title]) => branch(X, k, title, D, ac)).join("")}</div>
         <aside class="ac-det${sel ? " open" : ""}" aria-label="Достижение" aria-live="polite">${detail(X, ac)}</aside></div>
@@ -416,7 +848,14 @@
             if (cur.length >= 3) cur.shift();
             cur.push(id);
           }
-          X.act("/api/achPick", { show: cur }, "Витрина обновлена", p);
+          X.act(
+            "/api/achPick",
+            {
+              show: cur,
+            },
+            "Витрина обновлена",
+            p,
+          );
         };
     }
     root
@@ -437,7 +876,10 @@
             .forEach((x) => x.classList.toggle("on", x.dataset.acsec === sec));
           const br = root.querySelector(`[data-acsec="${CSS.escape(sec)}"]`);
           if (br && window.LGSiteUi.is("(min-width: 900px)"))
-            br.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            br.scrollIntoView({
+              behavior: "smooth",
+              block: "nearest",
+            });
         }),
     );
     root.querySelectorAll("[data-acf]").forEach(
@@ -455,7 +897,9 @@
       s.onchange = () =>
         X.act(
           "/api/achPick",
-          { title: s.value || null },
+          {
+            title: s.value || null,
+          },
           s.value ? `Титул: «${s.value}»` : "Титул снят",
         );
     root.onkeydown = (e) => {
@@ -493,10 +937,33 @@
       F: "#d98a7a",
       Z: "#e8d27a",
     };
-    const TC = ["#d08a4a", "#c3ccd6", "#f5c93c", "#7fe3e0"];
-    const TNAME = ["Бронза", "Серебро", "Золото", "Алмаз"],
-      TR = ["I", "II", "III", "IV"];
-    const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+    const TC = [
+      "#d08a4a",
+      "#c3ccd6",
+      "#f5c93c",
+      "#7fe3e0",
+    ];
+    const TNAME = [
+        "Бронза",
+        "Серебро",
+        "Золото",
+        "Алмаз",
+      ],
+      TR = [
+        "I",
+        "II",
+        "III",
+        "IV",
+      ];
+    const GST = [
+      "legion",
+      "cats",
+      "monkeys",
+      "veggies",
+      "42brothers",
+      "cherts",
+      "ugabugi",
+    ];
 
     const gst = () => {
       let s = "legion";
@@ -511,7 +978,10 @@
       }
       return GST.includes(s) ? s : "legion";
     };
-    const Q = { p: "(max-width: 640px)", l: "(max-height: 460px) and (min-width: 641px)" };
+    const Q = {
+      p: "(max-width: 640px)",
+      l: "(max-height: 460px) and (min-width: 641px)",
+    };
     const mq = (q) => {
       try {
         return !!(window.matchMedia && window.matchMedia(q).matches);
@@ -524,7 +994,10 @@
       if (!t) return "";
       try {
         return new Date(+t)
-          .toLocaleDateString("ru-RU", { day: "numeric", month: "short" })
+          .toLocaleDateString("ru-RU", {
+            day: "numeric",
+            month: "short",
+          })
           .replace(".", "");
       } catch (e) {
         return "";
@@ -544,7 +1017,19 @@
         HH = ac.h || {};
       const nT = (d) => (Array.isArray(d.tiers) ? d.tiers.length : 1);
       const has = (id, t) => (G[id] || []).includes(t);
-      const rarAt = (d, i) => (d.rar || ["О"])[Math.min(i, (d.rar || ["О"]).length - 1)];
+      const rarAt = (d, i) =>
+        (d.rar || [
+          "О",
+        ])[
+          Math.min(
+            i,
+            (
+              d.rar || [
+                "О",
+              ]
+            ).length - 1,
+          )
+        ];
       const titleAt = (d, i) =>
         (Array.isArray(d.title) ? d.title[Math.min(i, d.title.length - 1)] : d.title) || "";
       const goal = (d, t) => (d.tiers ? d.tiers[t] : d.need || 0);
@@ -559,8 +1044,16 @@
       const info = (d) => {
         const H = d.hidden ? HH[d.id] : null;
         return d.hidden
-          ? { name: H ? H.name : "", desc: H ? H.desc : "", icon: H ? H.icon || "🏅" : "?" }
-          : { name: d.name, desc: d.desc, icon: d.icon || "🏅" };
+          ? {
+              name: H ? H.name : "",
+              desc: H ? H.desc : "",
+              icon: H ? H.icon || "🏅" : "?",
+            }
+          : {
+              name: d.name,
+              desc: d.desc,
+              icon: d.icon || "🏅",
+            };
       };
       const fmtGoal = (d, t) => (d.tn ? d.tn[t] : fmt(goal(d, t)));
       const cats = (CAT.cats || []).filter(([k]) => list.some((d) => d.cat === k));
@@ -589,14 +1082,27 @@
     }
 
     function lay(M, cat) {
-      const T = TREE[cat] || { rows: [], e: [] };
+      const T = TREE[cat] || {
+        rows: [],
+        e: [],
+      };
       const rows = T.rows
-        .map((r) => ({ ...r, n: r.n.filter((k) => M.D[split(k)[0]]) }))
+        .map((r) => ({
+          ...r,
+          n: r.n.filter((k) => M.D[split(k)[0]]),
+        }))
         .filter((r) => r.n.length);
       const placed = new Set(rows.flatMap((r) => r.n.map((k) => split(k)[0])));
       for (const d of M.list)
         if (d.cat === cat && !placed.has(d.id))
-          rows.push({ n: M.nT(d) > 1 ? d.tiers.map((_, i) => d.id + "#" + i) : [d.id] });
+          rows.push({
+            n:
+              M.nT(d) > 1
+                ? d.tiers.map((_, i) => d.id + "#" + i)
+                : [
+                    d.id,
+                  ],
+          });
       const pos = {},
         segs = [],
         links = [];
@@ -604,13 +1110,31 @@
       rows.forEach((r, y) =>
         r.n.forEach((k, i) => {
           const x = (r.at || 0) + i;
-          pos[k] = { x, y };
+          pos[k] = {
+            x,
+            y,
+          };
           cols = Math.max(cols, x + 1);
-          if (i && !r.solo && !(r.cut && r.cut.includes(i))) segs.push([r.n[i - 1], k]);
+          if (i && !r.solo && !(r.cut && r.cut.includes(i)))
+            segs.push([
+              r.n[i - 1],
+              k,
+            ]);
         }),
       );
-      for (const [a, b] of T.e || []) if (pos[a] && pos[b]) links.push([a, b]);
-      return { rows, pos, segs, links, cols };
+      for (const [a, b] of T.e || [])
+        if (pos[a] && pos[b])
+          links.push([
+            a,
+            b,
+          ]);
+      return {
+        rows,
+        pos,
+        segs,
+        links,
+        cols,
+      };
     }
 
     function stOf(M, k, prev) {
@@ -644,13 +1168,36 @@
     let bw = 0;
     function geo(cols) {
       const B = mq(Q.p)
-        ? { cw: 92, m: 46, lab: 30, rh: 112, min: 62 }
+        ? {
+            cw: 92,
+            m: 46,
+            lab: 30,
+            rh: 112,
+            min: 62,
+          }
         : mq(Q.l)
-          ? { cw: 96, m: 44, lab: 30, rh: 114, min: 70 }
-          : { cw: 128, m: 56, lab: 34, rh: 128, min: 92 };
+          ? {
+              cw: 96,
+              m: 44,
+              lab: 30,
+              rh: 114,
+              min: 70,
+            }
+          : {
+              cw: 128,
+              m: 56,
+              lab: 34,
+              rh: 128,
+              min: 92,
+            };
       const cw =
         bw > 0 ? Math.max(B.min, Math.min(B.cw, Math.floor(bw / Math.max(1, cols || 4)))) : B.cw;
-      return { cw, m: Math.min(B.m, cw - 20), lab: B.lab, rh: B.rh };
+      return {
+        cw,
+        m: Math.min(B.m, cw - 20),
+        lab: B.lab,
+        rh: B.rh,
+      };
     }
     function medal(M, X, k, st) {
       const [id, t] = split(k),
@@ -783,22 +1330,49 @@
       );
       const sh = ac.sh || [],
         tl = ac.tl || [];
-      const slots = [0, 1, 2]
+      const slots = [
+        0,
+        1,
+        2,
+      ]
         .map((i) => {
           const id = sh[i],
             d = id && M.D[id];
           if (!d)
             return '<button type="button" class="aw-sl empty" data-awpickshow title="Пустое место витрины" aria-label="Пустое место витрины">+</button>';
           const I = M.info(d);
-          return `<button type="button" class="aw-sl" data-awgo="${X.esc(d.id)}" style="--rc:${RC[M.rarAt(d, Math.max(0, (M.G[d.id] || [1]).length - 1))] || RC["О"]}" title="${X.esc(I.name)}" aria-label="Витрина: ${X.esc(I.name)}">${X.esc(I.icon)}</button>`;
+          return `<button type="button" class="aw-sl" data-awgo="${X.esc(d.id)}" style="--rc:${
+            RC[
+              M.rarAt(
+                d,
+                Math.max(
+                  0,
+                  (
+                    M.G[d.id] || [
+                      1,
+                    ]
+                  ).length - 1,
+                ),
+              )
+            ] || RC["О"]
+          }" title="${X.esc(I.name)}" aria-label="Витрина: ${X.esc(I.name)}">${X.esc(I.icon)}</button>`;
         })
         .join("");
       return {
         tot: `<div class="aw-tot"><b>${gotN}</b><span>из ${total} открыто</span><em>+${fmt(coins)} бронзы</em></div>`,
         fl: `<div class="aw-fl" role="group" aria-label="Что показать">${[
-          ["all", "Все"],
-          ["got", "Открытые"],
-          ["prog", "В процессе"],
+          [
+            "all",
+            "Все",
+          ],
+          [
+            "got",
+            "Открытые",
+          ],
+          [
+            "prog",
+            "В процессе",
+          ],
         ]
           .map(
             ([k, n]) =>
@@ -827,7 +1401,12 @@
             const t = (M.G[d.id] || []).length,
               lo = t && d.tiers ? d.tiers[t - 1] : 0,
               g = M.goal(d, t);
-            return { d, t, g, f: ((+M.P[d.id] || 0) - lo) / Math.max(1, g - lo) };
+            return {
+              d,
+              t,
+              g,
+              f: ((+M.P[d.id] || 0) - lo) / Math.max(1, g - lo),
+            };
           })
           .filter((q) => q.f > 0 && q.f < 1)
           .sort((a, b) => b.f - a.f)
@@ -849,7 +1428,16 @@
                   .join("")}</div>`
               : '<p class="aw-note">Пока ничего - первое достижение появится здесь.</p>'
           }
-          <h5>Цвет кольца - редкость</h5><div class="aw-leg">${["О", "Н", "Р", "Э", "Л", "F"].map((r) => `<span><i style="--rc:${RC[r]}"></i>${X.esc(M.RN[r] || RAR[r])}</span>`).join("")}</div>`;
+          <h5>Цвет кольца - редкость</h5><div class="aw-leg">${[
+            "О",
+            "Н",
+            "Р",
+            "Э",
+            "Л",
+            "F",
+          ]
+            .map((r) => `<span><i style="--rc:${RC[r]}"></i>${X.esc(M.RN[r] || RAR[r])}</span>`)
+            .join("")}</div>`;
       }
       const [id, t] = split(sel),
         d = M.D[id],
@@ -872,19 +1460,27 @@
             ? `<div class="aw-pbx"><div class="aw-bar"><i style="width:100%"></i></div><div class="aw-row"><span>${fmt(p)}${u} - выполнено, засчитается при следующей проверке</span></div></div>`
             : `<div class="aw-pbx"><div class="aw-row"><span>${n > 1 ? `До ступени «${TNAME[k] || ""}»` : "Прогресс"}</span><b>${fmt(p)} / ${fmt(g)}${u}</b></div><div class="aw-bar"><i style="width:${Math.max(0, Math.min(100, Math.round((p / g) * 100)))}%"></i></div></div>`;
       }
-      const steps = Array.from({ length: n }, (_, i) => {
-        const g = M.has(id, i),
-          tt = M.titleAt(d, i),
-          at = (M.AT[id] || {})[i],
-          r = M.rarAt(d, i);
-        return `<div class="aw-vs${g ? " got" : ""}${i === k ? " cur" : ""}"><span class="aw-tp" style="--tc:${n > 1 ? TC[i] || TC[0] : RC[r]}">${n > 1 ? TR[i] || i + 1 : g ? "✓" : ""}</span><span class="aw-tn">${n > 1 ? `${TNAME[i] || ""} <span>· ${X.esc(d.tn ? d.tn[i] : fmt(d.tiers[i]) + (d.unit ? " " + d.unit : ""))}</span>` : "Награда"}</span><span class="aw-sst">${g ? "✓ " + X.esc(dt(at)) : i === k ? "цель" : ""}</span>
+      const steps = Array.from(
+        {
+          length: n,
+        },
+        (_, i) => {
+          const g = M.has(id, i),
+            tt = M.titleAt(d, i),
+            at = (M.AT[id] || {})[i],
+            r = M.rarAt(d, i);
+          return `<div class="aw-vs${g ? " got" : ""}${i === k ? " cur" : ""}"><span class="aw-tp" style="--tc:${n > 1 ? TC[i] || TC[0] : RC[r]}">${n > 1 ? TR[i] || i + 1 : g ? "✓" : ""}</span><span class="aw-tn">${n > 1 ? `${TNAME[i] || ""} <span>· ${X.esc(d.tn ? d.tn[i] : fmt(d.tiers[i]) + (d.unit ? " " + d.unit : ""))}</span>` : "Награда"}</span><span class="aw-sst">${g ? "✓ " + X.esc(dt(at)) : i === k ? "цель" : ""}</span>
           <span class="aw-rw"><span class="aw-chip" style="--rc:${RC[r] || RC["О"]}">${X.esc(M.RN[r] || RAR[r] || "")}</span>${(d.coins || [])[i] ? `<span class="aw-coin">${fmt(d.coins[i])}</span>` : "<span>без монет</span>"}${tt ? `<span class="aw-tag">титул «${X.esc(tt)}»</span>` : ""}</span></div>`;
-      }).join("");
+        },
+      ).join("");
       const sh = ac.sh || [],
         inSh = sh.includes(id),
-        myT = Array.from({ length: n }, (_, i) => (M.has(id, i) ? M.titleAt(d, i) : "")).filter(
-          Boolean,
-        ),
+        myT = Array.from(
+          {
+            length: n,
+          },
+          (_, i) => (M.has(id, i) ? M.titleAt(d, i) : ""),
+        ).filter(Boolean),
         tt = myT[myT.length - 1];
       let acts = "";
       if (k) {
@@ -910,7 +1506,14 @@
         return `<div class="acw gw-dk acw-wait" data-gst="${gst()}"><p>${failed ? "Не удалось загрузить достижения - обнови страницу чуть позже." : "Открываю достижения…"}</p></div>`;
       const M = model(ac);
       if (!sec || !M.cats.some(([k]) => k === sec)) sec = M.cats[0] ? M.cats[0][0] : null;
-      if (!["all", "got", "prog"].includes(flt)) flt = "all";
+      if (
+        ![
+          "all",
+          "got",
+          "prog",
+        ].includes(flt)
+      )
+        flt = "all";
       if (sel && !M.D[split(sel)[0]]) sel = null;
       const S = sumBlocks(M, X, ac);
       const secs = M.cats
@@ -923,7 +1526,10 @@
         })
         .join("");
       const since = ac.since
-        ? new Date(ac.since).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })
+        ? new Date(ac.since).toLocaleDateString("ru-RU", {
+            day: "numeric",
+            month: "long",
+          })
         : "открытия";
       return `<div class="acw gw-dk" data-gst="${gst()}" role="region" aria-label="Достижения">
         <div class="aw-sum">${S.tot}<span class="aw-sp"></span>${S.shw}${S.ttl}${S.fl}</div>
@@ -944,7 +1550,11 @@
 
       const ae = document.activeElement,
         fk =
-          ae && old.contains(ae) ? [...ae.attributes].find((a) => /^data-aw/.test(a.name)) : null;
+          ae && old.contains(ae)
+            ? [
+                ...ae.attributes,
+              ].find((a) => /^data-aw/.test(a.name))
+            : null;
       const keep = [
         B ? B.scrollTop : 0,
         B ? B.scrollLeft : 0,
@@ -972,12 +1582,14 @@
       cur.keepAside = false;
       bind(cur.el, cur.X, cur.h);
       if (fk) {
-        const n = [...nw.querySelectorAll(`[${fk.name}]`)].find(
-          (x) => x.getAttribute(fk.name) === fk.value,
-        );
+        const n = [
+          ...nw.querySelectorAll(`[${fk.name}]`),
+        ].find((x) => x.getAttribute(fk.name) === fk.value);
         if (n)
           try {
-            n.focus({ preventScroll: true });
+            n.focus({
+              preventScroll: true,
+            });
           } catch (e) {}
       }
     }
@@ -1002,7 +1614,10 @@
       wired = true;
 
       try {
-        for (const q of [Q.p, Q.l]) {
+        for (const q of [
+          Q.p,
+          Q.l,
+        ]) {
           const m = window.matchMedia(q);
           const f = () => {
             if (cur && cur.el && cur.el.querySelector(".acw")) paint();
@@ -1039,7 +1654,11 @@
       if (!ac || !CAT) return;
       const root = el.querySelector(".acw");
       if (!root || root.classList.contains("acw-wait")) return;
-      cur = { el, X, h };
+      cur = {
+        el,
+        X,
+        h,
+      };
       wire();
       const M = model(ac);
       const on = (sel2, f) =>
@@ -1083,7 +1702,13 @@
       on("[data-awtpick]", (b) => {
         const t = b.dataset.awtpick;
         tmenu = false;
-        X.act("/api/achPick", { title: t || null }, t ? `Титул: «${t}»` : "Титул снят");
+        X.act(
+          "/api/achPick",
+          {
+            title: t || null,
+          },
+          t ? `Титул: «${t}»` : "Титул снят",
+        );
       });
       on("[data-awpickshow]", () => {
         flt = "got";
@@ -1098,20 +1723,36 @@
           a = (ac.sh || []).filter((x) => x !== id);
         if (a.length >= 3) a.shift();
         a.push(id);
-        X.act("/api/achPick", { show: a }, "Витрина обновлена", b);
+        X.act(
+          "/api/achPick",
+          {
+            show: a,
+          },
+          "Витрина обновлена",
+          b,
+        );
       });
       on("[data-awunshow]", (b) => {
         const id = b.dataset.awunshow;
         X.act(
           "/api/achPick",
-          { show: (ac.sh || []).filter((x) => x !== id) },
+          {
+            show: (ac.sh || []).filter((x) => x !== id),
+          },
           "Убрано из витрины",
           b,
         );
       });
       on("[data-awtitle]", (b) => {
         const t = b.dataset.awtitle;
-        X.act("/api/achPick", { title: t }, `Титул: «${t}»`, b);
+        X.act(
+          "/api/achPick",
+          {
+            title: t,
+          },
+          `Титул: «${t}»`,
+          b,
+        );
       });
 
       const B = root.querySelector(".aw-brw");
@@ -1138,7 +1779,12 @@
       )
         SC.scrollLeft = onb.offsetLeft - 8;
     }
-    return { html, bind, gst, geo };
+    return {
+      html,
+      bind,
+      gst,
+      geo,
+    };
   })();
 
   const w2 = (h) => !!(h && h.ac && h.ac.w2);

@@ -2,8 +2,16 @@
   if (typeof module === "object" && module.exports) module.exports = factory();
   else root.LGGwent = factory();
 })(typeof self !== "undefined" ? self : this, () => {
-  const ROWS = ["m", "r", "s"];
-  const ROWN = { m: "Ближний бой", r: "Стрелки", s: "Осада" };
+  const ROWS = [
+    "m",
+    "r",
+    "s",
+  ];
+  const ROWN = {
+    m: "Ближний бой",
+    r: "Стрелки",
+    s: "Осада",
+  };
   const NAMES = {
     legion: [
       "Легионер-щитоносец",
@@ -106,25 +114,139 @@
   };
 
   const DECK = [
-    ["shield", "m", 4, "bond", 3],
-    ["brute", "m", 5, "", 2],
-    ["banner", "m", 2, "morale", 1],
-    ["spy", "m", 4, "spy", 1],
-    ["heroM", "m", 10, "hero", 1],
-    ["archer", "r", 4, "muster", 3],
-    ["medic", "r", 3, "medic", 1],
-    ["thrower", "r", 6, "", 1],
-    ["heroR", "r", 8, "hero", 1],
-    ["catapult", "s", 8, "bond", 2],
-    ["ram", "s", 6, "", 1],
-    ["treb", "s", 5, "", 1],
-    ["frost", "w", 0, "wm", 1],
-    ["fog", "w", 0, "wr", 1],
-    ["rain", "w", 0, "ws", 1],
-    ["clear", "w", 0, "clear", 1],
-    ["horn", "x", 0, "horn", 1],
-    ["decoy", "x", 0, "decoy", 1],
-    ["scorch", "x", 0, "scorch", 1],
+    [
+      "shield",
+      "m",
+      4,
+      "bond",
+      3,
+    ],
+    [
+      "brute",
+      "m",
+      5,
+      "",
+      2,
+    ],
+    [
+      "banner",
+      "m",
+      2,
+      "morale",
+      1,
+    ],
+    [
+      "spy",
+      "m",
+      4,
+      "spy",
+      1,
+    ],
+    [
+      "heroM",
+      "m",
+      10,
+      "hero",
+      1,
+    ],
+    [
+      "archer",
+      "r",
+      4,
+      "muster",
+      3,
+    ],
+    [
+      "medic",
+      "r",
+      3,
+      "medic",
+      1,
+    ],
+    [
+      "thrower",
+      "r",
+      6,
+      "",
+      1,
+    ],
+    [
+      "heroR",
+      "r",
+      8,
+      "hero",
+      1,
+    ],
+    [
+      "catapult",
+      "s",
+      8,
+      "bond",
+      2,
+    ],
+    [
+      "ram",
+      "s",
+      6,
+      "",
+      1,
+    ],
+    [
+      "treb",
+      "s",
+      5,
+      "",
+      1,
+    ],
+    [
+      "frost",
+      "w",
+      0,
+      "wm",
+      1,
+    ],
+    [
+      "fog",
+      "w",
+      0,
+      "wr",
+      1,
+    ],
+    [
+      "rain",
+      "w",
+      0,
+      "ws",
+      1,
+    ],
+    [
+      "clear",
+      "w",
+      0,
+      "clear",
+      1,
+    ],
+    [
+      "horn",
+      "x",
+      0,
+      "horn",
+      1,
+    ],
+    [
+      "decoy",
+      "x",
+      0,
+      "decoy",
+      1,
+    ],
+    [
+      "scorch",
+      "x",
+      0,
+      "scorch",
+      1,
+    ],
   ];
   const SPECIAL = {
     frost: "Трескучий мороз",
@@ -152,12 +274,30 @@
     "": "Обычная карта отряда.",
   };
   const FAC = {
-    legion: ["Легион", "После каждого раунда одна случайная карта отряда остаётся на поле."],
-    cats: ["Котики", "Ничья в раунде засчитывается вам."],
-    monkeys: ["Обезьяны", "В начале боя вы берёте одну лишнюю карту."],
-    veggies: ["Овощи", "Первая карта отряда в каждом раунде прорастает: +2 силы."],
-    "42brothers": ["42 Братухи", "Вы решаете, кто ходит первым."],
-    cherts: ["Чертики", "Погода не задевает ваш ближний бой."],
+    legion: [
+      "Легион",
+      "После каждого раунда одна случайная карта отряда остаётся на поле.",
+    ],
+    cats: [
+      "Котики",
+      "Ничья в раунде засчитывается вам.",
+    ],
+    monkeys: [
+      "Обезьяны",
+      "В начале боя вы берёте одну лишнюю карту.",
+    ],
+    veggies: [
+      "Овощи",
+      "Первая карта отряда в каждом раунде прорастает: +2 силы.",
+    ],
+    "42brothers": [
+      "42 Братухи",
+      "Вы решаете, кто ходит первым.",
+    ],
+    cherts: [
+      "Чертики",
+      "Погода не задевает ваш ближний бой.",
+    ],
     ugabugi: [
       "Уга-Буги",
       "Проиграли раунд - случайная карта отряда из сброса возвращается в руку.",
@@ -169,7 +309,10 @@
   const shuffle = (a) => {
     for (let i = a.length - 1; i > 0; i--) {
       const j = rnd(i + 1);
-      [a[i], a[j]] = [a[j], a[i]];
+      [a[i], a[j]] = [
+        a[j],
+        a[i],
+      ];
     }
     return a;
   };
@@ -203,8 +346,16 @@
       deck: makeDeck(G, fac),
       hand: [],
       grave: [],
-      rows: { m: [], r: [], s: [] },
-      horn: { m: null, r: null, s: null },
+      rows: {
+        m: [],
+        r: [],
+        s: [],
+      },
+      horn: {
+        m: null,
+        r: null,
+        s: null,
+      },
       gems: 2,
       passed: false,
       sprouted: false,
@@ -220,18 +371,31 @@
       p: [],
       turn: rnd(2),
       round: 1,
-      weather: { m: 0, r: 0, s: 0 },
+      weather: {
+        m: 0,
+        r: 0,
+        s: 0,
+      },
       log: [],
       over: false,
       winner: null,
       banner: null,
       note: null,
       phase: "mull",
-      mull: [0, 0],
-      ready: [false, false],
+      mull: [
+        0,
+        0,
+      ],
+      ready: [
+        false,
+        false,
+      ],
       chooser: null,
     };
-    G.p = [player(G, o.n0, o.f0), player(G, o.n1, o.f1)];
+    G.p = [
+      player(G, o.n0, o.f0),
+      player(G, o.n1, o.f1),
+    ];
     const b0 = G.p[0].fac === "42brothers",
       b1 = G.p[1].fac === "42brothers";
     if (b0 !== b1) {
@@ -345,7 +509,11 @@
       P.grave.push(c);
       txt += " - погода";
     } else if (c.ab === "clear") {
-      G.weather = { m: 0, r: 0, s: 0 };
+      G.weather = {
+        m: 0,
+        r: 0,
+        s: 0,
+      };
       P.grave.push(c);
     } else if (c.ab === "horn") {
       const row = ROWS.includes(o.row) && !P.horn[o.row] ? o.row : bestRow(G, pi);
@@ -357,7 +525,10 @@
       for (const r of ROWS) {
         const i = P.rows[r].findIndex((x) => x.uid === o.target && x.ab !== "hero" && x.unit);
         if (i >= 0) {
-          found = [r, i];
+          found = [
+            r,
+            i,
+          ];
           break;
         }
       }
@@ -366,7 +537,11 @@
         if (t)
           for (const r of ROWS) {
             const i = P.rows[r].findIndex((x) => x.uid === t);
-            if (i >= 0) found = [r, i];
+            if (i >= 0)
+              found = [
+                r,
+                i,
+              ];
           }
       }
       if (found) {
@@ -379,7 +554,10 @@
       } else P.grave.push(c);
     } else if (c.ab === "scorch") {
       let max = 0;
-      [0, 1].forEach((q) =>
+      [
+        0,
+        1,
+      ].forEach((q) =>
         ROWS.forEach((r) =>
           G.p[q].rows[r].forEach((x) => {
             if (x.unit && x.ab !== "hero") max = Math.max(max, power(G, q, r, x));
@@ -388,7 +566,10 @@
       );
       let burnt = 0;
       if (max > 0)
-        [0, 1].forEach((q) =>
+        [
+          0,
+          1,
+        ].forEach((q) =>
           ROWS.forEach((r) => {
             const keep = [],
               gone = [];
@@ -421,14 +602,25 @@
     next(G, pi);
   }
   function endRound(G) {
-    const s = [total(G, 0), total(G, 1)];
+    const s = [
+      total(G, 0),
+      total(G, 1),
+    ];
     let win = s[0] > s[1] ? 0 : s[1] > s[0] ? 1 : -1;
     if (win < 0) {
       const c0 = G.p[0].fac === "cats",
         c1 = G.p[1].fac === "cats";
       if (c0 !== c1) win = c0 ? 0 : 1;
     }
-    const lose = win < 0 ? [0, 1] : [1 - win];
+    const lose =
+      win < 0
+        ? [
+            0,
+            1,
+          ]
+        : [
+            1 - win,
+          ];
     lose.forEach((q) => {
       G.p[q].gems--;
     });
@@ -452,14 +644,21 @@
         log(G, `${P.name}: «${c.name}» вернулась в руку`);
       }
     });
-    [0, 1].forEach((q) => {
+    [
+      0,
+      1,
+    ].forEach((q) => {
       const P = G.p[q];
       let keep = null;
       if (P.fac === "legion") {
         const all = [];
         ROWS.forEach((r) =>
           P.rows[r].forEach((x) => {
-            if (x.unit) all.push([r, x]);
+            if (x.unit)
+              all.push([
+                r,
+                x,
+              ]);
           }),
         );
         if (all.length) keep = all[rnd(all.length)];
@@ -482,7 +681,11 @@
       P.passed = false;
       P.sprouted = false;
     });
-    G.weather = { m: 0, r: 0, s: 0 };
+    G.weather = {
+      m: 0,
+      r: 0,
+      s: 0,
+    };
     if (G.p[0].gems <= 0 || G.p[1].gems <= 0 || G.round >= 3) {
       G.over = true;
       G.winner = G.p[0].gems > G.p[1].gems ? 0 : G.p[1].gems > G.p[0].gems ? 1 : -1;
@@ -591,10 +794,20 @@
     for (const c of P.hand) {
       const opts =
         c.ab === "horn"
-          ? [{ row: bestRow(G, pi) }]
+          ? [
+              {
+                row: bestRow(G, pi),
+              },
+            ]
           : c.ab === "decoy"
-            ? [{ target: decoyPick(G, pi) }]
-            : [{}];
+            ? [
+                {
+                  target: decoyPick(G, pi),
+                },
+              ]
+            : [
+                {},
+              ];
       for (const o of opts) {
         if (c.ab === "decoy" && !o.target) continue;
         const T = clone(G);
@@ -609,7 +822,12 @@
           const after = total(T, pi) - total(T, 1 - pi);
           d = after > 0 ? 100 - (total(T, pi) - my) : d;
         }
-        if (!best || d > best.d) best = { c, o, d };
+        if (!best || d > best.d)
+          best = {
+            c,
+            o,
+            d,
+          };
       }
     }
     if (!best || (best.d <= 0 && my >= op && !O.passed)) {
@@ -644,7 +862,10 @@
       };
     };
     return {
-      p: [side(G.p[0], 0), side(G.p[1], 1)],
+      p: [
+        side(G.p[0], 0),
+        side(G.p[1], 1),
+      ],
       turn: G.turn,
       round: G.round,
       weather: G.weather,
@@ -663,17 +884,48 @@
   function affect(G, c, bot, top) {
     const rows = [],
       cards = [];
-    if (c.unit) rows.push(c.ab === "spy" ? [top, c.row] : [bot, c.row]);
-    else if (c.ab[0] === "w") [0, 1].forEach((pi) => rows.push([pi, c.ab[1]]));
+    if (c.unit)
+      rows.push(
+        c.ab === "spy"
+          ? [
+              top,
+              c.row,
+            ]
+          : [
+              bot,
+              c.row,
+            ],
+      );
+    else if (c.ab[0] === "w")
+      [
+        0,
+        1,
+      ].forEach((pi) =>
+        rows.push([
+          pi,
+          c.ab[1],
+        ]),
+      );
     else if (c.ab === "clear")
-      [0, 1].forEach((pi) =>
+      [
+        0,
+        1,
+      ].forEach((pi) =>
         ROWS.forEach((r) => {
-          if (G.weather[r]) rows.push([pi, r]);
+          if (G.weather[r])
+            rows.push([
+              pi,
+              r,
+            ]);
         }),
       );
     else if (c.ab === "horn")
       ROWS.forEach((r) => {
-        if (!G.p[bot].horn[r]) rows.push([bot, r]);
+        if (!G.p[bot].horn[r])
+          rows.push([
+            bot,
+            r,
+          ]);
       });
     else if (c.ab === "decoy")
       ROWS.forEach((r) =>
@@ -683,7 +935,10 @@
       );
     else if (c.ab === "scorch") {
       let max = 0;
-      [0, 1].forEach((q) =>
+      [
+        0,
+        1,
+      ].forEach((q) =>
         ROWS.forEach((r) =>
           G.p[q].rows[r].forEach((x) => {
             if (x.unit && x.ab !== "hero") max = Math.max(max, power(G, q, r, x));
@@ -691,7 +946,10 @@
         ),
       );
       if (max > 0)
-        [0, 1].forEach((q) =>
+        [
+          0,
+          1,
+        ].forEach((q) =>
           ROWS.forEach((r) =>
             G.p[q].rows[r].forEach((x) => {
               if (x.unit && x.ab !== "hero" && power(G, q, r, x) === max) cards.push(x.uid);
@@ -699,14 +957,46 @@
           ),
         );
     }
-    return { rows, cards };
+    return {
+      rows,
+      cards,
+    };
   }
 
   function targets(G, c, bot, top) {
-    if (c.unit) return c.ab === "spy" ? [[top, c.row]] : [[bot, c.row]];
-    if (c.ab === "horn") return ROWS.filter((r) => !G.p[bot].horn[r]).map((r) => [bot, r]);
-    if (c.ab === "decoy") return ROWS.map((r) => [bot, r]);
-    return [0, 1].flatMap((pi) => ROWS.map((r) => [pi, r]));
+    if (c.unit)
+      return c.ab === "spy"
+        ? [
+            [
+              top,
+              c.row,
+            ],
+          ]
+        : [
+            [
+              bot,
+              c.row,
+            ],
+          ];
+    if (c.ab === "horn")
+      return ROWS.filter((r) => !G.p[bot].horn[r]).map((r) => [
+        bot,
+        r,
+      ]);
+    if (c.ab === "decoy")
+      return ROWS.map((r) => [
+        bot,
+        r,
+      ]);
+    return [
+      0,
+      1,
+    ].flatMap((pi) =>
+      ROWS.map((r) => [
+        pi,
+        r,
+      ]),
+    );
   }
 
   return {
@@ -742,7 +1032,11 @@
 (() => {
   const TV_W = 4400,
     TV_H = 2300,
-    FL = { 2: 700, 1: 1640, 0: 2240 },
+    FL = {
+      2: 700,
+      1: 1640,
+      0: 2240,
+    },
     GAL_X = 3330;
   const TH = {
     legion: {
@@ -1003,13 +1297,24 @@
     FIRE2 = "#ffd24a",
     FIRE3 = "#fff3b0",
     MOON = "#fff3c4";
-  const BOTTLES = ["#3fa89a", "#a3245a", "#5aa86a", "#c97a2a", "#6a7ad8", "#d8c04a"];
+  const BOTTLES = [
+    "#3fa89a",
+    "#a3245a",
+    "#5aa86a",
+    "#c97a2a",
+    "#6a7ad8",
+    "#d8c04a",
+  ];
 
   function tvMix(a, b, t) {
     const p = (c, i) => parseInt(c.substr(i, 2), 16);
     return (
       "#" +
-      [1, 3, 5]
+      [
+        1,
+        3,
+        5,
+      ]
         .map((i) =>
           Math.round(p(a, i) * (1 - t) + p(b, i) * t)
             .toString(16)
@@ -1904,7 +2209,10 @@
           for (let x = x0 + w / 4; x < x1 - 2; x += w / 4)
             s += L(x, yt + 20, x, yb - 4, 4, T.beamL);
           if (K.door === "studded") {
-            for (const y of [yt + 90, yb - 60]) {
+            for (const y of [
+              yt + 90,
+              yb - 60,
+            ]) {
               s += R(x0 + 4, y - 10, w - 8, 20, "#4a4a52", S(4));
               for (let x = x0 + 20; x < x1 - 10; x += 34) s += C(x, y, 4, "#9a9aa2", N);
             }
@@ -1929,7 +2237,11 @@
             r() < 0.5 ? T.cellar : lt(T.cellar, 0.06),
             `stroke="${dk(T.cellar, 0.35)}" stroke-width="5"`,
           ) + R(x + 10, y + 8, 160, 8, lt(T.cellar, 0.12), N);
-    for (const ax of [1560, 2660, 3460])
+    for (const ax of [
+      1560,
+      2660,
+      3460,
+    ])
       bg += P(
         `M${ax - 40} 2240 V1820 Q${ax + 60} 1700 ${ax + 160} 1820 V2240`,
         "none",
@@ -1961,7 +2273,11 @@
         "none",
         `stroke="${sty === "cherts" ? "#2a2a30" : T.beamL}" stroke-width="14"`,
       );
-      for (const dx of [-100, 0, 100])
+      for (const dx of [
+        -100,
+        0,
+        100,
+      ])
         bg +=
           (sty === "cherts"
             ? C(3600 + dx, 380, 26, "#e8d8c0") +
@@ -1971,12 +2287,28 @@
       bg += pool(3600, 360, 240, 0.12);
     } else {
       bg += E(3600, 360, 160, 26, T.metal) + E(3600, 354, 120, 10, lt(T.metal, 0.3), N);
-      for (const dx of [-120, -60, 0, 60, 120])
+      for (const dx of [
+        -120,
+        -60,
+        0,
+        60,
+        120,
+      ])
         bg += R(3600 + dx - 9, 302, 18, 50, "#fff4dc", S(4)) + flame(3600 + dx, 302, 0.6);
       bg += pool(3600, 330, 260, 0.12);
     }
-    for (const x of [590, 1520, 1940, 2790]) bg += post(x, 800, 1640, 46);
-    for (const x of [1240, 2310]) bg += post(x, 50, 700, 40);
+    for (const x of [
+      590,
+      1520,
+      1940,
+      2790,
+    ])
+      bg += post(x, 800, 1640, 46);
+    for (const x of [
+      1240,
+      2310,
+    ])
+      bg += post(x, 50, 700, 40);
     bg += post(GAL_X, 0, 1640, 60);
     bg +=
       slab(-10, GAL_X + 10, 700, 60) +
@@ -1993,10 +2325,38 @@
       let s = R(326, 1186, 238, 258, T.beam) + R(342, 1202, 206, 226, "#c8935a", S(4));
       for (let i = 0; i < 40; i++) s += C(350 + r() * 190, 1210 + r() * 210, 2.5, "#a8743a", N);
       const notes = [
-        [360, 1220, 74, 86, "#fff8e0", -6],
-        [446, 1214, 86, 72, "#ffe9a8", 5],
-        [366, 1320, 80, 88, "#ffd6cc", 4],
-        [458, 1300, 74, 98, "#e8f4ff", -4],
+        [
+          360,
+          1220,
+          74,
+          86,
+          "#fff8e0",
+          -6,
+        ],
+        [
+          446,
+          1214,
+          86,
+          72,
+          "#ffe9a8",
+          5,
+        ],
+        [
+          366,
+          1320,
+          80,
+          88,
+          "#ffd6cc",
+          4,
+        ],
+        [
+          458,
+          1300,
+          74,
+          98,
+          "#e8f4ff",
+          -4,
+        ],
       ];
       for (const [x, y, w, h, f, a] of notes)
         s += `<g transform="rotate(${a} ${x + w / 2} ${y + h / 2})">${R(x, y, w, h, f, S(4))}${R(x + 3, y + h - 14, w - 6, 11, dk(f, 0.06), N)}${L(x + 12, y + 26, x + w - 12, y + 26, 3, "#8a6a4a")}${L(x + 12, y + 42, x + w - 22, y + 42, 3, "#8a6a4a")}${L(x + 12, y + 58, x + w - 30, y + 58, 3, "#8a6a4a")}${C(x + w / 2, y + 8, 7, T.acc, S(3))}</g>`;
@@ -2014,7 +2374,10 @@
           L(700, 910, 760, 1010, 6, "#fff", 0.3) +
           L(740, 910, 800, 1010, 4, "#fff", 0.2);
       s += plank(640, 1180, 640, 18, T.beamL, false) + plank(640, 1320, 640, 18, T.beamL, false);
-      for (const x of [650, 1250])
+      for (const x of [
+        650,
+        1250,
+      ])
         s += P(`M${x} 1198 l0 30 l20 -30 z M${x} 1338 l0 30 l20 -30 z`, T.beam, S(4));
       for (let i = 0; i < 14; i++) s += shelfItem(660 + i * 44, 1180, i);
       for (let i = 0; i < 9; i++)
@@ -2068,10 +2431,26 @@
         L(670, 1420, 670, 1486, 4, T.metal) +
         L(710, 1420, 710, 1486, 4, T.metal) +
         R(732, 1446, 28, 12, T.metal, S(4));
-      [1060, 1100, 1140].forEach((x, i) => {
+      [
+        1060,
+        1100,
+        1140,
+      ].forEach((x, i) => {
         f +=
           L(x, 1490, x, 1440, 8, T.metal) +
-          RR(x - 8, 1420, 16, 28, 6, [T.acc, T.acc2, T.cush][i], S(3));
+          RR(
+            x - 8,
+            1420,
+            16,
+            28,
+            6,
+            [
+              T.acc,
+              T.acc2,
+              T.cush,
+            ][i],
+            S(3),
+          );
       });
       f +=
         mug(840, 1434, 0) +
@@ -2180,15 +2559,42 @@
       bg += H("fire", s + plaque(2150, 1010, "Камин", 30));
     }
     for (const [x, y] of [
-      [590, 1100],
-      [1520, 1100],
-      [1940, 1100],
-      [2790, 1100],
-      [GAL_X, 1100],
-      [1240, 330],
-      [2310, 330],
-      [800, 1950],
-      [2706, 1890],
+      [
+        590,
+        1100,
+      ],
+      [
+        1520,
+        1100,
+      ],
+      [
+        1940,
+        1100,
+      ],
+      [
+        2790,
+        1100,
+      ],
+      [
+        GAL_X,
+        1100,
+      ],
+      [
+        1240,
+        330,
+      ],
+      [
+        2310,
+        330,
+      ],
+      [
+        800,
+        1950,
+      ],
+      [
+        2706,
+        1890,
+      ],
     ])
       bg += lamp(x, y);
     {
@@ -2238,7 +2644,12 @@
         H("down2", plaque(3440, 610, "Вниз ↓", 28));
     }
 
-    [400, 950, 1500, 2050].forEach((cx, i) => {
+    [
+      400,
+      950,
+      1500,
+      2050,
+    ].forEach((cx, i) => {
       let s = door(cx, 700, 184, 290);
       s +=
         C(cx, 340, 30, i === 2 ? T.acc : T.sign, S(5)) +
@@ -2247,7 +2658,12 @@
       if (i === 2) s += plaque(cx, 270, "Твоя комната", 26);
       bg += H(`room${i + 1}`, s);
     });
-    for (const x of [675, 1225, 1775]) bg += win(x - 60, 420, 120, 140);
+    for (const x of [
+      675,
+      1225,
+      1775,
+    ])
+      bg += win(x - 60, 420, 120, 140);
     {
       let s =
         plank(2480, 610, 320, 24, T.beamL) +
@@ -2290,10 +2706,22 @@
         pool(510, 2160, 180, 0.16);
       s += L(760, 1760, 1240, 1760, 10, T.beam);
       for (const [x, rr] of [
-        [820, 40],
-        [940, 52],
-        [1080, 36],
-        [1190, 44],
+        [
+          820,
+          40,
+        ],
+        [
+          940,
+          52,
+        ],
+        [
+          1080,
+          36,
+        ],
+        [
+          1190,
+          44,
+        ],
       ])
         s +=
           L(x, 1760, x, 1800, 4) +
@@ -2329,7 +2757,11 @@
       for (let i = 0; i < 3; i++) s += barrel(1815 + i * 230, 1940, 90);
       s += plank(1590, 2228, 920, 12, T.beam, false);
       s += L(2706, 1700, 2706, 2240, 10, T.beam) + L(3314, 1700, 3314, 2240, 10, T.beam);
-      for (const y of [1780, 1960, 2140]) {
+      for (const y of [
+        1780,
+        1960,
+        2140,
+      ]) {
         s += plank(2700, y, 620, 18, T.beamL, false);
         for (let i = 0; i < 12; i++) s += shelfItem(2716 + i * 50, y, i + y);
       }
@@ -2378,9 +2810,32 @@
       bg += H("cellar", s + plaque(2120, 1770, "Погреб", 30));
     }
 
-    bg += decor(T, sty, { R, RR, C, E, P, L, TX, S, N, flame, pool, lt, dk });
+    bg += decor(T, sty, {
+      R,
+      RR,
+      C,
+      E,
+      P,
+      L,
+      TX,
+      S,
+      N,
+      flame,
+      pool,
+      lt,
+      dk,
+    });
 
-    for (const x of [1650, 1820, 2470, 2690, 3090, 3300, 3520, 3960]) {
+    for (const x of [
+      1650,
+      1820,
+      2470,
+      2690,
+      3090,
+      3300,
+      3520,
+      3960,
+    ]) {
       const c = K.table === "iron" ? "#2a2a30" : K.table === "slab" ? T.stoneD : T.beamL;
       if (K.stool === "stump")
         bg += E(x, 1560, 70, 70, c, S(6)) + E(x, 1540, 50, 46, lt(c, 0.1), N);
@@ -2474,7 +2929,10 @@
     }
     {
       let s = "";
-      for (const x0 of [3230, 3670]) {
+      for (const x0 of [
+        3230,
+        3670,
+      ]) {
         s +=
           table(x0, x0 + 360, 1560) +
           RR(x0 + 20, 1550, 320, 14, 4, T.cloth, S(4)) +
@@ -2496,16 +2954,31 @@
       }
       fg += H("gw", s);
     }
-    return { bg, fg };
+    return {
+      bg,
+      fg,
+    };
   }
 
   function decor(T, sty, h) {
     const { R, RR, C, E, P, L, TX, S, N, flame, lt, dk } = h,
       k = T.ink;
-    const A = [470, 1010],
-      Cc = [2580, 1100],
-      D = [2700, 330],
-      B = [2150, 1222];
+    const A = [
+        470,
+        1010,
+      ],
+      Cc = [
+        2580,
+        1100,
+      ],
+      D = [
+        2700,
+        330,
+      ],
+      B = [
+        2150,
+        1222,
+      ];
     const frame = (x, y, w, hh, inner) =>
       R(x - 12, y - 12, w + 24, hh + 24, T.beamL) + R(x, y, w, hh, "#fff8e8", S(4)) + inner;
     const bone = (x1, y1, x2, y2, w) =>
@@ -2568,7 +3041,14 @@
           ) +
           C(A[0] - 74, A[1], 20, "#fff4ea") +
           C(A[0] - 80, A[1] - 6, 5, k, N) +
-          [-60, -24, 12, 44].map((d) => L(A[0] + d, A[1] - 32, A[0] + d, A[1] + 32, 6)).join("") +
+          [
+            -60,
+            -24,
+            12,
+            44,
+          ]
+            .map((d) => L(A[0] + d, A[1] - 32, A[0] + d, A[1] + 32, 6))
+            .join("") +
           frame(
             Cc[0] - 120,
             900,
@@ -2629,7 +3109,13 @@
         );
       case "monkeys":
         return (
-          [0, 1, 2, 3, 4]
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+          ]
             .map((i) =>
               P(
                 `M${A[0] - 40 + i * 20} ${A[1] - 70} Q${A[0] - 82 + i * 30} ${A[1] + 10} ${A[0] - 20 + i * 24} ${A[1] + 82} Q${A[0] - 18 + i * 24} ${A[1] + 10} ${A[0] - 30 + i * 20} ${A[1] - 70}`,
@@ -2653,7 +3139,12 @@
           R(Cc[0] - 48, 970, 16, 16, k, N) +
           R(Cc[0] + 36, 970, 16, 16, k, N) +
           R(Cc[0] - 54, 1060, 108, 44, "#ffd23f", S(6)) +
-          [0, 1, 2, 3]
+          [
+            0,
+            1,
+            2,
+            3,
+          ]
             .map((i) => L(Cc[0] - 40 + i * 26, 1060, Cc[0] - 40 + i * 26, 1104, 4))
             .join("") +
           P(
@@ -2669,7 +3160,12 @@
           C(B[0] - 10, B[1] - 100, 40, "#7a5228") +
           C(B[0] - 14, B[1] - 108, 5, k, N) +
           C(B[0] - 2, B[1] - 108, 5, k, N) +
-          [300, 1300, 2380, 3180]
+          [
+            300,
+            1300,
+            2380,
+            3180,
+          ]
             .map(
               (x) =>
                 P(
@@ -2688,7 +3184,13 @@
       case "veggies":
         return (
           L(A[0], A[1] - 150, A[0], A[1] + 90, 5) +
-          [0, 1, 2, 3, 4]
+          [
+            0,
+            1,
+            2,
+            3,
+            4,
+          ]
             .map(
               (i) =>
                 C(A[0] + (i % 2 ? 26 : -26), A[1] - 100 + i * 46, 32, "#f0d8a0") +
@@ -2699,7 +3201,12 @@
                 ),
             )
             .join("") +
-          [-70, -20, 30, 80]
+          [
+            -70,
+            -20,
+            30,
+            80,
+          ]
             .map((d, i) => {
               const y = 960 + (i % 2) * 20;
               return (
@@ -2768,8 +3275,14 @@
           R(B[0] - 34, B[1] - 14, 68, 14, T.acc2) +
           TX(B[0], B[1] - 96, 30, k, "42") +
           [
-            [1400, 900],
-            [2950, 330],
+            [
+              1400,
+              900,
+            ],
+            [
+              2950,
+              330,
+            ],
           ]
             .map(
               ([x, y]) =>
@@ -2802,12 +3315,27 @@
           C(A[0] + 24, A[1] - 20, 17, k, N) +
           C(A[0] - 24, A[1] - 20, 6, T.acc, N) +
           C(A[0] + 24, A[1] - 20, 6, T.acc, N) +
-          [-20, 0, 20].map((d) => R(A[0] + d - 6, A[1] + 30, 12, 16, "#fff", S(2))).join("") +
-          [Cc[0] - 120, Cc[0] + 120]
+          [
+            -20,
+            0,
+            20,
+          ]
+            .map((d) => R(A[0] + d - 6, A[1] + 30, 12, 16, "#fff", S(2)))
+            .join("") +
+          [
+            Cc[0] - 120,
+            Cc[0] + 120,
+          ]
             .map(
               (x) =>
                 L(x, 860, x, 1046, 8, "#3a3a42") +
-                [0, 1, 2, 3, 4]
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                ]
                   .map((i) =>
                     E(x, 880 + i * 34, 10, 16, "none", 'stroke="#5a5a62" stroke-width="6"'),
                   )
@@ -2815,7 +3343,12 @@
             )
             .join("") +
           RR(Cc[0] - 80, 1040, 160, 170, 10, "none", 'stroke="#3a3a42" stroke-width="10"') +
-          [0, 1, 2, 3]
+          [
+            0,
+            1,
+            2,
+            3,
+          ]
             .map((i) => L(Cc[0] - 50 + i * 34, 1040, Cc[0] - 50 + i * 34, 1210, 6, "#3a3a42"))
             .join("") +
           C(Cc[0], 1150, 26, "#e8d8c0") +
@@ -2833,9 +3366,18 @@
           R(B[0] - 8, B[1] - 134, 16, 40, "#c03a2a", S(4)) +
           flame(B[0], B[1] - 134, 0.7) +
           [
-            [700, 2238],
-            [2600, 2238],
-            [3900, 2238],
+            [
+              700,
+              2238,
+            ],
+            [
+              2600,
+              2238,
+            ],
+            [
+              3900,
+              2238,
+            ],
           ]
             .map(
               ([x, y]) =>
@@ -2844,8 +3386,14 @@
             )
             .join("") +
           [
-            [1240, 200],
-            [2900, 470],
+            [
+              1240,
+              200,
+            ],
+            [
+              2900,
+              470,
+            ],
           ]
             .map(([x, y]) =>
               P(
@@ -2865,7 +3413,10 @@
             "none",
             'stroke="#8a3a1a" stroke-width="10" stroke-linecap="round"',
           ) +
-          [Cc[0] - 180, Cc[0] - 126]
+          [
+            Cc[0] - 180,
+            Cc[0] - 126,
+          ]
             .map(
               (x) =>
                 C(x, 1010, 14, "none", 'stroke="#8a3a1a" stroke-width="8"') +
@@ -2876,7 +3427,11 @@
             )
             .join("") +
           L(Cc[0] - 80, 1016, Cc[0] - 40, 1040, 6, "#8a3a1a") +
-          [0, 1, 2]
+          [
+            0,
+            1,
+            2,
+          ]
             .map((i) =>
               P(
                 `M${Cc[0] + 180 + i * 40} 1000 l14 -30 l14 30 z`,
@@ -2894,8 +3449,14 @@
             `stroke="${dk(T.cloth, 0.25)}" stroke-width="6"`,
           ) +
           [
-            [900, 300],
-            [3000, 900],
+            [
+              900,
+              300,
+            ],
+            [
+              3000,
+              900,
+            ],
           ]
             .map(
               ([x, y]) =>
@@ -2914,7 +3475,16 @@
     return "";
   }
 
-  window.LGTavernArt = { TV_W, TV_H, FL, GAL_X, TH, tvArt, tvMix, tvRng };
+  window.LGTavernArt = {
+    TV_W,
+    TV_H,
+    FL,
+    GAL_X,
+    TH,
+    tvArt,
+    tvMix,
+    tvRng,
+  };
 })();
 
 (() => {
@@ -2934,23 +3504,100 @@
   const GW_ROLES = {
     shield: {
       seed: "gw_shield",
-      gear: { w: "sword", wr: "common", s: "scutum", sr: "common", a: "lorica", ar: "common" },
+      gear: {
+        w: "sword",
+        wr: "common",
+        s: "scutum",
+        sr: "common",
+        a: "lorica",
+        ar: "common",
+      },
     },
-    brute: { seed: "gw_brute", gear: { w: "axe", wr: "common", a: "leather", ar: "common" } },
-    banner: { seed: "gw_banner", gear: { w: "spear", wr: "common", a: "lorica", ar: "common" } },
+    brute: {
+      seed: "gw_brute",
+      gear: {
+        w: "axe",
+        wr: "common",
+        a: "leather",
+        ar: "common",
+      },
+    },
+    banner: {
+      seed: "gw_banner",
+      gear: {
+        w: "spear",
+        wr: "common",
+        a: "lorica",
+        ar: "common",
+      },
+    },
     spy: {
       seed: "gw_spy",
-      gear: { w: "dagger", wr: "common", s: "oknife", sr: "common", a: "leather", ar: "common" },
+      gear: {
+        w: "dagger",
+        wr: "common",
+        s: "oknife",
+        sr: "common",
+        a: "leather",
+        ar: "common",
+      },
     },
     heroM: {
       seed: "gw_heroM",
-      gear: { w: "sword", wr: "common", s: "round", sr: "common", a: "plate", ar: "uncommon" },
+      gear: {
+        w: "sword",
+        wr: "common",
+        s: "round",
+        sr: "common",
+        a: "plate",
+        ar: "uncommon",
+      },
     },
-    archer: { seed: "gw_archer", gear: { w: "bow", wr: "common", a: "leather", ar: "common" } },
-    medic: { seed: "gw_medic", gear: { w: "staff", wr: "common", a: "robe", ar: "common" } },
-    thrower: { seed: "gw_thrower", gear: { w: "club", wr: "common", a: "leather", ar: "common" } },
-    heroR: { seed: "gw_heroR", gear: { w: "bow", wr: "common", a: "plate", ar: "uncommon" } },
-    crew: { seed: "gw_crew", gear: { w: "hammer", wr: "common", a: "leather", ar: "common" } },
+    archer: {
+      seed: "gw_archer",
+      gear: {
+        w: "bow",
+        wr: "common",
+        a: "leather",
+        ar: "common",
+      },
+    },
+    medic: {
+      seed: "gw_medic",
+      gear: {
+        w: "staff",
+        wr: "common",
+        a: "robe",
+        ar: "common",
+      },
+    },
+    thrower: {
+      seed: "gw_thrower",
+      gear: {
+        w: "club",
+        wr: "common",
+        a: "leather",
+        ar: "common",
+      },
+    },
+    heroR: {
+      seed: "gw_heroR",
+      gear: {
+        w: "bow",
+        wr: "common",
+        a: "plate",
+        ar: "uncommon",
+      },
+    },
+    crew: {
+      seed: "gw_crew",
+      gear: {
+        w: "hammer",
+        wr: "common",
+        a: "leather",
+        ar: "common",
+      },
+    },
   };
   function cardArt(fac) {
     const D = window.MDDoodle,
@@ -2964,7 +3611,11 @@
             D.jhash(v.seed + fac),
             "stern",
             false,
-            { kit: "battle", armed: true, gear: v.gear },
+            {
+              kit: "battle",
+              armed: true,
+              gear: v.gear,
+            },
             null,
           ),
         ).replace(
@@ -3040,7 +3691,19 @@
     s += `<path d="M0 62 Q50 56 100 62 V76 H0 Z" fill="${dark ? dk(T.floor, 0.1) : fac === "ugabugi" ? T.stoneD : tvMix(T.acc2, "#6a8a3a", 0.4)}"/>`;
     const hero = c.ab === "hero";
     if (hero) {
-      s += `<g opacity=".55">${[0, 30, 60, 90, 120, 150].map((a) => `<rect x="49" y="-10" width="2.5" height="96" fill="#ffe27a" transform="rotate(${a} 50 38)"/>`).join("")}</g><circle cx="50" cy="36" r="22" fill="#ffe27a" opacity=".35"/>`;
+      s += `<g opacity=".55">${[
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+      ]
+        .map(
+          (a) =>
+            `<rect x="49" y="-10" width="2.5" height="96" fill="#ffe27a" transform="rotate(${a} 50 38)"/>`,
+        )
+        .join("")}</g><circle cx="50" cy="36" r="22" fill="#ffe27a" opacity=".35"/>`;
     }
     const unit = (role, x, y, h) =>
       `<use href="#gwa-${fac}-${role}" x="${x}" y="${y}" width="${(h * 120) / 170}" height="${h}"/>`;
@@ -3073,25 +3736,70 @@
       s =
         `<rect width="100" height="76" fill="#cfe8f8"/><path d="M0 64 Q50 56 100 64 V76 H0Z" fill="#fff"/>` +
         [
-          [50, 34, 20],
-          [20, 20, 9],
-          [80, 22, 10],
-          [26, 54, 7],
-          [78, 54, 8],
+          [
+            50,
+            34,
+            20,
+          ],
+          [
+            20,
+            20,
+            9,
+          ],
+          [
+            80,
+            22,
+            10,
+          ],
+          [
+            26,
+            54,
+            7,
+          ],
+          [
+            78,
+            54,
+            8,
+          ],
         ]
           .map(
             ([x, y, r]) =>
-              `<g ${S(2)} stroke="#3a7ab0">${[0, 60, 120].map((a) => `<line x1="${x}" y1="${y - r}" x2="${x}" y2="${y + r}" transform="rotate(${a} ${x} ${y})"/>`).join("")}</g>`,
+              `<g ${S(2)} stroke="#3a7ab0">${[
+                0,
+                60,
+                120,
+              ]
+                .map(
+                  (a) =>
+                    `<line x1="${x}" y1="${y - r}" x2="${x}" y2="${y + r}" transform="rotate(${a} ${x} ${y})"/>`,
+                )
+                .join("")}</g>`,
           )
           .join("");
     if (c.key === "fog")
       s =
         `<rect width="100" height="76" fill="#b8bcc4"/>` +
         [
-          [24, 30, 22],
-          [62, 22, 26],
-          [46, 50, 30],
-          [84, 52, 18],
+          [
+            24,
+            30,
+            22,
+          ],
+          [
+            62,
+            22,
+            26,
+          ],
+          [
+            46,
+            50,
+            30,
+          ],
+          [
+            84,
+            52,
+            18,
+          ],
         ]
           .map(
             ([x, y, r]) =>
@@ -3102,12 +3810,22 @@
       s =
         `<rect width="100" height="76" fill="#4a5a7a"/><ellipse cx="34" cy="18" rx="24" ry="10" fill="#6a7a9a" ${S()}/><ellipse cx="66" cy="16" rx="22" ry="11" fill="#7a8aaa" ${S()}/>` +
         Array.from(
-          { length: 12 },
+          {
+            length: 12,
+          },
           (_, i) =>
             `<line x1="${12 + i * 7}" y1="${32 + (i % 3) * 8}" x2="${8 + i * 7}" y2="${44 + (i % 3) * 8}" stroke="#bfe0ff" stroke-width="2" stroke-linecap="round"/>`,
         ).join("");
     if (c.key === "clear")
-      s = `<rect width="100" height="76" fill="#bfe8ff"/><g>${Array.from({ length: 12 }, (_, i) => `<line x1="50" y1="8" x2="50" y2="0" stroke="#ffb020" stroke-width="3" stroke-linecap="round" transform="rotate(${i * 30} 50 30)"/>`).join("")}</g><circle cx="50" cy="30" r="15" fill="#ffd24a" ${S()}/><path d="M0 64 Q50 56 100 64 V76 H0Z" fill="#8ac85a"/>`;
+      s = `<rect width="100" height="76" fill="#bfe8ff"/><g>${Array.from(
+        {
+          length: 12,
+        },
+        (_, i) =>
+          `<line x1="50" y1="8" x2="50" y2="0" stroke="#ffb020" stroke-width="3" stroke-linecap="round" transform="rotate(${i * 30} 50 30)"/>`,
+      ).join(
+        "",
+      )}</g><circle cx="50" cy="30" r="15" fill="#ffd24a" ${S()}/><path d="M0 64 Q50 56 100 64 V76 H0Z" fill="#8ac85a"/>`;
     if (c.key === "horn")
       s = `<rect width="100" height="76" fill="${lt(T.acc, 0.6)}"/><path d="M18 52 Q40 46 62 22 L74 30 Q56 62 22 62 Z" fill="${T.acc2}" ${S()}/><ellipse cx="68" cy="26" rx="8" ry="5" transform="rotate(35 68 26)" fill="${dk(T.acc2, 0.2)}" ${S()}/><path d="M80 16 q6 6 0 12 M86 10 q10 10 0 22" fill="none" ${S(2)}/><rect x="28" y="52" width="8" height="5" fill="${T.metal}" ${S(1.4)}/>`;
     if (c.key === "decoy")
@@ -3117,7 +3835,10 @@
     return `<svg class="gart" viewBox="0 0 100 76" preserveAspectRatio="xMidYMid slice">${s}</svg>`;
   }
 
-  window.LGGwentArt = { sprite: gwSprite, art: gwArt };
+  window.LGGwentArt = {
+    sprite: gwSprite,
+    art: gwArt,
+  };
 })();
 
 (() => {
@@ -3135,7 +3856,14 @@
   const esc = (s) =>
     String(s == null ? "" : s).replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
   const coins = (n) => {
     n = Math.max(0, Math.round(+n || 0));
@@ -3148,7 +3876,15 @@
       (b || (!s && !g) ? `${b}<i class="cb"></i>` : "")
     );
   };
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
 
   const styleNow = () => {
     let s = "legion";
@@ -3172,10 +3908,14 @@
           ? {
               method: "POST",
               credentials: "same-origin",
-              headers: { "Content-Type": "application/json" },
+              headers: {
+                "Content-Type": "application/json",
+              },
               body: JSON.stringify(body),
             }
-          : { credentials: "same-origin" },
+          : {
+              credentials: "same-origin",
+            },
       );
       let x = null;
       try {
@@ -3190,7 +3930,10 @@
           r.status === 429 ? "Слишком часто - подожди немного" : "Нет ответа - попробуй ещё раз",
       };
     } catch (e) {
-      return { ok: false, error: "Нет связи - проверь интернет" };
+      return {
+        ok: false,
+        error: "Нет связи - проверь интернет",
+      };
     }
   }
   let IDX = lite && lite.IDX ? lite.IDX : null,
@@ -3209,13 +3952,20 @@
   }
 
   async function act(op, args) {
-    const r = await api({ op, ...(args || {}) });
+    const r = await api({
+      op,
+      ...(args || {}),
+    });
     if (r && r.money != null) {
       S.money = r.money;
       showCoins();
     }
     if (!r || !r.ok) toast((r && r.error) || "Не вышло", true);
-    return r || { ok: false };
+    return (
+      r || {
+        ok: false,
+      }
+    );
   }
 
   async function refresh() {
@@ -3228,7 +3978,14 @@
     return r;
   }
 
-  const S = { sty: "legion", money: 0, D: null, eggs: new Set(), town: "", act: "" };
+  const S = {
+    sty: "legion",
+    money: 0,
+    D: null,
+    eggs: new Set(),
+    town: "",
+    act: "",
+  };
   let root = null,
     game = null,
     view = null,
@@ -3237,38 +3994,276 @@
   const $ = (id) => (root ? root.querySelector("#tv-" + id) : null);
 
   const HOT = [
-    { id: "exit", lvl: 1, r: [70, 1180, 290, 1640], x: 200, t: "Выход", act: "exit" },
-    { id: "rum", lvl: 1, r: [300, 1120, 590, 1450], x: 445, t: "Доска слухов", act: "rum" },
-    { id: "bar", lvl: 1, r: [600, 1040, 1320, 1640], x: 980, t: "Стойка трактирщика", act: "bar" },
-    { id: "hatch", lvl: 1, r: [1320, 1420, 1510, 1680], x: 1420, t: "Люк в подвал", act: "down" },
-    { id: "dice", lvl: 1, r: [1540, 1120, 1920, 1640], x: 1730, t: "Кости", act: "dice" },
-    { id: "fire", lvl: 1, r: [1960, 960, 2340, 1640], x: 2150, t: "Камин", act: "fire" },
-    { id: "arm", lvl: 1, r: [2820, 1120, 3170, 1640], x: 2995, t: "Стол силачей", act: "arm" },
-    { id: "gw", lvl: 1, r: [3220, 1120, 4040, 1640], x: 3640, t: "Гвинт", act: "gw" },
-    { id: "up", lvl: 1, r: [4080, 1300, 4340, 1640], x: 4300, t: "Наверх", act: "up" },
-    { id: "room1", lvl: 2, r: [300, 360, 500, 700], x: 400, t: "Комната 1", act: "room" },
-    { id: "room2", lvl: 2, r: [850, 360, 1050, 700], x: 950, t: "Комната 2", act: "room" },
-    { id: "room3", lvl: 2, r: [1380, 230, 1620, 700], x: 1500, t: "Твоя комната", act: "room" },
-    { id: "room4", lvl: 2, r: [1950, 360, 2150, 700], x: 2050, t: "Комната 4", act: "room" },
-    { id: "gal", lvl: 2, r: [2380, 410, 3200, 700], x: 2700, t: "Галерея", act: "gal" },
-    { id: "down2", lvl: 2, r: [3220, 560, 3520, 700], x: 3330, t: "Вниз", act: "down2" },
-    { id: "kitchen", lvl: 0, r: [320, 1720, 1360, 2240], x: 760, t: "Кухня - смены", act: "job" },
+    {
+      id: "exit",
+      lvl: 1,
+      r: [
+        70,
+        1180,
+        290,
+        1640,
+      ],
+      x: 200,
+      t: "Выход",
+      act: "exit",
+    },
+    {
+      id: "rum",
+      lvl: 1,
+      r: [
+        300,
+        1120,
+        590,
+        1450,
+      ],
+      x: 445,
+      t: "Доска слухов",
+      act: "rum",
+    },
+    {
+      id: "bar",
+      lvl: 1,
+      r: [
+        600,
+        1040,
+        1320,
+        1640,
+      ],
+      x: 980,
+      t: "Стойка трактирщика",
+      act: "bar",
+    },
+    {
+      id: "hatch",
+      lvl: 1,
+      r: [
+        1320,
+        1420,
+        1510,
+        1680,
+      ],
+      x: 1420,
+      t: "Люк в подвал",
+      act: "down",
+    },
+    {
+      id: "dice",
+      lvl: 1,
+      r: [
+        1540,
+        1120,
+        1920,
+        1640,
+      ],
+      x: 1730,
+      t: "Кости",
+      act: "dice",
+    },
+    {
+      id: "fire",
+      lvl: 1,
+      r: [
+        1960,
+        960,
+        2340,
+        1640,
+      ],
+      x: 2150,
+      t: "Камин",
+      act: "fire",
+    },
+    {
+      id: "arm",
+      lvl: 1,
+      r: [
+        2820,
+        1120,
+        3170,
+        1640,
+      ],
+      x: 2995,
+      t: "Стол силачей",
+      act: "arm",
+    },
+    {
+      id: "gw",
+      lvl: 1,
+      r: [
+        3220,
+        1120,
+        4040,
+        1640,
+      ],
+      x: 3640,
+      t: "Гвинт",
+      act: "gw",
+    },
+    {
+      id: "up",
+      lvl: 1,
+      r: [
+        4080,
+        1300,
+        4340,
+        1640,
+      ],
+      x: 4300,
+      t: "Наверх",
+      act: "up",
+    },
+    {
+      id: "room1",
+      lvl: 2,
+      r: [
+        300,
+        360,
+        500,
+        700,
+      ],
+      x: 400,
+      t: "Комната 1",
+      act: "room",
+    },
+    {
+      id: "room2",
+      lvl: 2,
+      r: [
+        850,
+        360,
+        1050,
+        700,
+      ],
+      x: 950,
+      t: "Комната 2",
+      act: "room",
+    },
+    {
+      id: "room3",
+      lvl: 2,
+      r: [
+        1380,
+        230,
+        1620,
+        700,
+      ],
+      x: 1500,
+      t: "Твоя комната",
+      act: "room",
+    },
+    {
+      id: "room4",
+      lvl: 2,
+      r: [
+        1950,
+        360,
+        2150,
+        700,
+      ],
+      x: 2050,
+      t: "Комната 4",
+      act: "room",
+    },
+    {
+      id: "gal",
+      lvl: 2,
+      r: [
+        2380,
+        410,
+        3200,
+        700,
+      ],
+      x: 2700,
+      t: "Галерея",
+      act: "gal",
+    },
+    {
+      id: "down2",
+      lvl: 2,
+      r: [
+        3220,
+        560,
+        3520,
+        700,
+      ],
+      x: 3330,
+      t: "Вниз",
+      act: "down2",
+    },
+    {
+      id: "kitchen",
+      lvl: 0,
+      r: [
+        320,
+        1720,
+        1360,
+        2240,
+      ],
+      x: 760,
+      t: "Кухня - смены",
+      act: "job",
+    },
     {
       id: "cellar",
       lvl: 0,
-      r: [1580, 1720, 4300, 2240],
+      r: [
+        1580,
+        1720,
+        4300,
+        2240,
+      ],
       x: 2500,
       t: "Погреб - поручения",
       act: "cellar",
     },
-    { id: "ladder", lvl: 0, r: [1190, 1700, 1480, 2240], x: 1420, t: "Наверх", act: "up0" },
+    {
+      id: "ladder",
+      lvl: 0,
+      r: [
+        1190,
+        1700,
+        1480,
+        2240,
+      ],
+      x: 1420,
+      t: "Наверх",
+      act: "up0",
+    },
   ];
-  const RANGE = { 2: [180, GAL_X - 10], 1: [180, 4300], 0: [180, 4280] };
+  const RANGE = {
+    2: [
+      180,
+      GAL_X - 10,
+    ],
+    1: [
+      180,
+      4300,
+    ],
+    0: [
+      180,
+      4280,
+    ],
+  };
   const CONN = {
-    stB: { x: 4300, y: 1640, lvl: 1 },
-    stT: { x: GAL_X + 30, y: 700, lvl: 2 },
-    haT: { x: 1420, y: 1640, lvl: 1 },
-    haB: { x: 1420, y: 2240, lvl: 0 },
+    stB: {
+      x: 4300,
+      y: 1640,
+      lvl: 1,
+    },
+    stT: {
+      x: GAL_X + 30,
+      y: 700,
+      lvl: 2,
+    },
+    haT: {
+      x: 1420,
+      y: 1640,
+      lvl: 1,
+    },
+    haB: {
+      x: 1420,
+      y: 2240,
+      lvl: 0,
+    },
   };
 
   const NPC = [
@@ -3281,11 +4276,48 @@
       back: true,
       say: "Чего желаешь, путник?",
     },
-    { id: "n1", who: "Бородач", art: 3, x: 780, lvl: 1, say: "Эль сегодня - огонь!" },
-    { id: "n2", who: "Мурка", art: 4, x: 1650, lvl: 1, back: true },
-    { id: "n3", who: "Котлета", art: 6, x: 1820, lvl: 1, back: true, flip: true },
-    { id: "n4", who: "Пивовар", art: 8, x: 2470, lvl: 1, back: true },
-    { id: "n5", who: "Сова", art: 9, x: 2690, lvl: 1, back: true, flip: true },
+    {
+      id: "n1",
+      who: "Бородач",
+      art: 3,
+      x: 780,
+      lvl: 1,
+      say: "Эль сегодня - огонь!",
+    },
+    {
+      id: "n2",
+      who: "Мурка",
+      art: 4,
+      x: 1650,
+      lvl: 1,
+      back: true,
+    },
+    {
+      id: "n3",
+      who: "Котлета",
+      art: 6,
+      x: 1820,
+      lvl: 1,
+      back: true,
+      flip: true,
+    },
+    {
+      id: "n4",
+      who: "Пивовар",
+      art: 8,
+      x: 2470,
+      lvl: 1,
+      back: true,
+    },
+    {
+      id: "n5",
+      who: "Сова",
+      art: 9,
+      x: 2690,
+      lvl: 1,
+      back: true,
+      flip: true,
+    },
     {
       id: "strong",
       who: "Силач Громобой",
@@ -3296,8 +4328,23 @@
       flip: true,
       say: "Кто рискнёт?",
     },
-    { id: "g1", who: "Картёжник Гриня", art: 1, x: 3300, lvl: 1, back: true },
-    { id: "g2", who: "Картёжница Ната", art: 2, x: 3520, lvl: 1, back: true, flip: true },
+    {
+      id: "g1",
+      who: "Картёжник Гриня",
+      art: 1,
+      x: 3300,
+      lvl: 1,
+      back: true,
+    },
+    {
+      id: "g2",
+      who: "Картёжница Ната",
+      art: 2,
+      x: 3520,
+      lvl: 1,
+      back: true,
+      flip: true,
+    },
     {
       id: "old",
       who: "Завсегдатай Яков",
@@ -3308,10 +4355,31 @@
       flip: true,
       say: "Партейку в Гвинт?",
     },
-    { id: "n6", who: "Зубастик", art: 7, x: 2900, lvl: 2 },
-    { id: "n7", who: "Поварёнок", art: 5, x: 980, lvl: 0, say: "Ещё 30 мешков..." },
+    {
+      id: "n6",
+      who: "Зубастик",
+      art: 7,
+      x: 2900,
+      lvl: 2,
+    },
+    {
+      id: "n7",
+      who: "Поварёнок",
+      art: 5,
+      x: 980,
+      lvl: 0,
+      say: "Ещё 30 мешков...",
+    },
   ];
-  const hero = { x: 520, y: 1640, lvl: 1, face: 1, pts: [], arrive: null, key: 0 };
+  const hero = {
+    x: 520,
+    y: 1640,
+    lvl: 1,
+    face: 1,
+    pts: [],
+    arrive: null,
+    key: 0,
+  };
   let lastTalk = 0;
 
   const SEEDS = [
@@ -3327,9 +4395,18 @@
     "сова",
   ];
   const NAMED = {
-    keeper: ["трактирщик_бочонок", "chill"],
-    strong: ["силач_громобой", "stern"],
-    old: ["старый_игрок_гвинт", "chill"],
+    keeper: [
+      "трактирщик_бочонок",
+      "chill",
+    ],
+    strong: [
+      "силач_громобой",
+      "stern",
+    ],
+    old: [
+      "старый_игрок_гвинт",
+      "chill",
+    ],
   };
   const noAnim = (svg) =>
     String(svg).replace(
@@ -3346,7 +4423,10 @@
     try {
       if (D && D.draw && D.jhash) {
         if (typeof i === "string") {
-          const [seed, mood] = NAMED[i] || [i, "chill"];
+          const [seed, mood] = NAMED[i] || [
+            i,
+            "chill",
+          ];
           svg = D.draw(S.sty, D.jhash(seed), mood, false, {}, null);
         } else svg = D.draw(S.sty, D.jhash(SEEDS[i % SEEDS.length]), kind, false, {}, null);
       }
@@ -3369,7 +4449,12 @@
             D.jhash(me),
             mood,
             false,
-            { alive: true, gear: (lk && lk.g) || {}, who: me, kit: "peace" },
+            {
+              alive: true,
+              gear: (lk && lk.g) || {},
+              who: me,
+              kit: "peace",
+            },
             (lk && lk.lk) || null,
           ),
         );
@@ -3399,7 +4484,12 @@
       place(e, n.x, FL[n.lvl]);
       (n.back ? $("npcB") : $("npcF")).append(e);
     }
-    heroEl = chEl({ who: (S.D && S.D.login) || "ты" }, true);
+    heroEl = chEl(
+      {
+        who: (S.D && S.D.login) || "ты",
+      },
+      true,
+    );
     $("heroL").append(heroEl);
     heroMood = "";
     heroArt();
@@ -3455,9 +4545,20 @@
     $("coins").innerHTML = coins(S.money);
   }
 
-  const cam = { x: 0, y: 0, s: 1, init: false, free: false, fx: 0, fy: 0 };
+  const cam = {
+    x: 0,
+    y: 0,
+    s: 1,
+    init: false,
+    free: false,
+    fx: 0,
+    fy: 0,
+  };
   function vsize() {
-    return { w: game.clientWidth, h: game.clientHeight };
+    return {
+      w: game.clientWidth,
+      h: game.clientHeight,
+    };
   }
   let zoom = 1;
   function scale() {
@@ -3472,7 +4573,11 @@
     tx = Math.max(0, Math.min(TV_W - vw, tx));
     ty = Math.max(-40, Math.min(TV_H - vh + 10, ty));
     if (vw > TV_W) tx = (TV_W - vw) / 2;
-    return { x: tx, y: ty, s };
+    return {
+      x: tx,
+      y: ty,
+      s,
+    };
   }
   function camTarget() {
     if (cam.free) return camClamp(cam.fx, cam.fy);
@@ -3485,7 +4590,11 @@
     tx = Math.max(0, Math.min(TV_W - vw, tx));
     ty = Math.max(-40, Math.min(TV_H - vh + 10, ty));
     if (vw > TV_W) tx = (TV_W - vw) / 2;
-    return { x: tx, y: ty, s };
+    return {
+      x: tx,
+      y: ty,
+      s,
+    };
   }
   function applyCam() {
     world.style.transform = `scale(${cam.s}) translate(${-cam.x}px, ${-cam.y}px)`;
@@ -3499,7 +4608,12 @@
   }
   function route(lvl, x) {
     const out = [],
-      P = (c) => out.push({ x: c.x, y: c.y, lvl: c.lvl });
+      P = (c) =>
+        out.push({
+          x: c.x,
+          y: c.y,
+          lvl: c.lvl,
+        });
     let cur = hero.lvl;
 
     if (Math.abs(hero.y - FL[hero.lvl]) > 1) {
@@ -3530,11 +4644,24 @@
       }
     }
     const [a, b] = RANGE[lvl];
-    out.push({ x: Math.max(a, Math.min(b, x)), y: FL[lvl], lvl });
+    out.push({
+      x: Math.max(a, Math.min(b, x)),
+      y: FL[lvl],
+      lvl,
+    });
     return out;
   }
   function go(lvl, x, arrive) {
-    if (![0, 1, 2].includes(lvl) || typeof x !== "number" || !isFinite(x)) return;
+    if (
+      ![
+        0,
+        1,
+        2,
+      ].includes(lvl) ||
+      typeof x !== "number" ||
+      !isFinite(x)
+    )
+      return;
     heal();
     camFollow();
     hero.pts = route(lvl, x);
@@ -3564,7 +4691,14 @@
   }
   function heal() {
     const bad = (v) => typeof v !== "number" || !isFinite(v);
-    if (![0, 1, 2].includes(hero.lvl)) hero.lvl = 1;
+    if (
+      ![
+        0,
+        1,
+        2,
+      ].includes(hero.lvl)
+    )
+      hero.lvl = 1;
     if (bad(hero.x) || bad(hero.y)) {
       hero.x = Math.max(
         RANGE[hero.lvl][0],
@@ -3573,7 +4707,17 @@
       hero.y = FL[hero.lvl];
       hero.pts = [];
     }
-    hero.pts = hero.pts.filter((q) => q && !bad(q.x) && !bad(q.y) && [0, 1, 2].includes(q.lvl));
+    hero.pts = hero.pts.filter(
+      (q) =>
+        q &&
+        !bad(q.x) &&
+        !bad(q.y) &&
+        [
+          0,
+          1,
+          2,
+        ].includes(q.lvl),
+    );
     if (bad(cam.x) || bad(cam.y) || bad(cam.s) || !(cam.s > 0)) {
       cam.x = 0;
       cam.y = 0;
@@ -3598,8 +4742,16 @@
 
     if (hero.key > 0 && !hero.pts.length && hero.lvl === 2 && hero.x >= RANGE[2][1] - 1)
       hero.pts = [
-        { x: CONN.stT.x, y: CONN.stT.y, lvl: 2 },
-        { x: CONN.stB.x, y: CONN.stB.y, lvl: 1 },
+        {
+          x: CONN.stT.x,
+          y: CONN.stT.y,
+          lvl: 2,
+        },
+        {
+          x: CONN.stB.x,
+          y: CONN.stB.y,
+          lvl: 1,
+        },
       ];
     if (hero.key && !hero.pts.length) {
       const [a, b] = RANGE[hero.lvl];
@@ -3672,7 +4824,10 @@
   function onVis() {
     if (!game) return;
     game.classList.toggle("paused", document.hidden);
-    if (document.hidden) void api({ op: "leave" });
+    if (document.hidden)
+      void api({
+        op: "leave",
+      });
     else {
       presence();
       kick();
@@ -3729,7 +4884,14 @@
 
     view.addEventListener("pointerdown", (ev) => {
       if (ev.button !== 0) return;
-      drag = { x: ev.clientX, y: ev.clientY, cx: cam.x, cy: cam.y, id: ev.pointerId, moved: false };
+      drag = {
+        x: ev.clientX,
+        y: ev.clientY,
+        cx: cam.x,
+        cy: cam.y,
+        id: ev.pointerId,
+        moved: false,
+      };
       dragged = false;
     });
     view.addEventListener("pointermove", (ev) => {
@@ -3776,12 +4938,22 @@
           }
           return;
         }
-        const base = cam.free ? { x: cam.fx, y: cam.fy } : { x: cam.x, y: cam.y };
+        const base = cam.free
+          ? {
+              x: cam.fx,
+              y: cam.fy,
+            }
+          : {
+              x: cam.x,
+              y: cam.y,
+            };
         const dx = ev.shiftKey ? ev.deltaY : ev.deltaX,
           dy = ev.shiftKey ? 0 : ev.deltaY;
         camFree(base.x + dx / cam.s, base.y + dy / cam.s);
       },
-      { passive: false },
+      {
+        passive: false,
+      },
     );
     $("toHero").onclick = () => camFollow();
     view.addEventListener("click", (ev) => {
@@ -3883,7 +5055,13 @@
       if (vKey) end = vKey > 0 ? top : bot;
       else if (!ladder) end = dirKey < 0 ? top : bot;
       if (end) {
-        hero.pts = [{ x: end.x, y: end.y, lvl: end.lvl }];
+        hero.pts = [
+          {
+            x: end.x,
+            y: end.y,
+            lvl: end.lvl,
+          },
+        ];
         hero.arrive = null;
       }
       if (dirKey) hero.key = dirKey;
@@ -3916,7 +5094,14 @@
     if (!OPEN) return;
     if (ev.code === "Space" && (armGame || pourG)) ev.preventDefault();
     if (ev.code === "Space" && pourG) pourG.up();
-    if (["ArrowLeft", "ArrowRight"].includes(ev.key) || ev.code === "KeyA" || ev.code === "KeyD") {
+    if (
+      [
+        "ArrowLeft",
+        "ArrowRight",
+      ].includes(ev.key) ||
+      ev.code === "KeyA" ||
+      ev.code === "KeyD"
+    ) {
       held.delete(ev.code || ev.key);
       held.delete(ev.key);
       hero.key = heldDir();
@@ -4060,7 +5245,9 @@
           (x.onclick = async () => {
             const m = modal;
             busyBtn(x, true);
-            const r = await act("buy", { id: x.dataset.buy });
+            const r = await act("buy", {
+              id: x.dataset.buy,
+            });
             if (!alive(m)) return;
             if (r.ok) {
               toast(r.said || "Готово");
@@ -4186,9 +5373,38 @@
             body = `<div class="card ok">${ico("pot")}<div class="grow"><b>Смена окончена</b><small>${sh.h} ч - ${coins(per * sh.h)}</small></div><button class="gl-btn" data-claim>Получить плату</button></div>`;
           else {
             const left = (J.dayMax || 8) - (J.today || 0);
-            if (!(J.hours || [1, 2, 4]).includes(hrs) || hrs > left)
-              hrs = (J.hours || [1, 2, 4]).filter((h) => h <= left).pop() || 1;
-            body = `<h3>Длина смены</h3><div class="gl-btns">${(J.hours || [1, 2, 4]).map((h) => `<button class="gl-mini" data-h="${h}" aria-pressed="${hrs === h}" ${h > left ? "disabled" : ""}>${h} ч</button>`).join("")}</div>
+            if (
+              !(
+                J.hours || [
+                  1,
+                  2,
+                  4,
+                ]
+              ).includes(hrs) ||
+              hrs > left
+            )
+              hrs =
+                (
+                  J.hours || [
+                    1,
+                    2,
+                    4,
+                  ]
+                )
+                  .filter((h) => h <= left)
+                  .pop() || 1;
+            body = `<h3>Длина смены</h3><div class="gl-btns">${(
+              J.hours || [
+                1,
+                2,
+                4,
+              ]
+            )
+              .map(
+                (h) =>
+                  `<button class="gl-mini" data-h="${h}" aria-pressed="${hrs === h}" ${h > left ? "disabled" : ""}>${h} ч</button>`,
+              )
+              .join("")}</div>
             <div class="card"><div class="grow"><b>Заработок: ${coins(per * hrs)}</b><small>${per} бронзы в час (уровень ${J.lvl || 1})</small></div></div>
             <div class="lim"><span>Сегодня отработано: ${J.today || 0} из ${J.dayMax || 8} ч</span></div>
             <div class="gl-btns"><button class="gl-btn" data-start ${left <= 0 ? "disabled" : ""}>Выйти на смену</button></div>`;
@@ -4202,8 +5418,14 @@
         }
         b.innerHTML = `<h2>Помощник трактирщика</h2>${tabs(
           [
-            ["shift", "Смена"],
-            ["prof", "Профессия"],
+            [
+              "shift",
+              "Смена",
+            ],
+            [
+              "prof",
+              "Профессия",
+            ],
           ],
           tab,
         )}${body}`;
@@ -4237,7 +5459,14 @@
               } else busyBtn(x, false);
             };
         };
-        doIt("[data-start]", "job.start", { h: hrs }, () => "Ты на смене. Сайт можно закрыть");
+        doIt(
+          "[data-start]",
+          "job.start",
+          {
+            h: hrs,
+          },
+          () => "Ты на смене. Сайт можно закрыть",
+        );
         doIt("[data-fight]", "job.fight", null, (r) => `Драка разнята: +${r.pay}`);
         doIt("[data-claim]", "job.claim", null, (r) =>
           r.up ? `Новый уровень профессии: ${r.lvl}! Плата +${r.pay}` : `Смена окончена: +${r.pay}`,
@@ -4259,7 +5488,10 @@
     win("", (b, re) => {
       const d = D(),
         X = d.dice || {};
-      if (!(X.bets || []).includes(bet)) bet = (X.bets || [25])[0];
+      if (!(X.bets || []).includes(bet))
+        bet = (X.bets || [
+          25,
+        ])[0];
       const lim = `<div class="lim"><span>Ставок сегодня: ${X.n || 0} / ${X.perDay || 10}</span><span>Проигрыш за день: ${X.lost || 0} / ${X.lossDay || 300}</span></div>`;
       let body = "";
       if (tab === "keeper")
@@ -4270,8 +5502,14 @@
       else body = pvpPickHtml("dice");
       b.innerHTML = `<h2>Кости</h2>${tabs(
         [
-          ["keeper", "С трактирщиком"],
-          ["player", "С игроком"],
+          [
+            "keeper",
+            "С трактирщиком",
+          ],
+          [
+            "player",
+            "С игроком",
+          ],
         ],
         tab,
       )}${tab === "keeper" ? lim : ""}${body}`;
@@ -4308,7 +5546,9 @@
             re("");
           }, 60);
           const [r] = await Promise.all([
-            act("dice", { bet }),
+            act("dice", {
+              bet,
+            }),
             new Promise((ok) => setTimeout(ok, 700)),
           ]);
           spin = false;
@@ -4333,7 +5573,11 @@
             res = `Проигрыш: -${bet}`;
             cls = "lose";
           }
-          if (S.D) S.D.dice = { ...S.D.dice, ...r.dice };
+          if (S.D)
+            S.D.dice = {
+              ...S.D.dice,
+              ...r.dice,
+            };
           re("");
         };
     });
@@ -4347,7 +5591,9 @@
       (b, re) => {
         const d = D(),
           X = d.arm || {},
-          top = (d.tops && d.tops.arm) || { rows: [] };
+          top = (d.tops && d.tops.arm) || {
+            rows: [],
+          };
         let body = "";
         if (tab === "npc")
           body = `<div class="card"><div class="grow"><b>Силач Громобой</b><small>Попыток сегодня: ${X.n || 0} / ${X.perDay || 3}. Победа - ${coins(X.prize || 0)}.</small></div><button class="gl-btn" data-go ${(X.n || 0) >= (X.perDay || 3) ? "disabled" : ""}>Бороться</button></div>`;
@@ -4360,9 +5606,18 @@
             ".</p>";
         b.innerHTML = `<h2>Стол силачей</h2>${tabs(
           [
-            ["npc", "Силач"],
-            ["pl", "С игроком"],
-            ["top", "Неделя"],
+            [
+              "npc",
+              "Силач",
+            ],
+            [
+              "pl",
+              "С игроком",
+            ],
+            [
+              "top",
+              "Неделя",
+            ],
           ],
           tab,
         )}
@@ -4387,7 +5642,13 @@
             if (S.D && S.D.arm) S.D.arm.n = r.n;
             armStart(
               b.querySelector("#tv-armBox"),
-              { n: "Силач Громобой", art: "strong", beats: r.beats, acc: r.acc, bonus: r.bonus },
+              {
+                n: "Силач Громобой",
+                art: "strong",
+                beats: r.beats,
+                acc: r.acc,
+                bonus: r.bonus,
+              },
               () => {
                 refresh().then(() => {
                   if (alive(m)) re("");
@@ -4453,13 +5714,35 @@
     const grade = (p) => {
       const d = Math.abs(p - st.zone);
       return d <= st.zw * 0.18
-        ? ["Отлично!", 12]
+        ? [
+            "Отлично!",
+            12,
+          ]
         : d <= st.zw / 2 + 2
-          ? ["Хорошо", 7]
-          : ["Мимо", -4];
+          ? [
+              "Хорошо",
+              7,
+            ]
+          : [
+              "Мимо",
+              -4,
+            ];
     };
     const aiGrade = (r, acc) =>
-      r < acc * 0.45 ? ["Отлично!", 12] : r < acc ? ["Хорошо", 7] : ["Мимо", -4];
+      r < acc * 0.45
+        ? [
+            "Отлично!",
+            12,
+          ]
+        : r < acc
+          ? [
+              "Хорошо",
+              7,
+            ]
+          : [
+              "Мимо",
+              -4,
+            ];
     const fb = (id, g, who) => {
       const el = q(id);
       if (el) {
@@ -4503,7 +5786,14 @@
         if (!st.hit) {
           st.pos -= 4;
           st.presses[st.beat - 1] = null;
-          fb("f1", ["Не нажал", -4], "Ты");
+          fb(
+            "f1",
+            [
+              "Не нажал",
+              -4,
+            ],
+            "Ты",
+          );
         }
 
         if (!pvp) {
@@ -4572,12 +5862,36 @@
       <h3>Ряды</h3><p>Карта отряда ложится только в свой ряд: ближний бой, стрелки или осада (значок внизу карты). Число в кружке - сила.</p>
       <h3>Умения карт</h3>
       <div class="gwh-ab">${[
-        [ex(0), "Узы", GW_AB.bond],
-        [ex(2), "Боевой дух", GW_AB.morale],
-        [ex(3), "Шпион", GW_AB.spy],
-        [ex(5), "Сбор", GW_AB.muster],
-        [ex(6), "Лекарь", GW_AB.medic],
-        [ex(4), "Герой", GW_AB.hero],
+        [
+          ex(0),
+          "Узы",
+          GW_AB.bond,
+        ],
+        [
+          ex(2),
+          "Боевой дух",
+          GW_AB.morale,
+        ],
+        [
+          ex(3),
+          "Шпион",
+          GW_AB.spy,
+        ],
+        [
+          ex(5),
+          "Сбор",
+          GW_AB.muster,
+        ],
+        [
+          ex(6),
+          "Лекарь",
+          GW_AB.medic,
+        ],
+        [
+          ex(4),
+          "Герой",
+          GW_AB.hero,
+        ],
       ]
         .map(([c, t, d]) => `<div class="gwh-row">${c}<div><b>${t}</b><p>${esc(d)}</p></div></div>`)
         .join("")}</div>
@@ -4588,14 +5902,26 @@
           "Погода",
           "Мороз, туман и дождь: сила всех карт своего ряда у обоих игроков становится 1. Героев не трогает.",
         ],
-        [ex(15), "Ясное небо", GW_AB.clear],
-        [ex(16), "Рог командира", GW_AB.horn],
+        [
+          ex(15),
+          "Ясное небо",
+          GW_AB.clear,
+        ],
+        [
+          ex(16),
+          "Рог командира",
+          GW_AB.horn,
+        ],
         [
           ex(17),
           "Чучело",
           GW_AB.decoy + " Например, забрать шпиона соперника и сыграть его самому.",
         ],
-        [ex(18), "Пекло", GW_AB.scorch + " Осторожно: горят и твои карты."],
+        [
+          ex(18),
+          "Пекло",
+          GW_AB.scorch + " Осторожно: горят и твои карты.",
+        ],
       ]
         .map(([c, t, d]) => `<div class="gwh-row">${c}<div><b>${t}</b><p>${esc(d)}</p></div></div>`)
         .join("")}</div>
@@ -4651,9 +5977,18 @@
           ".</p>";
       b.innerHTML = `<h2>Гвинт</h2>${tabs(
         [
-          ["tables", "Столы"],
-          ["deck", "Моя колода"],
-          ["top", "Неделя"],
+          [
+            "tables",
+            "Столы",
+          ],
+          [
+            "deck",
+            "Моя колода",
+          ],
+          [
+            "top",
+            "Неделя",
+          ],
         ],
         tab,
       )}${body}`;
@@ -4671,7 +6006,9 @@
           const m = modal;
           busyBtn(yk, true);
           say("old", "Садись, не пожалеешь!");
-          const r = await act("gw.new", { fac: S.sty });
+          const r = await act("gw.new", {
+            fac: S.sty,
+          });
           if (!alive(m)) return;
           if (!r.ok) return busyBtn(yk, false);
           close();
@@ -4703,11 +6040,31 @@
       if (tab === "rec")
         body =
           [
-            ["Гвинт - побед над Яковым", T.gw, "Побед"],
-            ["Партии с игроками - побед", T.pvp, "Побед"],
-            ["Силачи - побед", T.arm, "Побед"],
-            ["Кости - чистый выигрыш", T.dice, "Бронзы"],
-            ["Поручения погреба", T.odd, "Сделано"],
+            [
+              "Гвинт - побед над Яковым",
+              T.gw,
+              "Побед",
+            ],
+            [
+              "Партии с игроками - побед",
+              T.pvp,
+              "Побед",
+            ],
+            [
+              "Силачи - побед",
+              T.arm,
+              "Побед",
+            ],
+            [
+              "Кости - чистый выигрыш",
+              T.dice,
+              "Бронзы",
+            ],
+            [
+              "Поручения погреба",
+              T.odd,
+              "Сделано",
+            ],
           ]
             .map(([t, rows, w]) => `<h3>${t}</h3>${topTbl(rows, w)}`)
             .join("") +
@@ -4718,8 +6075,14 @@
         body = `<p class="gl-note">С галереи виден весь зал. Партии игроков этой таверны:</p>${galLiveHtml()}`;
       b.innerHTML = `<h2>Галерея</h2>${tabs(
         [
-          ["rec", "Рекорды таверны"],
-          ["live", "Сейчас играют"],
+          [
+            "rec",
+            "Рекорды таверны",
+          ],
+          [
+            "live",
+            "Сейчас играют",
+          ],
         ],
         tab,
       )}${body}`;
@@ -4765,7 +6128,11 @@
       "",
       (b, re) => {
         oddStop();
-        const O = (S.D && S.D.odd) || { list: [], done: 0, max: 5 },
+        const O = (S.D && S.D.odd) || {
+            list: [],
+            done: 0,
+            max: 5,
+          },
           back = () => {
             mode = "list";
             refresh().then(() => {
@@ -4788,7 +6155,9 @@
               const o = O.list.find((y) => y.id === x.dataset.t),
                 m = modal;
               busyBtn(x, true);
-              const r = await act("odd.start", { id: o.id });
+              const r = await act("odd.start", {
+                id: o.id,
+              });
               if (!alive(m)) return;
               if (!r.ok) return busyBtn(x, false);
               oddAt = performance.now();
@@ -4820,7 +6189,10 @@
   async function oddDone(o, ok, txt) {
     const wait = ok ? (+o.min || 0) * 1000 + 400 - (performance.now() - oddAt) : 0;
     if (wait > 0) await new Promise((res) => setTimeout(res, wait));
-    const r = await act("odd.done", { id: o.id, ok: !!ok });
+    const r = await act("odd.done", {
+      id: o.id,
+      ok: !!ok,
+    });
     if (!r.ok) return;
     if (ok && !r.failed) {
       heroCheer();
@@ -4839,7 +6211,15 @@
 
   function timingBar(box, beats, onBeat, onEnd) {
     box.innerHTML = `<div class="tm-track"><div class="tm-zone" id="tz"><i></i></div><div class="tm-mark" id="tk"></div></div><div class="tm-fb"><span id="tf"></span><span id="tn"></span></div><button class="gl-btn push" id="tp">Бей!</button>`;
-    const st = { beat: 0, t0: 0, dur: 1100, zone: 50, zw: 20, hit: null, raf: 0 };
+    const st = {
+      beat: 0,
+      t0: 0,
+      dur: 1100,
+      zone: 50,
+      zw: 20,
+      hit: null,
+      raf: 0,
+    };
     pourG = st;
     const nb = (t) => {
       st.beat++;
@@ -4867,8 +6247,13 @@
         `translateX(${(st.mark / 100) * box.querySelector(".tm-track").clientWidth}px)`;
       if (k >= 1) {
         const h = st.hit || 0;
-        box.querySelector("#tf").innerHTML =
-          `<span class="${h ? "ok" : "no"}">${["Мимо", "Хорошо", "Отлично!"][h]}</span>`;
+        box.querySelector("#tf").innerHTML = `<span class="${h ? "ok" : "no"}">${
+          [
+            "Мимо",
+            "Хорошо",
+            "Отлично!",
+          ][h]
+        }</span>`;
         onBeat(h);
         if (st.beat >= beats) {
           pourG = null;
@@ -4904,24 +6289,61 @@
       walkTask(
         o,
         [
-          [0, 1900, null, "Взял бочку", 1],
-          [1, 1040, "keeper", "Вот это я понимаю!"],
+          [
+            0,
+            1900,
+            null,
+            "Взял бочку",
+            1,
+          ],
+          [
+            1,
+            1040,
+            "keeper",
+            "Вот это я понимаю!",
+          ],
         ],
         "carry",
       );
     },
     tables: (box, o) =>
       walkTask(o, [
-        [1, 1730, null, "Стол для костей - чисто"],
-        [1, 2580, null, "Длинный стол - чисто"],
-        [1, 3410, "g1", "Спасибо, а то карты липли!"],
+        [
+          1,
+          1730,
+          null,
+          "Стол для костей - чисто",
+        ],
+        [
+          1,
+          2580,
+          null,
+          "Длинный стол - чисто",
+        ],
+        [
+          1,
+          3410,
+          "g1",
+          "Спасибо, а то карты липли!",
+        ],
       ]),
     wood: (box, o) =>
       walkTask(
         o,
         [
-          [0, 3700, null, "Взял охапку дров", 1],
-          [1, 2150, null, "Камин снова трещит"],
+          [
+            0,
+            3700,
+            null,
+            "Взял охапку дров",
+            1,
+          ],
+          [
+            1,
+            2150,
+            null,
+            "Камин снова трещит",
+          ],
         ],
         "carryw",
       ),
@@ -4929,8 +6351,19 @@
       walkTask(
         o,
         [
-          [0, 900, "n7", "Жаркое готово, неси!", 1],
-          [1, 2470, "n4", "О, моё жаркое! Спасибо!"],
+          [
+            0,
+            900,
+            "n7",
+            "Жаркое готово, неси!",
+            1,
+          ],
+          [
+            1,
+            2470,
+            "n4",
+            "О, моё жаркое! Спасибо!",
+          ],
         ],
         "carryp",
       ),
@@ -4940,7 +6373,11 @@
       const T = TH[S.sty],
         f1 = (v) => Math.round(v * 10) / 10;
       const draw = (lvl, foam) =>
-        `<div style="display:flex;justify-content:center;gap:18px;margin:10px 0">${[0, 1, 2]
+        `<div style="display:flex;justify-content:center;gap:18px;margin:10px 0">${[
+          0,
+          1,
+          2,
+        ]
           .map((i) => {
             const l = i < n ? 100 : i === n ? lvl : 0,
               f = i === n && foam;
@@ -4948,7 +6385,12 @@
           })
           .join("")}</div>`;
       box.innerHTML = `<p class="gl-note">Держи кнопку (или пробел) - эль льётся. Отпусти между зелёной и красной чертой. Перелил - кружка в пене.</p><div id="pw"></div><div class="res" id="pr">Кружка 1 из 3</div><button class="gl-btn push" id="pb">Лить</button>`;
-      const st = { lvl: 0, hold: false, last: performance.now(), raf: 0 };
+      const st = {
+        lvl: 0,
+        hold: false,
+        last: performance.now(),
+        raf: 0,
+      };
       pourG = st;
       const paint = () => {
         box.querySelector("#pw").innerHTML = draw(st.lvl, st.lvl > 86);
@@ -5014,13 +6456,30 @@
     },
     mouse: (box, o, back) => {
       const T = TH[S.sty],
-        st = { hits: 0, at: -1, t0: performance.now(), tm: 0 };
+        st = {
+          hits: 0,
+          at: -1,
+          t0: performance.now(),
+          tm: 0,
+        };
       mouseG = st;
       const barrel = (i) =>
         `<button class="gl-mini" data-b="${i}" aria-label="Бочка ${i + 1}"><svg viewBox="0 0 80 70" width="64" height="56"><ellipse cx="40" cy="38" rx="30" ry="28" fill="${T.beamL}" stroke="${T.ink}" stroke-width="4"/><path d="M12 30 h56 M12 46 h56" stroke="${T.metal}" stroke-width="5"/>${st.at === i ? `<ellipse cx="40" cy="14" rx="14" ry="11" fill="#9a9aa2" stroke="${T.ink}" stroke-width="3"/><circle cx="30" cy="6" r="6" fill="#c8c8d0" stroke="${T.ink}" stroke-width="3"/><circle cx="50" cy="6" r="6" fill="#c8c8d0" stroke="${T.ink}" stroke-width="3"/><circle cx="35" cy="13" r="2.5" fill="${T.ink}"/><circle cx="45" cy="13" r="2.5" fill="${T.ink}"/>` : ""}</svg></button>`;
       const paint = () => {
         const l = Math.max(0, 15 - (performance.now() - st.t0) / 1000);
-        box.innerHTML = `<p class="gl-note">Мышь выглядывает из бочек. Поймай её 3 раза за 15 секунд.</p><div class="lim"><span>Поймано: ${st.hits} / 3</span><span>Осталось: ${l.toFixed(0)} с</span></div><div class="mini-grid" style="grid-template-columns:repeat(3,1fr)">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(barrel).join("")}</div>`;
+        box.innerHTML = `<p class="gl-note">Мышь выглядывает из бочек. Поймай её 3 раза за 15 секунд.</p><div class="lim"><span>Поймано: ${st.hits} / 3</span><span>Осталось: ${l.toFixed(0)} с</span></div><div class="mini-grid" style="grid-template-columns:repeat(3,1fr)">${[
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+        ]
+          .map(barrel)
+          .join("")}</div>`;
         box.querySelectorAll("[data-b]").forEach(
           (x) =>
             (x.onclick = () => {
@@ -5067,13 +6526,33 @@
     },
     sort: (box, o, back) => {
       const COL = [
-        ["#c0504a", "красная"],
-        ["#3f9e5a", "зелёная"],
-        ["#4a7ad8", "синяя"],
+        [
+          "#c0504a",
+          "красная",
+        ],
+        [
+          "#3f9e5a",
+          "зелёная",
+        ],
+        [
+          "#4a7ad8",
+          "синяя",
+        ],
       ];
-      let bottles = [0, 0, 1, 1, 2, 2]
+      let bottles = [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+        ]
           .sort(() => Math.random() - 0.5)
-          .map((c, i) => ({ c, i, done: false })),
+          .map((c, i) => ({
+            c,
+            i,
+            done: false,
+          })),
         pick = null,
         miss = 0;
       const t0 = performance.now();
@@ -5122,7 +6601,14 @@
       paint();
     },
     mark: (box, o, back) => {
-      const M = ["★", "☾", "♣", "♦", "♠", "✿"],
+      const M = [
+          "★",
+          "☾",
+          "♣",
+          "♦",
+          "♠",
+          "✿",
+        ],
         order = M.slice().sort(() => Math.random() - 0.5),
         want = M[Math.floor(Math.random() * 6)];
       const paint = (show) => {
@@ -5149,9 +6635,16 @@
     },
     count: (box, o, back) => {
       const n = 8 + Math.floor(Math.random() * 7),
-        opts = [n, n - 1, n + 1, n + 2].sort(() => Math.random() - 0.5);
+        opts = [
+          n,
+          n - 1,
+          n + 1,
+          n + 2,
+        ].sort(() => Math.random() - 0.5);
       const sacks = Array.from(
-        { length: n },
+        {
+          length: n,
+        },
         (_, i) =>
           `<svg viewBox="0 0 50 50" width="44" height="44" style="transform:rotate(${((i * 37) % 20) - 10}deg)"><path d="M10 46 Q4 20 18 14 L16 6 h18 l-2 8 Q46 20 40 46 Z" fill="#c8a878" stroke="#2b1d18" stroke-width="3"/></svg>`,
       ).join("");
@@ -5172,11 +6665,22 @@
       }, 3000);
     },
     web: (box, o, back) => {
-      const st = { webs: new Set(), got: 0, t0: performance.now(), tm: 0 };
+      const st = {
+        webs: new Set(),
+        got: 0,
+        t0: performance.now(),
+        tm: 0,
+      };
       mouseG = st;
       const paint = () => {
         const l = Math.max(0, 12 - (performance.now() - st.t0) / 1000);
-        box.innerHTML = `<p class="gl-note">Смахни 8 паутин за 12 секунд.</p><div class="lim"><span>Смахнуто: ${st.got} / 8</span><span>${l.toFixed(0)} с</span></div><div class="mini-grid" style="grid-template-columns:repeat(4,1fr)">${Array.from({ length: 12 }, (_, i) => `<button class="gl-mini" data-w="${i}">${st.webs.has(i) ? '<svg viewBox="0 0 40 40" width="40" height="40"><path d="M20 20 L2 2 M20 20 L38 2 M20 20 L2 38 M20 20 L38 38 M20 20 L20 0 M20 20 L0 20 M8 8 Q20 14 32 8 Q26 20 32 32 Q20 26 8 32 Q14 20 8 8" fill="none" stroke="#8a8a92" stroke-width="2"/></svg>' : ""}</button>`).join("")}</div>`;
+        box.innerHTML = `<p class="gl-note">Смахни 8 паутин за 12 секунд.</p><div class="lim"><span>Смахнуто: ${st.got} / 8</span><span>${l.toFixed(0)} с</span></div><div class="mini-grid" style="grid-template-columns:repeat(4,1fr)">${Array.from(
+          {
+            length: 12,
+          },
+          (_, i) =>
+            `<button class="gl-mini" data-w="${i}">${st.webs.has(i) ? '<svg viewBox="0 0 40 40" width="40" height="40"><path d="M20 20 L2 2 M20 20 L38 2 M20 20 L2 38 M20 20 L38 38 M20 20 L20 0 M20 20 L0 20 M8 8 Q20 14 32 8 Q26 20 32 32 Q20 26 8 32 Q14 20 8 8" fill="none" stroke="#8a8a92" stroke-width="2"/></svg>' : ""}</button>`,
+        ).join("")}</div>`;
         box.querySelectorAll("[data-w]").forEach(
           (x) =>
             (x.onclick = () => {
@@ -5213,8 +6717,21 @@
       spawn();
     },
     apples: (box, o, back) => {
-      const ap = Array.from({ length: 12 }, (_, i) => ({ bad: false, gone: false }));
-      [0, 1, 2, 3].forEach(() => {
+      const ap = Array.from(
+        {
+          length: 12,
+        },
+        (_, i) => ({
+          bad: false,
+          gone: false,
+        }),
+      );
+      [
+        0,
+        1,
+        2,
+        3,
+      ].forEach(() => {
         let i;
         do i = Math.floor(Math.random() * 12);
         while (ap[i].bad);
@@ -5250,8 +6767,20 @@
       paint();
     },
     recipe: (box, o, back) => {
-      const ING = ["Лук", "Соль", "Мёд", "Хмель", "Перец", "Сыр"],
-        seq = Array.from({ length: 4 }, () => ING[Math.floor(Math.random() * 6)]);
+      const ING = [
+          "Лук",
+          "Соль",
+          "Мёд",
+          "Хмель",
+          "Перец",
+          "Сыр",
+        ],
+        seq = Array.from(
+          {
+            length: 4,
+          },
+          () => ING[Math.floor(Math.random() * 6)],
+        );
       let i = 0,
         got = [];
       const show = () => {
@@ -5316,42 +6845,72 @@
     {
       id: "clock",
       lvl: 2,
-      r: [2390, 190, 2510, 310],
+      r: [
+        2390,
+        190,
+        2510,
+        310,
+      ],
       say: "Часы показывают «В эфире 4:20». Чат, не спать!",
       fx: "spark",
     },
     {
       id: "f",
       lvl: 0,
-      r: [100, 1910, 230, 2010],
+      r: [
+        100,
+        1910,
+        230,
+        2010,
+      ],
       say: "Здесь покоится донат, который не дошёл до алерта. F",
       fx: "f",
     },
     {
       id: "bell",
       lvl: 1,
-      r: [262, 1160, 312, 1236],
+      r: [
+        262,
+        1160,
+        312,
+        1236,
+      ],
       say: "РЕЙД! 42 зрителя врываются в таверну!",
       fx: "raid",
     },
     {
       id: "ban",
       lvl: 1,
-      r: [1330, 1140, 1460, 1300],
+      r: [
+        1330,
+        1140,
+        1460,
+        1300,
+      ],
       say: "Бан-молот. Только для модераторов канала",
       fx: "ban",
     },
     {
       id: "sub",
       lvl: 1,
-      r: [1196, 1418, 1270, 1492],
+      r: [
+        1196,
+        1418,
+        1270,
+        1492,
+      ],
       say: "Золотая кружка - только для подписчиков канала",
       fx: "spark",
     },
     {
       id: "afk",
       lvl: 2,
-      r: [2840, 480, 2960, 700],
+      r: [
+        2840,
+        480,
+        2960,
+        700,
+      ],
       say: "Зубастик: «А? Я не сплю! Я в лурке»",
       fx: "afk",
     },
@@ -5359,7 +6918,12 @@
       id: "l1",
       sty: "legion",
       lvl: 1,
-      r: [2070, 1050, 2240, 1222],
+      r: [
+        2070,
+        1050,
+        2240,
+        1222,
+      ],
       say: "Шлем центуриона: «Ave, чат! Идущие на стрим приветствуют тебя»",
       fx: "spark",
     },
@@ -5367,7 +6931,12 @@
       id: "l2",
       sty: "legion",
       lvl: 1,
-      r: [2490, 870, 2680, 1240],
+      r: [
+        2490,
+        870,
+        2680,
+        1240,
+      ],
       say: "LEGIO XLII - легион чата. Девиз: «Пришёл, увидел, зафолловил»",
       fx: "spark",
     },
@@ -5375,7 +6944,12 @@
       id: "c1",
       sty: "cats",
       lvl: 1,
-      r: [2050, 1110, 2260, 1222],
+      r: [
+        2050,
+        1110,
+        2260,
+        1222,
+      ],
       say: "Кот на камине: «Мррр... кто разбудил? Я на стриме с самого начала»",
       fx: "spark",
     },
@@ -5383,7 +6957,12 @@
       id: "c2",
       sty: "cats",
       lvl: 1,
-      r: [2460, 890, 2700, 1180],
+      r: [
+        2460,
+        890,
+        2700,
+        1180,
+      ],
       say: "Портрет: Барсик I, основатель таверны. Первым написал «мяу» в чат",
       fx: "spark",
     },
@@ -5391,7 +6970,12 @@
       id: "m1",
       sty: "monkeys",
       lvl: 1,
-      r: [2480, 880, 2680, 1240],
+      r: [
+        2480,
+        880,
+        2680,
+        1240,
+      ],
       say: "Маска тики: «У-у-а-а-а!» - маска одобряет твой донат",
       fx: "spark",
     },
@@ -5399,7 +6983,12 @@
       id: "m2",
       sty: "monkeys",
       lvl: 1,
-      r: [2330, 1610, 2400, 1645],
+      r: [
+        2330,
+        1610,
+        2400,
+        1645,
+      ],
       say: "Банановая кожура! Классика",
       fx: "slip",
       step: 2365,
@@ -5408,7 +6997,12 @@
       id: "v1",
       sty: "veggies",
       lvl: 1,
-      r: [2050, 1100, 2250, 1222],
+      r: [
+        2050,
+        1100,
+        2250,
+        1222,
+      ],
       say: "Тыква: «Бу! Я тыква-стример, смотрю на тебя»",
       fx: "pump",
     },
@@ -5416,7 +7010,12 @@
       id: "v2",
       sty: "veggies",
       lvl: 1,
-      r: [2480, 860, 2680, 1170],
+      r: [
+        2480,
+        860,
+        2680,
+        1170,
+      ],
       say: "Морковки созрели! Чат, кто будет салат?",
       fx: "spark",
     },
@@ -5424,7 +7023,12 @@
       id: "b1",
       sty: "42brothers",
       lvl: 2,
-      r: [2576, 206, 2824, 454],
+      r: [
+        2576,
+        206,
+        2824,
+        454,
+      ],
       say: "Дискотека! 42 бокала за счёт заведения",
       fx: "disco",
     },
@@ -5432,7 +7036,12 @@
       id: "b2",
       sty: "42brothers",
       lvl: 1,
-      r: [340, 900, 600, 1120],
+      r: [
+        340,
+        900,
+        600,
+        1120,
+      ],
       say: "42 - ответ на главный вопрос жизни, вселенной и стрима",
       fx: "spark",
     },
@@ -5440,7 +7049,12 @@
       id: "h1",
       sty: "cherts",
       lvl: 1,
-      r: [2090, 1060, 2210, 1222],
+      r: [
+        2090,
+        1060,
+        2210,
+        1222,
+      ],
       say: "Череп со свечой: «Я тоже когда-то был зрителем... смотрел без перерыва»",
       fx: "spark",
     },
@@ -5448,7 +7062,12 @@
       id: "h2",
       sty: "cherts",
       lvl: 1,
-      r: [2490, 860, 2680, 1220],
+      r: [
+        2490,
+        860,
+        2680,
+        1220,
+      ],
       say: "Голос из клетки: «Выпустите! Я только спросить, когда розыгрыш!»",
       fx: "spark",
     },
@@ -5456,7 +7075,12 @@
       id: "u1",
       sty: "ugabugi",
       lvl: 1,
-      r: [2380, 980, 2720, 1150],
+      r: [
+        2380,
+        980,
+        2720,
+        1150,
+      ],
       say: "Наскальный рисунок: первый в истории стрим. Зрителей - 2 (мамонт и Уга)",
       fx: "spark",
     },
@@ -5464,7 +7088,12 @@
       id: "u2",
       sty: "ugabugi",
       lvl: 2,
-      r: [2550, 280, 2850, 380],
+      r: [
+        2550,
+        280,
+        2850,
+        380,
+      ],
       say: "Уга нашёл кость! Уга доволен. Уга фолловит",
       fx: "spark",
     },
@@ -5478,14 +7107,24 @@
     return eggsHere().find((e) => p.x >= e.r[0] && p.x <= e.r[2] && p.y >= e.r[1] && p.y <= e.r[3]);
   }
   function eggScreen(e) {
-    return { x: ((e.r[0] + e.r[2]) / 2 - cam.x) * cam.s, y: (e.r[1] - cam.y) * cam.s };
+    return {
+      x: ((e.r[0] + e.r[2]) / 2 - cam.x) * cam.s,
+      y: (e.r[1] - cam.y) * cam.s,
+    };
   }
   function eggFx(e) {
     const key = S.sty + ":" + e.id,
       first = !S.eggs.has(key);
     S.eggs.add(key);
     try {
-      localStorage.setItem("tvEggs", JSON.stringify([...S.eggs].slice(-200)));
+      localStorage.setItem(
+        "tvEggs",
+        JSON.stringify(
+          [
+            ...S.eggs,
+          ].slice(-200),
+        ),
+      );
     } catch (e) {}
     const n = eggsHere().filter((x) => S.eggs.has(S.sty + ":" + x.id)).length,
       all = eggsHere().length;
@@ -5536,7 +7175,14 @@
     if (e.fx === "disco") {
       const d = document.createElement("div");
       d.className = "disco";
-      d.innerHTML = ["#ff5fa8", "#ffc83d", "#5fd8ff", "#9a5fff", "#5fff9a", "#ff8a3a"]
+      d.innerHTML = [
+        "#ff5fa8",
+        "#ffc83d",
+        "#5fd8ff",
+        "#9a5fff",
+        "#5fff9a",
+        "#ff8a3a",
+      ]
         .map(
           (c, i) =>
             `<i style="background:${c};left:${(i * 17) % 70}%;top:${(i * 29) % 50}%;animation-delay:${i * 180}ms"></i>`,
@@ -5660,7 +7306,10 @@
     if (!f) {
       GW.busy = false;
       if (GW.G.banner) {
-        GW.G = { ...GW.G, banner: null };
+        GW.G = {
+          ...GW.G,
+          banner: null,
+        };
       }
       gwRender();
       if (GW.G.over) gwFinish();
@@ -5685,7 +7334,11 @@
       return;
     }
     const r = GW.pvp
-      ? await act("pvp.move", { id: GW.pvp, op2: op, ...(args || {}) })
+      ? await act("pvp.move", {
+          id: GW.pvp,
+          op2: op,
+          ...(args || {}),
+        })
       : await act("gw." + op, args);
     if (!GW) return;
     if (GW.pvp) {
@@ -5721,7 +7374,12 @@
         f = GW_FAC[P.fac];
       return `<div class="gw-pl${G.turn === pi && !G.over && phase === "play" ? " turn" : ""}${P.passed ? " passed" : ""}">
         <b>${esc(P.name)}</b><small>${f[0]}${P.passed ? " · пас" : ""}</small>
-        <div class="gw-gems">${[0, 1].map((i) => `<i class="${i < P.gems ? "on" : ""}"></i>`).join("")}</div>
+        <div class="gw-gems">${[
+          0,
+          1,
+        ]
+          .map((i) => `<i class="${i < P.gems ? "on" : ""}"></i>`)
+          .join("")}</div>
         <div class="gw-sum">${gwTotal(G, pi)}</div>
         <small title="${esc(f[1])}">${mine ? "Умение: " + esc(f[1]) : `В руке: ${P.handN} · колода ${P.deckN}`}</small></div>`;
     };
@@ -5782,12 +7440,24 @@
     else
       bar = `<span>${G.p[me].passed ? "Ты спасовал. " : ""}Ходит ${esc(G.p[G.turn].name)}...</span>`;
     const wz = GW_ROWS.filter((r) => G.weather[r])
-      .map((r) => ({ m: "Мороз", r: "Туман", s: "Дождь" })[r])
+      .map(
+        (r) =>
+          ({
+            m: "Мороз",
+            r: "Туман",
+            s: "Дождь",
+          })[r],
+      )
       .join(", ");
     const mullPanel =
       phase === "mull" && !G.ready[me]
         ? `<div class="gw-mull"><b>Замена карт</b><p>Ходить пока нельзя. Можно заменить до 2 карт, которые не нравятся: нажми карту в руке - она уйдёт в колоду, а придёт случайная новая.</p>
-        <div class="gw-mslots">${[0, 1].map((i) => `<i class="${i < mullN ? "on" : ""}">${i < mullN ? "✓" : i + 1}</i>`).join("")}<span>Заменено: ${mullN} из 2</span></div>
+        <div class="gw-mslots">${[
+          0,
+          1,
+        ]
+          .map((i) => `<i class="${i < mullN ? "on" : ""}">${i < mullN ? "✓" : i + 1}</i>`)
+          .join("")}<span>Заменено: ${mullN} из 2</span></div>
         <button class="gl-btn gw-mgo" data-gw="start" ${GW.busy ? "disabled" : ""}>${mullN ? "Начать бой" : "Оставить руку и начать бой"}</button></div>`
         : phase === "first" && G.chooser === me
           ? `<div class="gw-mull"><b>Кто ходит первым?</b><p>Умение 42 Братух: решаешь ты.</p><div class="gl-btns" style="justify-content:center"><button class="gl-btn" data-gw="first0">Я первый</button><button class="gl-btn ghost" data-gw="first1">Соперник первый</button></div></div>`
@@ -5798,8 +7468,20 @@
         <button class="gl-btn ghost gw-rules" data-gw="help">i  Как играть</button>
         <button class="gl-btn ghost gw-leave" data-gw="${GW.watch ? "exit" : "leave"}">${GW.watch ? "Уйти с галереи" : G.over ? "Выйти из-за стола" : "Сдаться"}</button></div>
       <div class="gw-board">
-        <div class="gw-half gw-htop">${["s", "r", "m"].map((r) => rowHtml(top, r)).join("")}</div>
-        <div class="gw-half gw-hbot">${["m", "r", "s"].map((r) => rowHtml(bot, r)).join("")}</div>
+        <div class="gw-half gw-htop">${[
+          "s",
+          "r",
+          "m",
+        ]
+          .map((r) => rowHtml(top, r))
+          .join("")}</div>
+        <div class="gw-half gw-hbot">${[
+          "m",
+          "r",
+          "s",
+        ]
+          .map((r) => rowHtml(bot, r))
+          .join("")}</div>
         ${mullPanel}
         <div class="gw-bar">${bar}</div>
         <div class="gw-hand">${G.p[bot].hand
@@ -5859,13 +7541,26 @@
         const uid = +card.dataset.uid;
         if (phase === "first") return;
         if (phase === "mull") {
-          if (!G.ready[me] && mullN < GWR.MULL) gwSend("mull", { uid });
+          if (!G.ready[me] && mullN < GWR.MULL)
+            gwSend("mull", {
+              uid,
+            });
           return;
         }
         if (!myTurn) return;
         if (GW.sel === uid) {
           const c = G.p[me].hand.find((x) => x.uid === uid);
-          if (c && !["horn", "decoy", "medic"].includes(c.ab)) return gwSend("play", { uid });
+          if (
+            c &&
+            ![
+              "horn",
+              "decoy",
+              "medic",
+            ].includes(c.ab)
+          )
+            return gwSend("play", {
+              uid,
+            });
         }
         GW.sel = uid;
         const c = G.p[me].hand.find((x) => x.uid === uid);
@@ -5874,11 +7569,17 @@
         return;
       }
       if (GW.pend === "decoy" && card && rowEl && +rowEl.dataset.pi === me)
-        return gwSend("play", { uid: GW.sel, target: +card.dataset.uid });
+        return gwSend("play", {
+          uid: GW.sel,
+          target: +card.dataset.uid,
+        });
       if (GW.pend === "horn" && rowEl && +rowEl.dataset.pi === me) {
         const r = rowEl.dataset.row;
         if (G.p[me].horn[r]) return;
-        return gwSend("play", { uid: GW.sel, row: r });
+        return gwSend("play", {
+          uid: GW.sel,
+          row: r,
+        });
       }
     };
   }
@@ -5894,7 +7595,14 @@
       if (!card || !myTurn || G.banner) return;
       const c = G.p[me].hand.find((x) => x.uid === +card.dataset.uid);
       if (!c) return;
-      d = { c, card, x0: ev.clientX, y0: ev.clientY, ghost: null, id: ev.pointerId };
+      d = {
+        c,
+        card,
+        x0: ev.clientX,
+        y0: ev.clientY,
+        ghost: null,
+        id: ev.pointerId,
+      };
     };
     el.onpointermove = (ev) => {
       if (!d || ev.pointerId !== d.id) return;
@@ -5943,7 +7651,10 @@
         const t = onCard && +onCard.dataset.uid,
           ok = t && G.p[me].rows[r].some((x) => x.uid === t && x.unit && x.ab !== "hero");
         if (!ok) return toast("Чучело кладут на свою карту отряда", true);
-        return gwSend("play", { uid: c.uid, target: t });
+        return gwSend("play", {
+          uid: c.uid,
+          target: t,
+        });
       }
       if (c.ab === "medic" && G.p[me].grave.filter((x) => x.unit && x.ab !== "hero").length > 1) {
         GW.sel = c.uid;
@@ -5951,7 +7662,17 @@
         gwRender();
         return toast("Лекарь: выбери, кого вернуть из сброса");
       }
-      gwSend("play", c.ab === "horn" ? { uid: c.uid, row: r } : { uid: c.uid });
+      gwSend(
+        "play",
+        c.ab === "horn"
+          ? {
+              uid: c.uid,
+              row: r,
+            }
+          : {
+              uid: c.uid,
+            },
+      );
     };
     el.onpointerup = (ev) => {
       GW.down = false;
@@ -6015,16 +7736,30 @@
     }
     const { G } = GW;
     if (k === "start") return gwSend("ready");
-    if (k === "first0" || k === "first1") return gwSend("first", { first: k === "first0" ? 0 : 1 });
+    if (k === "first0" || k === "first1")
+      return gwSend("first", {
+        first: k === "first0" ? 0 : 1,
+      });
     if (k === "pass") return gwSend("pass");
     if (k === "unsel") {
       GW.sel = null;
       GW.pend = null;
       return gwRender();
     }
-    if (k === "play") return gwSend("play", { uid: GW.sel });
-    if (k.startsWith("horn:")) return gwSend("play", { uid: GW.sel, row: k.slice(5) });
-    if (k.startsWith("med:")) return gwSend("play", { uid: GW.sel, target: +k.slice(4) });
+    if (k === "play")
+      return gwSend("play", {
+        uid: GW.sel,
+      });
+    if (k.startsWith("horn:"))
+      return gwSend("play", {
+        uid: GW.sel,
+        row: k.slice(5),
+      });
+    if (k.startsWith("med:"))
+      return gwSend("play", {
+        uid: GW.sel,
+        target: +k.slice(4),
+      });
     if (k === "leave") {
       if (!G.over) {
         if (GW.busy) return;
@@ -6040,7 +7775,9 @@
       refresh();
       return;
     }
-    void api({ op: "gw.close" });
+    void api({
+      op: "gw.close",
+    });
     gwClose();
     refresh();
   }
@@ -6065,8 +7802,16 @@
     kindOf: {},
   };
   let galRe = null,
-    pvBet = { dice: 0, gw: 0, arm: 0 },
-    pvQ = { dice: "", gw: "", arm: "" };
+    pvBet = {
+      dice: 0,
+      gw: 0,
+      arm: 0,
+    },
+    pvQ = {
+      dice: "",
+      gw: "",
+      arm: "",
+    };
 
   const lowLvlTxt = (kind) => {
     const d = D(),
@@ -6075,8 +7820,16 @@
       ? `${kind === "gw" ? "Гвинт" : "Эта игра"} - с ${n} уровня героя`
       : "";
   };
-  const KIND_N = { dice: "кости", gw: "Гвинт", arm: "борьбу на руку" };
-  const KIND_T = { dice: "Кости", gw: "Гвинт", arm: "На руку" };
+  const KIND_N = {
+    dice: "кости",
+    gw: "Гвинт",
+    arm: "борьбу на руку",
+  };
+  const KIND_T = {
+    dice: "Кости",
+    gw: "Гвинт",
+    arm: "На руку",
+  };
   const callTxt = (kind) => (kind === "arm" ? "бороться на руку" : "в " + (KIND_N[kind] || kind));
   function otherAt(p) {
     for (const w of others.values())
@@ -6120,7 +7873,10 @@
         (b.onclick = async () => {
           busyBtn(b, true);
           PV.busy = true;
-          const r = await act("pvp.accept", { id: b.dataset.pva, fac: S.sty });
+          const r = await act("pvp.accept", {
+            id: b.dataset.pva,
+            fac: S.sty,
+          });
           PV.busy = false;
           PV.kindOf[b.dataset.pva] = 1;
           if (r.ok && r.m) pvpShow(r.m);
@@ -6131,7 +7887,10 @@
       (b) =>
         (b.onclick = () => {
           PV.kindOf[b.dataset.pvd] = 1;
-          void api({ op: "pvp.decline", id: b.dataset.pvd });
+          void api({
+            op: "pvp.decline",
+            id: b.dataset.pvd,
+          });
           pvpBar();
         }),
     );
@@ -6139,14 +7898,21 @@
       (b) =>
         (b.onclick = async () => {
           busyBtn(b, true);
-          await act("pvp.cancel", { id: b.dataset.pvc });
+          await act("pvp.cancel", {
+            id: b.dataset.pvc,
+          });
           PV.sent = null;
           pvpBar();
         }),
     );
   }
   async function pvpInvite(to, kind, bet) {
-    const r = await act("pvp.invite", { to, kind, bet, fac: S.sty });
+    const r = await act("pvp.invite", {
+      to,
+      kind,
+      bet,
+      fac: S.sty,
+    });
     if (!r.ok) return false;
     PV.sent = r.inv;
     pvpBar();
@@ -6155,7 +7921,14 @@
   }
 
   function pvpPickHtml(kind) {
-    const bets = (D().pvp && D().pvp.bets) || [0, 5, 10, 25, 50, 100],
+    const bets = (D().pvp && D().pvp.bets) || [
+        0,
+        5,
+        10,
+        25,
+        50,
+        100,
+      ],
       fee = Math.round(((D().pvp && D().pvp.fee) || 0.05) * 100);
     const rule =
       kind === "dice"
@@ -6166,7 +7939,14 @@
     return `<p class="gl-note">${rule} Ставку вносят оба, победитель забирает обе (сбор ${fee}%).</p>
       <div class="gl-btns">${bets.map((v) => `<button class="gl-mini" data-pvb="${v}" aria-pressed="${pvBet[kind] === v}">${v ? v : "На интерес"}</button>`).join("")}</div>
       <input class="tv-pvq" type="search" maxlength="25" placeholder="Найти игрока по нику" value="${esc(pvQ[kind])}" autocomplete="off" spellcheck="false">
-      <div class="tv-pvl">${pvpRows(pvQ[kind] ? null : [...others.keys()].sort(), kind)}</div>
+      <div class="tv-pvl">${pvpRows(
+        pvQ[kind]
+          ? null
+          : [
+              ...others.keys(),
+            ].sort(),
+        kind,
+      )}</div>
       ${PV.sent ? `<p class="gl-note">Ждём ответа ${esc(PV.sent.to)}...</p>` : ""}`;
   }
   const PICK_N = 12;
@@ -6218,10 +7998,18 @@
       const v = pvQ[kind],
         my = ++n;
       if (!v) {
-        box.innerHTML = pvpRows([...others.keys()].sort(), kind);
+        box.innerHTML = pvpRows(
+          [
+            ...others.keys(),
+          ].sort(),
+          kind,
+        );
         return bindRows();
       }
-      const r = await api({ op: "who", q: v });
+      const r = await api({
+        op: "who",
+        q: v,
+      });
       if (my !== n || !box.isConnected) return;
       box.innerHTML = pvpRows(r && r.ok ? r.ls || [] : [], kind);
       bindRows();
@@ -6242,12 +8030,28 @@
   function winPlayer(l) {
     let kind = "dice";
     win("", (b, re) => {
-      const bets = (D().pvp && D().pvp.bets) || [0, 5, 10, 25, 50, 100];
+      const bets = (D().pvp && D().pvp.bets) || [
+        0,
+        5,
+        10,
+        25,
+        50,
+        100,
+      ];
       b.innerHTML = `<h2>${esc(l)}</h2>${tabs(
         [
-          ["dice", "Кости"],
-          ["arm", "На руку"],
-          ["gw", "Гвинт"],
+          [
+            "dice",
+            "Кости",
+          ],
+          [
+            "arm",
+            "На руку",
+          ],
+          [
+            "gw",
+            "Гвинт",
+          ],
         ],
         kind,
       )}
@@ -6289,7 +8093,10 @@
 
   async function pvpOpen(id) {
     PV.busy = true;
-    const r = await api({ op: "pvp.state", id });
+    const r = await api({
+      op: "pvp.state",
+      id,
+    });
     PV.busy = false;
     if (r && r.ok && r.m && r.m.me && !r.m.over) pvpShow(r.m);
   }
@@ -6297,7 +8104,15 @@
     PV.sent = null;
     pvpBar();
     close();
-    if (m.kind === "gw") gwOpen({ g: m.g }, { pvp: m.id });
+    if (m.kind === "gw")
+      gwOpen(
+        {
+          g: m.g,
+        },
+        {
+          pvp: m.id,
+        },
+      );
     else if (m.kind === "arm") winPvpArm(m);
     else winPvpDice(m);
     PV.id = m.id;
@@ -6307,9 +8122,20 @@
   }
   function pvpWatch(g) {
     close();
-    void api({ op: "pvp.state", id: g.id }).then((r) => {
+    void api({
+      op: "pvp.state",
+      id: g.id,
+    }).then((r) => {
       if (!r || !r.ok || !r.m) return toast((r && r.error) || "Партия кончилась", true);
-      if (r.m.kind === "gw") gwOpen({ g: r.m.g }, { watch: g.id });
+      if (r.m.kind === "gw")
+        gwOpen(
+          {
+            g: r.m.g,
+          },
+          {
+            watch: g.id,
+          },
+        );
       else if (r.m.kind === "arm") winPvpArm(r.m);
       else winPvpDice(r.m);
       PV.watch = g.id;
@@ -6326,7 +8152,11 @@
     gwFrames({
       g: m.g,
       end: m.over
-        ? { winner: m.winner, prize: m.me && m.winner === 0 ? m.prize : 0, why: m.why }
+        ? {
+            winner: m.winner,
+            prize: m.me && m.winner === 0 ? m.prize : 0,
+            why: m.why,
+          }
         : null,
     });
   }
@@ -6337,7 +8167,10 @@
       if (!id || !OPEN || document.hidden || PV.busy) return;
       if (GW && GW.busy && !GW.watch) return;
       PV.busy = true;
-      const r = await api({ op: "pvp.state", id });
+      const r = await api({
+        op: "pvp.state",
+        id,
+      });
       PV.busy = false;
       if ((PV.id || PV.watch) !== id) return;
       if (!r || !r.ok || !r.m) {
@@ -6369,7 +8202,14 @@
   }
 
   function winPvpArm(m0) {
-    const st = { m: m0, phase: "", played: false, modal: null, re: null, t: 0 };
+    const st = {
+      m: m0,
+      phase: "",
+      played: false,
+      modal: null,
+      re: null,
+      t: 0,
+    };
     PV.arm = st;
     const done = () => {
       clearTimeout(st.t);
@@ -6485,7 +8325,11 @@
               pvp: async (presses) => {
                 st.phase = "sent";
                 if (alive(st.modal)) re("");
-                const r = await act("pvp.move", { id: m.id, op2: "arm", presses });
+                const r = await act("pvp.move", {
+                  id: m.id,
+                  op2: "arm",
+                  presses,
+                });
                 if (r.m) {
                   st.m = r.m;
                   if (alive(st.modal)) re("");
@@ -6502,7 +8346,12 @@
   }
 
   function winPvpDice(m0) {
-    const st = { m: m0, re: null, modal: null, rolling: false };
+    const st = {
+      m: m0,
+      re: null,
+      modal: null,
+      rolling: false,
+    };
     PV.dice = st;
     win(
       "",
@@ -6550,7 +8399,10 @@
           rb.onclick = async () => {
             st.rolling = true;
             re("");
-            const r = await act("pvp.move", { id: m.id, op2: "roll" });
+            const r = await act("pvp.move", {
+              id: m.id,
+              op2: "roll",
+            });
             st.rolling = false;
             if (r.m) st.m = r.m;
             if (alive(st.modal)) re("");
@@ -6564,7 +8416,10 @@
         if (q)
           q.onclick = async () => {
             busyBtn(q, true);
-            const r = await act("pvp.move", { id: m.id, op2: "quit" });
+            const r = await act("pvp.move", {
+              id: m.id,
+              op2: "quit",
+            });
             if (r.m) st.m = r.m;
             pvpStop();
             if (alive(st.modal)) re("");
@@ -6613,7 +8468,12 @@
             D.jhash(w.l),
             mood,
             false,
-            { alive: true, gear: (lk && lk.g) || {}, who: w.l, kit: "peace" },
+            {
+              alive: true,
+              gear: (lk && lk.g) || {},
+              who: w.l,
+              kit: "peace",
+            },
             (lk && lk.lk) || null,
           ),
         );
@@ -6648,7 +8508,9 @@
           tx: x,
           face: 1,
           act: p.act || "",
-          el: chEl({ who: l }),
+          el: chEl({
+            who: l,
+          }),
           moving: false,
           mood: "",
         };
@@ -6684,10 +8546,17 @@
   }
   async function askLooks() {
     if (looksBusy) return;
-    const ls = [...others.keys()].filter((l) => !LOOK.has(l)).slice(0, 20);
+    const ls = [
+      ...others.keys(),
+    ]
+      .filter((l) => !LOOK.has(l))
+      .slice(0, 20);
     if (!ls.length) return;
     looksBusy = true;
-    const r = await api({ op: "looks", ls });
+    const r = await api({
+      op: "looks",
+      ls,
+    });
     looksBusy = false;
     if (!r || !r.ok || !r.looks) return;
     for (const l of ls) LOOK.set(l, r.looks[l] || null);
@@ -6716,7 +8585,17 @@
     return any;
   }
 
-  const FRESH = { room: 1, job: 1, cellar: 1, dice: 1, arm: 1, gw: 1, gal: 1, bar: 1, rum: 1 };
+  const FRESH = {
+    room: 1,
+    job: 1,
+    cellar: 1,
+    dice: 1,
+    arm: 1,
+    gw: 1,
+    gal: 1,
+    bar: 1,
+    rum: 1,
+  };
   let freshAt = 0;
   function act0(h) {
     if (FRESH[h.act] && Date.now() - freshAt > 3000) {
@@ -6884,7 +8763,9 @@
     clearInterval(presT);
     presT = 0;
     others.clear();
-    void api({ op: "leave" });
+    void api({
+      op: "leave",
+    });
     pvpStop();
     PV.inv = [];
     PV.sent = null;
@@ -6924,7 +8805,9 @@
     open: () => OPEN,
 
     debug: () => ({
-      others: [...others.values()].map((w) => ({
+      others: [
+        ...others.values(),
+      ].map((w) => ({
         l: w.l,
         lvl: w.lvl,
         x: Math.round(w.x),
@@ -6933,9 +8816,21 @@
       here: S.here || 0,
       open: OPEN,
       ready: !!(OPEN && heroEl),
-      hero: { x: Math.round(hero.x), y: Math.round(hero.y), lvl: hero.lvl, pts: hero.pts.length },
+      hero: {
+        x: Math.round(hero.x),
+        y: Math.round(hero.y),
+        lvl: hero.lvl,
+        pts: hero.pts.length,
+      },
       modal: !!modal,
-      gw: GW ? { phase: GW.G.phase, turn: GW.G.turn, over: GW.G.over, busy: GW.busy } : null,
+      gw: GW
+        ? {
+            phase: GW.G.phase,
+            turn: GW.G.turn,
+            over: GW.G.over,
+            busy: GW.busy,
+          }
+        : null,
       sty: S.sty,
       money: S.money,
     }),

@@ -3,7 +3,13 @@
   const esc = (s) =>
     String(s == null ? "" : s).replace(
       /[&<>"]/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+        })[c],
     );
   const svgI = (p) =>
     I().svg
@@ -33,7 +39,17 @@
   const LIVE = new Set();
   let SEQ = 0;
 
-  const ME = { cls: null, view: { s: 1, x: 0, y: 0, fit: true }, vc: {}, lg: false };
+  const ME = {
+    cls: null,
+    view: {
+      s: 1,
+      x: 0,
+      y: 0,
+      fit: true,
+    },
+    vc: {},
+    lg: false,
+  };
   try {
     ME.cls = localStorage.getItem("lgSkCls") || null;
   } catch (e) {}
@@ -128,7 +144,9 @@
     showTip(t, extra);
   });
   document.addEventListener("click", (e) => {
-    for (const S of [...LIVE]) {
+    for (const S of [
+      ...LIVE,
+    ]) {
       if (S.dead || !S.root.isConnected) {
         S.kill();
         continue;
@@ -148,7 +166,9 @@
   addEventListener("resize", () => {
     cancelAnimationFrame(RSZ);
     RSZ = requestAnimationFrame(() => {
-      for (const S of [...LIVE]) {
+      for (const S of [
+        ...LIVE,
+      ]) {
         if (!S.root.isConnected) {
           S.kill();
           continue;
@@ -180,12 +200,25 @@
       cf: null,
       cfT: 0,
       busy: false,
-      view: own ? ME.view : { s: 1, x: 0, y: 0, fit: true },
-      size: [0, 0],
+      view: own
+        ? ME.view
+        : {
+            s: 1,
+            x: 0,
+            y: 0,
+            fit: true,
+          },
+      size: [
+        0,
+        0,
+      ],
       m: "",
       cost: 0,
       ad: null,
-      drg: { on: false, moved: false },
+      drg: {
+        on: false,
+        moved: false,
+      },
       pts: new Map(),
       pinch: null,
       loadAt: 0,
@@ -196,12 +229,23 @@
     const list = () => (S.c.list || (S.c.tree && S.c.tree.classes) || []).filter((x) => x.map);
     const vc = own ? ME.vc : {};
     const brColor = (B, bi) =>
-      I().brC ? I().brC(B, bi) : ["#5cc8ff", "#ff9466", "#c4a0ff"][bi % 3];
+      I().brC
+        ? I().brC(B, bi)
+        : [
+            "#5cc8ff",
+            "#ff9466",
+            "#c4a0ff",
+          ][bi % 3];
     const bcOf = (bi) => (S.C && S.C.branches[bi] ? brColor(S.C.branches[bi], bi) : "#6b6478");
     S.free = () => Math.max(0, +(S.V && S.V.free) || 0);
     const tokN = () => Math.max(0, +(S.V && S.V.n) || 0);
     const stepCost = (r) => {
-      const a = (S.V && S.V.step) || [3, 4, 5, 6];
+      const a = (S.V && S.V.step) || [
+        3,
+        4,
+        5,
+        6,
+      ];
       return +a[Math.min(a.length - 1, Math.max(0, r - 1))] || r + 2;
     };
     const isOpen = (id) => id === "hub" || +(S.V.st.n || {})[id] > 0 || !!(S.V.st.a || {})[id];
@@ -218,9 +262,16 @@
     const nodeOf = (id) => {
       for (const B of S.C.branches) {
         const n = B.nodes.find((x) => x.id === id);
-        if (n) return [B, n];
+        if (n)
+          return [
+            B,
+            n,
+          ];
       }
-      return [null, null];
+      return [
+        null,
+        null,
+      ];
     };
     const abOf = (key) => {
       const [bid, k] = String(key).split(":"),
@@ -275,7 +326,10 @@
       if (S.ro || S.busy) return;
       S.busy = true;
       X()
-        .api("/api/skmap/act", { ...body, cls: S.cls })
+        .api("/api/skmap/act", {
+          ...body,
+          cls: S.cls,
+        })
         .then((r) => {
           S.busy = false;
           if (S.dead) return;
@@ -352,7 +406,13 @@
         NI = IC.NI || {},
         BI = IC.BI || {},
         CLI = IC.CLI || {};
-      const pt = (id) => (id === "hub" ? { x: 0, y: 0 } : L.P[id]);
+      const pt = (id) =>
+        id === "hub"
+          ? {
+              x: 0,
+              y: 0,
+            }
+          : L.P[id];
       const lines = L.E.map(([a, b, bi, q]) => {
         const A = pt(a),
           B = pt(b);
@@ -376,7 +436,11 @@
         })
         .join("");
       const RAD = 450,
-        ANG = [-90, 30, 150];
+        ANG = [
+          -90,
+          30,
+          150,
+        ];
       const labels = C.branches
         .slice(0, 3)
         .map((B, bi) => {
@@ -397,9 +461,17 @@
       });
       E.world.querySelectorAll("line[data-e]").forEach((l) => {
         const [a, b] = l.dataset.e.split("|");
-        const o = { l, a, b, q: l.classList.contains("q") };
+        const o = {
+          l,
+          a,
+          b,
+          q: l.classList.contains("q"),
+        };
         S.ln.push(o);
-        for (const k of [a, b]) {
+        for (const k of [
+          a,
+          b,
+        ]) {
           if (!S.lnBy.has(k)) S.lnBy.set(k, []);
           S.lnBy.get(k).push(o);
         }
@@ -411,7 +483,10 @@
       });
       S.built = S.cls + "|" + ((S.c.tree && S.c.tree.v) || "");
       S.view.fit = true;
-      S.size = [0, 0];
+      S.size = [
+        0,
+        0,
+      ];
     }
 
     function mode() {
@@ -438,7 +513,10 @@
           (M === "p" && S.own ? 54 : 0);
       const H = Math.round(Math.max(M === "d" ? 480 : 200, innerHeight - top - below));
       if (!force && Math.abs(W - S.size[0]) <= 2 && Math.abs(H - S.size[1]) <= 2) return;
-      S.size = [W, H];
+      S.size = [
+        W,
+        H,
+      ];
       if (E.map.style.height !== H + "px") E.map.style.height = H + "px";
       E.map.style.setProperty("--smh", H + "px");
       const V = S.view;
@@ -503,9 +581,12 @@
           setH(
             el.querySelector(".sd2"),
             r && n.max > 1
-              ? Array.from({ length: n.max }, (_, k) => `<i${k < r ? ' class="f"' : ""}></i>`).join(
-                  "",
-                )
+              ? Array.from(
+                  {
+                    length: n.max,
+                  },
+                  (_, k) => `<i${k < r ? ' class="f"' : ""}></i>`,
+                ).join("")
               : "",
           );
           const pl = el.querySelector(".pl"),
@@ -615,16 +696,32 @@
       for (const e of S.L.E) {
         if (e[3] === "q") continue;
         for (const [a, b] of [
-          [e[0], e[1]],
-          [e[1], e[0]],
+          [
+            e[0],
+            e[1],
+          ],
+          [
+            e[1],
+            e[0],
+          ],
         ]) {
           if (!adj.has(a)) adj.set(a, []);
           adj.get(a).push(b);
         }
       }
-      const dist = new Map([["hub", 0]]),
+      const dist = new Map([
+          [
+            "hub",
+            0,
+          ],
+        ]),
         prev = new Map(),
-        Q = [["hub", 0]];
+        Q = [
+          [
+            "hub",
+            0,
+          ],
+        ];
       while (Q.length) {
         Q.sort((x, y) => x[1] - y[1]);
         const [u, d] = Q.shift();
@@ -635,12 +732,17 @@
           if (nd < (dist.has(v) ? dist.get(v) : 1e9)) {
             dist.set(v, nd);
             prev.set(v, u);
-            Q.push([v, nd]);
+            Q.push([
+              v,
+              nd,
+            ]);
           }
         }
       }
       if (!dist.has(id)) return 0;
-      const P = [id];
+      const P = [
+        id,
+      ];
       let c = id;
       while (prev.has(c)) {
         c = prev.get(c);
@@ -771,7 +873,10 @@
         dirty = !S.ro && JSON.stringify(eqOnly(sets[si] && sets[si].eq)) !== cur;
       const nm = (x) =>
         x && x.eq
-          ? ["ab", "ult"]
+          ? [
+              "ab",
+              "ult",
+            ]
               .map((q) => (x.eq[q] && abOf(x.eq[q]) ? abOf(x.eq[q]).name : "-"))
               .join(" + ")
           : "Пусто";
@@ -801,7 +906,10 @@
       }
       setH(S.els.stl, `<div class="sh2">Что дают открытые навыки</div>${statList()}`);
     }
-    const eqOnly = (e) => ({ ab: (e && e.ab) || "", ult: (e && e.ult) || "" });
+    const eqOnly = (e) => ({
+      ab: (e && e.ab) || "",
+      ult: (e && e.ult) || "",
+    });
 
     function statList() {
       const M2 = new Map(),
@@ -821,7 +929,16 @@
             o.names.push(n.name);
             return;
           }
-          const o = { pre: m[1].trim(), sg: m[2], suf: m[4], v, bc: bcOf(bi), names: [n.name] };
+          const o = {
+            pre: m[1].trim(),
+            sg: m[2],
+            suf: m[4],
+            v,
+            bc: bcOf(bi),
+            names: [
+              n.name,
+            ],
+          };
           M2.set(k, o);
           L2.push(o);
         }),
@@ -891,7 +1008,12 @@
         const need = k === "ult" ? V.ab.ultLvl : V.ab.abLvl;
         const rows =
           op && x.names
-            ? ["lv", "pow", "eff", "dur"]
+            ? [
+                "lv",
+                "pow",
+                "eff",
+                "dur",
+              ]
                 .filter((q) => mx[q])
                 .map((q) => {
                   const cur = (x.up && x.up[q]) || 0,
@@ -899,7 +1021,14 @@
                     of = mx[q],
                     cost = x.next && x.next[q],
                     top = cost == null || (q === "lv" ? cur >= of : cur - from >= of);
-                  return `<div class="upr"><span class="stp"><b>${esc(x.names[q] || q)}</b><span class="rk">${q === "lv" ? cur : cur - from} из ${of}</span><span class="sd">${Array.from({ length: of }, (_, i) => `<i${i < (q === "lv" ? cur : cur - from) ? ' class="f"' : ""}></i>`).join("")}</span></span><span class="d">${esc((x.nodes || {})[q] || "")}</span>${top ? '<span class="tg">макс.</span>' : S.ro || V.ab.off ? "" : `<button type="button" class="skm-gold${S.cf && S.cf.k === "up:" + q ? " cf" : ""}" data-up="${q}"${have < cost || stop() ? " disabled" : ""} aria-label="Улучшить: ${esc(x.names[q] || q)}, ${cost} ${tokName(cost)}">${S.cf && S.cf.k === "up:" + q ? `Ещё раз · ${cost} ⟡` : `${cost} ⟡`}</button>`}</div>`;
+                  return `<div class="upr"><span class="stp"><b>${esc(x.names[q] || q)}</b><span class="rk">${q === "lv" ? cur : cur - from} из ${of}</span><span class="sd">${Array.from(
+                    {
+                      length: of,
+                    },
+                    (_, i) => `<i${i < (q === "lv" ? cur : cur - from) ? ' class="f"' : ""}></i>`,
+                  ).join(
+                    "",
+                  )}</span></span><span class="d">${esc((x.nodes || {})[q] || "")}</span>${top ? '<span class="tg">макс.</span>' : S.ro || V.ab.off ? "" : `<button type="button" class="skm-gold${S.cf && S.cf.k === "up:" + q ? " cf" : ""}" data-up="${q}"${have < cost || stop() ? " disabled" : ""} aria-label="Улучшить: ${esc(x.names[q] || q)}, ${cost} ${tokName(cost)}">${S.cf && S.cf.k === "up:" + q ? `Ещё раз · ${cost} ⟡` : `${cost} ⟡`}</button>`}</div>`;
                 })
                 .join("")
             : "";
@@ -962,7 +1091,12 @@
               0,
               S.C.branches.findIndex((b) => b.id === sel.ab.split(":")[0]),
             ),
-        ang = [-90, 30, 150][bi] || 30;
+        ang =
+          [
+            -90,
+            30,
+            150,
+          ][bi] || 30;
       const cx = r0.left + r0.width / 2 - bb.left,
         cy = r0.top + r0.height / 2 - bb.top;
       let L0, T0;
@@ -1023,7 +1157,9 @@
         clearTimeout(S.cfT);
         return true;
       }
-      S.cf = { k: key };
+      S.cf = {
+        k: key,
+      };
       clearTimeout(S.cfT);
       S.cfT = setTimeout(clearCf, 3000);
       if (show) show();
@@ -1053,10 +1189,16 @@
       if (!r) {
         if (!canOpen(id)) return;
         S.fresh = id;
-        act({ op: "open", id }, () => {
-          pop(id);
-          return `«${n.name}» открыт`;
-        });
+        act(
+          {
+            op: "open",
+            id,
+          },
+          () => {
+            pop(id);
+            return `«${n.name}» открыт`;
+          },
+        );
         return;
       }
       if (r >= n.max || stop()) return;
@@ -1065,26 +1207,42 @@
         toast(`Не хватает: нужно ${c} ⟡, есть ${tokN()}`, true);
         return;
       }
-      act({ op: "step", id }, () => {
-        pop(id);
-        return `«${n.name}» - ступень ${r + 1} за ${c} ⟡`;
-      });
+      act(
+        {
+          op: "step",
+          id,
+        },
+        () => {
+          pop(id);
+          return `«${n.name}» - ступень ${r + 1} за ${c} ⟡`;
+        },
+      );
     }
     function abOpen(key) {
       if (!canOpen(key)) return;
       const x = abOf(key),
         k = key.split(":")[1];
       S.fresh = key;
-      act({ op: "open", id: key }, (r) => {
-        pop(key);
-        return `«${x ? x.name : ""}» открыта${r.view && r.view.st.eq[k] === key ? " и стоит в гнезде" : " - перетащи в гнездо"}`;
-      });
+      act(
+        {
+          op: "open",
+          id: key,
+        },
+        (r) => {
+          pop(key);
+          return `«${x ? x.name : ""}» открыта${r.view && r.view.st.eq[k] === key ? " и стоит в гнезде" : " - перетащи в гнездо"}`;
+        },
+      );
     }
     function eq(slot, id) {
       if (S.ro) return;
       const x = id ? abOf(id) : null;
       act(
-        { op: "eq", slot, id },
+        {
+          op: "eq",
+          slot,
+          id,
+        },
         id
           ? `В гнезде «${slot === "ab" ? "Способность" : "Ульта"}» теперь «${x ? x.name : ""}»`
           : "Гнездо пусто",
@@ -1144,10 +1302,14 @@
           }
           S.arm = 0;
           clearTimeout(S.armT);
-          act({ op: "reset" }, (r) =>
-            r.tokens
-              ? `Навыки сброшены · вернулось ${r.tokens} ⟡`
-              : "Очки навыков сброшены - открывай заново",
+          act(
+            {
+              op: "reset",
+            },
+            (r) =>
+              r.tokens
+                ? `Навыки сброшены · вернулось ${r.tokens} ⟡`
+                : "Очки навыков сброшены - открывай заново",
           );
           return;
         }
@@ -1173,7 +1335,12 @@
             x = abOf(S.sel.ab);
           if (!ask("up:" + q)) return;
           act(
-            { op: "abUp", br, slot, kind: q },
+            {
+              op: "abUp",
+              br,
+              slot,
+              kind: q,
+            },
             (r) =>
               `«${x && x.names ? x.names[q] : q}» улучшено${r.price ? ` за ${r.price} ⟡` : ""}`,
           );
@@ -1221,14 +1388,24 @@
         }
         const ab = t.closest("[data-ab]");
         if (ab) {
-          S.sel = S.sel && S.sel.ab === ab.dataset.ab ? null : { ab: ab.dataset.ab };
+          S.sel =
+            S.sel && S.sel.ab === ab.dataset.ab
+              ? null
+              : {
+                  ab: ab.dataset.ab,
+                };
           hideTip();
           draw();
           return;
         }
         if (t.closest(".skm-hub")) {
           if (!clsQ()) return;
-          S.sel = S.sel && S.sel.hub ? null : { hub: 1 };
+          S.sel =
+            S.sel && S.sel.hub
+              ? null
+              : {
+                  hub: 1,
+                };
           hideTip();
           draw();
           return;
@@ -1264,7 +1441,13 @@
         }
         if (t.closest("[data-sv]")) {
           const i = S.V.st.si || 0;
-          act({ op: "setSave", i }, `Сохранено в «${(S.V.st.s[i] || {}).nm || ""}»`);
+          act(
+            {
+              op: "setSave",
+              i,
+            },
+            `Сохранено в «${(S.V.st.s[i] || {}).nm || ""}»`,
+          );
           return;
         }
         const st = t.closest("[data-st]");
@@ -1272,10 +1455,15 @@
           const i = +st.dataset.st;
           if (i === (S.V.st.si || 0)) return;
           const x = S.V.st.s[i] || {};
-          act({ op: "setLoad", i }, () =>
-            x.eq
-              ? `Включён набор «${x.nm}»`
-              : `«${x.nm}» пуст - поставь навыки Арены в гнёзда и нажми «Сохранить»`,
+          act(
+            {
+              op: "setLoad",
+              i,
+            },
+            () =>
+              x.eq
+                ? `Включён набор «${x.nm}»`
+                : `«${x.nm}» пуст - поставь навыки Арены в гнёзда и нажми «Сохранить»`,
           );
         }
       });
@@ -1294,13 +1482,23 @@
           zoomAt(e.deltaY < 0 ? 1.12 : 0.89, e.clientX - r.left, e.clientY - r.top);
           apply();
         },
-        { passive: false },
+        {
+          passive: false,
+        },
       );
       map.addEventListener("pointerdown", (e) => {
-        S.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        S.pts.set(e.pointerId, {
+          x: e.clientX,
+          y: e.clientY,
+        });
         if (S.pts.size === 2) {
-          const [a, b] = [...S.pts.values()];
-          S.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: S.view.s };
+          const [a, b] = [
+            ...S.pts.values(),
+          ];
+          S.pinch = {
+            d: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+            s: S.view.s,
+          };
           if (S.ad) dropAd(null);
           S.drg.on = false;
           return;
@@ -1346,9 +1544,15 @@
         };
       });
       map.addEventListener("pointermove", (e) => {
-        if (S.pts.has(e.pointerId)) S.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (S.pts.has(e.pointerId))
+          S.pts.set(e.pointerId, {
+            x: e.clientX,
+            y: e.clientY,
+          });
         if (S.pinch && S.pts.size === 2) {
-          const [a, b] = [...S.pts.values()],
+          const [a, b] = [
+              ...S.pts.values(),
+            ],
             r = map.getBoundingClientRect(),
             z = (S.pinch.s * Math.hypot(a.x - b.x, a.y - b.y)) / S.pinch.d / S.view.s;
           zoomAt(z, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
@@ -1474,7 +1678,14 @@
         const v = r.value.trim();
         S.rename = -1;
         if (ok && v && v !== (S.V.st.s[i] || {}).nm)
-          act({ op: "setName", i, name: v }, "Переименовано");
+          act(
+            {
+              op: "setName",
+              i,
+              name: v,
+            },
+            "Переименовано",
+          );
         else hero();
       };
       r.onkeydown = (e) => {
@@ -1579,12 +1790,27 @@
     const ro = !!o.readonly,
       id = ro ? "ro" + ++SEQ : "me";
     const tree = o.tree || (o.data && o.data.tree) || null;
-    CFG.set(id, { h, X, tree, list: o.list || null, ro, data: o.data || null });
+    CFG.set(id, {
+      h,
+      X,
+      tree,
+      list: o.list || null,
+      ro,
+      data: o.data || null,
+    });
     return `<section class="skmw${ro ? " ro" : ""}" data-smid="${id}" aria-label="${ro ? "Навыки героя" : "Навыки"}"><p class="skm-wait">Загружаем карту навыков…</p></section>`;
   }
   function bind(el) {
     const roots =
-      el && el.matches && el.matches(".skmw") ? [el] : el ? [...el.querySelectorAll(".skmw")] : [];
+      el && el.matches && el.matches(".skmw")
+        ? [
+            el,
+          ]
+        : el
+          ? [
+              ...el.querySelectorAll(".skmw"),
+            ]
+          : [];
     if (!roots.length) return false;
     for (const r of roots) {
       const c = CFG.get(r.dataset.smid);
@@ -1597,7 +1823,10 @@
       } else S.upd(c);
       if (r.dataset.smid !== "me") CFG.delete(r.dataset.smid);
     }
-    for (const S of [...LIVE]) if (!S.root.isConnected) S.kill();
+    for (const S of [
+      ...LIVE,
+    ])
+      if (!S.root.isConnected) S.kill();
     return true;
   }
   window.LGSkillMap = {
@@ -1605,7 +1834,10 @@
     bind,
     reset: () => {
       for (const k of Object.keys(ME.vc)) delete ME.vc[k];
-      for (const S of [...LIVE]) S.kill();
+      for (const S of [
+        ...LIVE,
+      ])
+        S.kill();
     },
   };
 })();

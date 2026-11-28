@@ -37,7 +37,17 @@
   function beacon(path, body) {
     if (
       navigator.sendBeacon &&
-      navigator.sendBeacon(path, new Blob([body], { type: "text/plain" }))
+      navigator.sendBeacon(
+        path,
+        new Blob(
+          [
+            body,
+          ],
+          {
+            type: "text/plain",
+          },
+        ),
+      )
     )
       return;
     var x = new XMLHttpRequest();
@@ -79,14 +89,20 @@
           new window.PerformanceObserver((l) => {
             var es = l.getEntries();
             if (es.length) lcp = es[es.length - 1].startTime;
-          }).observe({ type: "largest-contentful-paint", buffered: true });
+          }).observe({
+            type: "largest-contentful-paint",
+            buffered: true,
+          });
         } catch (e) {}
         try {
           new window.PerformanceObserver((l) => {
             l.getEntries().forEach((x) => {
               if (!x.hadRecentInput) cls += x.value;
             });
-          }).observe({ type: "layout-shift", buffered: true });
+          }).observe({
+            type: "layout-shift",
+            buffered: true,
+          });
         } catch (e) {}
       }
       var flush = (hiding) => {

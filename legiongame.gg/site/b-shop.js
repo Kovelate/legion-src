@@ -59,7 +59,10 @@
             continue;
           }
           seen.add(it.id);
-          stack.push({ ...it, n: 1 });
+          stack.push({
+            ...it,
+            n: 1,
+          });
         }
         const cd = h && h.eatUntil && h.eatUntil > gNow();
         const list = PANTRY
@@ -89,12 +92,18 @@
           continue;
         }
         seen.add(it.id);
-        stack.push({ ...it, n: 1 });
+        stack.push({
+          ...it,
+          n: 1,
+        });
       }
       const cd = h.eatUntil && h.eatUntil > gNow();
       const rs = stockOf("shop"),
         goods = rs
-          ? [...(rs.potions || []), ...(rs.food || [])]
+          ? [
+              ...(rs.potions || []),
+              ...(rs.food || []),
+            ]
           : Object.keys(ROWS).map((id) => ({
               id,
               slot: /^potion/.test(id) ? "potion" : "food",
@@ -102,7 +111,14 @@
             }));
       const m = C.X.mats(h);
       return `<div class="cy-shop">
-      <div class="cy-soon">${npc("Лавочница", "happy", {}, { hat: "chef" })}<div>${say(csOn() ? "Еда лечит раны, зелья — быстрее. Нажми на товар — расскажу, дважды — продам за монеты." : "Еда лечит раны, зелья — быстрее. Купить можно на стриме — в Торговых рядах за баллы канала.")}</div></div>
+      <div class="cy-soon">${npc(
+        "Лавочница",
+        "happy",
+        {},
+        {
+          hat: "chef",
+        },
+      )}<div>${say(csOn() ? "Еда лечит раны, зелья — быстрее. Нажми на товар — расскажу, дважды — продам за монеты." : "Еда лечит раны, зелья — быстрее. Купить можно на стриме — в Торговых рядах за баллы канала.")}</div></div>
       <h3 class="h3">Твои припасы</h3>
       ${stack.length ? `<ul class="cy-goods">${stack.map((it) => `<li><span class="cy-gi">${C.X.art(it)}</span><span><b>${esc(it.name)}</b>${it.n > 1 ? ` <small>×${it.n}</small>` : ""}<em>${esc(C.X.eff(it))}</em></span><button type="button" class="btn ghost sm" data-use="${esc(it.uid)}" data-ok="${it.slot === "potion" || it.drink ? "Выпито" : "Съедено"}"${cd || h.ghost ? " disabled" : ""}>${it.slot === "potion" || it.drink ? "Выпить" : "Съесть"}</button></li>`).join("")}</ul>${cd ? '<p class="note">Еда и зелья ещё не готовы — пауза после прошлого.</p>' : ""}` : '<p class="note">Припасов нет.</p>'}
       <h3 class="h3">На прилавке</h3>
@@ -112,7 +128,17 @@
     </div>`;
     }
 
-    const SHELF0 = { x: 40, w: 780, y: [340, 580], tw: 120, th: 150, gap: 8 };
+    const SHELF0 = {
+      x: 40,
+      w: 780,
+      y: [
+        340,
+        580,
+      ],
+      tw: 120,
+      th: 150,
+      gap: 8,
+    };
     const shelfOf = () => (C.ART && C.ART.SHOP_SHELF) || SHELF0;
 
     function fitNames(box) {
@@ -127,7 +153,12 @@
       });
     }
     function shopTiles(inn, st, h) {
-      const goods = st ? [...(st.potions || []), ...(st.food || [])] : [];
+      const goods = st
+        ? [
+            ...(st.potions || []),
+            ...(st.food || []),
+          ]
+        : [];
       if (!goods.length) return;
       const tile = (it, x, y) => {
         const c = coinsFor(it, h),
@@ -168,13 +199,18 @@
             rerenderUi("shop");
           };
       }
-      C.S.panel
-        .querySelectorAll("[data-use]")
-        .forEach(
-          (b) =>
-            (b.onclick = () =>
-              C.X.act("/api/use", { uid: b.dataset.use }, b.dataset.ok || "Готово", b)),
-        );
+      C.S.panel.querySelectorAll("[data-use]").forEach(
+        (b) =>
+          (b.onclick = () =>
+            C.X.act(
+              "/api/use",
+              {
+                uid: b.dataset.use,
+              },
+              b.dataset.ok || "Готово",
+              b,
+            )),
+      );
     }
 
     return {

@@ -14,7 +14,10 @@
       STTAP = "";
     const STCOARSE = () => window.LGSiteUi.is("touch");
 
-    const stCellsOf = (list, stack) => IGW().cells(list, stack, { keep: true });
+    const stCellsOf = (list, stack) =>
+      IGW().cells(list, stack, {
+        keep: true,
+      });
 
     function stCan(h, from, c) {
       const G = h.sg,
@@ -32,7 +35,10 @@
       STSEL = null;
       return stAct(
         toSt ? "/api/stPut" : "/api/stTake",
-        { uid, n },
+        {
+          uid,
+          n,
+        },
         toSt ? "Положено на склад" : "Забрано в сумку",
         btn,
       );
@@ -43,16 +49,27 @@
       return r;
     }
 
-    const ST_RETRY = [600, 1200, 2000, 3000],
-      STQ = { q: Promise.resolve() };
+    const ST_RETRY = [
+        600,
+        1200,
+        2000,
+        3000,
+      ],
+      STQ = {
+        q: Promise.resolve(),
+      };
     function stAct(path, body, ok, btn) {
       const run = async () => {
-        let r = await C.X.act(path, body, ok, btn, { wait: true });
+        let r = await C.X.act(path, body, ok, btn, {
+          wait: true,
+        });
         for (const ms of ST_RETRY) {
           if (!(r && r.wait)) break;
           stResShow("Секунду… кладовщик несёт прошлое", false);
           await new Promise((res) => setTimeout(res, ms));
-          r = await C.X.act(path, body, ok, btn, { wait: true });
+          r = await C.X.act(path, body, ok, btn, {
+            wait: true,
+          });
         }
         if (r && r.wait) r = await C.X.act(path, body, ok, btn);
         else if (STRES && /^Секунду/.test(STRES.t)) stResShow("", false);
@@ -114,12 +131,33 @@
       const items =
         all > 1
           ? [
-              { t: `${verb}: 1`, v: 1 },
-              ...(all > 2 ? [{ t: `${verb}: половину (${stHalf(all)})`, v: stHalf(all) }] : []),
-              { t: `${verb}: всё (${all})`, v: all },
-              { t: `${verb}: сколько…`, v: "n" },
+              {
+                t: `${verb}: 1`,
+                v: 1,
+              },
+              ...(all > 2
+                ? [
+                    {
+                      t: `${verb}: половину (${stHalf(all)})`,
+                      v: stHalf(all),
+                    },
+                  ]
+                : []),
+              {
+                t: `${verb}: всё (${all})`,
+                v: all,
+              },
+              {
+                t: `${verb}: сколько…`,
+                v: "n",
+              },
             ]
-          : [{ t: verb, v: 1 }];
+          : [
+              {
+                t: verb,
+                v: 1,
+              },
+            ];
       IGW().menu(xy && !(xy.x === 0 && xy.y === 0) ? xy : el, items, {
         title: `${c.it.name}${all > 1 ? " ×" + all : ""}`,
         label: `${c.it.name}: ${toSt ? "положить на склад" : "забрать в сумку"}`,
@@ -148,11 +186,22 @@
       storageCap: h.sg.scap,
       stack: h.sg.bs,
       storageStack: h.sg.ss,
-      ...(+h.ob > 0 ? { obCap: +h.ob } : {}),
+      ...(+h.ob > 0
+        ? {
+            obCap: +h.ob,
+          }
+        : {}),
       ...(stCells3(h)
-        ? { lay: stLay(h.sg) }
+        ? {
+            lay: stLay(h.sg),
+          }
         : stBagFree(h)
-          ? { lay: { bag: stLay(h.sg).bag, ob: stLay(h.sg).ob } }
+          ? {
+              lay: {
+                bag: stLay(h.sg).bag,
+                ob: stLay(h.sg).ob,
+              },
+            }
           : {}),
     });
     function stInvOff() {
@@ -208,7 +257,14 @@
       const full = G.used >= G.cap,
         sfull = G.sused >= G.scap;
       return `<div class="cy-store cy-store2">
-      <div class="cy-soon">${npc("Кладовщик", "happy", {}, { hat: "cap" })}<div>${say("Сумка у героя небольшая. Что не нужно в походе - оставь у меня: здесь не потеряется, даже если герой падёт.")}<p class="cy-stres${STRES && STRES.bad ? " bad" : ""}" role="status" aria-live="polite">${STRES ? esc(STRES.t) : ""}</p></div></div>
+      <div class="cy-soon">${npc(
+        "Кладовщик",
+        "happy",
+        {},
+        {
+          hat: "cap",
+        },
+      )}<div>${say("Сумка у героя небольшая. Что не нужно в походе - оставь у меня: здесь не потеряется, даже если герой падёт.")}<p class="cy-stres${STRES && STRES.bad ? " bad" : ""}" role="status" aria-live="polite">${STRES ? esc(STRES.t) : ""}</p></div></div>
       ${h.busy ? '<p class="note cy-warn">Идёт бой - склад после боя.</p>' : ""}
       ${full ? '<p class="note cy-warn">Сумка полна: в походе новые вещи достанутся другим, пока не освободишь место.</p>' : ""}
       ${sfull ? '<p class="note cy-warn">Склад полон - расширь его или забери что-нибудь.</p>' : ""}
@@ -258,7 +314,9 @@
         ph.replaceWith(STI.host);
         if (!!STI.qty !== stCells3(h)) {
           STI.qty = stCells3(h);
-          STI.inv.set({ qty: STI.qty });
+          STI.inv.set({
+            qty: STI.qty,
+          });
         }
         STI.inv.update(stData2(h));
         stSlots2(h, P);
@@ -278,7 +336,15 @@
               stCells3(C.X.hero()) || (box !== "st" && stBagFree(C.X.hero()))
                 ? stAct(
                     "/api/stLay",
-                    { box: { bag: "b", st: "s", ob: "o" }[box] || "b", lay: keys },
+                    {
+                      box:
+                        {
+                          bag: "b",
+                          st: "s",
+                          ob: "o",
+                        }[box] || "b",
+                      lay: keys,
+                    },
                     "",
                     null,
                   )
@@ -292,11 +358,23 @@
             art: C.X.art,
             storeKey: "lgInv2St",
             sortDefault: "new",
-            filters: ["all", "weapon", "armor", "helmet", "shield", "trinket", "use", "other"],
+            filters: [
+              "all",
+              "weapon",
+              "armor",
+              "helmet",
+              "shield",
+              "trinket",
+              "use",
+              "other",
+            ],
             cardTip: C.X.cardTip ? (el, it) => C.X.cardTip(el, it, C.X.hero()) : null,
             tipHide: C.X.tipHide ? () => C.X.tipHide() : null,
             say: (t) => stResShow(t, true),
-            labels: { full: "Нет места", storage: "Склад" },
+            labels: {
+              full: "Нет места",
+              storage: "Склад",
+            },
             onDragEnd: () => {
               if (STI && STI.dirty) {
                 STI.dirty = false;
@@ -309,7 +387,10 @@
         qty: stCells3(h),
       };
       stSlots2(h, P);
-      STI.host.addEventListener("scroll", stScrollMark, { capture: true, passive: true });
+      STI.host.addEventListener("scroll", stScrollMark, {
+        capture: true,
+        passive: true,
+      });
     }
 
     const stScrollKey = (e) =>
@@ -374,9 +455,18 @@
         unit = String(C.X.moneyText(1)).replace(/^\d+\s*/, "");
 
       const adds = [
-        [1, "b"],
-        [100, "s"],
-        [10000, "g"],
+        [
+          1,
+          "b",
+        ],
+        [
+          100,
+          "s",
+        ],
+        [
+          10000,
+          "g",
+        ],
       ]
         .map(([u, k]) => {
           const nm1 = C.X.moneyText(u);
@@ -433,7 +523,15 @@
             STM =
               STM && STM.put === put
                 ? null
-                : { put, v: 0, focus: true, busy: false, err: "", fresh: true, anim: true };
+                : {
+                    put,
+                    v: 0,
+                    focus: true,
+                    busy: false,
+                    err: "",
+                    fresh: true,
+                    anim: true,
+                  };
             rerenderUi("storage");
           }),
       );
@@ -482,10 +580,16 @@
           stSync();
         });
       };
-      pop.querySelector("[data-vmall]").onclick = () => send({ all: 1 });
+      pop.querySelector("[data-vmall]").onclick = () =>
+        send({
+          all: 1,
+        });
       go.onclick = () => {
         const n = Math.floor(+inp.value || 0);
-        if (n >= 1 && n <= max) send({ n });
+        if (n >= 1 && n <= max)
+          send({
+            n,
+          });
       };
       adds.forEach(
         (a) =>
@@ -543,12 +647,16 @@
       };
 
       if (STM && STM.focus) {
-        inp.focus({ preventScroll: true });
+        inp.focus({
+          preventScroll: true,
+        });
         if (STM.fresh !== false) {
           STM.fresh = false;
           try {
             if (!(window.matchMedia && window.matchMedia("(min-width: 900px)").matches))
-              pop.scrollIntoView({ block: "nearest" });
+              pop.scrollIntoView({
+                block: "nearest",
+              });
           } catch (e) {}
         }
         const L0 = String(inp.value).length;
@@ -604,7 +712,14 @@
         canTake = !h.busy && st.some((c) => stCan(h, "s", c));
       const sortBtn = (box, n) => stSortBtn(h, box, n);
       return `<div class="cy-store">
-      <div class="cy-soon">${npc("Кладовщик", "happy", {}, { hat: "cap" })}<div>${say("Сумка у героя небольшая. Что не нужно в походе - оставь у меня: здесь не потеряется, даже если герой падёт.")}</div></div>
+      <div class="cy-soon">${npc(
+        "Кладовщик",
+        "happy",
+        {},
+        {
+          hat: "cap",
+        },
+      )}<div>${say("Сумка у героя небольшая. Что не нужно в походе - оставь у меня: здесь не потеряется, даже если герой падёт.")}</div></div>
       ${h.busy ? '<p class="note cy-warn">Идёт бой - склад после боя.</p>' : ""}
       <div class="cy-stsel" aria-live="polite">${pick}</div>
       <div class="cy-sth"><h3 class="h3">Сумка</h3><span class="cy-cnt${full ? " full" : ""}">${G.used} / ${G.cap}</span>${sortBtn("b", bag.length)}${stCoins(h, G, "b")}</div>
@@ -621,7 +736,12 @@
     </div>`;
     }
     function stResShow(t, bad) {
-      STRES = t ? { t, bad: !!bad } : null;
+      STRES = t
+        ? {
+            t,
+            bad: !!bad,
+          }
+        : null;
       const el = C.S && C.S.panel && C.S.panel.querySelector(".cy-stres");
       if (el) {
         el.textContent = t || "";
@@ -635,7 +755,13 @@
     }
     const stItem = (el) => {
       const c = el && STCELLS[el.dataset.st];
-      return c ? { ...c.it, n: c.n, uids: c.uids } : null;
+      return c
+        ? {
+            ...c.it,
+            n: c.n,
+            uids: c.uids,
+          }
+        : null;
     };
     function stTipShow(el) {
       if (C.X.cardTip && el && !(STD && STD.active())) {
@@ -718,7 +844,13 @@
             stGo(from, uid, e.shiftKey ? all : stHalf(all));
             return;
           }
-          STSEL = STSEL && STSEL.from === from && STSEL.uid === uid ? null : { from, uid };
+          STSEL =
+            STSEL && STSEL.from === from && STSEL.uid === uid
+              ? null
+              : {
+                  from,
+                  uid,
+                };
           rerenderUi("storage");
         },
       });
@@ -731,7 +863,17 @@
         if (STD && STD.dragging()) return;
         const [from, uid] = el.dataset.st.split(":");
         stTipHide();
-        stMenu(el, from, uid, e.pointerType === "touch" ? null : { x: e.clientX, y: e.clientY });
+        stMenu(
+          el,
+          from,
+          uid,
+          e.pointerType === "touch"
+            ? null
+            : {
+                x: e.clientX,
+                y: e.clientY,
+              },
+        );
       });
       P.addEventListener("pointerdown", (e) => {
         if (!mine()) return;
@@ -761,7 +903,10 @@
         () => {
           if (mine()) stTipHide();
         },
-        { passive: true, capture: true },
+        {
+          passive: true,
+          capture: true,
+        },
       );
     }
 
@@ -813,7 +958,9 @@
       stSayFit();
       if (!STSAY) {
         STSAY = true;
-        window.addEventListener("resize", () => stSayFit(), { passive: true });
+        window.addEventListener("resize", () => stSayFit(), {
+          passive: true,
+        });
       }
       if (stInv2(h)) stMount2(h, P);
       else {
@@ -848,7 +995,9 @@
           (b.onclick = () =>
             stAct(
               "/api/stSort",
-              { box: b.dataset.stsort },
+              {
+                box: b.dataset.stsort,
+              },
               b.dataset.stsort === "b" ? "Сумка отсортирована" : "Склад отсортирован",
               b,
             )),
@@ -861,7 +1010,10 @@
             G = H && H.sg;
           if (!G || !G.price) return;
           if (!stxSure(G)) {
-            STX = { until: Date.now() + 4000, price: G.price };
+            STX = {
+              until: Date.now() + 4000,
+              price: G.price,
+            };
             clearTimeout(STX_T);
             STX_T = setTimeout(() => {
               STX = null;
@@ -874,7 +1026,14 @@
           }
           STX = null;
           clearTimeout(STX_T);
-          stAct("/api/stExpand", { price: G.price }, `Склад расширен: +${G.step} ячеек`, x);
+          stAct(
+            "/api/stExpand",
+            {
+              price: G.price,
+            },
+            `Склад расширен: +${G.step} ячеек`,
+            x,
+          );
         };
 
       if (STTAP && STTAP !== "mouse" && STSEL) {

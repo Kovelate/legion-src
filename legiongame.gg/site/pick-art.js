@@ -9,7 +9,11 @@
     `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
   const hx = (c) => {
     const n = parseInt(c.slice(1), 16);
-    return [n >> 16, (n >> 8) & 255, n & 255];
+    return [
+      n >> 16,
+      (n >> 8) & 255,
+      n & 255,
+    ];
   };
   const tone = (c, k) =>
     "#" +
@@ -29,32 +33,60 @@
   const LV = [
     {
       name: "Деревянная кирка",
-      head: ["#a0703a", "#d0a060", "#6b4423"],
-      handle: ["#c08a52", "#e8c08a"],
+      head: [
+        "#a0703a",
+        "#d0a060",
+        "#6b4423",
+      ],
+      handle: [
+        "#c08a52",
+        "#e8c08a",
+      ],
       grip: "#6b4423",
       t: 57,
       kind: "wood",
     },
     {
       name: "Медная кирка",
-      head: ["#d8803a", "#ffc08a", "#8a4a1e"],
-      handle: ["#9a6636", "#c99560"],
+      head: [
+        "#d8803a",
+        "#ffc08a",
+        "#8a4a1e",
+      ],
+      handle: [
+        "#9a6636",
+        "#c99560",
+      ],
       grip: "#5a3a1a",
       t: 61,
       kind: "copper",
     },
     {
       name: "Железная кирка",
-      head: ["#6f7888", "#c8d0da", "#4a5260"],
-      handle: ["#7a5230", "#a87a4c"],
+      head: [
+        "#6f7888",
+        "#c8d0da",
+        "#4a5260",
+      ],
+      handle: [
+        "#7a5230",
+        "#a87a4c",
+      ],
       grip: "#3a2a1a",
       t: 66,
       kind: "iron",
     },
     {
       name: "Стальная кирка",
-      head: ["#8aa2c0", "#e8f2ff", "#4a6080"],
-      handle: ["#5a3a22", "#8a5e3a"],
+      head: [
+        "#8aa2c0",
+        "#e8f2ff",
+        "#4a6080",
+      ],
+      handle: [
+        "#5a3a22",
+        "#8a5e3a",
+      ],
       grip: "#2a3a5a",
       t: 71,
       wrap: true,
@@ -62,8 +94,15 @@
     },
     {
       name: "Золотая кирка",
-      head: ["#ffcf3a", "#fff0a0", "#c07a10"],
-      handle: ["#4a2e1c", "#7a4e2c"],
+      head: [
+        "#ffcf3a",
+        "#fff0a0",
+        "#c07a10",
+      ],
+      handle: [
+        "#4a2e1c",
+        "#7a4e2c",
+      ],
       grip: "#a3122a",
       t: 67,
       wrap: true,
@@ -74,8 +113,15 @@
     },
     {
       name: "Адамантитовая кирка",
-      head: ["#7a8cff", "#d8e0ff", "#3a3aa8"],
-      handle: ["#241e3a", "#4a4266"],
+      head: [
+        "#7a8cff",
+        "#d8e0ff",
+        "#3a3aa8",
+      ],
+      handle: [
+        "#241e3a",
+        "#4a4266",
+      ],
       grip: "#9fe8ff",
       t: 74,
       wrap: true,
@@ -87,9 +133,18 @@
   ];
   const lvOf = (lv) => LV[Math.max(0, Math.min(LV.length - 1, Math.floor(+lv || 0)))];
 
-  const PK_U = [Math.cos((-100 * Math.PI) / 180), Math.sin((-100 * Math.PI) / 180)],
-    PK_N = [-PK_U[1], PK_U[0]];
-  const pk = (a, b) => [PK_U[0] * a + PK_N[0] * b, PK_U[1] * a + PK_N[1] * b],
+  const PK_U = [
+      Math.cos((-100 * Math.PI) / 180),
+      Math.sin((-100 * Math.PI) / 180),
+    ],
+    PK_N = [
+      -PK_U[1],
+      PK_U[0],
+    ];
+  const pk = (a, b) => [
+      PK_U[0] * a + PK_N[0] * b,
+      PK_U[1] * a + PK_N[1] * b,
+    ],
     pp = (p) => `${f1(p[0])} ${f1(p[1])}`;
   const seg = (p, q, c, w, extra = "") =>
     `<path d="M${pp(pk(p[0], p[1]))} L${pp(pk(q[0], q[1]))}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"${extra}/>`;
@@ -120,9 +175,26 @@
     if (k === "wood")
       s +=
         `<ellipse cx="${f1(pk(24, 0.4)[0])}" cy="${f1(pk(24, 0.4)[1])}" rx="1.9" ry="2.6" transform="rotate(-10 ${pp(pk(24, 0.4))})" fill="#8a5a2c" stroke="${INK}" stroke-width="1"/>` +
-        seg([30, 1.6], [38, 1.2], "#8a5a2c", 1);
+        seg(
+          [
+            30,
+            1.6,
+          ],
+          [
+            38,
+            1.2,
+          ],
+          "#8a5a2c",
+          1,
+        );
     s += L.wrap
-      ? [0, 4, 8, 12, 16]
+      ? [
+          0,
+          4,
+          8,
+          12,
+          16,
+        ]
           .map(
             (a) =>
               `<path d="M${pp(pk(a, -3.4))} L${pp(pk(a + 2.5, 3.4))}" stroke="${L.grip}" stroke-width="2.4" stroke-linecap="round"/>`,
@@ -131,20 +203,56 @@
       : `<path d="M${pp(pk(7, -3.2))} L${pp(pk(7, 3.2))} M${pp(pk(12, -3.2))} L${pp(pk(12, 3.2))}" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`;
 
     const ring = {
-      copper: [["#e8964a", 2.4, 38]],
+      copper: [
+        [
+          "#e8964a",
+          2.4,
+          38,
+        ],
+      ],
       iron: [
-        ["#3a4150", 4.2, 39],
-        ["#6f7888", 1.2, 39],
+        [
+          "#3a4150",
+          4.2,
+          39,
+        ],
+        [
+          "#6f7888",
+          1.2,
+          39,
+        ],
       ],
       steel: [
-        ["#dce8f5", 2.2, 36],
-        ["#dce8f5", 2.2, 41],
+        [
+          "#dce8f5",
+          2.2,
+          36,
+        ],
+        [
+          "#dce8f5",
+          2.2,
+          41,
+        ],
       ],
       gold: [
-        ["#ffcf3a", 3, 38],
-        ["#e0243f", 1.2, 38],
+        [
+          "#ffcf3a",
+          3,
+          38,
+        ],
+        [
+          "#e0243f",
+          1.2,
+          38,
+        ],
       ],
-      adamant: [["#9fe8ff", 2.6, 38]],
+      adamant: [
+        [
+          "#9fe8ff",
+          2.6,
+          38,
+        ],
+      ],
     }[k];
     if (ring)
       for (const [c, w, a] of ring)
@@ -157,9 +265,23 @@
     if (k === "wood") {
       s +=
         `<path d="M${pp(pk(50, -12))} Q${pp(pk(54, 0))} ${pp(pk(50, 14))} M${pp(pk(47, -6))} Q${pp(pk(50, 2))} ${pp(pk(47, 9))}" stroke="${h2}" stroke-width="1.5" fill="none" opacity=".85"/>` +
-        `<path d="${P([pk(39, 22), pk(46, 33), pk(50, 27), pk(46, 21)])}" fill="#9d9ba8" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M${pp(pk(41, 24))} L${pp(pk(46, 30))}" stroke="#e4e2ee" stroke-width="1.4" stroke-linecap="round"/>` +
-        `<path d="${P([pk(40, -14), pk(46, -24), pk(49, -18), pk(45, -12)])}" fill="#9d9ba8" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>` +
-        [48, 52, 56]
+        `<path d="${P([
+          pk(39, 22),
+          pk(46, 33),
+          pk(50, 27),
+          pk(46, 21),
+        ])}" fill="#9d9ba8" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M${pp(pk(41, 24))} L${pp(pk(46, 30))}" stroke="#e4e2ee" stroke-width="1.4" stroke-linecap="round"/>` +
+        `<path d="${P([
+          pk(40, -14),
+          pk(46, -24),
+          pk(49, -18),
+          pk(45, -12),
+        ])}" fill="#9d9ba8" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>` +
+        [
+          48,
+          52,
+          56,
+        ]
           .map(
             (a) =>
               `<path d="M${pp(pk(a, -6.4))} L${pp(pk(a + 3, 6.4))}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M${pp(pk(a, -6.4))} L${pp(pk(a + 3, 6.4))}" stroke="#ead7a0" stroke-width="2" stroke-linecap="round"/>`,
@@ -172,26 +294,84 @@
       s +=
         dot(55, 0, 1.5, "#ffd9a8", 1) +
         [
-          [50, -9, 1.6],
-          [52, 11, 1.3],
-          [58, 7, 1.1],
+          [
+            50,
+            -9,
+            1.6,
+          ],
+          [
+            52,
+            11,
+            1.3,
+          ],
+          [
+            58,
+            7,
+            1.1,
+          ],
         ]
           .map(
             ([a, b, r]) =>
               `<circle cx="${f1(pk(a, b)[0])}" cy="${f1(pk(a, b)[1])}" r="${r}" fill="#4fc9a4"/>`,
           )
           .join("") +
-        seg([49, 15], [54, 18], "#4fc9a4", 1.4);
+        seg(
+          [
+            49,
+            15,
+          ],
+          [
+            54,
+            18,
+          ],
+          "#4fc9a4",
+          1.4,
+        );
     if (k === "iron")
       s +=
-        seg([46, -17], [46, 21], "#4a5260", 1.6, ' opacity=".9"') +
+        seg(
+          [
+            46,
+            -17,
+          ],
+          [
+            46,
+            21,
+          ],
+          "#4a5260",
+          1.6,
+          ' opacity=".9"',
+        ) +
         dot(55, -6, 1.3, "#c8d0da", 1) +
         dot(55, 6, 1.3, "#c8d0da", 1) +
-        seg([60, -4], [62, 8], "#4a5260", 1.2);
+        seg(
+          [
+            60,
+            -4,
+          ],
+          [
+            62,
+            8,
+          ],
+          "#4a5260",
+          1.2,
+        );
     if (k === "steel")
       s +=
         `<path d="M${pp(pk(50, -15))} Q${pp(pk(61, 1))} ${pp(pk(49, 23))}" stroke="${h2}" stroke-width="1.8" fill="none" stroke-linecap="round"/>` +
-        seg([61, 12], [58, 20], "#ffffff", 1.1, ' opacity=".8"');
+        seg(
+          [
+            61,
+            12,
+          ],
+          [
+            58,
+            20,
+          ],
+          "#ffffff",
+          1.1,
+          ' opacity=".8"',
+        );
     if (k === "gold")
       s +=
         `<path d="M${pp(pk(57, -4))} L${pp(pk(55, 0))} L${pp(pk(57, 4))} L${pp(pk(59.4, 0))} Z" fill="#e0243f" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/><circle cx="${f1(pk(56.4, -1.2)[0])}" cy="${f1(pk(56.4, -1.2)[1])}" r=".9" fill="#ffffff"/>` +
@@ -199,7 +379,11 @@
     if (k === "adamant")
       s +=
         `<path d="M${pp(B)} L${pp(pk(60, 2))} L${pp(F)} Z" fill="${h2}" opacity=".45"/><path d="M${pp(pk(48, -19))} L${pp(pk(63, 2))} L${pp(pk(47.5, 27))} M${pp(pk(55, -12))} L${pp(pk(63, 2))} L${pp(pk(55, 17))}" stroke="#ffffff" stroke-width="1.1" fill="none" stroke-linejoin="round" opacity=".85"/>` +
-        [4, 10, 16]
+        [
+          4,
+          10,
+          16,
+        ]
           .map(
             (a) =>
               `<path d="M${pp(pk(a + 22, -1.6))} L${pp(pk(a + 22, 1.6))}" stroke="${L.grip}" stroke-width="1.4" stroke-linecap="round"/>`,
@@ -242,34 +426,100 @@
   const oreBag = (size = 64) => box64(bagBody(), size);
 
   const ACH = {
-    "РМ-24": ["Крошка к крошке", "🪨"],
-    "РМ-25": ["Окаменевшая находка", "🗿"],
-    "РМ-26": ["Честная сделка", "🤝"],
-    "РМ-27": ["Благодетель Ратуши", "🏛️"],
-    "РМ-28": ["Новая кирка", "⛏️"],
-    "РМ-29": ["Свой мешок", "💰"],
-    "РМ-30": ["Дно не видно", "🕳️"],
-    "РМ-31": ["Плечом к плечу", "👥"],
-    "РМ-32": ["Ночная смена", "🌙"],
-    "РМ-33": ["Полная смена", "⏳"],
-    "РМ-34": ["Коллекционер руды", "🧺"],
-    "РМ-35": ["Огранщик", "💎"],
+    "РМ-24": [
+      "Крошка к крошке",
+      "🪨",
+    ],
+    "РМ-25": [
+      "Окаменевшая находка",
+      "🗿",
+    ],
+    "РМ-26": [
+      "Честная сделка",
+      "🤝",
+    ],
+    "РМ-27": [
+      "Благодетель Ратуши",
+      "🏛️",
+    ],
+    "РМ-28": [
+      "Новая кирка",
+      "⛏️",
+    ],
+    "РМ-29": [
+      "Свой мешок",
+      "💰",
+    ],
+    "РМ-30": [
+      "Дно не видно",
+      "🕳️",
+    ],
+    "РМ-31": [
+      "Плечом к плечу",
+      "👥",
+    ],
+    "РМ-32": [
+      "Ночная смена",
+      "🌙",
+    ],
+    "РМ-33": [
+      "Полная смена",
+      "⏳",
+    ],
+    "РМ-34": [
+      "Коллекционер руды",
+      "🧺",
+    ],
+    "РМ-35": [
+      "Огранщик",
+      "💎",
+    ],
   };
   const helmet = (x, y, k = 1, c = "#ffcf3a") =>
     `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-16 0 Q-16 -18 0 -18 Q16 -18 16 0Z" fill="${c}" ${O(2.8)}/><path d="M-10 -4 Q-10 -14 0 -15 Q-6 -12 -6 -4Z" fill="#fff0a0"/><rect x="-20" y="-2" width="40" height="6" rx="3" fill="${tone(c, -0.25)}" ${O(2.4)}/><circle cy="-10" r="4.6" fill="#fff6c0" ${O(2)}/></g>`;
   const nugget = (x, y, r, c) =>
     `<path d="${P([
-      [x - r, y + r * 0.3],
-      [x - r * 0.6, y - r * 0.8],
-      [x + r * 0.3, y - r],
-      [x + r, y - r * 0.2],
-      [x + r * 0.6, y + r * 0.7],
-      [x - r * 0.3, y + r * 0.8],
+      [
+        x - r,
+        y + r * 0.3,
+      ],
+      [
+        x - r * 0.6,
+        y - r * 0.8,
+      ],
+      [
+        x + r * 0.3,
+        y - r,
+      ],
+      [
+        x + r,
+        y - r * 0.2,
+      ],
+      [
+        x + r * 0.6,
+        y + r * 0.7,
+      ],
+      [
+        x - r * 0.3,
+        y + r * 0.8,
+      ],
     ])}" fill="${c}" ${O(2.4)}/><path d="${P([
-      [x - r, y + r * 0.3],
-      [x - r * 0.6, y - r * 0.8],
-      [x + r * 0.3, y - r],
-      [x, y - r * 0.2],
+      [
+        x - r,
+        y + r * 0.3,
+      ],
+      [
+        x - r * 0.6,
+        y - r * 0.8,
+      ],
+      [
+        x + r * 0.3,
+        y - r,
+      ],
+      [
+        x,
+        y - r * 0.2,
+      ],
     ])}" fill="${tone(c, 0.4)}"/>`;
   const coin = (x, y, r) =>
     `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffcf3a" ${O(2.6)}/><circle cx="${x}" cy="${y}" r="${f1(r * 0.62)}" fill="none" stroke="#c07a10" stroke-width="1.8"/><path d="M${f1(x - r * 0.5)} ${f1(y - r * 0.35)} a${f1(r * 0.6)} ${f1(r * 0.6)} 0 0 1 ${f1(r * 0.5)} ${f1(-r * 0.35)}" stroke="#fff6c0" stroke-width="2" fill="none" stroke-linecap="round"/>`;
@@ -280,17 +530,49 @@
           nugget(36, 36, 15, "#d8b48a") +
           `<path d="M30 30 l6 -3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>`;
         for (const [x, y, r] of [
-          [12, 22, 5],
-          [10, 40, 4.4],
-          [20, 54, 3.8],
-          [52, 14, 4],
-          [22, 10, 3.4],
+          [
+            12,
+            22,
+            5,
+          ],
+          [
+            10,
+            40,
+            4.4,
+          ],
+          [
+            20,
+            54,
+            3.8,
+          ],
+          [
+            52,
+            14,
+            4,
+          ],
+          [
+            22,
+            10,
+            3.4,
+          ],
         ])
           s += `<path d="${P([
-            [x - r, y + 1],
-            [x - r * 0.4, y - r],
-            [x + r, y - r * 0.3],
-            [x + r * 0.5, y + r],
+            [
+              x - r,
+              y + 1,
+            ],
+            [
+              x - r * 0.4,
+              y - r,
+            ],
+            [
+              x + r,
+              y - r * 0.3,
+            ],
+            [
+              x + r * 0.5,
+              y + r,
+            ],
           ])}" fill="#b0a596" ${O(2)}/>`;
         return (
           s +
@@ -301,19 +583,55 @@
       case "РМ-25":
         return (
           `<path d="${P([
-            [8, 50],
-            [10, 28],
-            [22, 14],
-            [42, 12],
-            [56, 26],
-            [56, 50],
+            [
+              8,
+              50,
+            ],
+            [
+              10,
+              28,
+            ],
+            [
+              22,
+              14,
+            ],
+            [
+              42,
+              12,
+            ],
+            [
+              56,
+              26,
+            ],
+            [
+              56,
+              50,
+            ],
           ])}" fill="#8a8494" ${O(3)}/><path d="${P([
-            [10, 28],
-            [22, 14],
-            [42, 12],
-            [56, 26],
-            [40, 22],
-            [20, 24],
+            [
+              10,
+              28,
+            ],
+            [
+              22,
+              14,
+            ],
+            [
+              42,
+              12,
+            ],
+            [
+              56,
+              26,
+            ],
+            [
+              40,
+              22,
+            ],
+            [
+              20,
+              24,
+            ],
           ])}" fill="#aaa4b6"/>` +
           `<rect x="18" y="32" width="28" height="18" rx="2" fill="#a0602a" ${O(2.6)}/><path d="M18 32 Q32 22 46 32Z" fill="#c07a34" ${O(2.6)}/><rect x="29" y="30" width="6" height="8" rx="1" fill="#ffcf3a" ${O(1.8)}/><path d="M18 40 H46" stroke="#6a3a18" stroke-width="2"/>` +
           `<path d="M8 50 L14 44 M56 40 L50 36 M24 52 l2 -6" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>` +
@@ -330,7 +648,12 @@
       case "РМ-27":
         return (
           `<path d="M10 54 V32 H54 V54Z" fill="#ead9b8" ${O(2.8)}/><path d="M6 33 L32 17 58 33Z" fill="#a3122a" ${O(2.8)}/><rect x="26" y="10" width="12" height="12" fill="#8b8796" ${O(2.4)}/><path d="M24 12 L32 4 40 12Z" fill="#a3122a" ${O(2)}/>` +
-          [16, 26, 38, 48]
+          [
+            16,
+            26,
+            38,
+            48,
+          ]
             .map(
               (x) =>
                 `<rect x="${x - 2}" y="36" width="4" height="18" fill="#fff8e6" stroke="${INK}" stroke-width="1.4"/>`,
@@ -350,7 +673,12 @@
         return (
           `<ellipse cx="32" cy="20" rx="24" ry="10" fill="#6a5a4a" ${O(2.8)}/><path d="M8 20 V48 Q32 64 56 48 V20 Q32 30 8 20Z" fill="#14101c" ${O(2.8)}/><ellipse cx="32" cy="20" rx="18" ry="6.4" fill="#0a0810"/>` +
           `<path d="M26 18 L24 54 M38 18 L40 54" stroke="#a0703a" stroke-width="3"/>` +
-          [24, 32, 40, 48]
+          [
+            24,
+            32,
+            40,
+            48,
+          ]
             .map(
               (y) =>
                 `<path d="M${f1(25 - (y - 18) * 0.05)} ${y} H${f1(39 + (y - 18) * 0.05)}" stroke="#a0703a" stroke-width="2.6"/>`,
@@ -420,5 +748,12 @@
     const b = achBody(id);
     return b ? box64(b, size) : "";
   };
-  return { icon, held, oreBag, ach, ACH, LV };
+  return {
+    icon,
+    held,
+    oreBag,
+    ach,
+    ACH,
+    LV,
+  };
 });

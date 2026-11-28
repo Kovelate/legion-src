@@ -31,14 +31,27 @@
       S1 = cam,
       S0 = cam * (1 - 0.45 * roomOf(terrain).depth);
     const rows = Math.max(3, Math.min(12, Math.round((Y1 - Y0) / ((120 * (S0 + S1)) / 2))));
-    return { cam, Y0, Y1, S0, S1, ROWS: rows, FRONT: 1065, SLANT: 40, COL: 66, GAP: 0.7 };
+    return {
+      cam,
+      Y0,
+      Y1,
+      S0,
+      S1,
+      ROWS: rows,
+      FRONT: 1065,
+      SLANT: 40,
+      COL: 66,
+      GAP: 0.7,
+    };
   }
 
   function depthOrder(n) {
     const out = [],
       used = new Set(),
       mid = (n - 1) / 2;
-    const idx = [...Array(n).keys()].sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid) || b - a);
+    const idx = [
+      ...Array(n).keys(),
+    ].sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid) || b - a);
     for (const i of idx)
       if (!used.has(i)) {
         used.add(i);
@@ -46,14 +59,22 @@
       }
     return out;
   }
-  const at = (G, t) => ({ y: G.Y0 + (G.Y1 - G.Y0) * t, s: G.S0 + (G.S1 - G.S0) * t });
+  const at = (G, t) => ({
+    y: G.Y0 + (G.Y1 - G.Y0) * t,
+    s: G.S0 + (G.S1 - G.S0) * t,
+  });
 
   const PAD = 6;
   const tagKOf = (s) => Math.max(0.5, Math.min(0.9, s * 1.25));
   function heroRect(x, y, s) {
     const k = tagKOf(s),
       hw = Math.max(60 * s, 60 * k);
-    return { x0: x - hw, x1: x + hw, y0: y - 164 * s, y1: y + 26 * k };
+    return {
+      x0: x - hw,
+      x1: x + hw,
+      y0: y - 164 * s,
+      y1: y + 26 * k,
+    };
   }
   const clash = (r, avoid) => {
     for (const a of avoid)
@@ -64,7 +85,12 @@
   const hitsFoe = (x, y, s, avoid) => !!(avoid && avoid.length) && clash(heroRect(x, y, s), avoid);
   function layout(heroes, cam = 0.6, terrain, avoid) {
     const G0 = geo(cam, terrain),
-      zones = [[], [], [], []];
+      zones = [
+        [],
+        [],
+        [],
+        [],
+      ];
     heroes.forEach((h) => zones[ZONE[h.cls] ?? 2].push(h));
 
     zones.forEach((z) =>
@@ -76,7 +102,10 @@
       ),
     );
     const place = (front) => {
-      const G = { ...G0, FRONT: front };
+      const G = {
+        ...G0,
+        FRONT: front,
+      };
 
       const cols = (rows) =>
         zones.reduce((a, z) => a + (z.length ? Math.ceil(z.length / rows) + G.GAP : 0), 0);
@@ -120,7 +149,13 @@
   function foeLayout(n, cam = 0.6, terrain, total = n) {
     const G = geo(cam, terrain),
       pts = [],
-      R = [0.5, 0.15, 0.85, 0.32, 0.68];
+      R = [
+        0.5,
+        0.15,
+        0.85,
+        0.32,
+        0.68,
+      ];
     const per = total <= 2 ? 1 : total <= 6 ? 2 : total <= 9 ? 3 : total <= 14 ? 4 : R.length;
     for (let c = 0; c < 8; c++)
       for (let r = 0; r < R.length; r++) {
@@ -128,15 +163,34 @@
         const x = 1235 + G.SLANT * R[r] + c * 150 * p.s * 1.15 + ((c + r) % 2) * 20 * cam,
           y = p.y - 10;
         if ((x + 55 * p.s * 1.15 > 1495 && y > 815) || x > 1860) continue;
-        pts.push({ x: Math.round(x), y: Math.round(y), s: p.s * 1.15, c, r });
+        pts.push({
+          x: Math.round(x),
+          y: Math.round(y),
+          s: p.s * 1.15,
+          c,
+          r,
+        });
       }
     const band = (p) => Math.floor(p.r / per);
     pts.sort((a, b) => band(a) - band(b) || a.c - b.c || a.r - b.r);
     return pts.slice(0, n);
   }
 
-  const FIELD = { xL: 500, xR: 1150 };
-  function ringLayout(heroes, cam = 0.6, terrain, fronts = ["L", "R"], chaos = false, avoid) {
+  const FIELD = {
+    xL: 500,
+    xR: 1150,
+  };
+  function ringLayout(
+    heroes,
+    cam = 0.6,
+    terrain,
+    fronts = [
+      "L",
+      "R",
+    ],
+    chaos = false,
+    avoid,
+  ) {
     const G = geo(cam, terrain),
       cx = (FIELD.xL + FIELD.xR) / 2,
       F = fronts.includes("F");
@@ -152,7 +206,13 @@
           dx = G.COL * s * k,
           row = all.length;
         for (let x = cx - half + (Math.round(y) % 2 ? dx / 2 : 0); x <= cx + half; x += dx) {
-          const sl = { x, y, s, t, half };
+          const sl = {
+            x,
+            y,
+            s,
+            t,
+            half,
+          };
           all.push(sl);
           if (!hitsFoe(x, y, s, avoid)) slots.push(sl);
         }
@@ -203,7 +263,10 @@
       wingOf.set(h.login, fronts.includes(h.side) ? h.side : fronts[i % fronts.length]),
     );
     const byWing = Object.fromEntries(
-      fronts.map((w) => [w, slots.filter((sl) => sl.wing === w).sort((a, b) => b.out - a.out)]),
+      fronts.map((w) => [
+        w,
+        slots.filter((sl) => sl.wing === w).sort((a, b) => b.out - a.out),
+      ]),
     );
     const left = [];
     for (const w of fronts) {
@@ -225,7 +288,12 @@
     }
 
     const rest = fronts
-      .flatMap((w) => byWing[w].map((sl) => ({ ...sl, w })))
+      .flatMap((w) =>
+        byWing[w].map((sl) => ({
+          ...sl,
+          w,
+        })),
+      )
       .sort((a, b) => a.out - b.out);
     left.forEach((h, i) => {
       const sl = rest[i];
@@ -242,10 +310,25 @@
     return out.sort((a, b) => a.y - b.y);
   }
 
-  function foeRing(n, cam = 0.6, terrain, fronts = ["L", "R"]) {
+  function foeRing(
+    n,
+    cam = 0.6,
+    terrain,
+    fronts = [
+      "L",
+      "R",
+    ],
+  ) {
     const G = geo(cam, terrain),
       R = foeLayout(40, cam, terrain, Math.ceil(n / Math.max(1, fronts.length))),
-      pts = { R: R.map((p) => ({ ...p, side: "R" })), L: [], F: [] };
+      pts = {
+        R: R.map((p) => ({
+          ...p,
+          side: "R",
+        })),
+        L: [],
+        F: [],
+      };
     pts.L = R.map((p) => ({
       ...p,
       x: Math.round(FIELD.xL - 120 - (p.x - 1235) * 0.95),
@@ -259,11 +342,26 @@
         const s = G.S0 * (0.85 + r * 0.12) * 1.15,
           x = 560 + c * 120 * cam + r * 50 * cam;
         if (x < FIELD.xR - 40)
-          pts.F.push({ x: Math.round(x), y: Math.round(yF + r * 22 * cam), s, side: "F", c, r });
+          pts.F.push({
+            x: Math.round(x),
+            y: Math.round(yF + r * 22 * cam),
+            s,
+            side: "F",
+            c,
+            r,
+          });
       }
     const out = [],
-      idx = { L: 0, R: 0, F: 0 },
-      order = ["R", "L", "F"].filter((w) => fronts.includes(w));
+      idx = {
+        L: 0,
+        R: 0,
+        F: 0,
+      },
+      order = [
+        "R",
+        "L",
+        "F",
+      ].filter((w) => fronts.includes(w));
     for (let i = 0; i < n; i++) {
       const w = order[i % order.length],
         p = pts[w][idx[w]++];
@@ -299,32 +397,96 @@
   }
 
   const SK = {
-    grad: { icon: "🏹", name: "Град" },
-    pricel: { icon: "🎯", name: "Прицел" },
-    vspyshka: { icon: "✨", name: "Вспышка" },
-    oznob: { icon: "❄️", name: "Озноб" },
-    natisk: { icon: "⚔️", name: "Натиск" },
-    stoyka: { icon: "🛡", name: "Стойка" },
-    svet: { icon: "☀️", name: "Свет" },
-    aura: { icon: "💛", name: "Аура" },
-    dlan: { icon: "🤲", name: "Длань" },
-    dlan_light: { icon: "☀️", name: "Свет длани" },
-    siyanie: { icon: "🌟", name: "Сияние" },
-    obereg: { icon: "🔰", name: "Оберег" },
-    yad: { icon: "🧪", name: "Яд" },
-    vspinu: { icon: "🗡", name: "Вспину" },
-    proklyat: { icon: "💀", name: "Проклясть" },
-    vytyanut: { icon: "🩸", name: "Вытянуть" },
-    podnyat: { icon: "🦴", name: "Поднять" },
-    obchistit: { icon: "💰", name: "Обчистить" },
-    skel: { icon: "☠️", name: "Скелеты" },
+    grad: {
+      icon: "🏹",
+      name: "Град",
+    },
+    pricel: {
+      icon: "🎯",
+      name: "Прицел",
+    },
+    vspyshka: {
+      icon: "✨",
+      name: "Вспышка",
+    },
+    oznob: {
+      icon: "❄️",
+      name: "Озноб",
+    },
+    natisk: {
+      icon: "⚔️",
+      name: "Натиск",
+    },
+    stoyka: {
+      icon: "🛡",
+      name: "Стойка",
+    },
+    svet: {
+      icon: "☀️",
+      name: "Свет",
+    },
+    aura: {
+      icon: "💛",
+      name: "Аура",
+    },
+    dlan: {
+      icon: "🤲",
+      name: "Длань",
+    },
+    dlan_light: {
+      icon: "☀️",
+      name: "Свет длани",
+    },
+    siyanie: {
+      icon: "🌟",
+      name: "Сияние",
+    },
+    obereg: {
+      icon: "🔰",
+      name: "Оберег",
+    },
+    yad: {
+      icon: "🧪",
+      name: "Яд",
+    },
+    vspinu: {
+      icon: "🗡",
+      name: "Вспину",
+    },
+    proklyat: {
+      icon: "💀",
+      name: "Проклясть",
+    },
+    vytyanut: {
+      icon: "🩸",
+      name: "Вытянуть",
+    },
+    podnyat: {
+      icon: "🦴",
+      name: "Поднять",
+    },
+    obchistit: {
+      icon: "💰",
+      name: "Обчистить",
+    },
+    skel: {
+      icon: "☠️",
+      name: "Скелеты",
+    },
   };
-  const ALLY = new Set(["dlan", "obereg", "siyanie"]);
+  const ALLY = new Set([
+    "dlan",
+    "obereg",
+    "siyanie",
+  ]);
   const f1 = (n) => Math.round(n * 10) / 10;
   function fxSvg(kind, a, b, d, extra) {
     const D = `${d.toFixed(2)}s`,
       rnd = extra.rnd || 0.5;
-    const mid = (k) => ({ x: (a.x + b.x) / 2, y: Math.min(a.y, b.y) - k });
+    const mid = (k) => ({
+      x: (a.x + b.x) / 2,
+      y: Math.min(a.y, b.y) - k,
+    });
     const arc = (k) => {
       const m = mid(k);
       return `M${f1(a.x)} ${f1(a.y)} Q${f1(m.x)} ${f1(m.y)} ${f1(b.x)} ${f1(b.y)}`;
@@ -337,7 +499,11 @@
       case "grad": {
         const arrow =
           '<path d="M-14 0 H10 M10 0 l-6 -4 M10 0 l-6 4" stroke="#3a2a1e" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M-14 0 l-4 -3 M-14 0 l-4 3" stroke="#e8e0c8" stroke-width="2"/>';
-        return (extra.targets || [b])
+        return (
+          extra.targets || [
+            b,
+          ]
+        )
           .map((t, i) =>
             fly(
               arrow,
@@ -357,7 +523,11 @@
         );
       case "vspyshka":
         return (
-          (extra.targets || [b])
+          (
+            extra.targets || [
+              b,
+            ]
+          )
             .map(
               (t, i) =>
                 `<g transform="translate(${f1(t.x)} ${f1(t.y)})"><circle r="30" fill="#fff6c8" opacity="0"><animate attributeName="opacity" values="0;.9;0" begin="${(d + i * 0.04).toFixed(2)}s" dur=".6s" fill="freeze"/><animateTransform attributeName="transform" type="scale" values=".2;1.6" begin="${(d + i * 0.04).toFixed(2)}s" dur=".6s" fill="freeze"/></circle></g>`,
@@ -388,7 +558,11 @@
       case "obereg":
       case "siyanie": {
         const col = kind === "obereg" ? "#8fd4ff" : "#ffe27a";
-        return (extra.targets || [b])
+        return (
+          extra.targets || [
+            b,
+          ]
+        )
           .map((t, i) => {
             const dd = (d + i * 0.07).toFixed(2);
             return (
@@ -457,15 +631,24 @@
       n++;
       const d = 0.1 + (n - 1) * 0.08;
       s += fxSvg(e.sk, a, to, d, {
-        targets: tg.length ? tg : [to],
+        targets: tg.length
+          ? tg
+          : [
+              to,
+            ],
         rnd: hash(e.by + e.sk),
         amt: e.amt,
       });
       s += `<g transform="translate(${f1(a.x)} ${f1(a.y - 16)})" opacity="0"><circle r="13" fill="#1a1426" fill-opacity=".85" stroke="#ffd34d" stroke-width="1.5"/><text y="5" text-anchor="middle" font-size="14">${SK[e.sk].icon}</text><animate attributeName="opacity" values="0;1;1;0" begin="${d.toFixed(2)}s" dur="1.6s" fill="freeze"/></g>`;
     });
     const chips = Object.entries(cnt)
-      .map(([k, c]) => ({ t: `${SK[k].icon} ${SK[k].name}${c > 1 ? " ×" + c : ""}` }))
-      .map((c) => ({ ...c, w: 24 + c.t.length * 8.6 }));
+      .map(([k, c]) => ({
+        t: `${SK[k].icon} ${SK[k].name}${c > 1 ? " ×" + c : ""}`,
+      }))
+      .map((c) => ({
+        ...c,
+        w: 24 + c.t.length * 8.6,
+      }));
     const total = chips.reduce((a2, c) => a2 + c.w + 8, -8);
     let cx = Math.max(20, Math.min(1900 - total, P.chip.x - total / 2));
     chips.forEach((c, i) => {
@@ -481,24 +664,47 @@
       if (!l || !sk || !SK[sk]) return;
       const k = l + " " + sk;
       let x = by.get(k);
-      if (!x) by.set(k, (x = { by: l, sk, to: [], amt: 0 }));
+      if (!x)
+        by.set(
+          k,
+          (x = {
+            by: l,
+            sk,
+            to: [],
+            amt: 0,
+          }),
+        );
       if (t != null && !x.to.includes(t)) x.to.push(t);
       if (amt) x.amt += amt;
     };
     for (const h of (ev && ev.hits) || []) add(h.by, h.sk, h.e);
     for (const h of (ev && ev.heals) || []) add(h.by, h.sk, h.to, h.d);
     for (const a of (ev && ev.acts) || []) add(a.by, a.sk, a.to);
-    return [...by.values()];
+    return [
+      ...by.values(),
+    ];
   }
 
   function mount(root, o) {
-    const fronts = o.fronts && o.fronts.length ? o.fronts : ["R"],
+    const fronts =
+        o.fronts && o.fronts.length
+          ? o.fronts
+          : [
+              "R",
+            ],
       multi = fronts.length > 1;
     const cam = o.cam || camFor(o.heroes.length, o.max, o.terrain),
       G = geo(cam, o.terrain),
       dpr = Math.min(2, window.devicePixelRatio || 1);
     root.innerHTML = `<div class="qbc" style="position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden">
-      <svg class="qbc-bg" viewBox="0 0 1920 1080" width="1920" height="1080" style="position:absolute;inset:0">${window.QScene.draw({ terrain: o.terrain, seed: o.seed, time: o.time, cam })}</svg>
+      <svg class="qbc-bg" viewBox="0 0 1920 1080" width="1920" height="1080" style="position:absolute;inset:0">${window.QScene.draw(
+        {
+          terrain: o.terrain,
+          seed: o.seed,
+          time: o.time,
+          cam,
+        },
+      )}</svg>
       <svg class="qbc-foes" viewBox="0 0 1920 1080" width="1920" height="1080" style="position:absolute;inset:0"></svg>
       <canvas class="qbc-heroes" width="${1920 * dpr}" height="${1080 * dpr}" style="position:absolute;inset:0;width:1920px;height:1080px"></canvas>
       <svg class="qbc-fx" viewBox="0 0 1920 1080" width="1920" height="1080" style="position:absolute;inset:0;pointer-events:none"></svg></div>`;
@@ -519,17 +725,30 @@
     const placeAll = (list, chaos) =>
       multi ? ringLayout(list, cam, o.terrain, fronts, chaos) : layout(list, cam, o.terrain);
     let places = placeAll(shown, !!o.chaos);
-    const byLogin = new Map(places.map((p) => [p.h.login, p]));
+    const byLogin = new Map(
+      places.map((p) => [
+        p.h.login,
+        p,
+      ]),
+    );
     const foes = (
       multi
         ? foeRing(o.foes.length, cam, o.terrain, fronts)
         : foeLayout(o.foes.length, cam, o.terrain)
-    ).map((p, i) => ({ ...p, ...o.foes[i] }));
-    const foeDraw = [...foes].sort((a, b) => a.y - b.y);
+    ).map((p, i) => ({
+      ...p,
+      ...o.foes[i],
+    }));
+    const foeDraw = [
+      ...foes,
+    ].sort((a, b) => a.y - b.y);
     root.querySelector(".qbc-foes").innerHTML = foeDraw
       .map(
         (f) =>
-          `<g class="qbc-foe">${window.QBattle.foe(f.type, f.x, f.y, f.s, { boss: !!f.boss, flip: !!f.flip })}${f.back ? `<text x="${f1(f.x - 70 * f.s)}" y="${f1(f.y - 200 * f.s)}" font-size="${f.boss ? 34 : 28}" text-anchor="middle"><title>Открыт для удара в спину</title>🗡</text>` : ""}</g>`,
+          `<g class="qbc-foe">${window.QBattle.foe(f.type, f.x, f.y, f.s, {
+            boss: !!f.boss,
+            flip: !!f.flip,
+          })}${f.back ? `<text x="${f1(f.x - 70 * f.s)}" y="${f1(f.y - 200 * f.s)}" font-size="${f.boss ? 34 : 28}" text-anchor="middle"><title>Открыт для удара в спину</title>🗡</text>` : ""}</g>`,
       )
       .join("");
     const kBake = G.S1 * dpr * 1.1,
@@ -557,7 +776,11 @@
       x.strokeText(t, 4, 3);
       x.fillStyle = h.color || "#f6e7c8";
       x.fillText(t, 4, 3);
-      return { c, w, h: fs + 8 };
+      return {
+        c,
+        w,
+        h: fs + 8,
+      };
     }
     const bake = async (list) => {
       for (let i = 0; i < list.length; i += 10) {
@@ -583,7 +806,16 @@
       runners = [];
     let T0 = 0;
     const ease = (t) => (t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t));
-    const exitOf = (p) => (multi ? { x: p.x, y: 1160 } : { x: -90, y: p.y });
+    const exitOf = (p) =>
+      multi
+        ? {
+            x: p.x,
+            y: 1160,
+          }
+        : {
+            x: -90,
+            y: p.y,
+          };
     function body(im, x, y, s, flip, br = 1) {
       const w = SW * s,
         h = SH * s * br;
@@ -605,16 +837,27 @@
         y = m.y0 + (p.y - m.y0) * t;
         if (t >= 1) move.delete(p.h.login);
       }
-      return { x, y };
+      return {
+        x,
+        y,
+      };
     }
     function draw(now) {
       g.clearRect(0, 0, 1920, 1080);
       const list = places
-        .map((p) => ({ p, ...posOf(p, now) }))
+        .map((p) => ({
+          p,
+          ...posOf(p, now),
+        }))
         .concat(
           runners.map((r) => {
             const t = ease((now - r.t0) / r.dur);
-            return { r, x: r.x0 + (r.x1 - r.x0) * t, y: r.y0 + (r.y1 - r.y0) * t, done: t >= 1 };
+            return {
+              r,
+              x: r.x0 + (r.x1 - r.x0) * t,
+              y: r.y0 + (r.y1 - r.y0) * t,
+              done: t >= 1,
+            };
           }),
         );
       list.sort((a, b) => a.y - b.y);
@@ -672,7 +915,15 @@
 
     function reform(t0 = performance.now()) {
       T0 = t0;
-      const from = new Map(places.map((p) => [p.h.login, { x: p.x, y: p.y }]));
+      const from = new Map(
+        places.map((p) => [
+          p.h.login,
+          {
+            x: p.x,
+            y: p.y,
+          },
+        ]),
+      );
       places = placeAll(
         places.map((p) => p.h),
         false,
@@ -715,13 +966,24 @@
         byLogin.delete(l);
         byLogin.set(h.login, p);
         nicks.set(h.login, nickImg(h, p.s));
-        move.set(h.login, { x0: ex.x, y0: ex.y, t0: t0 + 250, dur: dur + 200 });
+        move.set(h.login, {
+          x0: ex.x,
+          y0: ex.y,
+          t0: t0 + 250,
+          dur: dur + 200,
+        });
       });
     }
-    const head = (p) => ({ x: p.x, y: p.y - SH * p.s * 0.72 });
+    const head = (p) => ({
+      x: p.x,
+      y: p.y - SH * p.s * 0.72,
+    });
     const foeAt = (i) => {
       const f = foes[i % foes.length];
-      return { x: f.x, y: f.y - 40 * f.s };
+      return {
+        x: f.x,
+        y: f.y - 40 * f.s,
+      };
     };
 
     function play(list, t0 = performance.now()) {
@@ -765,7 +1027,9 @@
     };
     const fps = () => {
       if (!frames.length) return null;
-      const a = [...frames].sort((x, y) => x - y);
+      const a = [
+        ...frames,
+      ].sort((x, y) => x - y);
       return {
         avg: a.reduce((x, y) => x + y, 0) / a.length,
         p95: a[Math.floor(a.length * 0.95)],

@@ -122,17 +122,25 @@
         let q = x.q;
         while (q > 0 && cells.length < 400) {
           const n = Math.min(q, H.stack);
-          cells.push([x, n]);
+          cells.push([
+            x,
+            n,
+          ]);
           q -= n;
         }
       }
       const used = cells.length,
-        grid = Array.from({ length: Math.max(Math.min(H.slots, 20), used) }, (_, i) => {
-          const c = cells[i];
-          return c
-            ? `<li class="cy-hs ${c[0].kind}${i >= H.slots ? " over" : ""}" title="${esc(c[0].name)} ×${c[1]}"><i style="background:${esc(RES[c[0].id] || "#c8b89a")}"></i><b>${c[1]}</b>${can ? `<button type="button" class="cy-htk" data-htake="${esc(c[0].id)}" data-q="${c[1]}" aria-label="Забрать ${esc(c[0].name)} в сумку">↓</button>` : ""}</li>`
-            : '<li class="cy-hs empty"></li>';
-        }).join("");
+        grid = Array.from(
+          {
+            length: Math.max(Math.min(H.slots, 20), used),
+          },
+          (_, i) => {
+            const c = cells[i];
+            return c
+              ? `<li class="cy-hs ${c[0].kind}${i >= H.slots ? " over" : ""}" title="${esc(c[0].name)} ×${c[1]}"><i style="background:${esc(RES[c[0].id] || "#c8b89a")}"></i><b>${c[1]}</b>${can ? `<button type="button" class="cy-htk" data-htake="${esc(c[0].id)}" data-q="${c[1]}" aria-label="Забрать ${esc(c[0].name)} в сумку">↓</button>` : ""}</li>`
+              : '<li class="cy-hs empty"></li>';
+          },
+        ).join("");
       const who = H.mayor
         ? `Мэр - <b>${esc(H.mayor)}</b>`
         : H.w
@@ -223,7 +231,10 @@
     };
     const HALL_ASK_MS = 8000,
       HALL_ASK_MIN = 350,
-      HG = { ask: null, gone: new Map() };
+      HG = {
+        ask: null,
+        gone: new Map(),
+      };
     const oreQ = (q) =>
       window.LGInventory && window.LGInventory.oreQty
         ? window.LGInventory.oreQty(q)
@@ -247,7 +258,18 @@
       if (dt >= HALL_ASK_MIN && dt < HALL_ASK_MS) {
         HG.ask = null;
         b.disabled = true;
-        hallAct({ a: "give", lines: [[uid, +b.dataset.q]] }, uid);
+        hallAct(
+          {
+            a: "give",
+            lines: [
+              [
+                uid,
+                +b.dataset.q,
+              ],
+            ],
+          },
+          uid,
+        );
         return;
       }
 
@@ -255,7 +277,10 @@
       box.querySelectorAll("[data-hgive]").forEach((x) => {
         if (x !== b) plain(x);
       });
-      HG.ask = { uid, at: Date.now() };
+      HG.ask = {
+        uid,
+        at: Date.now(),
+      };
       b.classList.remove("ghost");
       b.classList.add("primary");
       b.textContent = `Точно отдать ${b.dataset.qt}?`;
@@ -267,7 +292,9 @@
       }, HALL_ASK_MS + 50);
     }
 
-    const HC = { ask: null };
+    const HC = {
+      ask: null,
+    };
     const hallCoinOn = (H) => !!(H && H.w && (C.X.hero() || {}).hc);
     const hallCoinHave = () => Math.max(0, Math.floor(+(C.X.hero() || {}).money || 0));
     function hallCoinHtml(H) {
@@ -299,7 +326,9 @@
           inp.value = String(hallCoinHave());
           plain();
           try {
-            inp.focus({ preventScroll: true });
+            inp.focus({
+              preventScroll: true,
+            });
           } catch (e) {}
         };
       go.onclick = () => {
@@ -322,11 +351,17 @@
           HC.ask = null;
           go.disabled = true;
           inp.value = "";
-          hallAct({ a: "give", coins: n });
+          hallAct({
+            a: "give",
+            coins: n,
+          });
           return;
         }
         if (dt >= 0 && dt < HALL_ASK_MIN) return;
-        HC.ask = { n, at: Date.now() };
+        HC.ask = {
+          n,
+          at: Date.now(),
+        };
         go.innerHTML = `Точно внести ${M(n)}?`;
         setTimeout(() => {
           if (HC.ask && HC.ask.n === n && Date.now() - HC.ask.at >= HALL_ASK_MS && go.isConnected)
@@ -336,8 +371,15 @@
     }
 
     const HALL_GAP = 1200,
-      HALL_RETRY = [1200, 2000, 3000],
-      HS = { q: Promise.resolve(), at: 0 };
+      HALL_RETRY = [
+        1200,
+        2000,
+        3000,
+      ],
+      HS = {
+        q: Promise.resolve(),
+        at: 0,
+      };
     const hallWait = (ms) => new Promise((ok) => setTimeout(ok, ms));
     const hallBusy = (r) =>
       !!(r && !r.ok && (r.wait || /прошлое ещё не закончено/.test(String(r.error || ""))));
@@ -346,16 +388,30 @@
       try {
         const a = new Uint8Array(8);
         crypto.getRandomValues(a);
-        return "h" + [...a].map((x) => x.toString(16).padStart(2, "0")).join("");
+        return (
+          "h" +
+          [
+            ...a,
+          ]
+            .map((x) => x.toString(16).padStart(2, "0"))
+            .join("")
+        );
       } catch (e) {
         return "h" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
       }
     };
     const hallLost = (r, b) =>
-      ["lim", "mayor", "up"].includes(b.a) &&
-      !!(r && !r.ok && /нет связи/.test(String(r.error || "")));
+      [
+        "lim",
+        "mayor",
+        "up",
+      ].includes(b.a) && !!(r && !r.ok && /нет связи/.test(String(r.error || "")));
     function hallSend(b) {
-      const body = { c: inTown() ? C.TOWN.id : "home", ...b, id: hallId() };
+      const body = {
+        c: inTown() ? C.TOWN.id : "home",
+        ...b,
+        id: hallId(),
+      };
       const run = async () => {
         const gap = HS.at + HALL_GAP - Date.now();
         if (gap > 0) await hallWait(gap);
@@ -396,22 +452,49 @@
     function hallBind(box) {
       const q = (sel) => box.querySelector(sel);
       box.querySelectorAll("[data-htake]").forEach((b) => {
-        b.onclick = () => hallAct({ a: "take", item: b.dataset.htake, n: +b.dataset.q });
+        b.onclick = () =>
+          hallAct({
+            a: "take",
+            item: b.dataset.htake,
+            n: +b.dataset.q,
+          });
       });
       box.querySelectorAll("[data-hup]").forEach((b) => {
-        b.onclick = () => hallAct({ a: "up", item: b.dataset.hup });
+        b.onclick = () =>
+          hallAct({
+            a: "up",
+            item: b.dataset.hup,
+          });
       });
       box.querySelectorAll("[data-hput]").forEach((b) => {
-        b.onclick = () => hallAct({ a: "put", lines: [[b.dataset.hput, +b.dataset.q]] });
+        b.onclick = () =>
+          hallAct({
+            a: "put",
+            lines: [
+              [
+                b.dataset.hput,
+                +b.dataset.q,
+              ],
+            ],
+          });
       });
       box.querySelectorAll("[data-hgive]").forEach((b) => {
         b.onclick = () => hallGiveAsk(box, b);
       });
       const st = q("[data-hset]");
       if (st)
-        st.onclick = () => hallAct({ a: "mayor", item: (q("[data-hmayor]") || {}).value || "" });
+        st.onclick = () =>
+          hallAct({
+            a: "mayor",
+            item: (q("[data-hmayor]") || {}).value || "",
+          });
       const un = q("[data-hunset]");
-      if (un) un.onclick = () => hallAct({ a: "mayor", item: "" });
+      if (un)
+        un.onclick = () =>
+          hallAct({
+            a: "mayor",
+            item: "",
+          });
       const lm = q("[data-hlimset]");
       if (lm)
         lm.onclick = () =>
@@ -444,7 +527,20 @@
     }
     const hall2Can = (r) => !!(r && r.role && !r.rh);
     const hall2Mode = (r) => (r && r.hall && r.hall.w ? "give" : hall2Can(r) ? HV.mode : "give");
-    const KIND = { gem: ["gem", "epic"], rare: ["rare", "rare"], ore: ["ore", "common"] };
+    const KIND = {
+      gem: [
+        "gem",
+        "epic",
+      ],
+      rare: [
+        "rare",
+        "rare",
+      ],
+      ore: [
+        "ore",
+        "common",
+      ],
+    };
 
     function hall2Store(r) {
       const H = r.hall,
@@ -488,7 +584,10 @@
             HV.minus.delete(it.uid);
             return it;
           }
-          return { ...it, q: Math.max(0, m.base - m.d) };
+          return {
+            ...it,
+            q: Math.max(0, m.base - m.d),
+          };
         })
         .filter((it) => !(it && it.qty && !(+it.q > 0)));
     }
@@ -501,7 +600,11 @@
         items,
         bagCap: h.sg ? h.sg.cap : null,
         stack: h.sg ? h.sg.bs : 20,
-        ...(+h.ob > 0 ? { obCap: +h.ob } : {}),
+        ...(+h.ob > 0
+          ? {
+              obCap: +h.ob,
+            }
+          : {}),
       };
 
       if (give) {
@@ -522,10 +625,20 @@
               q: 0,
             });
           }
-        return { ...base, storage: ph, storageCap: 0, storageStack: 99 };
+        return {
+          ...base,
+          storage: ph,
+          storageCap: 0,
+          storageStack: 99,
+        };
       }
       HV.st = hall2Store(r);
-      return { ...base, storage: HV.st, storageCap: r.hall.slots, storageStack: 99 };
+      return {
+        ...base,
+        storage: HV.st,
+        storageCap: r.hall.slots,
+        storageStack: 99,
+      };
     }
     const hall2Labels = (give) =>
       give
@@ -578,7 +691,9 @@
         variant: "full",
         mode: "storage",
         data: hall2Data(r),
-        actions: { move: (uid, from, to, n, c) => hall2Move(uid, from, c) },
+        actions: {
+          move: (uid, from, to, n, c) => hall2Move(uid, from, c),
+        },
         options: {
           header: false,
           detail: false,
@@ -586,7 +701,11 @@
           qty: false,
           sort: false,
           filters: false,
-          ...(give ? { hint: false } : {}),
+          ...(give
+            ? {
+                hint: false,
+              }
+            : {}),
           art: C.X.art,
           label: give ? "Сумка и приём руды" : "Сумка и склад Ратуши",
           cardTip: C.X.cardTip ? (el, it) => C.X.cardTip(el, it, C.X.hero()) : null,
@@ -663,7 +782,12 @@
           max: it.q,
           whole: true,
           at: anchor,
-          yes: (q) => hall2Act({ a: "take", item: it.res, n: Math.floor(q / 100) }),
+          yes: (q) =>
+            hall2Act({
+              a: "take",
+              item: it.res,
+              n: Math.floor(q / 100),
+            }),
         });
         return;
       }
@@ -678,7 +802,11 @@
         );
         return;
       }
-      const heaps = ((c && c.uids) || [uid])
+      const heaps = (
+          (c && c.uids) || [
+            uid,
+          ]
+        )
           .map((u) => items.find((x) => x && x.uid === u))
           .filter((x) => x && +x.q > 0),
         max = heaps.reduce((s, x) => s + Math.floor(+x.q), 0);
@@ -704,10 +832,20 @@
           for (const x of heaps) {
             if (left <= 0) break;
             const d = Math.min(left, Math.floor(+x.q));
-            lines.push([x.uid, d]);
+            lines.push([
+              x.uid,
+              d,
+            ]);
             left -= d;
           }
-          if (lines.length) hall2Act({ a: give ? "give" : "put", lines }, heaps);
+          if (lines.length)
+            hall2Act(
+              {
+                a: give ? "give" : "put",
+                lines,
+              },
+              heaps,
+            );
         },
       });
     }
@@ -719,8 +857,15 @@
         const x = heaps.find((y) => y.uid === u);
         if (!x) continue;
         const m = HV.minus.get(u);
-        HV.minus.set(u, { base: m ? m.base : Math.floor(+x.q), d: (m ? m.d : 0) + d, at: now });
-        did.push([u, d]);
+        HV.minus.set(u, {
+          base: m ? m.base : Math.floor(+x.q),
+          d: (m ? m.d : 0) + d,
+          at: now,
+        });
+        did.push([
+          u,
+          d,
+        ]);
       }
       return () => {
         for (const [u, d] of did) {
@@ -765,7 +910,10 @@
         HV.inv.update(hall2Data(HV.r));
         hall2Slots();
       }
-      for (const ms of [2500, 8000])
+      for (const ms of [
+        2500,
+        8000,
+      ])
         setTimeout(() => {
           if (C.S && C.S.panelId === "hall") hallLoad();
         }, ms);
@@ -960,7 +1108,12 @@
         const fr = f && f.getBoundingClientRect();
         r0 =
           fr && fr.height && fr.bottom > 0 && fr.top < innerHeight
-            ? { left: fr.left, right: fr.right, top: Math.max(8, fr.top - 260), bottom: fr.top }
+            ? {
+                left: fr.left,
+                right: fr.right,
+                top: Math.max(8, fr.top - 260),
+                bottom: fr.top,
+              }
             : null;
       }
       const r = r0 || {
@@ -1003,11 +1156,27 @@
         const cur = parse(inp.value);
         if (cur != null) v = clamp(cur);
         v =
-          k === "all" ? max : clamp(v + ({ "-1": -step, 1: step, p1: step, p5: 5 * step }[k] || 0));
+          k === "all"
+            ? max
+            : clamp(
+                v +
+                  ({
+                    "-1": -step,
+                    1: step,
+                    p1: step,
+                    p5: 5 * step,
+                  }[k] || 0),
+              );
         sync();
         try {
-          if (!touch) inp.focus({ preventScroll: true });
-          else if (document.activeElement === inp || b.disabled) go.focus({ preventScroll: true });
+          if (!touch)
+            inp.focus({
+              preventScroll: true,
+            });
+          else if (document.activeElement === inp || b.disabled)
+            go.focus({
+              preventScroll: true,
+            });
         } catch (x2) {}
       });
       inp.addEventListener("input", () => {
@@ -1056,7 +1225,12 @@
           }
         }
       };
-      HQ = { el, out: outF, pk, key };
+      HQ = {
+        el,
+        out: outF,
+        pk,
+        key,
+      };
       setTimeout(() => {
         if (HQ && HQ.el === el) {
           document.addEventListener("pointerdown", outF, true);
@@ -1066,9 +1240,14 @@
       document.addEventListener("keydown", key, true);
       sync();
       try {
-        if (touch) go.focus({ preventScroll: true });
+        if (touch)
+          go.focus({
+            preventScroll: true,
+          });
         else {
-          inp.focus({ preventScroll: true });
+          inp.focus({
+            preventScroll: true,
+          });
           inp.select();
         }
       } catch (e) {}

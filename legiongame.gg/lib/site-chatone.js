@@ -13,17 +13,27 @@
     docks: new Map(),
     fl: null,
     place: "",
-    c: { city: null, mine: null },
+    c: {
+      city: null,
+      mine: null,
+    },
     watchT: 0,
     pollT: 0,
     cntT: 0,
     watching: "",
-    loaded: { city: false, mine: false },
+    loaded: {
+      city: false,
+      mine: false,
+    },
     syncAt: 0,
     hidAt: 0,
     fullT: 0,
   };
-  const tagM = (m) => ({ ...m, id: "m:" + m.id, rm: "mine" });
+  const tagM = (m) => ({
+    ...m,
+    id: "m:" + m.id,
+    rm: "mine",
+  });
   const flags = (h) => ({
     on: !!(h && h.c1 && (h.cc || h.mc)),
     g: !!(h && h.cc),
@@ -35,7 +45,18 @@
   const on = () => !!(S.inst && H.chat && H.chat.on);
   const rooms = () => {
     const F = flags(S.ctx && S.ctx.hero());
-    return [...(F.g ? ["city"] : []), ...(F.mn ? ["mine"] : [])];
+    return [
+      ...(F.g
+        ? [
+            "city",
+          ]
+        : []),
+      ...(F.mn
+        ? [
+            "mine",
+          ]
+        : []),
+    ];
   };
   const D = () => root.document;
 
@@ -43,7 +64,11 @@
     if (S.inst || !root.LGChat || !D()) return S.inst;
     S.hold = D().createElement("div");
     S.hold.className = "co-host";
-    S.hold.innerHTML = root.LGChat.html({ name: "Чат", ph: "Написать в чат города…", one: true });
+    S.hold.innerHTML = root.LGChat.html({
+      name: "Чат",
+      ph: "Написать в чат города…",
+      one: true,
+    });
     S.box = S.hold.querySelector(".cy-chat");
     S.inst = root.LGChat.make({
       one: true,
@@ -59,7 +84,18 @@
       sayTo: (tab) => ({
         url: "/api/chat/say",
         body:
-          tab === "mn" ? { room: "mine" } : { room: "city", ...(tab === "tr" ? { k: "tr" } : {}) },
+          tab === "mn"
+            ? {
+                room: "mine",
+              }
+            : {
+                room: "city",
+                ...(tab === "tr"
+                  ? {
+                      k: "tr",
+                    }
+                  : {}),
+              },
       }),
       tag: (m, rm) => (rm === "mine" ? tagM(m) : m),
 
@@ -71,7 +107,14 @@
         if (!r || !r.ok) return null;
         return {
           chat: (r.chat || []).map((m) =>
-            room === "mine" ? tagM(m) : tab === "tr" ? { ...m, k: "tr" } : m,
+            room === "mine"
+              ? tagM(m)
+              : tab === "tr"
+                ? {
+                    ...m,
+                    k: "tr",
+                  }
+                : m,
           ),
           more: !!r.more,
         };
@@ -79,7 +122,9 @@
       flags,
       trade: true,
 
-      win: { key: "lgChatOneWin" },
+      win: {
+        key: "lgChatOneWin",
+      },
       bubble: (l, t, id) => {
         if (String(id).startsWith("m:")) return;
         const C = root.LGCity;
@@ -109,7 +154,9 @@
 
       new MutationObserver(() => sync()).observe(box, {
         attributes: true,
-        attributeFilter: ["class"],
+        attributeFilter: [
+          "class",
+        ],
       });
     }
     place();
@@ -155,7 +202,10 @@
     S.watchT = S.pollT = S.cntT = 0;
     if (S.watching) {
       S.watching = "";
-      S.ctx && S.ctx.api("/api/chat/watch", { on: false });
+      S.ctx &&
+        S.ctx.api("/api/chat/watch", {
+          on: false,
+        });
     }
   }
 
@@ -174,7 +224,10 @@
     }
     if (!since) {
       S.inst.enter(
-        { ...r, chat: (r.chat || []).map((m) => (room === "mine" ? tagM(m) : m)) },
+        {
+          ...r,
+          chat: (r.chat || []).map((m) => (room === "mine" ? tagM(m) : m)),
+        },
         room,
       );
       S.loaded[room] = true;
@@ -195,7 +248,11 @@
     const r = await S.ctx.api("/api/chat/watch", {
       on: true,
       rooms: R,
-      ...(Object.keys(c).length ? { c } : {}),
+      ...(Object.keys(c).length
+        ? {
+            c,
+          }
+        : {}),
     });
     if (!on() || !isOpen() || S.watching !== R.join(",")) return;
     for (const room of R) {
@@ -251,9 +308,21 @@
       }, 1500);
     S.inst.apply(
       {
-        ...(d.chat ? { chat: d.chat.map((m) => (mine ? tagM(m) : m)) } : {}),
-        ...(d.chatDel ? { chatDel: d.chatDel.map((id) => (mine ? "m:" + id : id)) } : {}),
-        ...(d.chatMe ? { chatMe: d.chatMe } : {}),
+        ...(d.chat
+          ? {
+              chat: d.chat.map((m) => (mine ? tagM(m) : m)),
+            }
+          : {}),
+        ...(d.chatDel
+          ? {
+              chatDel: d.chatDel.map((id) => (mine ? "m:" + id : id)),
+            }
+          : {}),
+        ...(d.chatMe
+          ? {
+              chatMe: d.chatMe,
+            }
+          : {}),
       },
       room,
     );
@@ -262,7 +331,13 @@
 
   function enterFeed(room, r) {
     if (!on() || !r) return;
-    S.inst.enter({ ...r, chat: (r.chat || []).map((m) => (room === "mine" ? tagM(m) : m)) }, room);
+    S.inst.enter(
+      {
+        ...r,
+        chat: (r.chat || []).map((m) => (room === "mine" ? tagM(m) : m)),
+      },
+      room,
+    );
     S.loaded[room] = true;
     if (r.c != null) S.c[room] = +r.c || 0;
   }
@@ -290,7 +365,14 @@
         watchNow(R, true);
 
         const U = root.LGSiteUi,
-          B = U && U.backoff ? U.backoff({ steps: U.POLL_STEPS, jitter: 0.5, up: true }) : null;
+          B =
+            U && U.backoff
+              ? U.backoff({
+                  steps: U.POLL_STEPS,
+                  jitter: 0.5,
+                  up: true,
+                })
+              : null;
         let at = Date.now() + (B ? B.peek() : 10000);
         S.pollT = setInterval(() => {
           if (S.ctx.live && S.ctx.live()) return;
@@ -301,7 +383,9 @@
           for (const room of R) feed(room, S.loaded[room]);
         }, 5000);
       } else {
-        S.ctx.api("/api/chat/watch", { on: false });
+        S.ctx.api("/api/chat/watch", {
+          on: false,
+        });
         S.cntT = setInterval(count, 60_000);
       }
     }
@@ -355,13 +439,18 @@
       par0 = box.parentNode;
     const sv =
       l0 && l0.clientHeight
-        ? { end: l0.scrollHeight - l0.scrollTop - l0.clientHeight < 40, top: l0.scrollTop }
+        ? {
+            end: l0.scrollHeight - l0.scrollTop - l0.clientHeight < 40,
+            top: l0.scrollTop,
+          }
         : S.sv || null;
     if (sv) S.sv = sv;
     let at = null,
       k0 = "";
 
-    for (const [k, x] of [...S.docks].reverse()) {
+    for (const [k, x] of [
+      ...S.docks,
+    ].reverse()) {
       if (!x.isConnected) {
         S.docks.delete(k);
         continue;
@@ -397,7 +486,9 @@
     };
     if (at) {
       leave(at);
-      const slot = [...at.querySelectorAll(".cy-chat")].find((x) => x !== box);
+      const slot = [
+        ...at.querySelectorAll(".cy-chat"),
+      ].find((x) => x !== box);
       if (slot) {
         slot.replaceWith(box);
       } else if (!at.contains(box)) at.appendChild(box);

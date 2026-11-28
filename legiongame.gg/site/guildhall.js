@@ -17,13 +17,28 @@
     STEP_Y = 1360,
     STEP_X0 = 760,
     STEP_X1 = 3080;
-  const CARPET = [CX - 120, CX + 120];
+  const CARPET = [
+    CX - 120,
+    CX + 120,
+  ];
 
   const COLUMNS = [
-    [1300, 1700],
-    [2540, 1700],
-    [1300, 2300],
-    [2540, 2300],
+    [
+      1300,
+      1700,
+    ],
+    [
+      2540,
+      1700,
+    ],
+    [
+      1300,
+      2300,
+    ],
+    [
+      2540,
+      2300,
+    ],
   ];
 
   const OBJ = Object.freeze(
@@ -33,101 +48,257 @@
         title: "Стойка",
         sub: "состав и журнал гильдии",
         act: "desk",
-        vis: [1180, 2540, 1700, 2820],
-        foot: [1190, 2700, 1690, 2820],
-        door: { x: 1440, y: 2870 },
+        vis: [
+          1180,
+          2540,
+          1700,
+          2820,
+        ],
+        foot: [
+          1190,
+          2700,
+          1690,
+          2820,
+        ],
+        door: {
+          x: 1440,
+          y: 2870,
+        },
       },
       {
         id: "chest",
         title: "Казна",
         sub: "«Подарок» и сундуки гильдии",
         act: "chest",
-        vis: [330, 2480, 930, 2860],
-        foot: [350, 2740, 910, 2860],
-        door: { x: 630, y: 2910 },
+        vis: [
+          330,
+          2480,
+          930,
+          2860,
+        ],
+        foot: [
+          350,
+          2740,
+          910,
+          2860,
+        ],
+        door: {
+          x: 630,
+          y: 2910,
+        },
       },
       {
         id: "board",
         title: "Доска заданий",
         sub: "задания дня и задания наёмников",
         act: "board",
-        vis: [340, 1460, 900, 1900],
-        foot: [360, 1840, 880, 1900],
-        door: { x: 620, y: 1950 },
+        vis: [
+          340,
+          1460,
+          900,
+          1900,
+        ],
+        foot: [
+          360,
+          1840,
+          880,
+          1900,
+        ],
+        door: {
+          x: 620,
+          y: 1950,
+        },
       },
       {
         id: "trophy",
         title: "Зал трофеев",
         sub: "уровень, опыт, победы гильдии",
         act: "trophy",
-        vis: [2940, 1420, 3500, 1900],
-        foot: [2960, 1820, 3480, 1900],
-        door: { x: 3220, y: 1950 },
+        vis: [
+          2940,
+          1420,
+          3500,
+          1900,
+        ],
+        foot: [
+          2960,
+          1820,
+          3480,
+          1900,
+        ],
+        door: {
+          x: 3220,
+          y: 1950,
+        },
       },
       {
         id: "banner",
         title: "Знамя гильдии",
         sub: "герб и окно гильдии",
         act: "guild",
-        vis: [1740, 40, 2100, 470],
+        vis: [
+          1740,
+          40,
+          2100,
+          470,
+        ],
         foot: null,
-        door: { x: 1920, y: 860 },
+        door: {
+          x: 1920,
+          y: 860,
+        },
       },
       {
         id: "throne",
         title: "Трон главы",
         sub: "глава гильдии",
         act: "throne",
-        vis: [1770, 480, 2070, 780],
-        foot: [1790, 680, 2050, 780],
-        door: { x: 1920, y: 830 },
+        vis: [
+          1770,
+          480,
+          2070,
+          780,
+        ],
+        foot: [
+          1790,
+          680,
+          2050,
+          780,
+        ],
+        door: {
+          x: 1920,
+          y: 830,
+        },
       },
       {
         id: "table",
         title: "Стол руководства",
         sub: "управление гильдией",
         act: "table",
-        vis: [2260, 760, 3000, 1060],
-        foot: [2270, 900, 2990, 1060],
-        door: { x: 2630, y: 1110 },
+        vis: [
+          2260,
+          760,
+          3000,
+          1060,
+        ],
+        foot: [
+          2270,
+          900,
+          2990,
+          1060,
+        ],
+        door: {
+          x: 2630,
+          y: 1110,
+        },
       },
       {
         id: "fire",
         title: "Камин",
         sub: "здесь греются после вылазок",
         act: "fire",
-        vis: [330, 150, 830, 560],
-        foot: [350, 440, 810, 560],
-        door: { x: 580, y: 610 },
+        vis: [
+          330,
+          150,
+          830,
+          560,
+        ],
+        foot: [
+          350,
+          440,
+          810,
+          560,
+        ],
+        door: {
+          x: 580,
+          y: 610,
+        },
       },
       {
         id: "map",
         title: "Карта мира",
         sub: "округа и города",
         act: "map",
-        vis: [3000, 110, 3520, 560],
-        foot: [3040, 470, 3480, 560],
-        door: { x: 3260, y: 610 },
+        vis: [
+          3000,
+          110,
+          3520,
+          560,
+        ],
+        foot: [
+          3040,
+          470,
+          3480,
+          560,
+        ],
+        door: {
+          x: 3260,
+          y: 610,
+        },
       },
       {
         id: "door",
         title: "Выход",
         sub: "на улицу города",
         act: "exit",
-        vis: [CX - DOOR_W / 2 - 30, BOTTOM - 260, CX + DOOR_W / 2 + 30, H],
+        vis: [
+          CX - DOOR_W / 2 - 30,
+          BOTTOM - 260,
+          CX + DOOR_W / 2 + 30,
+          H,
+        ],
         foot: null,
-        door: { x: CX, y: BOTTOM - 40 },
+        door: {
+          x: CX,
+          y: BOTTOM - 40,
+        },
       },
     ].map((o) => Object.freeze(o)),
   );
 
   const DECOR = Object.freeze({
-    carpet: Object.freeze([1, 2, 3, 3, 4]),
-    banners: Object.freeze([0, 2, 4, 6, 8]),
-    trophies: Object.freeze([0, 1, 2, 4, 6]),
-    gold: Object.freeze([0, 0, 1, 2, 3]),
-    candles: Object.freeze([0, 2, 4, 6, 8]),
-    braziers: Object.freeze([0, 0, 0, 2, 4]),
+    carpet: Object.freeze([
+      1,
+      2,
+      3,
+      3,
+      4,
+    ]),
+    banners: Object.freeze([
+      0,
+      2,
+      4,
+      6,
+      8,
+    ]),
+    trophies: Object.freeze([
+      0,
+      1,
+      2,
+      4,
+      6,
+    ]),
+    gold: Object.freeze([
+      0,
+      0,
+      1,
+      2,
+      3,
+    ]),
+    candles: Object.freeze([
+      0,
+      2,
+      4,
+      6,
+      8,
+    ]),
+    braziers: Object.freeze([
+      0,
+      0,
+      0,
+      2,
+      4,
+    ]),
   });
   const TITLE = Object.freeze({
     carpet: [
@@ -149,7 +320,9 @@
 
   function decor(level) {
     const t = tierOf(level),
-      out = { tier: t };
+      out = {
+        tier: t,
+      };
     for (const k of Object.keys(DECOR)) out[k] = DECOR[k][t - 1];
     return out;
   }
@@ -171,80 +344,261 @@
   }
 
   const BANNER_AT = Object.freeze([
-    [1420, 90, "b"],
-    [2420, 90, "b"],
-    [1120, 90, "b"],
-    [2720, 90, "b"],
-    [SIDE / 2, 640, "l"],
-    [W - SIDE / 2, 640, "r"],
-    [SIDE / 2, 2368, "l"],
-    [W - SIDE / 2, 2368, "r"],
+    [
+      1420,
+      90,
+      "b",
+    ],
+    [
+      2420,
+      90,
+      "b",
+    ],
+    [
+      1120,
+      90,
+      "b",
+    ],
+    [
+      2720,
+      90,
+      "b",
+    ],
+    [
+      SIDE / 2,
+      640,
+      "l",
+    ],
+    [
+      W - SIDE / 2,
+      640,
+      "r",
+    ],
+    [
+      SIDE / 2,
+      2368,
+      "l",
+    ],
+    [
+      W - SIDE / 2,
+      2368,
+      "r",
+    ],
   ]);
   const TROPHY_AT = Object.freeze([
-    [1270, 170, "b"],
-    [2570, 170, "b"],
-    [960, 150, "b"],
-    [2880, 150, "b"],
-    [SIDE / 2, 1950, "l"],
-    [W - SIDE / 2, 1950, "r"],
+    [
+      1270,
+      170,
+      "b",
+    ],
+    [
+      2570,
+      170,
+      "b",
+    ],
+    [
+      960,
+      150,
+      "b",
+    ],
+    [
+      2880,
+      150,
+      "b",
+    ],
+    [
+      SIDE / 2,
+      1950,
+      "l",
+    ],
+    [
+      W - SIDE / 2,
+      1950,
+      "r",
+    ],
   ]);
 
   const CANDLE_AT = Object.freeze([
-    [1050, 1500],
-    [2790, 1500],
-    [1050, 2500],
-    [2790, 2500],
-    [300, 1300],
-    [3540, 1300],
-    [300, 2300],
-    [3540, 2300],
+    [
+      1050,
+      1500,
+    ],
+    [
+      2790,
+      1500,
+    ],
+    [
+      1050,
+      2500,
+    ],
+    [
+      2790,
+      2500,
+    ],
+    [
+      300,
+      1300,
+    ],
+    [
+      3540,
+      1300,
+    ],
+    [
+      300,
+      2300,
+    ],
+    [
+      3540,
+      2300,
+    ],
   ]);
   const BRAZIER_AT = Object.freeze(
     [
-      [1620, 770],
-      [2200, 740],
-      [300, 2060],
-      [3540, 2060],
+      [
+        1620,
+        770,
+      ],
+      [
+        2200,
+        740,
+      ],
+      [
+        300,
+        2060,
+      ],
+      [
+        3540,
+        2060,
+      ],
     ].map((p) => Object.freeze(p)),
   );
 
-  const RACK = Object.freeze({ vis: [2960, 2520, 3520, 2860], foot: [2970, 2770, 3510, 2860] });
+  const RACK = Object.freeze({
+    vis: [
+      2960,
+      2520,
+      3520,
+      2860,
+    ],
+    foot: [
+      2970,
+      2770,
+      3510,
+      2860,
+    ],
+  });
 
   function obstacles(level) {
     const OB = [];
-    for (const o of OBJ) if (o.foot) OB.push({ r: o.foot.slice(), tag: o.id });
-    for (const [x, y] of COLUMNS) OB.push({ e: [x, y - 10, 62, 30], tag: "column" });
+    for (const o of OBJ)
+      if (o.foot)
+        OB.push({
+          r: o.foot.slice(),
+          tag: o.id,
+        });
+    for (const [x, y] of COLUMNS)
+      OB.push({
+        e: [
+          x,
+          y - 10,
+          62,
+          30,
+        ],
+        tag: "column",
+      });
 
     OB.push(
-      { r: [SIDE, DAIS_Y - 20, STEP_X0, STEP_Y - 40], tag: "rail" },
-      { r: [STEP_X1, DAIS_Y - 20, W - SIDE, STEP_Y - 40], tag: "rail" },
+      {
+        r: [
+          SIDE,
+          DAIS_Y - 20,
+          STEP_X0,
+          STEP_Y - 40,
+        ],
+        tag: "rail",
+      },
+      {
+        r: [
+          STEP_X1,
+          DAIS_Y - 20,
+          W - SIDE,
+          STEP_Y - 40,
+        ],
+        tag: "rail",
+      },
     );
     const d = decor(level);
     for (let i = 0; i < d.candles; i++) {
       const [x, y] = CANDLE_AT[i];
-      OB.push({ e: [x, y - 6, 20, 12], tag: "candle" });
+      OB.push({
+        e: [
+          x,
+          y - 6,
+          20,
+          12,
+        ],
+        tag: "candle",
+      });
     }
     for (let i = 0; i < d.braziers; i++) {
       const [x, y] = BRAZIER_AT[i];
-      OB.push({ e: [x, y - 6, 30, 14], tag: "brazier" });
+      OB.push({
+        e: [
+          x,
+          y - 6,
+          30,
+          14,
+        ],
+        tag: "brazier",
+      });
     }
-    OB.push({ r: RACK.foot.slice(), tag: "rack" });
+    OB.push({
+      r: RACK.foot.slice(),
+      tag: "rack",
+    });
     return OB;
   }
 
   const FLOOR = Object.freeze(
     [
-      [SIDE, WALL_Y + 40],
-      [W - SIDE, WALL_Y + 40],
-      [W - SIDE, BOTTOM],
-      [CX + DOOR_W / 2, BOTTOM],
-      [CX + DOOR_W / 2, BOTTOM + 60],
-      [CX - DOOR_W / 2, BOTTOM + 60],
-      [CX - DOOR_W / 2, BOTTOM],
-      [SIDE, BOTTOM],
+      [
+        SIDE,
+        WALL_Y + 40,
+      ],
+      [
+        W - SIDE,
+        WALL_Y + 40,
+      ],
+      [
+        W - SIDE,
+        BOTTOM,
+      ],
+      [
+        CX + DOOR_W / 2,
+        BOTTOM,
+      ],
+      [
+        CX + DOOR_W / 2,
+        BOTTOM + 60,
+      ],
+      [
+        CX - DOOR_W / 2,
+        BOTTOM + 60,
+      ],
+      [
+        CX - DOOR_W / 2,
+        BOTTOM,
+      ],
+      [
+        SIDE,
+        BOTTOM,
+      ],
     ].map((p) => Object.freeze(p)),
   );
-  const SPAWN = Object.freeze([CX, BOTTOM - 260]);
+  const SPAWN = Object.freeze([
+    CX,
+    BOTTOM - 260,
+  ]);
 
   function spec(level) {
     return {
@@ -252,8 +606,15 @@
       H,
       OB: obstacles(level),
       bounds: FLOOR.map((p) => p.slice()),
-      buildings: OBJ.map((o) => ({ id: o.id, vis: o.vis, door: o.door })),
-      home: { x: SPAWN[0], y: SPAWN[1] },
+      buildings: OBJ.map((o) => ({
+        id: o.id,
+        vis: o.vis,
+        door: o.door,
+      })),
+      home: {
+        x: SPAWN[0],
+        y: SPAWN[1],
+      },
       spawn: SPAWN.slice(),
     };
   }
@@ -262,7 +623,10 @@
     const k = Math.max(0, i | 0),
       col = k % 6,
       row = Math.floor(k / 6) % 4;
-    return [CX - 420 + col * 168 + (row % 2) * 84, 1700 + row * 170];
+    return [
+      CX - 420 + col * 168 + (row % 2) * 84,
+      1700 + row * 170,
+    ];
   }
 
   const G = Object.freeze({
@@ -362,7 +726,11 @@
       carpet: "diamond",
       light: "candelabra",
       loot: "legion",
-      note: ["#fff4dc", "#f4e1b8", "#f7e8c8"],
+      note: [
+        "#fff4dc",
+        "#f4e1b8",
+        "#f7e8c8",
+      ],
       sign: "#5e3a24",
       glass: "#bfe0f0",
     },
@@ -400,7 +768,11 @@
       light: "candelabra",
       loot: "cats",
       ears: true,
-      note: ["#fff4e0", "#ffd0dc", "#e0f0ff"],
+      note: [
+        "#fff4e0",
+        "#ffd0dc",
+        "#e0f0ff",
+      ],
       sign: "#7a4a78",
       glass: "#cfe8f4",
     },
@@ -437,7 +809,11 @@
       carpet: "weave",
       light: "torch",
       loot: "monkeys",
-      note: ["#f0dca8", "#e8d090", "#f6e8c0"],
+      note: [
+        "#f0dca8",
+        "#e8d090",
+        "#f6e8c0",
+      ],
       sign: "#5a3a1e",
       glass: "#c8e4b8",
     },
@@ -474,7 +850,11 @@
       carpet: "gingham",
       light: "candelabra",
       loot: "veggies",
-      note: ["#fffbea", "#fff6dc", "#eaf6d8"],
+      note: [
+        "#fffbea",
+        "#fff6dc",
+        "#eaf6d8",
+      ],
       sign: "#3f7a2a",
       glass: "#d8f0e0",
     },
@@ -511,7 +891,11 @@
       carpet: "stars",
       light: "neon",
       loot: "42brothers",
-      note: ["#fff4fb", "#ffd1ea", "#d8f4ff"],
+      note: [
+        "#fff4fb",
+        "#ffd1ea",
+        "#d8f4ff",
+      ],
       sign: "#7a3fd0",
       glass: "#a8e8ff",
     },
@@ -548,7 +932,11 @@
       carpet: "flame",
       light: "brazier",
       loot: "cherts",
-      note: ["#e8d8b8", "#d8c09a", "#f0e0c0"],
+      note: [
+        "#e8d8b8",
+        "#d8c09a",
+        "#f0e0c0",
+      ],
       sign: "#2e1e1e",
       glass: "#ff9a5a",
     },
@@ -585,7 +973,11 @@
       carpet: "hide",
       light: "torch",
       loot: "ugabugi",
-      note: ["#cfc6b6", "#e0d6c0", "#d8ccb0"],
+      note: [
+        "#cfc6b6",
+        "#e0d6c0",
+        "#d8ccb0",
+      ],
       sign: "#6d5f4c",
       glass: "#d8c8a0",
     },
@@ -608,10 +1000,22 @@
   function boxV(A, x0, top, x1, B, dd, c, cTop, o = {}) {
     const k = o.k == null ? 14 : o.k;
     let s = `<path d="${A.poly([
-      [x0, top],
-      [x1, top],
-      [x1 - k, top - dd],
-      [x0 + k, top - dd],
+      [
+        x0,
+        top,
+      ],
+      [
+        x1,
+        top,
+      ],
+      [
+        x1 - k,
+        top - dd,
+      ],
+      [
+        x0 + k,
+        top - dd,
+      ],
     ])}" fill="${cTop || A.lt(c, 0.18)}" ${A.O(o.w || 4)}/>`;
     s += `<rect x="${x0}" y="${top}" width="${x1 - x0}" height="${B - top}" fill="${c}" ${A.O(o.w || 4)}/>`;
     s += `<path d="M${x0 + 4} ${top + 4} H${x1 - 4}" stroke="#fff" stroke-width="3" opacity=".22" stroke-linecap="round"/><path d="M${x1 - 8} ${top + 6} V${B - 4}" stroke="${A.INK}" stroke-width="10" opacity=".14"/>`;
@@ -629,7 +1033,11 @@
       case "monkeys":
         return (
           `<path d="M-4 -40 q2 -6 6 -6" stroke="${A.INK}" stroke-width="4" fill="none" stroke-linecap="round"/>` +
-          [-16, -2, 12]
+          [
+            -16,
+            -2,
+            12,
+          ]
             .map(
               (dx, i) =>
                 `<path d="M${dx - 8} -${36 - i * 2} C${dx - 16} -16 ${dx - 2} 0 ${dx + 14} -2 C${dx + 4} -6 ${dx - 2} -20 ${dx + 2} -${36 - i * 2} Z" fill="#ffd23f" ${O(2.4)}/>`,
@@ -726,7 +1134,10 @@
     s +=
       emb ||
       `<path d="M${x} ${top + h * 0.3} l${w * 0.18} ${w * 0.2} l${-w * 0.18} ${w * 0.2} l${-w * 0.18} ${-w * 0.2} Z" fill="${T.metal}" ${A.O(2.4)}/>`;
-    for (const tx of [x - hw, x + hw])
+    for (const tx of [
+      x - hw,
+      x + hw,
+    ])
       s += `<path d="M${tx} ${top + h} v14" stroke="${A.INK}" stroke-width="7" stroke-linecap="round"/><path d="M${tx} ${top + h} v14" stroke="${T.metal}" stroke-width="3.4" stroke-linecap="round"/>`;
     return s;
   }
@@ -1076,10 +1487,22 @@
     let s = shadowE(A, x + 8, B + 2, w * 0.85, 16, 0.22);
 
     s += `<path d="${A.poly([
-      [x - w / 2 - 14, B - 26],
-      [x + w / 2 + 14, B - 26],
-      [x + w / 2 + 6, B - 40],
-      [x - w / 2 - 6, B - 40],
+      [
+        x - w / 2 - 14,
+        B - 26,
+      ],
+      [
+        x + w / 2 + 14,
+        B - 26,
+      ],
+      [
+        x + w / 2 + 6,
+        B - 40,
+      ],
+      [
+        x - w / 2 - 6,
+        B - 40,
+      ],
     ])}" fill="${A.lt(T.stone, 0.15)}" ${O(3)}/><rect x="${x - w / 2 - 14}" y="${B - 26}" width="${w + 28}" height="26" rx="4" fill="${T.stone}" ${O(3.5)}/><rect x="${x - w / 2 - 6}" y="${B - 52}" width="${w + 12}" height="16" rx="8" fill="${A.lt(T.stone, 0.1)}" ${O(3)}/>`;
     s += `<rect x="${x - w / 2}" y="${top + 30}" width="${w}" height="${h - 82}" fill="${shaft}" ${O(4)}/>`;
     if (T.id === "monkeys" || T.id === "ugabugi") {
@@ -1126,7 +1549,11 @@
     s += glow(x, B - 150, 90);
     s += `<path d="M${x - 22} ${B} L${x} ${B - 16} L${x + 22} ${B} Z" fill="${c}" ${O(3)}/><path d="M${x} ${B - 14} V${B - 112}" stroke="${A.INK}" stroke-width="10" stroke-linecap="round"/><path d="M${x} ${B - 14} V${B - 112}" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="${x}" cy="${B - 64}" r="8" fill="${c}" ${O(2.4)}/>`;
     s += `<path d="M${x - 34} ${B - 120} Q${x - 34} ${B - 104} ${x} ${B - 104} Q${x + 34} ${B - 104} ${x + 34} ${B - 120}" fill="none" stroke="${A.INK}" stroke-width="9" stroke-linecap="round"/><path d="M${x - 34} ${B - 120} Q${x - 34} ${B - 104} ${x} ${B - 104} Q${x + 34} ${B - 104} ${x + 34} ${B - 120}" fill="none" stroke="${c}" stroke-width="4.5" stroke-linecap="round"/>`;
-    for (const dx of [-34, 0, 34]) {
+    for (const dx of [
+      -34,
+      0,
+      34,
+    ]) {
       const t = B - (dx ? 120 : 126);
       s +=
         `<rect x="${x + dx - 9}" y="${t - 4}" width="18" height="6" rx="2" fill="${c}" ${O(2)}/>` +
@@ -1148,7 +1575,11 @@
     s += `<path d="M${x - 30 * k} ${B} L${x - 12 * k} ${B - 70 * k} M${x + 30 * k} ${B} L${x + 12 * k} ${B - 70 * k} M${x} ${B + 2} V${B - 70 * k}" stroke="${A.INK}" stroke-width="${10 * k}" stroke-linecap="round"/><path d="M${x - 30 * k} ${B} L${x - 12 * k} ${B - 70 * k} M${x + 30 * k} ${B} L${x + 12 * k} ${B - 70 * k} M${x} ${B + 2} V${B - 70 * k}" stroke="${c}" stroke-width="${5 * k}" stroke-linecap="round"/>`;
     s += `<path d="M${x - 44 * k} ${B - 86 * k} Q${x} ${B - 48 * k} ${x + 44 * k} ${B - 86 * k} Z" fill="${c}" ${O(3.5)}/><ellipse cx="${x}" cy="${B - 86 * k}" rx="${44 * k}" ry="${10 * k}" fill="${lava ? "#ff6a2a" : "#3a2a2a"}" ${O(3)}/>`;
     s += `<path d="M${x - 30 * k} ${B - 90 * k} q-4 ${-40 * k} ${14 * k} ${-64 * k} q2 ${24 * k} ${14 * k} ${30 * k} q8 ${-30 * k} ${22 * k} ${-46 * k} q14 ${44 * k} ${10 * k} ${80 * k} Z" fill="${fc}" ${O(2.6)}/><path d="M${x - 14 * k} ${B - 92 * k} q0 ${-24 * k} ${12 * k} ${-36 * k} q4 ${18 * k} ${14 * k} ${20 * k} q4 ${8 * k} ${-2 * k} ${16 * k} Z" fill="${fc2}"/>`;
-    for (const dx of [-28, 0, 28])
+    for (const dx of [
+      -28,
+      0,
+      28,
+    ])
       s += `<circle cx="${x + dx * k}" cy="${B - 70 * k}" r="${5 * k}" fill="${c}" ${O(2)}/>`;
     return s;
   }
@@ -1161,7 +1592,9 @@
       dd = 64;
     let s = `<g data-ol="${b.id}">` + shadowR(A, x0 + 10, B - 12, x1 + 6);
 
-    s += boxV(A, x0, top, x1, B, dd, T.wood, T.woodL, { k: 30 });
+    s += boxV(A, x0, top, x1, B, dd, T.wood, T.woodL, {
+      k: 30,
+    });
     let pn = "";
     const n = 4,
       pw = (x1 - x0 - 40) / n;
@@ -1175,9 +1608,18 @@
     const by = top - 30,
       bx = x0 + 120;
     const books = [
-      ["#4a6fb0", 70],
-      [T.fab, 64],
-      ["#3f8f8a", 74],
+      [
+        "#4a6fb0",
+        70,
+      ],
+      [
+        T.fab,
+        64,
+      ],
+      [
+        "#3f8f8a",
+        74,
+      ],
     ];
     books.forEach(([c, w], i) => {
       s += `<rect x="${bx - 90 - w / 2 + i * 3}" y="${by - 4 - i * 16}" width="${w}" height="16" rx="3" fill="${c}" ${O(2.4)}/><path d="M${bx - 90 - w / 2 + i * 3 + 8} ${by + 4 - i * 16} h${w - 16}" stroke="${T.metal}" stroke-width="2.4"/>`;
@@ -1187,7 +1629,13 @@
     s += `<ellipse cx="${ox + 110}" cy="${by + 8}" rx="16" ry="8" fill="#2c2c3a" ${O(2.4)}/><rect x="${ox + 98}" y="${by - 10}" width="24" height="18" rx="4" fill="#2c2c3a" ${O(2.4)}/><path d="M${ox + 110} ${by - 6} L${ox + 140} ${by - 60}" stroke="${A.INK}" stroke-width="6" stroke-linecap="round"/><path d="M${ox + 140} ${by - 60} q18 8 8 34 q-16 -8 -8 -34 Z" fill="${T.id === "cherts" ? "#d81e1e" : T.id === "42brothers" ? "#ff9ad0" : "#f4f1ec"}" ${O(2)}/>`;
     const sx = x1 - 130;
     for (let i = 0; i < 3; i++)
-      s += `<rect x="${sx - 46 + i * 6}" y="${by - 4 - i * 16}" width="92" height="18" rx="9" fill="${["#f0dfb8", "#e8d2a2", "#f6e8c6"][i]}" ${O(2.6)}/><path d="M${sx - 2 + i * 6} ${by - 4 - i * 16} v18" stroke="${T.fab}" stroke-width="4"/>`;
+      s += `<rect x="${sx - 46 + i * 6}" y="${by - 4 - i * 16}" width="92" height="18" rx="9" fill="${
+        [
+          "#f0dfb8",
+          "#e8d2a2",
+          "#f6e8c6",
+        ][i]
+      }" ${O(2.6)}/><path d="M${sx - 2 + i * 6} ${by - 4 - i * 16} v18" stroke="${T.fab}" stroke-width="4"/>`;
     s += `<path d="M${x1 - 54} ${by + 10} h28 q0 -26 -14 -26 q-14 0 -14 26 Z" fill="${T.metal}" ${O(2.4)}/><circle cx="${x1 - 40}" cy="${by - 20}" r="4" fill="${T.metal}" ${O(1.6)}/>`;
     s += loot(A, T, x0 + 210, by + 14, 0.7, 1);
     s += glow(x1 - 70, by - 50, 70) + candleS(A, x1 - 90, by + 6, 34);
@@ -1215,10 +1663,22 @@
       if (o.open) {
         q += `<path d="M${l + 6} ${top - 4} Q${cx} ${top - 120} ${r - 6} ${top - 4} L${r - 16} ${top - 30} Q${cx} ${top - 100} ${l + 16} ${top - 30} Z" fill="${A.dk(c, 0.25)}" ${O(3.5)}/><path d="M${l + 30} ${top - 32} Q${cx} ${top - 110} ${r - 30} ${top - 32}" fill="none" stroke="${band}" stroke-width="8"/>`;
         q += `<path d="${A.poly([
-          [l, top],
-          [r, top],
-          [r - 14, top - 26],
-          [l + 14, top - 26],
+          [
+            l,
+            top,
+          ],
+          [
+            r,
+            top,
+          ],
+          [
+            r - 14,
+            top - 26,
+          ],
+          [
+            l + 14,
+            top - 26,
+          ],
         ])}" fill="#3a2a22" ${O(3)}/>`;
 
         let co = "";
@@ -1231,10 +1691,22 @@
         if (o.loot) q += loot(A, T, cx + 10, top - 34, 0.9, 1);
       } else {
         q += `<path d="${A.poly([
-          [l, top],
-          [r, top],
-          [r - 14, top - 26],
-          [l + 14, top - 26],
+          [
+            l,
+            top,
+          ],
+          [
+            r,
+            top,
+          ],
+          [
+            r - 14,
+            top - 26,
+          ],
+          [
+            l + 14,
+            top - 26,
+          ],
         ])}" fill="${A.lt(c, 0.12)}" ${O(3.5)}/>`;
         q += `<path d="M${l} ${top} Q${cx} ${top - 56} ${r} ${top} Z" fill="${A.lt(c, 0.06)}" ${O(4)}/><path d="M${l + 14} ${top - 12} Q${cx} ${top - 50} ${r - 14} ${top - 12}" fill="none" stroke="#fff" stroke-width="3" opacity=".25"/>`;
       }
@@ -1245,10 +1717,30 @@
       q += `<path d="M${l + 22} ${top - (o.open ? 0 : 30)} V${base} M${r - 22} ${top - (o.open ? 0 : 30)} V${base}" stroke="${A.INK}" stroke-width="14"/><path d="M${l + 22} ${top - (o.open ? 0 : 30)} V${base} M${r - 22} ${top - (o.open ? 0 : 30)} V${base}" stroke="${band}" stroke-width="8"/>`;
 
       for (const [ax, ay, sx, sy] of [
-        [l, top, 1, 1],
-        [r, top, -1, 1],
-        [l, base, 1, -1],
-        [r, base, -1, -1],
+        [
+          l,
+          top,
+          1,
+          1,
+        ],
+        [
+          r,
+          top,
+          -1,
+          1,
+        ],
+        [
+          l,
+          base,
+          1,
+          -1,
+        ],
+        [
+          r,
+          base,
+          -1,
+          -1,
+        ],
       ])
         q += `<path d="M${ax} ${ay + sy * 28} V${ay} H${ax + sx * 28} L${ax + sx * 28} ${ay + sy * 10} L${ax + sx * 10} ${ay + sy * 10} L${ax + sx * 10} ${ay + sy * 28} Z" fill="${gold}" ${O(2.6)}/><circle cx="${ax + sx * 6}" cy="${ay + sy * 6}" r="3" fill="${A.INK}" opacity=".6"/>`;
       q += `<rect x="${cx - 16}" y="${top - 8}" width="32" height="34" rx="5" fill="${gold}" ${O(2.8)}/><path d="M${cx} ${top + 4} v10" stroke="${A.INK}" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${top + 4}" r="4" fill="${A.INK}"/>`;
@@ -1256,16 +1748,38 @@
         q += `<path d="M${cx} ${top - 50} V${base}" stroke="${A.INK}" stroke-width="18"/><path d="M${cx} ${top - 50} V${base}" stroke="${color}" stroke-width="12"/><path d="M${cx} ${top - 52} q-34 -26 -40 0 q20 12 40 0 q34 -26 40 0 q-20 12 -40 0 Z" fill="${color}" ${O(2.6)}/><circle cx="${cx}" cy="${top - 52}" r="7" fill="${A.dk(color, 0.2)}" ${O(2)}/>`;
       return q;
     };
-    s += chest(x0 + 120, B - 34, 200, 116, T.wood, { open: true, loot: true });
-    s += chest(x0 + 340, B - 10, 230, 136, A.dk(T.wood, 0.12), { gift: true });
+    s += chest(x0 + 120, B - 34, 200, 116, T.wood, {
+      open: true,
+      loot: true,
+    });
+    s += chest(x0 + 340, B - 10, 230, 136, A.dk(T.wood, 0.12), {
+      gift: true,
+    });
     s += chest(x1 - 100, B - 40, 170, 100, T.woodL, {});
 
-    for (const [mx, my] of [[x0 + 236, B - 30]])
+    for (const [mx, my] of [
+      [
+        x0 + 236,
+        B - 30,
+      ],
+    ])
       s += `<path d="M${mx - 34} ${my + 40} Q${mx - 44} ${my} ${mx - 14} ${my - 20} L${mx - 20} ${my - 34} H${mx + 20} L${mx + 14} ${my - 20} Q${mx + 44} ${my} ${mx + 34} ${my + 40} Z" fill="#c8a878" ${O(3)}/><path d="M${mx - 18} ${my - 22} H${mx + 18}" stroke="${T.fab}" stroke-width="6"/><text x="${mx}" y="${my + 24}" text-anchor="middle" font-family="Russo One" font-size="26" fill="${A.dk("#c8a878", 0.4)}">¤</text>`;
     for (const [cx, cy, n] of [
-      [x0 + 240, B - 4, 6],
-      [x1 - 30, B - 10, 5],
-      [x0 + 40, B - 2, 4],
+      [
+        x0 + 240,
+        B - 4,
+        6,
+      ],
+      [
+        x1 - 30,
+        B - 10,
+        5,
+      ],
+      [
+        x0 + 40,
+        B - 2,
+        4,
+      ],
     ])
       for (let i = 0; i < n; i++)
         s += `<ellipse cx="${cx + (i % 3) * 16 - 16}" cy="${cy - Math.floor(i / 3) * 9 - (i % 2) * 4}" rx="13" ry="7" fill="${gold}" ${O(2.2)}/>`;
@@ -1286,14 +1800,29 @@
       top = y0 + 90,
       bot = B - 120;
     let s = `<g data-ol="${b.id}">` + shadowR(A, x0 + 30, B - 14, x1 - 20, 24);
-    for (const lx of [x0 + 60, x1 - 60])
+    for (const lx of [
+      x0 + 60,
+      x1 - 60,
+    ])
       s += `<rect x="${lx - 14}" y="${top - 30}" width="28" height="${B - top + 30}" fill="${T.woodD}" ${O(3.5)}/><path d="M${lx - 8} ${top} V${B - 6}" stroke="#fff" stroke-width="3" opacity=".18"/>`;
 
     s += `<path d="${A.poly([
-      [x0 - 4, top - 4],
-      [x1 + 4, top - 4],
-      [x1 - 30, top - 52],
-      [x0 + 30, top - 52],
+      [
+        x0 - 4,
+        top - 4,
+      ],
+      [
+        x1 + 4,
+        top - 4,
+      ],
+      [
+        x1 - 30,
+        top - 52,
+      ],
+      [
+        x0 + 30,
+        top - 52,
+      ],
     ])}" fill="${T.id === "monkeys" || T.id === "ugabugi" ? "#c9b24a" : T.fab}" ${O(4)}/>`;
     let sh = "";
     for (let x = x0 + 40; x < x1 - 20; x += 40) sh += `M${x} ${top - 6} L${x + 10} ${top - 48} `;
@@ -1307,11 +1836,46 @@
     s += `<path d="${dots}" stroke="${A.INK}" stroke-width="3" opacity=".18" stroke-linecap="round"/>`;
     const N = T.note;
     const notes = [
-      [x0 + 60, top + 30, 112, 124, N[0], -3],
-      [x0 + 196, top + 40, 120, 104, N[1], 4],
-      [x0 + 340, top + 26, 112, 130, N[0], -2],
-      [x0 + 96, top + 176, 132, 92, N[2], 2],
-      [x0 + 272, top + 182, 140, 84, N[0], -4],
+      [
+        x0 + 60,
+        top + 30,
+        112,
+        124,
+        N[0],
+        -3,
+      ],
+      [
+        x0 + 196,
+        top + 40,
+        120,
+        104,
+        N[1],
+        4,
+      ],
+      [
+        x0 + 340,
+        top + 26,
+        112,
+        130,
+        N[0],
+        -2,
+      ],
+      [
+        x0 + 96,
+        top + 176,
+        132,
+        92,
+        N[2],
+        2,
+      ],
+      [
+        x0 + 272,
+        top + 182,
+        140,
+        84,
+        N[0],
+        -4,
+      ],
     ];
     notes.forEach(([nx, ny, w, h, c, rot], i) => {
       s += `<g transform="rotate(${rot} ${nx + w / 2} ${ny})"><rect x="${nx + 5}" y="${ny + 5}" width="${w}" height="${h}" fill="${A.INK}" opacity=".18"/><rect x="${nx}" y="${ny}" width="${w}" height="${h}" fill="${c}" ${O(2.6)}/>`;
@@ -1325,7 +1889,15 @@
         s += `<path d="M${nx + 14} ${ny + 26} H${nx + w - 14} M${nx + 14} ${ny + 42} H${nx + w - 24} M${nx + 14} ${ny + 58} H${nx + w - 18} M${nx + 14} ${ny + 74} H${nx + w - 34}" stroke="${A.INK}" stroke-width="2.2" opacity=".35"/>`;
       if (i === 1 || i === 4)
         s += `<circle cx="${nx + w - 26}" cy="${ny + h - 22}" r="14" fill="#b8323a" ${O(2.2)}/><path d="M${nx + w - 34} ${ny + h - 10} l-6 18 l8 -4 M${nx + w - 18} ${ny + h - 10} l6 18 l-8 -4" fill="#b8323a" ${O(1.8)}/><path d="M${nx + w - 32} ${ny + h - 22} h12" stroke="${A.dk("#b8323a", 0.3)}" stroke-width="3"/>`;
-      s += `<circle cx="${nx + w / 2}" cy="${ny + 6}" r="7" fill="${["#b8323a", "#4a6fb0", "#d9a23a", "#3f8f8a", "#b8323a"][i]}" ${O(2)}/></g>`;
+      s += `<circle cx="${nx + w / 2}" cy="${ny + 6}" r="7" fill="${
+        [
+          "#b8323a",
+          "#4a6fb0",
+          "#d9a23a",
+          "#3f8f8a",
+          "#b8323a",
+        ][i]
+      }" ${O(2)}/></g>`;
     });
 
     s += `<path d="M${x1 - 120} ${top + 160} l60 -60" stroke="${A.INK}" stroke-width="10" stroke-linecap="round"/><path d="M${x1 - 120} ${top + 160} l40 -40" stroke="#d6dbe4" stroke-width="5" stroke-linecap="round"/><path d="M${x1 - 84} ${top + 112} l18 18" stroke="${T.metal}" stroke-width="8" stroke-linecap="round"/><path d="M${x1 - 76} ${top + 116} l14 -14" stroke="${T.woodD}" stroke-width="8" stroke-linecap="round"/>`;
@@ -1351,10 +1923,15 @@
       st = y0 + 90,
       sb = B - 10,
       fr = d.gold >= 2 ? T.metal : T.woodD;
-    s += boxV(A, sx0, st, sx1, sb, 30, T.woodD, T.woodL, { k: 16 });
+    s += boxV(A, sx0, st, sx1, sb, 30, T.woodD, T.woodL, {
+      k: 16,
+    });
     s += `<rect x="${sx0 + 16}" y="${st + 16}" width="${sx1 - sx0 - 32}" height="${sb - st - 56}" rx="6" fill="${A.dk(T.woodD, 0.35)}"/>`;
     s += `<rect x="${sx0 + 22}" y="${st + 22}" width="${sx1 - sx0 - 44}" height="70" fill="${T.glow}" opacity=".18"/>`;
-    for (const y of [st + 150, st + 270])
+    for (const y of [
+      st + 150,
+      st + 270,
+    ])
       s += `<rect x="${sx0 + 16}" y="${y}" width="${sx1 - sx0 - 32}" height="12" fill="${T.woodL}" ${O(2.4)}/><path d="M${sx0 + 20} ${y + 12} H${sx1 - 20}" stroke="${A.INK}" stroke-width="6" opacity=".25"/>`;
     const steel = "#d6dbe4",
       bronze = "#c8864a";
@@ -1396,10 +1973,22 @@
     let s = `<g data-ol="${b.id}">` + shadowE(A, cx + 10, B, (x1 - x0) / 2 + 10, 22, 0.26);
 
     s += `<path d="${A.poly([
-      [cx - 170, B - 30],
-      [cx + 170, B - 30],
-      [cx + 156, B - 52],
-      [cx - 156, B - 52],
+      [
+        cx - 170,
+        B - 30,
+      ],
+      [
+        cx + 170,
+        B - 30,
+      ],
+      [
+        cx + 156,
+        B - 52,
+      ],
+      [
+        cx - 156,
+        B - 52,
+      ],
     ])}" fill="${T.stoneL}" ${O(3.5)}/><rect x="${cx - 170}" y="${B - 30}" width="340" height="30" fill="${T.stone}" ${O(3.5)}/>`;
 
     const top = y0 + 10;
@@ -1408,15 +1997,42 @@
     s += `<path d="M${cx - 80} ${B - 146} V${top + 80} Q${cx - 80} ${top + 30} ${cx} ${top + 24} Q${cx + 80} ${top + 30} ${cx + 80} ${top + 80} V${B - 146} Z" fill="${color}" ${O(3.5)}/>`;
     let bt = "";
     for (const [bx, by] of [
-      [-40, 110],
-      [0, 90],
-      [40, 110],
-      [-40, 170],
-      [0, 150],
-      [40, 170],
-      [-40, 230],
-      [0, 210],
-      [40, 230],
+      [
+        -40,
+        110,
+      ],
+      [
+        0,
+        90,
+      ],
+      [
+        40,
+        110,
+      ],
+      [
+        -40,
+        170,
+      ],
+      [
+        0,
+        150,
+      ],
+      [
+        40,
+        170,
+      ],
+      [
+        -40,
+        230,
+      ],
+      [
+        0,
+        210,
+      ],
+      [
+        40,
+        230,
+      ],
     ])
       bt += `M${cx + bx} ${top + by} m-4 0 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 `;
     s += `<path d="${bt}" fill="${A.dk(color, 0.35)}"/><path d="M${cx - 40} ${top + 110} L${cx} ${top + 150} L${cx + 40} ${top + 110} M${cx - 40} ${top + 170} L${cx} ${top + 210} L${cx + 40} ${top + 170} M${cx} ${top + 90} L${cx + 40} ${top + 130}" stroke="${A.dk(color, 0.25)}" stroke-width="2" fill="none"/>`;
@@ -1425,14 +2041,25 @@
     const crown = {
       legion: `<path d="M${cx - 50} ${top - 4} l14 -40 l20 26 l16 -44 l16 44 l20 -26 l14 40 Z" fill="${T.metal}" ${O(3)}/><circle cx="${cx}" cy="${top - 52}" r="8" fill="#e8455c" ${O(2)}/>`,
       cats: `<path d="M${cx - 104} ${top + 60} L${cx - 96} ${top - 50} L${cx - 40} ${top + 6} Z M${cx + 104} ${top + 60} L${cx + 96} ${top - 50} L${cx + 40} ${top + 6} Z" fill="${fr}" ${O(4)}/><path d="M${cx - 90} ${top + 26} L${cx - 88} ${top - 26} L${cx - 58} ${top + 6} Z M${cx + 90} ${top + 26} L${cx + 88} ${top - 26} L${cx + 58} ${top + 6} Z" fill="${T.fab}"/>`,
-      monkeys: [-70, -35, 0, 35, 70]
+      monkeys: [
+        -70,
+        -35,
+        0,
+        35,
+        70,
+      ]
         .map(
           (dx, i) =>
             `<path d="M${cx + dx * 0.4} ${top + 10} Q${cx + dx * 1.3 - 20} ${top - 50 - (i % 2) * 20} ${cx + dx * 1.4} ${top - 70 + Math.abs(dx) * 0.4} Q${cx + dx * 1.2 + 16} ${top - 30} ${cx + dx * 0.4} ${top + 10} Z" fill="${i % 2 ? "#5a9a4a" : "#3f7a2a"}" ${O(2.6)}/>`,
         )
         .join(""),
       veggies:
-        [-60, -20, 20, 60]
+        [
+          -60,
+          -20,
+          20,
+          60,
+        ]
           .map(
             (dx) =>
               `<path d="M${cx + dx} ${top + 10} q${-30 + dx * 0.2} -40 ${dx * 0.3} -70 q${30 + dx * 0.2} 30 ${-dx * 0.3 + 4} 70 Z" fill="#6fae4a" ${O(2.6)}/>`,
@@ -1440,7 +2067,12 @@
           .join("") + `<path d="M${cx} ${top - 10} v-50" stroke="#3f7a2a" stroke-width="4"/>`,
       "42brothers":
         `<path d="M${cx} ${top - 6} C${cx - 70} ${top - 50} ${cx - 40} ${top - 100} ${cx} ${top - 70} C${cx + 40} ${top - 100} ${cx + 70} ${top - 50} ${cx} ${top - 6} Z" fill="none" stroke="#ff4fa3" stroke-width="18" opacity=".35"/><path d="M${cx} ${top - 6} C${cx - 70} ${top - 50} ${cx - 40} ${top - 100} ${cx} ${top - 70} C${cx + 40} ${top - 100} ${cx + 70} ${top - 50} ${cx} ${top - 6} Z" fill="none" stroke="#ffd0ec" stroke-width="6"/>` +
-        [-60, -30, 30, 60]
+        [
+          -60,
+          -30,
+          30,
+          60,
+        ]
           .map(
             (dx) =>
               `<path d="M${cx + dx} ${top + 20 + Math.abs(dx) * 0.3} l5 -8 l5 8 l-5 8 Z" fill="#bfefff" ${O(1.4)}/>`,
@@ -1453,7 +2085,10 @@
 
     s += `<rect x="${cx - 140}" y="${B - 136}" width="280" height="44" rx="12" fill="${frD}" ${O(4)}/><rect x="${cx - 120}" y="${B - 158}" width="240" height="40" rx="16" fill="${A.lt(color, 0.12)}" ${O(3.5)}/><path d="M${cx - 100} ${B - 148} q100 -10 200 0" stroke="#fff" stroke-width="4" opacity=".35" fill="none" stroke-linecap="round"/>`;
     s += `<rect x="${cx - 120}" y="${B - 96}" width="240" height="66" fill="${fr}" ${O(4)}/><path d="M${cx - 100} ${B - 80} q25 22 50 0 q25 22 50 0 q25 22 50 0 q25 22 50 0" fill="none" stroke="${frD}" stroke-width="4"/>`;
-    for (const sd of [-1, 1]) {
+    for (const sd of [
+      -1,
+      1,
+    ]) {
       s += `<path d="M${cx + sd * 150} ${B - 170} V${B - 40}" stroke="${A.INK}" stroke-width="24" stroke-linecap="round"/><path d="M${cx + sd * 150} ${B - 170} V${B - 40}" stroke="${fr}" stroke-width="16" stroke-linecap="round"/><path d="M${cx + sd * 150 - 4 * sd} ${B - 166} V${B - 50}" stroke="#fff" stroke-width="3" opacity=".3"/>`;
       s += `<circle cx="${cx + sd * 150}" cy="${B - 178}" r="16" fill="${T.metal}" ${O(3)}/><circle cx="${cx + sd * 150 - 5}" cy="${B - 183}" r="4" fill="#fff" opacity=".6"/>`;
       s += `<path d="M${cx + sd * 150 - 16} ${B - 30} h32 l4 -14 h-40 Z" fill="${frD}" ${O(2.6)}/>`;
@@ -1482,25 +2117,53 @@
     for (let x = x0 + 90; x < x1 - 50; x += 112) s += chair(A, T, x, top - dd + 20, T.fabD, 120);
 
     s += `<path d="${A.poly([
-      [x0, top],
-      [x1, top],
-      [x1 - 30, top - dd],
-      [x0 + 30, top - dd],
+      [
+        x0,
+        top,
+      ],
+      [
+        x1,
+        top,
+      ],
+      [
+        x1 - 30,
+        top - dd,
+      ],
+      [
+        x0 + 30,
+        top - dd,
+      ],
     ])}" fill="${T.woodL}" ${O(4.5)}/>`;
     let gr = "";
     for (let y = top - dd + 16; y < top; y += 16) gr += `M${x0 + 40} ${y} H${x1 - 40} `;
     s += `<path d="${gr}" stroke="${T.woodD}" stroke-width="2" opacity=".25"/>`;
     s += `<path d="${A.poly([
-      [x0 + 70, top],
-      [x1 - 70, top],
-      [x1 - 90, top - dd + 6],
-      [x0 + 90, top - dd + 6],
+      [
+        x0 + 70,
+        top,
+      ],
+      [
+        x1 - 70,
+        top,
+      ],
+      [
+        x1 - 90,
+        top - dd + 6,
+      ],
+      [
+        x0 + 90,
+        top - dd + 6,
+      ],
     ])}" fill="${T.fab}" opacity=".9"/><path d="M${x0 + 72} ${top} H${x1 - 72}" stroke="${T.metal}" stroke-width="4"/>`;
     s += `<path d="M${x0 + 70} ${top} v34 l14 -10 l14 10 v-34 Z M${x1 - 70} ${top} v34 l-14 -10 l-14 10 v-34 Z" fill="${T.fab}" ${O(2.4)}/>`;
     s += `<rect x="${x0}" y="${top}" width="${x1 - x0}" height="32" fill="${T.wood}" ${O(4)}/><path d="M${x0 + 4} ${top + 4} H${x1 - 4}" stroke="#fff" stroke-width="3" opacity=".2"/>`;
     if (gold)
       s += `<path d="M${x0 + 6} ${top + 16} H${x1 - 6}" stroke="${T.metal}" stroke-width="6"/>`;
-    for (const lx of [x0 + 34, x1 - 34, (x0 + x1) / 2])
+    for (const lx of [
+      x0 + 34,
+      x1 - 34,
+      (x0 + x1) / 2,
+    ])
       s += `<path d="M${lx - 14} ${top + 32} h28 l-4 ${B - top - 46} q-10 8 -20 0 Z" fill="${T.woodD}" ${O(3.5)}/><rect x="${lx - 18}" y="${B - 16}" width="36" height="12" rx="4" fill="${T.woodD}" ${O(2.6)}/>`;
 
     s +=
@@ -1508,19 +2171,46 @@
 
     const my = top - 50;
     s += `<path d="${A.poly([
-      [x0 + 130, top - 10],
-      [x0 + 330, top - 10],
-      [x0 + 318, top - 70],
-      [x0 + 142, top - 70],
+      [
+        x0 + 130,
+        top - 10,
+      ],
+      [
+        x0 + 330,
+        top - 10,
+      ],
+      [
+        x0 + 318,
+        top - 70,
+      ],
+      [
+        x0 + 142,
+        top - 70,
+      ],
     ])}" fill="#efd9a8" ${O(2.6)}/><path d="M${x0 + 160} ${top - 30} q30 -26 60 -10 q30 14 70 -20" stroke="#4a8fc0" stroke-width="3" fill="none"/><path d="M${x0 + 170} ${top - 56} l20 30 l30 -10 l40 16" stroke="#b8323a" stroke-width="3" stroke-dasharray="6 5" fill="none"/>`;
     for (const [px, py, c] of [
-      [x0 + 190, top - 26, "#b8323a"],
-      [x0 + 260, top - 48, "#4a6fb0"],
-      [x0 + 300, top - 22, T.metal],
+      [
+        x0 + 190,
+        top - 26,
+        "#b8323a",
+      ],
+      [
+        x0 + 260,
+        top - 48,
+        "#4a6fb0",
+      ],
+      [
+        x0 + 300,
+        top - 22,
+        T.metal,
+      ],
     ])
       s += `<path d="M${px} ${py} l-6 -16 h12 Z" fill="${c}" ${O(1.8)}/><circle cx="${px}" cy="${py - 18}" r="5" fill="${c}" ${O(1.6)}/>`;
     s += `<rect x="${x0 + 350}" y="${my - 6}" width="70" height="16" rx="8" fill="#f0dfb8" ${O(2.4)}/><rect x="${x0 + 356}" y="${my - 20}" width="70" height="16" rx="8" fill="#e8d2a2" ${O(2.4)}/>`;
-    for (const gx of [x0 + 470, x1 - 250])
+    for (const gx of [
+      x0 + 470,
+      x1 - 250,
+    ])
       s += `<path d="M${gx - 12} ${my - 20} h24 q0 18 -12 22 q-12 -4 -12 -22 Z" fill="${T.metal}" ${O(2.2)}/><path d="M${gx} ${my + 2} v10 M${gx - 8} ${my + 12} h16" stroke="${A.INK}" stroke-width="4" stroke-linecap="round"/>`;
     s += loot(A, T, x0 + 540, top - 16, 0.8, 1);
     s += `<path d="M${x1 - 200} ${my + 6} l40 -6 l30 8 l-40 6 Z" fill="${T.fabD}" ${O(2.4)}/>`;
@@ -1528,7 +2218,12 @@
     s +=
       glow(cx2, my - 70, 130) +
       `<path d="M${cx2 - 18} ${my + 10} h36 l-8 -12 h-20 Z" fill="${T.metal}" ${O(2.4)}/><path d="M${cx2} ${my - 2} V${my - 40} M${cx2 - 30} ${my - 40} Q${cx2} ${my - 24} ${cx2 + 30} ${my - 40}" fill="none" stroke="${A.INK}" stroke-width="8" stroke-linecap="round"/><path d="M${cx2} ${my - 2} V${my - 40} M${cx2 - 30} ${my - 40} Q${cx2} ${my - 24} ${cx2 + 30} ${my - 40}" fill="none" stroke="${T.metal}" stroke-width="4" stroke-linecap="round"/>`;
-    for (const dx of [-30, 0, 30]) s += candleS(A, cx2 + dx, my - 40 - (dx ? 0 : 6), 26);
+    for (const dx of [
+      -30,
+      0,
+      30,
+    ])
+      s += candleS(A, cx2 + dx, my - 40 - (dx ? 0 : 6), 26);
     return s + "</g>";
   }
   function fireArt(A, T, b) {
@@ -1542,10 +2237,22 @@
     let s = `<g data-ol="${b.id}">` + glow(cx, B + 40, 300, 0.9);
 
     s += `<path d="${A.poly([
-      [cx - 210, B + 30],
-      [cx + 210, B + 30],
-      [cx + 190, B],
-      [cx - 190, B],
+      [
+        cx - 210,
+        B + 30,
+      ],
+      [
+        cx + 210,
+        B + 30,
+      ],
+      [
+        cx + 190,
+        B,
+      ],
+      [
+        cx - 190,
+        B,
+      ],
     ])}" fill="${stL}" ${O(3.5)}/>`;
 
     s += `<rect x="${cx - 120}" y="${y0 - 40}" width="240" height="${200}" fill="${stD}" ${O(4)}/>`;
@@ -1564,10 +2271,22 @@
       s += `<path d="M${x0 + 60} ${y0 + 200} l20 40 l-14 30 l24 50 M${x1 - 70} ${y0 + 190} l-16 50 l20 40" fill="none" stroke="#ff6a2a" stroke-width="8" opacity=".45"/><path d="M${x0 + 60} ${y0 + 200} l20 40 l-14 30 l24 50 M${x1 - 70} ${y0 + 190} l-16 50 l20 40" fill="none" stroke="#ffc23d" stroke-width="2.6"/>`;
 
     s += `<path d="${A.poly([
-      [x0, y0 + 150],
-      [x1, y0 + 150],
-      [x1 - 14, y0 + 126],
-      [x0 + 14, y0 + 126],
+      [
+        x0,
+        y0 + 150,
+      ],
+      [
+        x1,
+        y0 + 150,
+      ],
+      [
+        x1 - 14,
+        y0 + 126,
+      ],
+      [
+        x0 + 14,
+        y0 + 126,
+      ],
     ])}" fill="${A.lt(stD, 0.2)}" ${O(3.5)}/><rect x="${x0}" y="${y0 + 150}" width="${x1 - x0}" height="30" rx="6" fill="${T.id === "42brothers" ? T.metal : stD}" ${O(4)}/>`;
 
     const fw = 150,
@@ -1594,10 +2313,22 @@
       monkeys: `<path d="M${cx - 40} ${y0 + 20} Q${cx - 46} ${y0 + 70} ${cx} ${y0 + 110} Q${cx + 46} ${y0 + 70} ${cx + 40} ${y0 + 20} Q${cx} ${y0} ${cx - 40} ${y0 + 20} Z" fill="#c08a4e" ${O(3.5)}/><path d="M${cx - 22} ${y0 + 50} l14 6 M${cx + 22} ${y0 + 50} l-14 6" stroke="${A.INK}" stroke-width="6" stroke-linecap="round"/><path d="M${cx - 16} ${y0 + 84} q16 10 32 0" fill="none" stroke="${A.INK}" stroke-width="4"/>`,
       veggies:
         `<rect x="${cx - 90}" y="${y0 + 20}" width="180" height="14" rx="4" fill="${T.woodL}" ${O(2.6)}/>` +
-        [-60, -20, 20, 60]
+        [
+          -60,
+          -20,
+          20,
+          60,
+        ]
           .map(
             (dx, i) =>
-              `<path d="M${cx + dx - 14} ${y0 + 20} v-34 q14 -10 28 0 v34 Z" fill="${["#e8d0a0", "#d0e8c0", "#f0c8a0", "#e0e0f0"][i]}" ${O(2.4)}/>`,
+              `<path d="M${cx + dx - 14} ${y0 + 20} v-34 q14 -10 28 0 v34 Z" fill="${
+                [
+                  "#e8d0a0",
+                  "#d0e8c0",
+                  "#f0c8a0",
+                  "#e0e0f0",
+                ][i]
+              }" ${O(2.4)}/>`,
           )
           .join(""),
       "42brothers": `<path d="M${cx} ${y0 + 100} C${cx - 80} ${y0 + 50} ${cx - 50} ${y0 - 10} ${cx} ${y0 + 30} C${cx + 50} ${y0 - 10} ${cx + 80} ${y0 + 50} ${cx} ${y0 + 100} Z" fill="none" stroke="#ff4fa3" stroke-width="20" opacity=".35"/><path d="M${cx} ${y0 + 100} C${cx - 80} ${y0 + 50} ${cx - 50} ${y0 - 10} ${cx} ${y0 + 30} C${cx + 50} ${y0 - 10} ${cx + 80} ${y0 + 50} ${cx} ${y0 + 100} Z" fill="none" stroke="#ffd0ec" stroke-width="6"/>`,
@@ -1636,27 +2367,57 @@
     s += `<path d="M${fx0 + 50} ${fy0 + 90} q60 -50 140 -20 q60 -40 120 10 q70 -10 80 60 q20 60 -40 90 q-80 40 -150 10 q-90 20 -130 -30 q-40 -60 -20 -120 Z" fill="#efd9a8" ${O(3)}/><path d="M${fx0 + 70} ${fy0 + 110} q50 -30 110 -6 q60 -30 100 10 q50 -6 60 40 q10 40 -30 60 q-60 26 -120 4 q-70 14 -100 -20 q-30 -40 -20 -88 Z" fill="#a9c27a"/>`;
     let mt = "";
     for (const [px, py] of [
-      [fx0 + 250, fy0 + 100],
-      [fx0 + 280, fy0 + 110],
-      [fx0 + 310, fy0 + 100],
+      [
+        fx0 + 250,
+        fy0 + 100,
+      ],
+      [
+        fx0 + 280,
+        fy0 + 110,
+      ],
+      [
+        fx0 + 310,
+        fy0 + 100,
+      ],
     ])
       mt += `M${px - 16} ${py + 12} L${px} ${py - 14} L${px + 16} ${py + 12} Z `;
     s += `<path d="${mt}" fill="#b39a8c" ${O(2.4)}/>`;
     let tr = "";
     for (const [px, py] of [
-      [fx0 + 120, fy0 + 160],
-      [fx0 + 140, fy0 + 172],
-      [fx0 + 106, fy0 + 178],
+      [
+        fx0 + 120,
+        fy0 + 160,
+      ],
+      [
+        fx0 + 140,
+        fy0 + 172,
+      ],
+      [
+        fx0 + 106,
+        fy0 + 178,
+      ],
     ])
       tr += `M${px} ${py} m-9 0 a9 9 0 1 0 18 0 a9 9 0 1 0 -18 0 `;
     s += `<path d="${tr}" fill="#5a9a4a" ${O(2)}/>`;
     s += `<path d="M${fx0 + 120} ${fy0 + 70} q40 60 10 120 M${fx0 + 260} ${fy0 + 60} q-20 80 30 150" stroke="#4a8fc0" stroke-width="5" fill="none"/>`;
     s += `<path d="M${fx0 + 110} ${fy0 + 140} L${fx0 + 230} ${fy0 + 110} L${fx0 + 330} ${fy0 + 180} L${fx0 + 190} ${fy0 + 210}" fill="none" stroke="#b8323a" stroke-width="4" stroke-dasharray="8 7"/>`;
     for (const [px, py] of [
-      [fx0 + 110, fy0 + 140],
-      [fx0 + 230, fy0 + 110],
-      [fx0 + 330, fy0 + 180],
-      [fx0 + 190, fy0 + 210],
+      [
+        fx0 + 110,
+        fy0 + 140,
+      ],
+      [
+        fx0 + 230,
+        fy0 + 110,
+      ],
+      [
+        fx0 + 330,
+        fy0 + 180,
+      ],
+      [
+        fx0 + 190,
+        fy0 + 210,
+      ],
     ])
       s += `<path d="M${px - 10} ${py + 8} v-14 l5 -6 l5 6 l5 -6 l5 6 v14 Z" fill="${T.fab}" ${O(2)}/>`;
     const rx = fx1 - 60,
@@ -1667,18 +2428,45 @@
     const ty = B - 70;
     s += shadowR(A, cx - 190, B - 16, cx + 200, 26);
     s += `<path d="${A.poly([
-      [cx - 200, ty],
-      [cx + 200, ty],
-      [cx + 180, ty - 50],
-      [cx - 180, ty - 50],
+      [
+        cx - 200,
+        ty,
+      ],
+      [
+        cx + 200,
+        ty,
+      ],
+      [
+        cx + 180,
+        ty - 50,
+      ],
+      [
+        cx - 180,
+        ty - 50,
+      ],
     ])}" fill="${T.woodL}" ${O(4)}/><rect x="${cx - 200}" y="${ty}" width="400" height="22" fill="${T.wood}" ${O(3.5)}/>`;
-    for (const lx of [cx - 180, cx + 180])
+    for (const lx of [
+      cx - 180,
+      cx + 180,
+    ])
       s += `<path d="M${lx - 10} ${ty + 22} h20 l-3 ${B - ty - 22} h-14 Z" fill="${T.woodD}" ${O(3)}/>`;
     s += `<path d="${A.poly([
-      [cx - 110, ty - 8],
-      [cx + 110, ty - 8],
-      [cx + 96, ty - 44],
-      [cx - 96, ty - 44],
+      [
+        cx - 110,
+        ty - 8,
+      ],
+      [
+        cx + 110,
+        ty - 8,
+      ],
+      [
+        cx + 96,
+        ty - 44,
+      ],
+      [
+        cx - 96,
+        ty - 44,
+      ],
     ])}" fill="#efd9a8" ${O(2.6)}/><path d="M${cx - 70} ${ty - 20} q40 -20 80 -4 q20 6 40 -8" stroke="#4a8fc0" stroke-width="3" fill="none"/><circle cx="${cx + 20}" cy="${ty - 26}" r="7" fill="#b8323a" ${O(2)}/>`;
     s += `<path d="M${cx - 150} ${ty - 30} l20 -8 l10 14 Z" fill="${T.metal}" ${O(2)}/><rect x="${cx + 130}" y="${ty - 46}" width="40" height="34" rx="4" fill="${T.woodD}" ${O(2.4)}/>`;
     const gx = cx + 250,
@@ -1697,12 +2485,27 @@
     let s = `<g data-ol="${b.id}">`;
     s += `<path d="M${cx - w / 2 - 30} ${L.H} V${B - 40} Q${cx} ${B - 120} ${cx + w / 2 + 30} ${B - 40} V${L.H} Z" fill="${T.stoneD}" ${O(5)}/><path d="M${cx - w / 2 - 22} ${B - 40} Q${cx} ${B - 110} ${cx + w / 2 + 22} ${B - 40}" fill="none" stroke="${T.stoneL}" stroke-width="6"/><path d="M${cx - 12} ${B - 104} h24 l-4 20 h-16 Z" fill="${T.metal}" ${O(2.4)}/>`;
     s += `<path d="M${cx - w / 2} ${L.H} V${B} H${cx + w / 2} V${L.H} Z" fill="#f4dca0" ${O(4)}/><path d="M${cx - w / 2 + 10} ${L.H} V${B + 30} H${cx + w / 2 - 10} V${L.H} Z" fill="#9cc56e" opacity=".8"/>`;
-    for (const sd of [-1, 1])
+    for (const sd of [
+      -1,
+      1,
+    ])
       s += `<path d="${A.poly([
-        [cx + (sd * w) / 2, B],
-        [cx + sd * (w / 2 - 60), B + 40],
-        [cx + sd * (w / 2 - 60), L.H],
-        [cx + (sd * w) / 2, L.H],
+        [
+          cx + (sd * w) / 2,
+          B,
+        ],
+        [
+          cx + sd * (w / 2 - 60),
+          B + 40,
+        ],
+        [
+          cx + sd * (w / 2 - 60),
+          L.H,
+        ],
+        [
+          cx + (sd * w) / 2,
+          L.H,
+        ],
       ])}" fill="${T.wood}" ${O(4)}/><path d="M${cx + sd * (w / 2 - 10)} ${B + 30} L${cx + sd * (w / 2 - 50)} ${B + 50}" stroke="${T.iron}" stroke-width="7"/>`;
     s += A.board(cx, B - 70, "ВЫХОД", 20, {
       bg: T.sign,
@@ -1725,10 +2528,25 @@
     s += `<rect x="${rx0 - 6}" y="${rt + 20}" width="${rx1 - rx0 + 12}" height="16" rx="4" fill="${T.wood}" ${O(3)}/><rect x="${rx0 - 6}" y="${B - 60}" width="${rx1 - rx0 + 12}" height="16" rx="4" fill="${T.wood}" ${O(3)}/>`;
     const wpn =
       T.id === "ugabugi"
-        ? ["club", "spear", "club", "spear"]
+        ? [
+            "club",
+            "spear",
+            "club",
+            "spear",
+          ]
         : T.id === "monkeys"
-          ? ["spear", "club", "spear", "bow"]
-          : ["spear", "sword", "axe", "sword"];
+          ? [
+              "spear",
+              "club",
+              "spear",
+              "bow",
+            ]
+          : [
+              "spear",
+              "sword",
+              "axe",
+              "sword",
+            ];
     wpn.forEach((k, i) => {
       const x = rx0 + 50 + i * 60;
       if (k === "spear")
@@ -1764,7 +2582,12 @@
     const A = kit(),
       L = map();
     o = o || {};
-    const T = Object.assign({ id: THEME[o.style] ? o.style : "legion" }, themeOf(o.style));
+    const T = Object.assign(
+      {
+        id: THEME[o.style] ? o.style : "legion",
+      },
+      themeOf(o.style),
+    );
     const d = L.decor(o.tier),
       color = o.color || "#c0504a",
       G = L.G,
@@ -1838,20 +2661,51 @@
               x * 13 + y + 2,
             );
         }
-        if (s) layer([x, y, x1, y1], s);
+        if (s)
+          layer(
+            [
+              x,
+              y,
+              x1,
+              y1,
+            ],
+            s,
+          );
       }
 
     let lite = "";
-    for (const wy of [1650, 2250, 2750])
+    for (const wy of [
+      1650,
+      2250,
+      2750,
+    ])
       lite += `<path d="M${S} ${wy - 70} L${S + 520} ${wy + 40} L${S + 520} ${wy + 170} L${S} ${wy + 70} Z M${W - S} ${wy - 70} L${W - S - 520} ${wy + 40} L${W - S - 520} ${wy + 170} L${W - S} ${wy + 70} Z" fill="#fff4c8" opacity=".16"/>`;
-    layer([S, 1500, W - S, 3000], lite);
+    layer(
+      [
+        S,
+        1500,
+        W - S,
+        3000,
+      ],
+      lite,
+    );
 
     layer(
-      [S - 4, WY, S + 40, BT],
+      [
+        S - 4,
+        WY,
+        S + 40,
+        BT,
+      ],
       `<rect x="${S}" y="${WY + 40}" width="22" height="${BT - WY - 40}" fill="${T.wainD}" ${O(3)}/><rect x="${S + 22}" y="${WY + 40}" width="14" height="${BT - WY - 40}" fill="${INK}" opacity=".14"/>`,
     );
     layer(
-      [W - S - 40, WY, W - S + 4, BT],
+      [
+        W - S - 40,
+        WY,
+        W - S + 4,
+        BT,
+      ],
       `<rect x="${W - S - 22}" y="${WY + 40}" width="22" height="${BT - WY - 40}" fill="${T.wainD}" ${O(3)}/><rect x="${W - S - 36}" y="${WY + 40}" width="14" height="${BT - WY - 40}" fill="${INK}" opacity=".14"/>`,
     );
 
@@ -1873,7 +2727,15 @@
         s += `<rect x="${G.STEP_X0}" y="${t}" width="${G.STEP_X1 - G.STEP_X0}" height="${h}" fill="${i % 2 ? T.stoneL : A.lt(T.stoneL, 0.12)}" ${O(3.5)}/><path d="M${G.STEP_X0 + 4} ${t + 5} H${G.STEP_X1 - 4}" stroke="#fff" stroke-width="3" opacity=".25"/><path d="M${G.STEP_X0 + 4} ${t + h - 6} H${G.STEP_X1 - 4}" stroke="${INK}" stroke-width="5" opacity=".18"/>`;
       }
       s += `<path d="M${S} ${y1 + 6} H${W - S}" stroke="${INK}" stroke-width="16" opacity=".12"/>`;
-      layer([S - 10, y0 - 10, W - S + 10, y1 + 30], s);
+      layer(
+        [
+          S - 10,
+          y0 - 10,
+          W - S + 10,
+          y1 + 30,
+        ],
+        s,
+      );
     }
 
     {
@@ -1887,7 +2749,16 @@
       for (let y = 0; y < y1; y += 1080) {
         const a = Math.max(y0, y),
           b = Math.min(y1, y + 1080);
-        if (b > a) layer([x0 - 40, a - 30, x1 + 40, b + 10], s);
+        if (b > a)
+          layer(
+            [
+              x0 - 40,
+              a - 30,
+              x1 + 40,
+              b + 10,
+            ],
+            s,
+          );
       }
     }
 
@@ -1900,16 +2771,34 @@
       for (let x = S + 20; x < W - S - 100; x += 120) pl += `M${x} ${WY - 92} h96 v104 h-96 Z `;
       s += `<path d="${pl}" fill="${A.dk(T.wain, 0.08)}" stroke="${T.wainD}" stroke-width="3"/>`;
       s += `<rect x="${S}" y="${WY - 120}" width="${W - 2 * S}" height="16" fill="${A.lt(T.wain, 0.2)}" ${O(3)}/><rect x="${S}" y="${WY + 22}" width="${W - 2 * S}" height="20" fill="${T.wainD}" ${O(3)}/><rect x="${S}" y="${WY + 42}" width="${W - 2 * S}" height="16" fill="${INK}" opacity=".2"/>`;
-      layer([0, 0, W, WY + 60], s);
+      layer(
+        [
+          0,
+          0,
+          W,
+          WY + 60,
+        ],
+        s,
+      );
     }
     for (const [sx, dir] of [
-      [0, 1],
-      [W - S, -1],
+      [
+        0,
+        1,
+      ],
+      [
+        W - S,
+        -1,
+      ],
     ]) {
       for (let y = 0; y < H; y += 1080) {
         const y1 = Math.min(H, y + 1080);
         let s = `<rect x="${sx}" y="${y}" width="${S}" height="${y1 - y}" fill="${A.dk(T.wallD, 0.15)}"/><rect x="${dir > 0 ? S - 26 : W - S}" y="${Math.max(y, 40)}" width="26" height="${y1 - Math.max(y, 40)}" fill="${T.wall}" ${O(3)}/>`;
-        for (const wy of [1650, 2250, 2750])
+        for (const wy of [
+          1650,
+          2250,
+          2750,
+        ])
           if (wy >= y && wy < y1) {
             const wx0 = sx + 24,
               ww = S - 48;
@@ -1919,11 +2808,24 @@
             const px = dir > 0 ? sx + S - 14 : sx + 14;
             s += `<rect x="${dir > 0 ? sx + S - 30 : sx + 4}" y="${wy + 60}" width="26" height="40" rx="4" fill="${T.wain}" ${O(2.6)}/><circle cx="${px}" cy="${wy + 54}" r="16" fill="#5a9a4a" ${O(2.4)}/><circle cx="${px - 4}" cy="${wy + 48}" r="5" fill="${T.id === "cherts" ? "#ff6a2a" : "#ff8fa3"}"/>`;
           }
-        layer([sx - 4, y, sx + S + 4, y1], s);
+        layer(
+          [
+            sx - 4,
+            y,
+            sx + S + 4,
+            y1,
+          ],
+          s,
+        );
       }
     }
     layer(
-      [0, BT - 20, W, H],
+      [
+        0,
+        BT - 20,
+        W,
+        H,
+      ],
       `<rect x="0" y="${BT}" width="${W}" height="${H - BT}" fill="${A.dk(T.wallD, 0.15)}"/><rect x="${S}" y="${BT - 14}" width="${W - 2 * S}" height="26" fill="${T.wall}" ${O(3)}/><rect x="${S}" y="${BT - 30}" width="${W - 2 * S}" height="16" fill="${T.wainD}" ${O(2.6)}/>`,
     );
 
@@ -1933,7 +2835,12 @@
         w = b.vis[2] - b.vis[0] - 60;
       const emb = crest(A, o.emblem, cx - 90, b.vis[1] + 110, 180, color);
       layer(
-        [b.vis[0] - 40, b.vis[1] - 20, b.vis[2] + 40, b.vis[3] + 30],
+        [
+          b.vis[0] - 40,
+          b.vis[1] - 20,
+          b.vis[2] + 40,
+          b.vis[3] + 30,
+        ],
         `<g data-ol="banner">${banner(A, T, cx, b.vis[1] + 20, w, b.vis[3] - b.vis[1] - 30, color, emb, d.gold >= 1)}</g>`,
       );
     }
@@ -1941,21 +2848,44 @@
       const [x, y, side] = G.BANNER_AT[i];
       if (side === "b")
         layer(
-          [x - 90, y - 20, x + 90, y + 310],
+          [
+            x - 90,
+            y - 20,
+            x + 90,
+            y + 310,
+          ],
           banner(A, T, x, y, 120, 270, color, null, d.gold >= 2),
         );
       else
         layer(
-          [x - 60, y - 20, x + 60, y + 310],
+          [
+            x - 60,
+            y - 20,
+            x + 60,
+            y + 310,
+          ],
           banner(A, T, x, y, 70, 260, color, null, d.gold >= 2),
         );
     }
     for (let i = 0; i < d.trophies; i++) {
       const [x, y] = G.TROPHY_AT[i];
-      layer([x - 90, y - 40, x + 90, y + 140], trophy(A, T, i, x, y));
+      layer(
+        [
+          x - 90,
+          y - 40,
+          x + 90,
+          y + 140,
+        ],
+        trophy(A, T, i, x, y),
+      );
     }
 
-    const OB = Object.fromEntries(L.OBJ.map((x) => [x.id, x]));
+    const OB = Object.fromEntries(
+      L.OBJ.map((x) => [
+        x.id,
+        x,
+      ]),
+    );
     const box = (b, m) => [
       b.vis[0] - (m || 60),
       b.vis[1] - (m || 60),
@@ -1972,20 +2902,51 @@
     prop(mapArt(A, T, OB.map), box(OB.map, 120), OB.map.vis[3], "map");
     prop(
       doorArt(A, T, OB.door),
-      [OB.door.vis[0] - 40, OB.door.vis[1] - 80, OB.door.vis[2] + 40, H],
+      [
+        OB.door.vis[0] - 40,
+        OB.door.vis[1] - 80,
+        OB.door.vis[2] + 40,
+        H,
+      ],
       H,
       "door",
     );
     {
       const [x0, y0, x1, B] = G.RACK.vis;
-      prop(rackArt(A, T, x0, x1, B), [x0 - 40, y0 - 120, x1 + 40, B + 30], B, "rack");
+      prop(
+        rackArt(A, T, x0, x1, B),
+        [
+          x0 - 40,
+          y0 - 120,
+          x1 + 40,
+          B + 30,
+        ],
+        B,
+        "rack",
+      );
     }
     for (const [x, B] of G.COLUMNS)
-      prop(column(A, T, x, B, 470, d.gold), [x - 80, B - 500, x + 80, B + 24], B, "column");
+      prop(
+        column(A, T, x, B, 470, d.gold),
+        [
+          x - 80,
+          B - 500,
+          x + 80,
+          B + 24,
+        ],
+        B,
+        "column",
+      );
 
     for (const [a, b] of [
-      [S, G.STEP_X0],
-      [G.STEP_X1, W - S],
+      [
+        S,
+        G.STEP_X0,
+      ],
+      [
+        G.STEP_X1,
+        W - S,
+      ],
     ]) {
       const y = G.DAIS_Y + 10,
         rc = T.id === "monkeys" || T.id === "ugabugi" ? T.woodL : T.stoneL;
@@ -1996,17 +2957,52 @@
       s += `<path d="${bal}" fill="${rc}" ${O(2.6)}/><path d="M${a + 4} ${y - 64} H${b - 4}" stroke="#fff" stroke-width="3" opacity=".3"/>`;
       if (d.gold >= 3)
         s += `<path d="M${a + 4} ${y - 61} H${b - 4}" stroke="${T.metal}" stroke-width="5"/>`;
-      prop(s, [a - 10, y - 90, b + 10, y + 20], y + 10, "rail");
+      prop(
+        s,
+        [
+          a - 10,
+          y - 90,
+          b + 10,
+          y + 20,
+        ],
+        y + 10,
+        "rail",
+      );
     }
     for (let i = 0; i < d.candles; i++) {
       const [x, B] = G.CANDLE_AT[i];
-      prop(light(A, T, x, B, d.gold >= 2), [x - 110, B - 280, x + 110, B + 20], B, "candle");
+      prop(
+        light(A, T, x, B, d.gold >= 2),
+        [
+          x - 110,
+          B - 280,
+          x + 110,
+          B + 20,
+        ],
+        B,
+        "candle",
+      );
     }
     for (let i = 0; i < d.braziers; i++) {
       const [x, B] = G.BRAZIER_AT[i];
-      prop(brazier(A, T, x, B, 1, d.gold >= 3), [x - 130, B - 260, x + 130, B + 20], B, "brazier");
+      prop(
+        brazier(A, T, x, B, 1, d.gold >= 3),
+        [
+          x - 130,
+          B - 260,
+          x + 130,
+          B + 20,
+        ],
+        B,
+        "brazier",
+      );
     }
-    return { sky: `linear-gradient(${T.sky}, ${T.sky})`, layers, props, style: T.id };
+    return {
+      sky: `linear-gradient(${T.sky}, ${T.sky})`,
+      layers,
+      props,
+      style: T.id,
+    };
   }
 
   const nodes = (R) => {
@@ -2017,7 +3013,16 @@
     return k;
   };
 
-  const API = { use, draw, nodes, colorOf, crest, COLORS, STYLES, THEME };
+  const API = {
+    use,
+    draw,
+    nodes,
+    colorOf,
+    crest,
+    COLORS,
+    STYLES,
+    THEME,
+  };
   if (typeof window !== "undefined") window.LGGuildHallArt = API;
   if (typeof module === "object" && module.exports) module.exports = API;
 })(typeof self !== "undefined" ? self : this);
@@ -2036,7 +3041,14 @@
   const esc = (s) =>
     String(s == null ? "" : s).replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
   const ROLE = {
     leader: "глава",
@@ -2053,7 +3065,10 @@
         ? window.LGSiteUi && window.LGSiteUi.withCode
           ? window.LGSiteUi.withCode(x)
           : x
-        : { ok: false, error: "нет ответа" };
+        : {
+            ok: false,
+            error: "нет ответа",
+          };
     } catch {
       return {
         ok: false,
@@ -2063,17 +3078,24 @@
   }
 
   const apiGet = (lite) =>
-    fetch(base() + "/api/guildhall" + (lite ? "?lite=1" : ""), { credentials: "same-origin" }).then(
-      j,
-      () => ({ ok: false, error: "нет связи" }),
-    );
+    fetch(base() + "/api/guildhall" + (lite ? "?lite=1" : ""), {
+      credentials: "same-origin",
+    }).then(j, () => ({
+      ok: false,
+      error: "нет связи",
+    }));
   const apiAct = (b) =>
     fetch(base() + "/api/guildhall/act", {
       method: "POST",
       credentials: "same-origin",
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": "application/json",
+      },
       body: JSON.stringify(b),
-    }).then(j, () => ({ ok: false, error: "нет связи" }));
+    }).then(j, () => ({
+      ok: false,
+      error: "нет связи",
+    }));
   const js = (src) =>
     new Promise((ok, no) => {
       const s = document.createElement("script");
@@ -2247,7 +3269,11 @@
       if (e.target === w) close();
     });
     ctxGuard(w);
-    return { el: w, body: w.querySelector(".gh-body"), close };
+    return {
+      el: w,
+      body: w.querySelector(".gh-body"),
+      close,
+    };
   }
   const lastModal = () => {
     const l = document.querySelectorAll(".gh-modal");
@@ -2310,7 +3336,12 @@
       t0: performance.now(),
     };
 
-    for (const sel of [".gh-view", ".gh-labs", ".gh-hud", ".gh-zoom"]) {
+    for (const sel of [
+      ".gh-view",
+      ".gh-labs",
+      ".gh-hud",
+      ".gh-zoom",
+    ]) {
       const x = root.querySelector(sel);
       if (x) ctxGuard(x);
     }
@@ -2339,7 +3370,15 @@
     }
   };
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     const s = String(styleNow() || "");
     return GST.includes(s) ? s : "legion";
@@ -2366,7 +3405,12 @@
           D2.jhash(who),
           "walk",
           false,
-          { alive: true, gear: (v && v.g) || {}, who, kit: "peace" },
+          {
+            alive: true,
+            gear: (v && v.g) || {},
+            who,
+            kit: "peace",
+          },
           lk,
         ),
       ).replace(/<(animate|animateTransform|animateMotion|set)\b[^>]*?(\/>|>[\s\S]*?<\/\1>)/g, "");
@@ -2382,11 +3426,18 @@
   let lookBusy = false;
   function askLooks() {
     if (!S || lookBusy) return;
-    const ls = [...S.others.keys()].filter((l) => !LOOK.has(l)).slice(0, 40);
+    const ls = [
+      ...S.others.keys(),
+    ]
+      .filter((l) => !LOOK.has(l))
+      .slice(0, 40);
     if (!ls.length) return;
     lookBusy = true;
     const s0 = S;
-    apiAct({ op: "looks", ls }).then((r) => {
+    apiAct({
+      op: "looks",
+      ls,
+    }).then((r) => {
       lookBusy = false;
       if (!S || S !== s0) return;
       const got = (r && r.ok && r.looks) || {};
@@ -2415,7 +3466,14 @@
     S.H = L.H;
     S.R = R;
     const p = M.nearest(L.SPAWN[0], L.SPAWN[1]);
-    S.hero = { x: p[0], y: p[1], face: 1, mine: true, path: null, lift: 150 };
+    S.hero = {
+      x: p[0],
+      y: p[1],
+      face: 1,
+      mine: true,
+      path: null,
+      lift: 150,
+    };
     S.root.querySelector(".gh-title b").textContent = `Здание гильдии «${g.name}»`;
     S.root.querySelector(".gh-title small").textContent =
       `${g.tag ? `[${g.tag}] · ` : ""}ур. ${g.level} · участников: ${g.count}`;
@@ -2443,7 +3501,15 @@
     });
     S.G = G;
     S.ol = window.LGCityGL.outliner
-      ? window.LGCityGL.outliner([...R.layers, ...R.props].map((l) => ({ svg: l.svg, dx: 0 })))
+      ? window.LGCityGL.outliner(
+          [
+            ...R.layers,
+            ...R.props,
+          ].map((l) => ({
+            svg: l.svg,
+            dx: 0,
+          })),
+        )
       : null;
     G.ready.then(() => {
       if (!S || S.G !== G) return;
@@ -2477,7 +3543,9 @@
     if (s.raf) cancelAnimationFrame(s.raf);
     clearTimeout(s.wait);
     if (s.unbind) s.unbind();
-    void apiAct({ op: "leave" });
+    void apiAct({
+      op: "leave",
+    });
     try {
       if (s.G) s.G.destroy();
     } catch {}
@@ -2593,7 +3661,14 @@
     }
     w.mv = true;
     const K = window.LGTownKitMap,
-      r = K.stepAlong({ x: w.x, y: w.y, path: w.path }, dt);
+      r = K.stepAlong(
+        {
+          x: w.x,
+          y: w.y,
+          path: w.path,
+        },
+        dt,
+      );
     if (r.dx) w.face = r.dx < 0 ? -1 : 1;
     w.x = r.x;
     w.y = r.y;
@@ -2610,9 +3685,21 @@
     }
     return true;
   }
-  const scenePt = (cx, cy) => [S.x + cx / S.z, S.y + cy / S.z];
+  const scenePt = (cx, cy) => [
+    S.x + cx / S.z,
+    S.y + cy / S.z,
+  ];
   function goTo(x, y, then) {
-    const p = S.M.path([S.hero.x, S.hero.y], [x, y]);
+    const p = S.M.path(
+      [
+        S.hero.x,
+        S.hero.y,
+      ],
+      [
+        x,
+        y,
+      ],
+    );
     S.hero.path = p.length > 1 ? p.slice(1) : null;
     S.hero.arrive = then || null;
     const e = p[p.length - 1];
@@ -2724,22 +3811,43 @@
         }, ms);
     };
     const pd = (e) => {
-      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      pts.set(e.pointerId, {
+        x: e.clientX,
+        y: e.clientY,
+      });
       if (pts.size === 2) {
-        const [a, b] = [...pts.values()];
-        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: S.z };
+        const [a, b] = [
+          ...pts.values(),
+        ];
+        pinch = {
+          d: Math.hypot(a.x - b.x, a.y - b.y),
+          z: S.z,
+        };
         down = null;
         return;
       }
-      down = { x: e.clientX, y: e.clientY, cx: S.x, cy: S.y, id: e.pointerId, moved: false };
+      down = {
+        x: e.clientX,
+        y: e.clientY,
+        cx: S.x,
+        cy: S.y,
+        id: e.pointerId,
+        moved: false,
+      };
       try {
         view.setPointerCapture(e.pointerId);
       } catch {}
     };
     const pm = (e) => {
-      if (pts.has(e.pointerId)) pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.has(e.pointerId))
+        pts.set(e.pointerId, {
+          x: e.clientX,
+          y: e.clientY,
+        });
       if (pinch && pts.size === 2) {
-        const [a, b] = [...pts.values()],
+        const [a, b] = [
+            ...pts.values(),
+          ],
           d = Math.hypot(a.x - b.x, a.y - b.y);
         if (pinch.d > 10) zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, (pinch.z * d) / pinch.d / S.z);
         return;
@@ -2832,7 +3940,10 @@
     };
     const vis = () => {
       if (!S) return;
-      if (document.hidden) void apiAct({ op: "leave" });
+      if (document.hidden)
+        void apiAct({
+          op: "leave",
+        });
       else {
         presence();
         kick();
@@ -2849,7 +3960,9 @@
         outline(S.near);
       }
     });
-    view.addEventListener("wheel", wh, { passive: false });
+    view.addEventListener("wheel", wh, {
+      passive: false,
+    });
     addEventListener("keydown", kd);
     addEventListener("keyup", ku);
     addEventListener("resize", rs);
@@ -2889,14 +4002,29 @@
       s = K.SPEED * dt;
     dx = (dx / len) * s;
     dy = (dy / len) * s;
-    const a = [S.hero.x, S.hero.y];
+    const a = [
+      S.hero.x,
+      S.hero.y,
+    ];
     for (const [mx, my] of [
-      [dx, dy],
-      [dx, 0],
-      [0, dy],
+      [
+        dx,
+        dy,
+      ],
+      [
+        dx,
+        0,
+      ],
+      [
+        0,
+        dy,
+      ],
     ]) {
       if (!mx && !my) continue;
-      const b = [S.hero.x + mx, S.hero.y + my];
+      const b = [
+        S.hero.x + mx,
+        S.hero.y + my,
+      ];
       if (S.M.clear(a, b)) {
         S.hero.x = b[0];
         S.hero.y = b[1];
@@ -2939,7 +4067,11 @@
     if (first) S.timers.push(setInterval(() => presence(), PRES_MS));
     if (document.hidden || !S.G) return;
     const s0 = S;
-    apiAct({ op: "here", x: Math.round(S.hero.x), y: Math.round(S.hero.y) }).then((r) => {
+    apiAct({
+      op: "here",
+      x: Math.round(S.hero.x),
+      y: Math.round(S.hero.y),
+    }).then((r) => {
       if (!S || S !== s0) return;
       if (!r || !r.ok) {
         if (r && r.noGuild) {
@@ -2966,16 +4098,38 @@
       const l = String(p.l || "");
       if (!l) continue;
       seen.add(l);
-      const at = p.x == null || p.y == null ? L.hallSpot(i++) : [+p.x, +p.y],
+      const at =
+          p.x == null || p.y == null
+            ? L.hallSpot(i++)
+            : [
+                +p.x,
+                +p.y,
+              ],
         to = S.M.nearest(at[0], at[1]);
       let w = S.others.get(l);
       if (!w) {
-        w = { l, x: to[0], y: to[1], face: 1, path: null, lift: 150 };
-        S.G.add(w, fig(l, LOOK.get(l)), { name: String(p.n || l), lv: 0 });
+        w = {
+          l,
+          x: to[0],
+          y: to[1],
+          face: 1,
+          path: null,
+          lift: 150,
+        };
+        S.G.add(w, fig(l, LOOK.get(l)), {
+          name: String(p.n || l),
+          lv: 0,
+        });
         S.G.place(w, K.SCALE);
         S.others.set(l, w);
       } else if (Math.hypot(w.x - to[0], w.y - to[1]) > 6) {
-        const pa = S.M.path([w.x, w.y], to);
+        const pa = S.M.path(
+          [
+            w.x,
+            w.y,
+          ],
+          to,
+        );
         w.path = pa.length > 1 ? pa.slice(1) : null;
       }
     }
@@ -3008,7 +4162,13 @@
       return;
     }
     try {
-      await G.open(tab === "war" || tab === "run" ? { view: tab } : {});
+      await G.open(
+        tab === "war" || tab === "run"
+          ? {
+              view: tab,
+            }
+          : {},
+      );
       if (tab && tab !== "main" && tab !== "war" && tab !== "run") {
         const b = document.querySelector(`.gl-modal .gl-tabs [data-tab="${tab}"]`);
         if (b) b.click();
@@ -3034,8 +4194,14 @@
   const ACT = {
     desk: (o) =>
       win(o, "<p>Книга состава гильдии и журнал: кто вступил, кто ушёл, что было за день.</p>", [
-        { t: "Состав гильдии", go: () => guildWin("mem") },
-        { t: "Журнал гильдии", go: () => guildWin("log") },
+        {
+          t: "Состав гильдии",
+          go: () => guildWin("mem"),
+        },
+        {
+          t: "Журнал гильдии",
+          go: () => guildWin("log"),
+        },
       ]),
     chest: async (o) => {
       const D = window.LGDailies,
@@ -3044,9 +4210,18 @@
       const box = win(
         o,
         '<p class="gh-note">Считаю казну…</p>',
-        gift ? [{ t: n ? `Подарок (${n})` : "Подарок", go: () => D.gift() }] : [],
+        gift
+          ? [
+              {
+                t: n ? `Подарок (${n})` : "Подарок",
+                go: () => D.gift(),
+              },
+            ]
+          : [],
       );
-      const r = await apiAct({ op: "info" });
+      const r = await apiAct({
+        op: "info",
+      });
       const p = box.body.querySelector(".gh-note");
       if (!p || !p.isConnected) return;
       if (!r || !r.ok) {
@@ -3065,15 +4240,28 @@
     board: (o) => {
       const D = window.LGDailies,
         b = [];
-      if (D && D.gift) b.push({ t: "Задания гильдии", go: () => guildWin("main") });
-      b.push({ t: "Задания наёмников", go: () => guildWin("war") });
+      if (D && D.gift)
+        b.push({
+          t: "Задания гильдии",
+          go: () => guildWin("main"),
+        });
+      b.push({
+        t: "Задания наёмников",
+        go: () => guildWin("war"),
+      });
       win(o, "<p>Задания дня для всей гильдии и задания наёмников - мини-сражения гильдий.</p>", b);
     },
     trophy: async (o) => {
       const box = win(o, '<p class="gh-note">Смотрю трофеи…</p>', [
-        { t: "Окно гильдии", ghost: true, go: () => guildWin("main") },
+        {
+          t: "Окно гильдии",
+          ghost: true,
+          go: () => guildWin("main"),
+        },
       ]);
-      const r = await apiAct({ op: "info" });
+      const r = await apiAct({
+        op: "info",
+      });
       const p = box.body.querySelector(".gh-note");
       if (!p || !p.isConnected) return;
       if (!r || !r.ok) {
@@ -3105,7 +4293,12 @@
       win(
         o,
         `<div class="gh-crest">${e ? `<span class="gh-emb">${e}</span>` : ""}<p><b>${esc(g.name)}</b>${g.tag ? ` [${esc(g.tag)}]` : ""}<br><small>ур. ${g.level} · участников: ${g.count} из ${g.limit}</small></p></div>`,
-        [{ t: "Окно гильдии", go: () => guildWin("main") }],
+        [
+          {
+            t: "Окно гильдии",
+            go: () => guildWin("main"),
+          },
+        ],
       );
     },
     throne: (o) => {
@@ -3113,7 +4306,12 @@
       win(
         o,
         `<p>${d.leader ? `Здесь сидит глава гильдии - <b>${esc(d.leader)}</b>.` : "Трон пустует."}${d.role === "leader" ? " Это твой трон." : ""}</p>`,
-        [{ t: "Окно гильдии", go: () => guildWin("main") }],
+        [
+          {
+            t: "Окно гильдии",
+            go: () => guildWin("main"),
+          },
+        ],
       );
     },
     table: (o) => {
@@ -3124,11 +4322,19 @@
       win(
         o,
         `<p>За этим столом собирается руководство гильдии${d.leader ? `: глава - <b>${esc(d.leader)}</b>` : ""}.</p>${lead}`,
-        [{ t: "Управление гильдией", go: () => guildWin("set") }],
+        [
+          {
+            t: "Управление гильдией",
+            go: () => guildWin("set"),
+          },
+        ],
       );
     },
     fire: (o) => {
-      const names = [String(S.data.you || "я"), ...S.others.keys()];
+      const names = [
+        String(S.data.you || "я"),
+        ...S.others.keys(),
+      ];
       win(
         o,
         `<p>У камина греются после вылазок. Сейчас в здании: <b>${names.length}</b>.</p><ul class="gh-list">${names
@@ -3188,13 +4394,23 @@
         guild: S.data.guild.id,
         tier: S.data.tier,
         style: S.R ? S.R.style : null,
-        hero: S.hero ? [Math.round(S.hero.x), Math.round(S.hero.y)] : null,
-        others: [...S.others.keys()],
+        hero: S.hero
+          ? [
+              Math.round(S.hero.x),
+              Math.round(S.hero.y),
+            ]
+          : null,
+        others: [
+          ...S.others.keys(),
+        ],
         z: S.z,
         near: S.near || null,
         ol: S.olId || null,
         modal: (lastModal() || {}).className || null,
-        cam: [Math.round(S.x), Math.round(S.y)],
+        cam: [
+          Math.round(S.x),
+          Math.round(S.y),
+        ],
         mode: S.G ? S.G.mode : null,
         looks: Object.fromEntries(LOOK),
       },
@@ -3213,7 +4429,13 @@
       act(o);
       return true;
     },
-    screen: (x, y) => (S ? [(x - S.x) * S.z, (y - S.y) * S.z] : null),
+    screen: (x, y) =>
+      S
+        ? [
+            (x - S.x) * S.z,
+            (y - S.y) * S.z,
+          ]
+        : null,
     cam: (x, y, z) => {
       if (!S) return;
       if (z) S.z = z;

@@ -3,7 +3,13 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.LGUi = api;
 })(typeof self !== "undefined" ? self : this, () => {
-  const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  const ESC = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  };
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ESC[c]);
 
   function plural(n, one, few, many) {
@@ -75,5 +81,11 @@
     );
   }
 
-  return { esc, plural, pluralN, timeAgo, toast };
+  return {
+    esc,
+    plural,
+    pluralN,
+    timeAgo,
+    toast,
+  };
 });

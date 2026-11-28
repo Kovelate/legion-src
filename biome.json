@@ -3,6 +3,7 @@
   "formatter": {
     "enabled": true,
     "indentStyle": "space",
+    "expand": "always",
     "indentWidth": 2,
     "lineWidth": 100
   },

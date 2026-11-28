@@ -8,25 +8,76 @@
   let K = (DG && DG.VIEW_K) || 2.95;
   const PAD_PX = 150;
   const NB_PX = 1000;
-  const SEA = { deep: "#3f86a8", mid: "#5aa6c4", shallow: "#86c9d8" };
-  const ROAD = { tract: 54, trail: 22, town: 34, lane: 13 };
+  const SEA = {
+    deep: "#3f86a8",
+    mid: "#5aa6c4",
+    shallow: "#86c9d8",
+  };
+  const ROAD = {
+    tract: 54,
+    trail: 22,
+    town: 34,
+    lane: 13,
+  };
   const EDGE = 10;
   const MARGIN = 6;
 
   const NAT = {
-    meadow: { tree: 5, blossom: 2, pine: 2 },
-    forest: { tree: 6, pine: 3, birch: 1 },
-    taiga: { pine: 7, birch: 1, tree: 1 },
-    ice: { snowpine: 5, pine: 2 },
-    swamp: { willow: 4, tree: 2, dark: 2, deadtree: 1 },
-    desert: { palm: 3, cactus: 4 },
-    ash: { deadtree: 5, dark: 2 },
-    blight: { deadtree: 2, dark: 4 },
-    mount: { pine: 6, tree: 2 },
-    coast: { tree: 4, blossom: 1, pine: 1 },
-    ruin: { tree: 4, dark: 2 },
+    meadow: {
+      tree: 5,
+      blossom: 2,
+      pine: 2,
+    },
+    forest: {
+      tree: 6,
+      pine: 3,
+      birch: 1,
+    },
+    taiga: {
+      pine: 7,
+      birch: 1,
+      tree: 1,
+    },
+    ice: {
+      snowpine: 5,
+      pine: 2,
+    },
+    swamp: {
+      willow: 4,
+      tree: 2,
+      dark: 2,
+      deadtree: 1,
+    },
+    desert: {
+      palm: 3,
+      cactus: 4,
+    },
+    ash: {
+      deadtree: 5,
+      dark: 2,
+    },
+    blight: {
+      deadtree: 2,
+      dark: 4,
+    },
+    mount: {
+      pine: 6,
+      tree: 2,
+    },
+    coast: {
+      tree: 4,
+      blossom: 1,
+      pine: 1,
+    },
+    ruin: {
+      tree: 4,
+      dark: 2,
+    },
   };
-  const THIN = { desert: 0.72, ash: 0.38 };
+  const THIN = {
+    desert: 0.72,
+    ash: 0.38,
+  };
   const FOREST = {
     meadow: 0.5,
     forest: 0.4,
@@ -62,10 +113,31 @@
     mount: "stone",
     ruin: "stone",
   };
-  const NOFLOWER = { ash: 1, blight: 1, ice: 1, desert: 1 };
-  const wallOfBig = (b) => ({ desert: "adobe", ash: "iron", blight: "iron" })[b] || "stone";
-  const ROCKY = { mount: 1, ice: 1, desert: 1, ash: 1, ruin: 1 };
-  const TOWER_LAIR = { ash: 1, blight: 1, swamp: 1, ruin: 1 };
+  const NOFLOWER = {
+    ash: 1,
+    blight: 1,
+    ice: 1,
+    desert: 1,
+  };
+  const wallOfBig = (b) =>
+    ({
+      desert: "adobe",
+      ash: "iron",
+      blight: "iron",
+    })[b] || "stone";
+  const ROCKY = {
+    mount: 1,
+    ice: 1,
+    desert: 1,
+    ash: 1,
+    ruin: 1,
+  };
+  const TOWER_LAIR = {
+    ash: 1,
+    blight: 1,
+    swamp: 1,
+    ruin: 1,
+  };
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   function segD(px, py, ax, ay, bx, by) {
@@ -107,7 +179,12 @@
       x1 = -Infinity,
       y1 = -Infinity;
     const c =
-      sch.contour && sch.contour.length >= 6 ? sch.contour : sch.nodes.flatMap((n) => [n.x, n.y]);
+      sch.contour && sch.contour.length >= 6
+        ? sch.contour
+        : sch.nodes.flatMap((n) => [
+            n.x,
+            n.y,
+          ]);
     for (let i = 0; i < c.length; i += 2) {
       x0 = Math.min(x0, c[i]);
       x1 = Math.max(x1, c[i]);
@@ -154,7 +231,12 @@
       PG = Grid(160),
       WG = Grid(160);
     for (const rd of roads)
-      for (const p of rd.pts) RG.add(p[0], p[1], rd.w / 2 + 2, [p[0], p[1], rd.w / 2]);
+      for (const p of rd.pts)
+        RG.add(p[0], p[1], rd.w / 2 + 2, [
+          p[0],
+          p[1],
+          rd.w / 2,
+        ]);
     for (const p of places) PG.add(p.x, p.y, p.r, p);
     for (const w of water || []) WG.add(w.x, w.y, w.r, w);
 
@@ -169,16 +251,31 @@
       return true;
     };
     const place = (b, m) => {
-      for (const p of PG.near([b[0] - m - 10, b[1] - m - 10, b[2] + m + 10, b[3] + m + 10]))
+      for (const p of PG.near([
+        b[0] - m - 10,
+        b[1] - m - 10,
+        b[2] + m + 10,
+        b[3] + m + 10,
+      ]))
         if (rectD(b, p.x, p.y) < p.r + m) return false;
       return true;
     };
     const wet = (b, m) => {
-      for (const w of WG.near([b[0] - m, b[1] - m, b[2] + m, b[3] + m]))
+      for (const w of WG.near([
+        b[0] - m,
+        b[1] - m,
+        b[2] + m,
+        b[3] + m,
+      ]))
         if (rectD(b, w.x, w.y) < w.r + m) return false;
       return true;
     };
-    return { road, place, wet, ok: (b, m = MARGIN) => road(b, m) && place(b, m) };
+    return {
+      road,
+      place,
+      wet,
+      ok: (b, m = MARGIN) => road(b, m) && place(b, m),
+    };
   }
 
   function gridOf(sch, F) {
@@ -198,11 +295,18 @@
       g.rows.forEach((row, j) => {
         for (let i = 0; i < row.length; i++)
           if (row[i] === ch)
-            out.push([(g.x0 + (i + 0.5) * cell - F.X0) * K, (g.y0 + (j + 0.5) * cell - F.Y0) * K]);
+            out.push([
+              (g.x0 + (i + 0.5) * cell - F.X0) * K,
+              (g.y0 + (j + 0.5) * cell - F.Y0) * K,
+            ]);
       });
       return out;
     };
-    return { at, cells, px: cell * K };
+    return {
+      at,
+      cells,
+      px: cell * K,
+    };
   }
 
   function wayKind(name) {
@@ -237,7 +341,12 @@
     switch (k) {
       case "well":
         return A.ITEM.well
-          ? `<g transform="translate(${f1(x)} ${f1(y)}) scale(.5) translate(${f1(-x)} ${f1(-y)})">${A.ITEM.well({ x, y }).svg}</g>`
+          ? `<g transform="translate(${f1(x)} ${f1(y)}) scale(.5) translate(${f1(-x)} ${f1(-y)})">${
+              A.ITEM.well({
+                x,
+                y,
+              }).svg
+            }</g>`
           : "";
       case "spring": {
         let g = `<ellipse cx="${f1(x)}" cy="${f1(y - 8)}" rx="30" ry="16" fill="${P.water}" ${O(3)}/><path d="M${f1(x - 14)} ${f1(y - 10)} q14 -6 28 0" stroke="${P.waterL}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
@@ -250,11 +359,25 @@
       case "planks":
         return `<path d="M${f1(x - 46)} ${f1(y - 2)} Q${f1(x - 22)} ${f1(y - 14)} ${f1(x)} ${f1(y - 6)} T${f1(x + 46)} ${f1(y - 8)}" fill="none" stroke="${P.sand}" stroke-width="34" stroke-linecap="round"/><path d="M${f1(x - 46)} ${f1(y - 2)} Q${f1(x - 22)} ${f1(y - 14)} ${f1(x)} ${f1(y - 6)} T${f1(x + 46)} ${f1(y - 8)}" fill="none" stroke="${P.water}" stroke-width="22" stroke-linecap="round"/><rect x="${f1(x - 34)}" y="${f1(y - 16)}" width="68" height="20" rx="5" fill="${P.wood}" ${O(3)}/><path d="M${f1(x - 18)} ${f1(y - 14)} v16 M${f1(x)} ${f1(y - 14)} v16 M${f1(x + 18)} ${f1(y - 14)} v16" stroke="${P.woodD}" stroke-width="2.4"/><path d="M${f1(x - 44)} ${f1(y + 8)} q10 -6 20 0 M${f1(x + 24)} ${f1(y + 10)} q10 -6 20 0" stroke="${P.waterL}" stroke-width="3" fill="none"/>`;
       case "hay":
-        return `<g transform="translate(${f1(x)} ${f1(y)}) scale(.55) translate(${f1(-x)} ${f1(-y)})">${A.ITEM.haystack({ x, y }).svg}</g>`;
+        return `<g transform="translate(${f1(x)} ${f1(y)}) scale(.55) translate(${f1(-x)} ${f1(-y)})">${
+          A.ITEM.haystack({
+            x,
+            y,
+          }).svg
+        }</g>`;
       case "boat":
         return `<path d="M${f1(x - 40)} ${f1(y - 18)} H${f1(x + 40)} Q${f1(x + 34)} ${f1(y + 2)} ${f1(x + 20)} ${f1(y + 4)} H${f1(x - 22)} Q${f1(x - 36)} ${f1(y + 2)} ${f1(x - 40)} ${f1(y - 18)} Z" fill="${P.wood}" ${O(3)}/><path d="M${f1(x - 30)} ${f1(y - 12)} H${f1(x + 30)}" stroke="${P.woodD}" stroke-width="3"/>`;
       case "reeds":
-        return A.ITEM.reeds({ x: x - 16, y }).svg + A.ITEM.reeds({ x: x + 18, y: y + 6 }).svg;
+        return (
+          A.ITEM.reeds({
+            x: x - 16,
+            y,
+          }).svg +
+          A.ITEM.reeds({
+            x: x + 18,
+            y: y + 6,
+          }).svg
+        );
       case "bones":
         return bones(x - 12, y - 4, 0.9, R) + skull(A, x + 18, y + 2, 0.75);
       case "ants":
@@ -310,21 +433,51 @@
     const r = WL.rng(WL.hash(`district-art:${sch.id}:${VER}`));
     const W = F.W,
       H = F.H;
-    const px = (x, y) => [(x - F.X0) * K, (y - F.Y0) * K];
+    const px = (x, y) => [
+      (x - F.X0) * K,
+      (y - F.Y0) * K,
+    ];
     const gap = (+sch.gap || 70) * K;
     const GR = gridOf(sch, F);
     const N = new Map(
       sch.nodes.map((n) => {
         const [x, y] = px(n.x, n.y);
-        return [n.id, { ...n, x, y }];
+        return [
+          n.id,
+          {
+            ...n,
+            x,
+            y,
+          },
+        ];
       }),
     );
-    const nodes = [...N.values()];
+    const nodes = [
+      ...N.values(),
+    ];
     const C = [];
     if (sch.contour && sch.contour.length >= 6)
       for (let i = 0; i < sch.contour.length; i += 2)
         C.push(px(sch.contour[i], sch.contour[i + 1]));
-    else C.push([0, 0], [W, 0], [W, H], [0, H]);
+    else
+      C.push(
+        [
+          0,
+          0,
+        ],
+        [
+          W,
+          0,
+        ],
+        [
+          W,
+          H,
+        ],
+        [
+          0,
+          H,
+        ],
+      );
     let bx0 = Infinity,
       by0 = Infinity,
       bx1 = -Infinity,
@@ -363,7 +516,11 @@
       exit: 0,
       tract: 0,
     };
-    const tierK = { weak: 0.85, mid: 1, strong: 1.05 };
+    const tierK = {
+      weak: 0.85,
+      mid: 1,
+      strong: 1.05,
+    };
     for (const n of nodes) {
       let near = Infinity;
       for (const q of nodes)
@@ -390,7 +547,12 @@
     const town = nodes.find((n) => n.kind === "town"),
       gateN = nodes.find((n) => n.kind === "gate");
 
-    const inc = new Map(nodes.map((n) => [n.id, []]));
+    const inc = new Map(
+      nodes.map((n) => [
+        n.id,
+        [],
+      ]),
+    );
     const clsOf = (e) =>
       e.tract
         ? "tract"
@@ -399,33 +561,62 @@
           : e.trail
             ? "lane"
             : "trail";
-    const E = sch.edges.map((e) => ({ ...e, A: N.get(e.a), B: N.get(e.b), cls: clsOf(e) }));
+    const E = sch.edges.map((e) => ({
+      ...e,
+      A: N.get(e.a),
+      B: N.get(e.b),
+      cls: clsOf(e),
+    }));
     for (const e of E) {
       inc.get(e.a).push(e);
       inc.get(e.b).push(e);
     }
     const unit = (x, y) => {
       const L = Math.hypot(x, y) || 1;
-      return [x / L, y / L];
+      return [
+        x / L,
+        y / L,
+      ];
     };
     function tangent(n, e) {
       const other = e.a === n.id ? e.B : e.A,
         d = unit(other.x - n.x, other.y - n.y);
       const same = inc.get(n.id).filter((q) => q.cls === e.cls);
-      if (same.length !== 2 || !["tract", "pack", "spot", "exit", "way"].includes(n.kind)) return d;
+      if (
+        same.length !== 2 ||
+        ![
+          "tract",
+          "pack",
+          "spot",
+          "exit",
+          "way",
+        ].includes(n.kind)
+      )
+        return d;
       const q = same[0] === e ? same[1] : same[0],
         o2 = q.a === n.id ? q.B : q.A,
         t = unit(other.x - o2.x, other.y - o2.y);
       return unit(d[0] + t[0], d[1] + t[1]);
     }
     const roads = [];
-    const roadD = { tract: "", trail: "", town: "", lane: "" };
+    const roadD = {
+      tract: "",
+      trail: "",
+      town: "",
+      lane: "",
+    };
     const addRoad = (cls, p0, p1, p2, p3, a, b) => {
       const L = Math.hypot(p3[0] - p0[0], p3[1] - p0[1]),
         n = Math.max(2, Math.ceil(L / 9)),
         pts = [];
       for (let i = 0; i <= n; i++) pts.push(bez(p0, p1, p2, p3, i / n));
-      roads.push({ w: ROAD[cls] + EDGE, cls, pts, a, b });
+      roads.push({
+        w: ROAD[cls] + EDGE,
+        cls,
+        pts,
+        a,
+        b,
+      });
       roadD[cls] +=
         `M${f1(p0[0])} ${f1(p0[1])} C${f1(p1[0])} ${f1(p1[1])} ${f1(p2[0])} ${f1(p2[1])} ${f1(p3[0])} ${f1(p3[1])} `;
     };
@@ -437,10 +628,22 @@
         tb = tangent(b, e);
       addRoad(
         e.cls,
-        [a.x, a.y],
-        [a.x + (ta[0] * L) / 3, a.y + (ta[1] * L) / 3],
-        [b.x + (tb[0] * L) / 3, b.y + (tb[1] * L) / 3],
-        [b.x, b.y],
+        [
+          a.x,
+          a.y,
+        ],
+        [
+          a.x + (ta[0] * L) / 3,
+          a.y + (ta[1] * L) / 3,
+        ],
+        [
+          b.x + (tb[0] * L) / 3,
+          b.y + (tb[1] * L) / 3,
+        ],
+        [
+          b.x,
+          b.y,
+        ],
         e.a,
         e.b,
       );
@@ -473,21 +676,45 @@
           : unit(ex.x - qx, ex.y - qy);
         addRoad(
           cls,
-          [ex.x, ex.y],
-          [ex.x + (d[0] * D) / 3, ex.y + (d[1] * D) / 3],
-          [qx + (d2[0] * D) / 3, qy + (d2[1] * D) / 3],
-          [qx, qy],
+          [
+            ex.x,
+            ex.y,
+          ],
+          [
+            ex.x + (d[0] * D) / 3,
+            ex.y + (d[1] * D) / 3,
+          ],
+          [
+            qx + (d2[0] * D) / 3,
+            qy + (d2[1] * D) / 3,
+          ],
+          [
+            qx,
+            qy,
+          ],
           ex.id,
           null,
         );
       } else {
         const L = polyEdgeD(C, ex.x, ex.y) + 200,
-          q2 = [ex.x + d[0] * L, ex.y + d[1] * L];
+          q2 = [
+            ex.x + d[0] * L,
+            ex.y + d[1] * L,
+          ];
         addRoad(
           cls,
-          [ex.x, ex.y],
-          [ex.x + (d[0] * L) / 3, ex.y + (d[1] * L) / 3],
-          [ex.x + (d[0] * L * 2) / 3, ex.y + (d[1] * L * 2) / 3],
+          [
+            ex.x,
+            ex.y,
+          ],
+          [
+            ex.x + (d[0] * L) / 3,
+            ex.y + (d[1] * L) / 3,
+          ],
+          [
+            ex.x + (d[0] * L * 2) / 3,
+            ex.y + (d[1] * L * 2) / 3,
+          ],
           q2,
           ex.id,
           null,
@@ -496,14 +723,25 @@
       if (bare || ex.trail) continue;
       const nx = -d[1],
         ny = d[0],
-        s1 = [ex.x + nx * 70, ex.y + ny * 70],
-        s2 = [ex.x - nx * 70, ex.y - ny * 70];
+        s1 = [
+          ex.x + nx * 70,
+          ex.y + ny * 70,
+        ],
+        s2 = [
+          ex.x - nx * 70,
+          ex.y - ny * 70,
+        ];
       const sp =
         inside(s1[0], s1[1]) &&
         (!inside(s2[0], s2[1]) || polyEdgeD(C, s1[0], s1[1]) >= polyEdgeD(C, s2[0], s2[1]))
           ? s1
           : s2;
-      signs.push({ x: sp[0], y: sp[1], to: ex.to, dir: d[0] >= 0 ? "E" : "W" });
+      signs.push({
+        x: sp[0],
+        y: sp[1],
+        to: ex.to,
+        dir: d[0] >= 0 ? "E" : "W",
+      });
     }
 
     const ways = [];
@@ -532,16 +770,38 @@
           .filter((m) => m.kind === "lake")
           .map((m) => {
             const [x, y] = px(m.x, m.y);
-            return [x, y, (+m.r || 30) * K];
+            return [
+              x,
+              y,
+              (+m.r || 30) * K,
+            ];
           });
-        const cand = [u, [-u[1], u[0]], [u[1], -u[0]], [-u[0], -u[1]]].map((v) => [
+        const cand = [
+          u,
+          [
+            -u[1],
+            u[0],
+          ],
+          [
+            u[1],
+            -u[0],
+          ],
+          [
+            -u[0],
+            -u[1],
+          ],
+        ].map((v) => [
           n.x + v[0] * 48,
           n.y + v[1] * 40 + 14,
         ]);
         const dry = (c) =>
           Math.min(Infinity, ...lakes.map(([x, y, rr]) => Math.hypot(c[0] - x, c[1] - y) - rr));
         const best = cand.find((c) => dry(c) > 60) || cand.sort((a, b) => dry(b) - dry(a))[0];
-        ways.push({ n, x: best[0], y: best[1] });
+        ways.push({
+          n,
+          x: best[0],
+          y: best[1],
+        });
       }
 
     for (const n of nodes)
@@ -566,12 +826,30 @@
     for (const n of nodes)
       if (n.pts)
         n.pts.forEach(([x, y], i) =>
-          places.push({ id: n.id + ":" + i, kind: "pack", x, y, r: n.pr }),
+          places.push({
+            id: n.id + ":" + i,
+            kind: "pack",
+            x,
+            y,
+            r: n.pr,
+          }),
         );
     for (const s of signs)
-      places.push({ id: "sign:" + s.to, kind: "sign", x: s.x, y: s.y - 30, r: 46 });
+      places.push({
+        id: "sign:" + s.to,
+        kind: "sign",
+        x: s.x,
+        y: s.y - 30,
+        r: 46,
+      });
     for (const w of ways)
-      places.push({ id: "way:" + w.n.id, kind: "top", x: w.x, y: w.y - 22, r: 48 });
+      places.push({
+        id: "way:" + w.n.id,
+        kind: "top",
+        x: w.x,
+        y: w.y - 22,
+        r: 48,
+      });
     if (!bare)
       for (const n of nodes)
         if (n.kind === "lair" || n.kind === "dungeon" || n.kind === "cross")
@@ -585,11 +863,22 @@
 
     const marks = (sch.marks || []).map((m) => {
       const [x, y] = px(m.x, m.y);
-      return { kind: m.kind, x, y, r: (+m.r || 30) * K };
+      return {
+        kind: m.kind,
+        x,
+        y,
+        r: (+m.r || 30) * K,
+      };
     });
     const markPl = marks
       .filter((m) => m.kind !== "lake")
-      .map((m, i) => ({ id: "mark:" + i, kind: "mark", x: m.x, y: m.y - m.r * 0.3, r: m.r }));
+      .map((m, i) => ({
+        id: "mark:" + i,
+        kind: "mark",
+        x: m.x,
+        y: m.y - m.r * 0.3,
+        r: m.r,
+      }));
     const CL = Clear(roads, places.concat(markPl), null);
 
     const water = [];
@@ -600,9 +889,19 @@
         for (let i = 0; i < 13; i++) {
           const a = (i / 13) * Math.PI * 2,
             q = 0.84 + r() * 0.16;
-          poly.push([m.x + Math.cos(a) * R * q, m.y + Math.sin(a) * R * 0.8 * q]);
+          poly.push([
+            m.x + Math.cos(a) * R * q,
+            m.y + Math.sin(a) * R * 0.8 * q,
+          ]);
         }
-        water.push({ x: m.x, y: m.y, r: R + 16, poly, lava: biome === "ash", mark: true });
+        water.push({
+          x: m.x,
+          y: m.y,
+          r: R + 16,
+          poly,
+          lava: biome === "ash",
+          mark: true,
+        });
       }
     const gridWater = GR ? GR.cells("~") : [];
     if (!GR)
@@ -615,7 +914,12 @@
           x = bx0 + r() * (bx1 - bx0),
           y = by0 + r() * (by1 - by0);
         if (!inside(x, y, rad + 40) || !shown(x, y)) continue;
-        const b = [x - rad - 30, y - rad * 0.75 - 30, x + rad + 30, y + rad * 0.75 + 30];
+        const b = [
+          x - rad - 30,
+          y - rad * 0.75 - 30,
+          x + rad + 30,
+          y + rad * 0.75 + 30,
+        ];
         if (
           !CL.road(b, 110) ||
           !CL.place(b, 60) ||
@@ -626,9 +930,18 @@
         for (let i = 0; i < 11; i++) {
           const a = (i / 11) * Math.PI * 2,
             q = 0.78 + r() * 0.3;
-          poly.push([x + Math.cos(a) * rad * q, y + Math.sin(a) * rad * 0.72 * q]);
+          poly.push([
+            x + Math.cos(a) * rad * q,
+            y + Math.sin(a) * rad * 0.72 * q,
+          ]);
         }
-        water.push({ x, y, r: rad + 30, poly, lava: biome === "ash" });
+        water.push({
+          x,
+          y,
+          r: rad + 30,
+          poly,
+          lava: biome === "ash",
+        });
       }
 
     for (const [x, y] of gridWater) {
@@ -636,7 +949,13 @@
       for (const rd of roads)
         for (const p of rd.pts) r = Math.min(r, Math.hypot(p[0] - x, p[1] - y) - rd.w / 2 - 2);
       for (const p of places) r = Math.min(r, Math.hypot(p.x - x, p.y - y) - p.r - 2);
-      if (r >= GR.px * 0.3) water.push({ x, y, r, grid: true });
+      if (r >= GR.px * 0.3)
+        water.push({
+          x,
+          y,
+          r,
+          grid: true,
+        });
     }
 
     for (let i = water.length - 1; i >= 0; i--) {
@@ -652,7 +971,11 @@
         continue;
       }
       const k = r / w.r;
-      if (w.poly) w.poly = w.poly.map(([x, y]) => [w.x + (x - w.x) * k, w.y + (y - w.y) * k]);
+      if (w.poly)
+        w.poly = w.poly.map(([x, y]) => [
+          w.x + (x - w.x) * k,
+          w.y + (y - w.y) * k,
+        ]);
       w.r = r;
     }
     const CW = Clear(roads, places.concat(markPl), water);
@@ -681,11 +1004,21 @@
     const NG = 260,
       nw = Math.ceil(W / NG) + 2,
       nh = Math.ceil(H / NG) + 2,
-      NV = Array.from({ length: nw * nh }, () => r());
+      NV = Array.from(
+        {
+          length: nw * nh,
+        },
+        () => r(),
+      );
     const NG2 = 110,
       nw2 = Math.ceil(W / NG2) + 2,
       nh2 = Math.ceil(H / NG2) + 2,
-      NV2 = Array.from({ length: nw2 * nh2 }, () => r());
+      NV2 = Array.from(
+        {
+          length: nw2 * nh2,
+        },
+        () => r(),
+      );
     const sm = (t) => t * t * (3 - 2 * t);
     const vn = (V, g, w, x, y) => {
       const gx = x / g,
@@ -707,17 +1040,47 @@
       decor = [];
     const treeBox = (k, x, y, s) =>
       k === "palm"
-        ? [x - 90 * s, y - 200 * s, x + 90 * s, y + 6]
+        ? [
+            x - 90 * s,
+            y - 200 * s,
+            x + 90 * s,
+            y + 6,
+          ]
         : k === "cactus"
-          ? [x - 60 * s, y - 150 * s, x + 60 * s, y + 6]
+          ? [
+              x - 60 * s,
+              y - 150 * s,
+              x + 60 * s,
+              y + 6,
+            ]
           : k === "pine" || k === "snowpine"
-            ? [x - 68 * s, y - 182 * s, x + 68 * s, y + 4]
-            : [x - 76 * s, y - 166 * s, x + 76 * s, y + 6];
+            ? [
+                x - 68 * s,
+                y - 182 * s,
+                x + 68 * s,
+                y + 4,
+              ]
+            : [
+                x - 76 * s,
+                y - 166 * s,
+                x + 76 * s,
+                y + 6,
+              ];
     const natureOf = () => A.natureTree(nature, r);
     const dune = (x, y, q) => {
-      const b = [x - 90 * q, y - 40 * q, x + 90 * q, y + 4];
+      const b = [
+        x - 90 * q,
+        y - 40 * q,
+        x + 90 * q,
+        y + 4,
+      ];
       if (!CW.ok(b) || !CW.wet(b, 4)) return;
-      const dd = { k: "dune", x, y, box: b };
+      const dd = {
+        k: "dune",
+        x,
+        y,
+        box: b,
+      };
       props.push({
         y,
         d: dd,
@@ -752,9 +1115,19 @@
           rockCells += `M${f1(tx - 34)} ${f1(ty - 18)} a34 24 0 1 0 68 0 a34 24 0 1 0 -68 0 `;
           if (r() < 0.3) {
             const q = 0.36 + r() * 0.2,
-              b2 = [tx - 110 * q, ty - 120 * q, tx + 110 * q, ty + 8];
+              b2 = [
+                tx - 110 * q,
+                ty - 120 * q,
+                tx + 110 * q,
+                ty + 8,
+              ];
             if (CW.ok(b2) && CW.wet(b2, 4)) {
-              const d = { k: "crag", x: tx, y: ty, box: b2 };
+              const d = {
+                k: "crag",
+                x: tx,
+                y: ty,
+                box: b2,
+              };
               decor.push(d);
               props.push({
                 y: ty,
@@ -771,9 +1144,19 @@
         if (!CW.ok(box) || !CW.wet(box, 4)) {
           if (GR && !out && biome !== "desert" && biome !== "ash") {
             const q = 0.5 + r() * 0.2,
-              b2 = [tx - 46 * q, ty - 52 * q, tx + 46 * q, ty + 4];
+              b2 = [
+                tx - 46 * q,
+                ty - 52 * q,
+                tx + 46 * q,
+                ty + 4,
+              ];
             if (CW.ok(b2) && CW.wet(b2, 4)) {
-              const d = { k: "bush", x: tx, y: ty, box: b2 };
+              const d = {
+                k: "bush",
+                x: tx,
+                y: ty,
+                box: b2,
+              };
               decor.push(d);
               props.push({
                 y: ty,
@@ -792,11 +1175,29 @@
           const q0 = r();
           if (q0 < (GR && !out ? 0.45 : 0.1)) {
             const q = 0.5 + r() * 0.4,
-              b2 = [tx - 54 * q, ty - 40 * q, tx + 54 * q, ty + 4];
+              b2 = [
+                tx - 54 * q,
+                ty - 40 * q,
+                tx + 54 * q,
+                ty + 4,
+              ];
             if (CW.ok(b2)) {
-              const it = A.ITEM.rock({ x: tx, y: ty, s: q }),
-                d = { k: "rock", x: tx, y: ty, box: b2 };
-              props.push({ y: ty, d, svg: it.svg });
+              const it = A.ITEM.rock({
+                  x: tx,
+                  y: ty,
+                  s: q,
+                }),
+                d = {
+                  k: "rock",
+                  x: tx,
+                  y: ty,
+                  box: b2,
+                };
+              props.push({
+                y: ty,
+                d,
+                svg: it.svg,
+              });
               decor.push(d);
             }
           } else if (q0 < 0.3) dune(tx, ty, 0.6 + r() * 0.6);
@@ -806,15 +1207,47 @@
         const deep =
           !out &&
           (GR
-            ? ["#", "#", "#", "#"].every(
+            ? [
+                "#",
+                "#",
+                "#",
+                "#",
+              ].every(
                 (_, q) =>
-                  GR.at(tx + [1, -1, 0, 0][q] * GR.px, ty + [0, 0, 1, -1][q] * GR.px) === "#",
+                  GR.at(
+                    tx +
+                      [
+                        1,
+                        -1,
+                        0,
+                        0,
+                      ][q] *
+                        GR.px,
+                    ty +
+                      [
+                        0,
+                        0,
+                        1,
+                        -1,
+                      ][q] *
+                        GR.px,
+                  ) === "#",
               )
             : noise(tx, ty) > thr + 0.12);
         if (deep && r() < (GR ? 0.12 : 0.45)) continue;
-        const d = { k: "tree", kind, x: tx, y: ty, box };
+        const d = {
+          k: "tree",
+          kind,
+          x: tx,
+          y: ty,
+          box,
+        };
         decor.push(d);
-        props.push({ y: ty, d, svg: A.natureSvg(kind, tx, ty, s, Math.round(tx * 3 + ty) >>> 0) });
+        props.push({
+          y: ty,
+          d,
+          svg: A.natureSvg(kind, tx, ty, s, Math.round(tx * 3 + ty) >>> 0),
+        });
       }
 
     for (let t = 0; t < Math.round(area / 26000); t++) {
@@ -832,7 +1265,12 @@
         k = "tree";
       } else if (q < 0.62 && biome !== "desert" && biome !== "ash") {
         const sb = GR ? s * 0.62 : s;
-        box = [x - 46 * sb, y - 52 * sb, x + 46 * sb, y + 4];
+        box = [
+          x - 46 * sb,
+          y - 52 * sb,
+          x + 46 * sb,
+          y + 4,
+        ];
         svg = A.bush(x, y, sb, Math.round(x * 7 + y) >>> 0);
         k = "bush";
       } else if (thin && q < 0.85) {
@@ -840,14 +1278,33 @@
         continue;
       } else {
         const s2 = s * (biome === "ice" || biome === "desert" || biome === "ash" ? 1.2 : 0.8);
-        box = [x - 54 * s2, y - 50 * s2, x + 54 * s2, y + 4];
-        svg = A.ITEM.rock({ x, y, s: s2 }).svg;
+        box = [
+          x - 54 * s2,
+          y - 50 * s2,
+          x + 54 * s2,
+          y + 4,
+        ];
+        svg = A.ITEM.rock({
+          x,
+          y,
+          s: s2,
+        }).svg;
         k = "rock";
       }
       if (!CW.ok(box) || !CW.wet(box, 4)) continue;
-      const d = { k, x, y, box, open: true };
+      const d = {
+        k,
+        x,
+        y,
+        box,
+        open: true,
+      };
       decor.push(d);
-      props.push({ y, d, svg });
+      props.push({
+        y,
+        d,
+        svg,
+      });
     }
 
     const clearUnder = (box) => {
@@ -869,15 +1326,34 @@
       const parts =
         m.r > 90
           ? [
-              [-0.42, 0.1],
-              [0.38, 0.18],
-              [0, -0.22],
+              [
+                -0.42,
+                0.1,
+              ],
+              [
+                0.38,
+                0.18,
+              ],
+              [
+                0,
+                -0.22,
+              ],
             ]
-          : [[0, 0]];
+          : [
+              [
+                0,
+                0,
+              ],
+            ];
       for (const [dx, dy] of parts) {
         const x = m.x + dx * m.r,
           y = m.y + dy * m.r * 0.7,
-          box = [x - 110 * q, y - 120 * q, x + 110 * q, y + 8];
+          box = [
+            x - 110 * q,
+            y - 120 * q,
+            x + 110 * q,
+            y + 8,
+          ];
         clearUnder(box);
         props.push({
           y,
@@ -886,7 +1362,14 @@
       }
     }
 
-    const MARK = !GR && { mount: "crag", ice: "crag", ruin: "wreck", desert: "crag" }[biome];
+    const MARK =
+      !GR &&
+      {
+        mount: "crag",
+        ice: "crag",
+        ruin: "wreck",
+        desert: "crag",
+      }[biome];
     for (
       let t = 0, n = 0;
       MARK &&
@@ -899,8 +1382,18 @@
         q = 0.9 + r() * 0.6;
       const box =
         MARK === "crag"
-          ? [x - 110 * q, y - 120 * q, x + 110 * q, y + 8]
-          : [x - 90 * q, y - 90 * q, x + 90 * q, y + 8];
+          ? [
+              x - 110 * q,
+              y - 120 * q,
+              x + 110 * q,
+              y + 8,
+            ]
+          : [
+              x - 90 * q,
+              y - 90 * q,
+              x + 90 * q,
+              y + 8,
+            ];
       if (
         !inside(x, y, 60) ||
         !shown(x, y) ||
@@ -916,7 +1409,12 @@
       )
         continue;
       clearUnder(box);
-      const d = { k: MARK, x, y, box };
+      const d = {
+        k: MARK,
+        x,
+        y,
+        box,
+      };
       decor.push(d);
       props.push({
         y,
@@ -926,13 +1424,34 @@
       n++;
     }
 
-    const br = { tuft: "", leaf: "", fl: ["", "", "", ""], st: "", hum: "" },
-      FLC = ["#fff4e0", "#ffd0dc", "#ffe27a", "#c9b6ff"];
+    const br = {
+        tuft: "",
+        leaf: "",
+        fl: [
+          "",
+          "",
+          "",
+          "",
+        ],
+        st: "",
+        hum: "",
+      },
+      FLC = [
+        "#fff4e0",
+        "#ffd0dc",
+        "#ffe27a",
+        "#c9b6ff",
+      ];
     for (let t = 0; t < Math.round(area / 1500); t++) {
       const x = bx0 + r() * (bx1 - bx0),
         y = by0 + r() * (by1 - by0);
       if (!inside(x, y, 6) || !shown(x, y)) continue;
-      const b = [x - 8, y - 12, x + 8, y + 2];
+      const b = [
+        x - 8,
+        y - 12,
+        x + 8,
+        y + 2,
+      ];
       if (!CW.road(b, 0) || !CW.wet(b, 0)) continue;
       const k = r();
       if (k < 0.6)
@@ -966,7 +1485,12 @@
             rr = WL.rng(WL.hash("lie" + sch.id + n.id));
           clear += `<path d="${blob(n.x, n.y, 26, 18, rr, 9, 0.2)}" fill="${P.path}" opacity=".5"/>`;
           n.pts.forEach(([x, y], i) => {
-            const q = { id: n.id + ":" + i, x, y, r: n.pr };
+            const q = {
+              id: n.id + ":" + i,
+              x,
+              y,
+              r: n.pr,
+            };
             clear += spotG(q, k, n.tier === "weak" ? 0.4 : 0.6);
             flat.push(lie(A, x, y + 2, n.pr * 0.5, n.escort ? "strong" : n.tier, rr));
           });
@@ -1014,9 +1538,16 @@
         });
       for (const n of nodes) {
         const s = n.r;
-        if (n.kind === "cross") props.push({ y: n.y, svg: campSvg(A, n.x, n.y, s / 95, r) });
+        if (n.kind === "cross")
+          props.push({
+            y: n.y,
+            svg: campSvg(A, n.x, n.y, s / 95, r),
+          });
         else if (n.kind === "dungeon")
-          props.push({ y: n.y + s * 0.15, svg: dungeonSvg(A, n.x, n.y + s * 0.15, s / 120) });
+          props.push({
+            y: n.y + s * 0.15,
+            svg: dungeonSvg(A, n.x, n.y + s * 0.15, s / 120),
+          });
         else if (n.kind === "lair")
           props.push({
             y: n.y + s * 0.1,
@@ -1034,19 +1565,37 @@
             const a = -Math.PI / 2 + (i / 7) * Math.PI * 2 + 0.2,
               x = n.x + Math.cos(a) * s * 0.86,
               y = n.y + Math.sin(a) * s * 0.7 + 10;
-            props.push({ y, svg: menhir(A, x, y, 0.55 + r() * 0.2, i) });
+            props.push({
+              y,
+              svg: menhir(A, x, y, 0.55 + r() * 0.2, i),
+            });
           }
         else if (n.kind === "pack" && n.escort)
-          for (const a of [-2.4, -0.7]) {
-            const c = n.pts ? { x: n.pts[0][0], y: n.pts[0][1], r: n.pr } : n,
+          for (const a of [
+            -2.4,
+            -0.7,
+          ]) {
+            const c = n.pts
+                ? {
+                    x: n.pts[0][0],
+                    y: n.pts[0][1],
+                    r: n.pr,
+                  }
+                : n,
               x = c.x + Math.cos(a) * c.r * 0.82,
               y = c.y + Math.sin(a) * c.r * 0.66 + 8;
-            props.push({ y, svg: skullStake(A, x, y, 0.6) });
+            props.push({
+              y,
+              svg: skullStake(A, x, y, 0.6),
+            });
           }
         else if (n.kind === "spot") {
           const x = n.x + n.r * 0.55,
             y = n.y - n.r * 0.35;
-          props.push({ y, svg: stump(A, x, y, 0.6) });
+          props.push({
+            y,
+            svg: stump(A, x, y, 0.6),
+          });
           if (n.hand && n.name)
             props.push({
               y: n.y - n.r * 0.45,
@@ -1054,11 +1603,24 @@
             });
         }
       }
-      for (const w of ways) props.push({ y: w.y, svg: wayMark(A, w.n, w.x, w.y, biome) });
+      for (const w of ways)
+        props.push({
+          y: w.y,
+          svg: wayMark(A, w.n, w.x, w.y, biome),
+        });
       for (const sg of signs)
         props.push({
           y: sg.y,
-          svg: `<g transform="translate(${f1(sg.x)} ${f1(sg.y)}) scale(.62) translate(${f1(-sg.x)} ${f1(-sg.y)})">${A.signpost(sg.x, sg.y, [[nameOf(o.names, sg.to), sg.dir]])}</g>`,
+          svg: `<g transform="translate(${f1(sg.x)} ${f1(sg.y)}) scale(.62) translate(${f1(-sg.x)} ${f1(-sg.y)})">${A.signpost(
+            sg.x,
+            sg.y,
+            [
+              [
+                nameOf(o.names, sg.to),
+                sg.dir,
+              ],
+            ],
+          )}</g>`,
         });
     }
     props.sort((a, b) => a.y - b.y);
@@ -1083,7 +1645,10 @@
             const a = r() * Math.PI * 2,
               x = w.x + Math.cos(a) * (w.r - 18),
               y = w.y + Math.sin(a) * (w.r - 18) * 0.72;
-            pondDeco += A.ITEM.reeds({ x, y }).svg;
+            pondDeco += A.ITEM.reeds({
+              x,
+              y,
+            }).svg;
           }
       });
     if (gridWater.length) {
@@ -1180,9 +1745,20 @@
     const C0 = [];
     if (sch.contour && sch.contour.length >= 6)
       for (let i = 0; i < sch.contour.length; i += 2)
-        C0.push([(sch.contour[i] - F.X0) * K, (sch.contour[i + 1] - F.Y0) * K]);
-    const nbArt = nbs.map((s) => layer(s, F, o, A, { bare: true, out: C0.length ? C0 : null }));
-    const L = layer(sch, F, o, A, { nbs, hasNb: nbs.length > 0 });
+        C0.push([
+          (sch.contour[i] - F.X0) * K,
+          (sch.contour[i + 1] - F.Y0) * K,
+        ]);
+    const nbArt = nbs.map((s) =>
+      layer(s, F, o, A, {
+        bare: true,
+        out: C0.length ? C0 : null,
+      }),
+    );
+    const L = layer(sch, F, o, A, {
+      nbs,
+      hasNb: nbs.length > 0,
+    });
     const outD = `M-10 -10 H${W + 10} V${H + 10} H-10 Z ${L.landD}`;
     let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${A.glowDef("dgGlow", "#ffcf6a", 0.9)}${A.glowDef("dgRed", "#ff5a3a", 0.85)}</defs>`;
 
@@ -1199,11 +1775,28 @@
     if (nbArt.length) {
       svg += `<clipPath id="dgOut"><path d="${outD}" clip-rule="evenodd"/></clipPath><g clip-path="url(#dgOut)">${nbArt.map((a) => a.under).join("")}</g>`;
 
-      const FOG_K = [1.6, 1.3, 1.05, 0.85, 0.68, 0.54, 0.42, 0.32, 0.24, 0.17, 0.11, 0.06, 0.03];
+      const FOG_K = [
+        1.6,
+        1.3,
+        1.05,
+        0.85,
+        0.68,
+        0.54,
+        0.42,
+        0.32,
+        0.24,
+        0.17,
+        0.11,
+        0.06,
+        0.03,
+      ];
       svg += `<mask id="dgFogM" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="0" width="${W}" height="${H}" fill="#fff"/>${FOG_K.map((k) => `<path d="${L.landD}" fill="none" stroke="#000" stroke-width="${f1(NB_PX * k)}" stroke-linejoin="round" opacity=".24"/>`).join("")}</mask>`;
       svg +=
         L.under +
-        [L.props, ...nbArt.map((a) => a.props)]
+        [
+          L.props,
+          ...nbArt.map((a) => a.props),
+        ]
           .flat()
           .sort((a, b) => a.y - b.y)
           .map((p) => p.svg)
@@ -1229,12 +1822,22 @@
       pad: F.pad,
       ver: VER,
       id: sch.id,
-      roads: L.roads.map(({ w, cls, pts }) => ({ w, cls, pts })),
+      roads: L.roads.map(({ w, cls, pts }) => ({
+        w,
+        cls,
+        pts,
+      })),
       places: L.places,
       decor: L.decor,
       water: L.water
         .filter((w) => !w.grid)
-        .map(({ x, y, r: rad, poly, mark }) => ({ x, y, r: rad, poly, mark: !!mark })),
+        .map(({ x, y, r: rad, poly, mark }) => ({
+          x,
+          y,
+          r: rad,
+          poly,
+          mark: !!mark,
+        })),
     };
   }
 
@@ -1247,13 +1850,36 @@
     const { P, O, f1 } = A,
       C =
         biome === "desert"
-          ? [P.rock, P.rockD, P.rockL]
-          : [P.mrock || P.rock, P.mrockD || P.rockD, P.mrockL || P.rockL];
+          ? [
+              P.rock,
+              P.rockD,
+              P.rockL,
+            ]
+          : [
+              P.mrock || P.rock,
+              P.mrockD || P.rockD,
+              P.mrockL || P.rockL,
+            ];
     let g = `<ellipse cx="${f1(x + 10)}" cy="${f1(y + 2)}" rx="${f1(110 * q)}" ry="${f1(18 * q)}" fill="${A.INK}" opacity=".2"/>`;
     const parts = [
-      [-56, 0, 50, 70],
-      [44, 0, 56, 60],
-      [-6, -20, 62, 110],
+      [
+        -56,
+        0,
+        50,
+        70,
+      ],
+      [
+        44,
+        0,
+        56,
+        60,
+      ],
+      [
+        -6,
+        -20,
+        62,
+        110,
+      ],
     ].sort((a, b) => a[1] - b[1]);
     for (const [dx, dy, w, h] of parts) {
       const bx = x + dx * q,
@@ -1262,17 +1888,44 @@
         hh = h * q * (0.85 + r() * 0.3),
         tx = bx + (r() - 0.5) * ww * 0.5;
       g += `<path d="${A.poly([
-        [bx - ww, by],
-        [bx - ww * 0.7, by - hh * 0.6],
-        [tx, by - hh],
-        [bx + ww * 0.75, by - hh * 0.55],
-        [bx + ww, by],
+        [
+          bx - ww,
+          by,
+        ],
+        [
+          bx - ww * 0.7,
+          by - hh * 0.6,
+        ],
+        [
+          tx,
+          by - hh,
+        ],
+        [
+          bx + ww * 0.75,
+          by - hh * 0.55,
+        ],
+        [
+          bx + ww,
+          by,
+        ],
       ])}" fill="${C[0]}" ${O(3.4)}/>`;
       g += `<path d="${A.poly([
-        [tx, by - hh],
-        [bx + ww * 0.75, by - hh * 0.55],
-        [bx + ww, by],
-        [tx + ww * 0.1, by],
+        [
+          tx,
+          by - hh,
+        ],
+        [
+          bx + ww * 0.75,
+          by - hh * 0.55,
+        ],
+        [
+          bx + ww,
+          by,
+        ],
+        [
+          tx + ww * 0.1,
+          by,
+        ],
       ])}" fill="${C[1]}" opacity=".55"/><path d="M${f1(bx - ww * 0.6)} ${f1(by - hh * 0.55)} L${f1(tx - 4)} ${f1(by - hh + 8)}" stroke="${C[2]}" stroke-width="${f1(6 * q)}" stroke-linecap="round" opacity=".85"/>`;
       if (biome === "ice")
         g += `<path d="M${f1(tx - ww * 0.4)} ${f1(by - hh * 0.75)} L${f1(tx)} ${f1(by - hh)} L${f1(tx + ww * 0.42)} ${f1(by - hh * 0.72)} Q${f1(tx)} ${f1(by - hh * 0.82)} ${f1(tx - ww * 0.4)} ${f1(by - hh * 0.75)} Z" fill="#f6fbff" ${O(2.4)}/>`;
@@ -1312,7 +1965,11 @@
   }
   function flowers(n, r) {
     let d = "";
-    const c = ["#fff4e0", "#ffd0dc", "#ffe27a"][Math.floor(r() * 3)];
+    const c = [
+      "#fff4e0",
+      "#ffd0dc",
+      "#ffe27a",
+    ][Math.floor(r() * 3)];
     for (let i = 0; i < 16; i++) {
       const a = r() * Math.PI * 2,
         q = Math.sqrt(r()) * n.r * 0.75,
@@ -1337,7 +1994,10 @@
       w = Math.max(90, t.length * 13 + 30);
     return (
       `<path d="M${x} ${y} V${y - 70}" stroke="${A.INK}" stroke-width="9" stroke-linecap="round"/><path d="M${x} ${y} V${y - 70}" stroke="${A.P.wood}" stroke-width="4.5" stroke-linecap="round"/>` +
-      A.board(x, y - 78, t, 16, { w, h: 30 })
+      A.board(x, y - 78, t, 16, {
+        w,
+        h: 30,
+      })
     );
   }
   function menhir(A, x, y, s, i) {
@@ -1395,21 +2055,45 @@
 
   function campSvg(A, x, y, s, r) {
     const T2 = [
-      ["#e8d4a8", "#c8ad7a"],
-      ["#d9a066", "#a8743f"],
-      ["#c9b6a0", "#9e8a74"],
+      [
+        "#e8d4a8",
+        "#c8ad7a",
+      ],
+      [
+        "#d9a066",
+        "#a8743f",
+      ],
+      [
+        "#c9b6a0",
+        "#9e8a74",
+      ],
     ];
     const items = [
-      [-80, -30, 0],
-      [72, -36, 1],
-      [-4, -76, 2],
+      [
+        -80,
+        -30,
+        0,
+      ],
+      [
+        72,
+        -36,
+        1,
+      ],
+      [
+        -4,
+        -76,
+        2,
+      ],
     ].map(([dx, dy, i]) => ({
       y: y + dy * s,
       svg: tent(A, x + dx * s, y + dy * s, s * 0.95, T2[i][0], T2[i][1]),
     }));
     const fx = x + 4 * s,
       fy = y + 18 * s;
-    items.push({ y: fy, svg: campfire(A, fx, fy, s * 0.9) });
+    items.push({
+      y: fy,
+      svg: campfire(A, fx, fy, s * 0.9),
+    });
     items.push({
       y: fy + 26 * s,
       svg: `<rect x="${A.f1(fx - 40 * s)}" y="${A.f1(fy + 18 * s)}" width="${A.f1(56 * s)}" height="${A.f1(14 * s)}" rx="${A.f1(7 * s)}" fill="${A.P.woodD}" ${A.O(3)}/>`,
@@ -1450,7 +2134,10 @@
       bl += `M${f1(cx)} ${f1(cy)} l${f1(Math.cos(a) * 9 * s)} ${f1(-Math.sin(a) * 9 * s)} `;
     }
     g += `<path d="${bl}" stroke="${P.rockD}" stroke-width="3" stroke-linecap="round"/><path d="M${f1(x - 9 * s)} ${f1(y - ah - 22 * s)} h${f1(18 * s)} l${f1(-4 * s)} ${f1(16 * s)} h${f1(-10 * s)} Z" fill="${P.rockL}" ${O(2.4)}/>`;
-    for (const tx of [x - aw - 34 * s, x + aw + 34 * s])
+    for (const tx of [
+      x - aw - 34 * s,
+      x + aw + 34 * s,
+    ])
       g += `<circle cx="${f1(tx)}" cy="${f1(y - 70 * s)}" r="${f1(40 * s)}" fill="url(#dgGlow)" opacity=".8"/><path d="M${f1(tx)} ${f1(y)} V${f1(y - 62 * s)}" stroke="${A.INK}" stroke-width="${f1(8 * s)}" stroke-linecap="round"/><path d="M${f1(tx)} ${f1(y)} V${f1(y - 62 * s)}" stroke="${P.wood}" stroke-width="${f1(4 * s)}" stroke-linecap="round"/><path d="M${f1(tx - 7 * s)} ${f1(y - 62 * s)} Q${f1(tx - 9 * s)} ${f1(y - 78 * s)} ${f1(tx)} ${f1(y - 88 * s)} Q${f1(tx + 9 * s)} ${f1(y - 78 * s)} ${f1(tx + 7 * s)} ${f1(y - 62 * s)} Z" fill="#ffb43a" ${O(2.4)}/>`;
     return g;
   }
@@ -1460,23 +2147,64 @@
       R = WL.rng(Math.round(x * 7 + y)),
       rk =
         biome === "desert"
-          ? [P.rock, P.rockD, P.rockL]
-          : [P.mrock || P.rock, P.mrockD || P.rockD, P.mrockL || P.rockL];
+          ? [
+              P.rock,
+              P.rockD,
+              P.rockL,
+            ]
+          : [
+              P.mrock || P.rock,
+              P.mrockD || P.rockD,
+              P.mrockL || P.rockL,
+            ];
     let g = `<ellipse cx="${f1(x + 10)}" cy="${f1(y + 6)}" rx="${f1(170 * s)}" ry="${f1(28 * s)}" fill="${A.INK}" opacity=".25"/>`;
     g += `<path d="${A.poly([
-      [x - 170 * s, y + 4],
-      [x - 120 * s, y - 110 * s],
-      [x - 40 * s, y - 170 * s],
-      [x + 40 * s, y - 150 * s],
-      [x + 120 * s, y - 100 * s],
-      [x + 175 * s, y + 4],
+      [
+        x - 170 * s,
+        y + 4,
+      ],
+      [
+        x - 120 * s,
+        y - 110 * s,
+      ],
+      [
+        x - 40 * s,
+        y - 170 * s,
+      ],
+      [
+        x + 40 * s,
+        y - 150 * s,
+      ],
+      [
+        x + 120 * s,
+        y - 100 * s,
+      ],
+      [
+        x + 175 * s,
+        y + 4,
+      ],
     ])}" fill="${rk[2]}" ${O(4)}/>`;
     g += `<path d="${A.poly([
-      [x - 40 * s, y - 170 * s],
-      [x + 40 * s, y - 150 * s],
-      [x + 120 * s, y - 100 * s],
-      [x + 175 * s, y + 4],
-      [x + 20 * s, y + 4],
+      [
+        x - 40 * s,
+        y - 170 * s,
+      ],
+      [
+        x + 40 * s,
+        y - 150 * s,
+      ],
+      [
+        x + 120 * s,
+        y - 100 * s,
+      ],
+      [
+        x + 175 * s,
+        y + 4,
+      ],
+      [
+        x + 20 * s,
+        y + 4,
+      ],
     ])}" fill="${rk[1]}" opacity=".55"/>`;
     if (biome === "ice")
       g += `<path d="M${f1(x - 120 * s)} ${f1(y - 110 * s)} L${f1(x - 40 * s)} ${f1(y - 170 * s)} L${f1(x + 40 * s)} ${f1(y - 150 * s)} L${f1(x + 120 * s)} ${f1(y - 100 * s)} Q${f1(x + 60 * s)} ${f1(y - 120 * s)} ${f1(x + 30 * s)} ${f1(y - 128 * s)} Q${f1(x - 30 * s)} ${f1(y - 120 * s)} ${f1(x - 70 * s)} ${f1(y - 128 * s)} Q${f1(x - 100 * s)} ${f1(y - 104 * s)} ${f1(x - 120 * s)} ${f1(y - 110 * s)} Z" fill="#f6fbff" ${O(3)}/>`;
@@ -1508,7 +2236,18 @@
     const { P, O, f1 } = A,
       R = WL.rng(Math.round(x * 11 + y));
     const glow = biome === "swamp" ? "#8aff6a" : biome === "blight" ? "#b48aff" : "#ff6a2a",
-      C = biome === "swamp" ? ["#5a5a4a", "#3e3e32", "#76765f"] : ["#4e4652", "#34303a", "#6e6672"];
+      C =
+        biome === "swamp"
+          ? [
+              "#5a5a4a",
+              "#3e3e32",
+              "#76765f",
+            ]
+          : [
+              "#4e4652",
+              "#34303a",
+              "#6e6672",
+            ];
     const w = 56 * s,
       h = 230 * s,
       top = y - h;
@@ -1521,9 +2260,18 @@
         st += `M${f1(xx)} ${f1(yy)} h${f1(22 * s)} `;
     g += `<path d="${st}" stroke="${C[2]}" stroke-width="3" opacity=".55" stroke-linecap="round"/>`;
     for (const [wx, wy] of [
-      [x - 16 * s, top + 70 * s],
-      [x + 18 * s, top + 120 * s],
-      [x - 10 * s, top + 160 * s],
+      [
+        x - 16 * s,
+        top + 70 * s,
+      ],
+      [
+        x + 18 * s,
+        top + 120 * s,
+      ],
+      [
+        x - 10 * s,
+        top + 160 * s,
+      ],
     ])
       g += `<circle cx="${f1(wx)}" cy="${f1(wy)}" r="${f1(26 * s)}" fill="url(#dgRed)" opacity=".5"/><path d="M${f1(wx - 8 * s)} ${f1(wy + 12 * s)} V${f1(wy - 4 * s)} Q${f1(wx)} ${f1(wy - 16 * s)} ${f1(wx + 8 * s)} ${f1(wy - 4 * s)} V${f1(wy + 12 * s)} Z" fill="${glow}" ${O(2.6)}/>`;
     g += `<path d="M${f1(x - 26 * s)} ${f1(y)} V${f1(y - 50 * s)} Q${f1(x)} ${f1(y - 78 * s)} ${f1(x + 26 * s)} ${f1(y - 50 * s)} V${f1(y)} Z" fill="#120a0c" ${O(4)}/>`;
@@ -1540,7 +2288,10 @@
 
   function banners(A, x, y, dx, s) {
     let g = "";
-    for (const bx of [x - dx, x + dx])
+    for (const bx of [
+      x - dx,
+      x + dx,
+    ])
       g +=
         `<path d="M${A.f1(bx)} ${A.f1(y)} V${A.f1(y - 130 * s)}" stroke="${A.INK}" stroke-width="${A.f1(10 * s)}" stroke-linecap="round"/><path d="M${A.f1(bx)} ${A.f1(y)} V${A.f1(y - 130 * s)}" stroke="${A.P.woodD}" stroke-width="${A.f1(5 * s)}" stroke-linecap="round"/>` +
         `<path d="M${A.f1(bx - 22 * s)} ${A.f1(y - 124 * s)} H${A.f1(bx + 22 * s)} V${A.f1(y - 60 * s)} L${A.f1(bx)} ${A.f1(y - 74 * s)} L${A.f1(bx - 22 * s)} ${A.f1(y - 60 * s)} Z" fill="#8a1a24" ${A.O(3)}/>` +
@@ -1561,7 +2312,10 @@
     const V = [];
     for (let i = 0; i < NV; i++) {
       const a = ga + Math.PI / NV + (i / NV) * Math.PI * 2;
-      V.push([Math.cos(a) * RX, Math.sin(a) * RY]);
+      V.push([
+        Math.cos(a) * RX,
+        Math.sin(a) * RY,
+      ]);
     }
     const H2 = 44,
       items = [];
@@ -1569,7 +2323,11 @@
       let p1 = V[i],
         p2 = V[(i + 1) % NV];
       const gateSeg = i === NV - 1;
-      if (p1[0] > p2[0]) [p1, p2] = [p2, p1];
+      if (p1[0] > p2[0])
+        [p1, p2] = [
+          p2,
+          p1,
+        ];
       const dx = p2[0] - p1[0],
         dy = p2[1] - p1[1],
         L = Math.hypot(dx, dy),
@@ -1580,7 +2338,22 @@
         items.push({
           y: gy,
           back: gy < 0,
-          svg: `<g transform="translate(${f1(gx)} ${f1(gy)}) scale(.36)">${A.woodGate({ id: "gate", pass: [-60, 0, 60, 0], vis: [-60, -150, 60, 0], sign: "ВОРОТА" })}</g>`,
+          svg: `<g transform="translate(${f1(gx)} ${f1(gy)}) scale(.36)">${A.woodGate({
+            id: "gate",
+            pass: [
+              -60,
+              0,
+              60,
+              0,
+            ],
+            vis: [
+              -60,
+              -150,
+              60,
+              0,
+            ],
+            sign: "ВОРОТА",
+          })}</g>`,
         });
         continue;
       }
@@ -1601,7 +2374,14 @@
     }
 
     const houses = [],
-      RF = ["red", "teal", "mustard", "blue", "plum", "pink"],
+      RF = [
+        "red",
+        "teal",
+        "mustard",
+        "blue",
+        "plum",
+        "pink",
+      ],
       keep = kind === "capital" || kind === "grandcapital";
     let hi = 0;
     for (let yy = -88; yy <= 92; yy += 56)
@@ -1620,7 +2400,23 @@
         }
         houses.push({
           y: jy,
-          svg: `<g transform="translate(${f1(jx)} ${f1(jy)}) scale(${k})">${A.houseB({ id: "th" + hi++, vis: [-75, -170, 75, 0], door: { x: 0, y: 6 }, roof: big ? "plum" : RF[Math.floor(r() * RF.length)] }, {})}</g>`,
+          svg: `<g transform="translate(${f1(jx)} ${f1(jy)}) scale(${k})">${A.houseB(
+            {
+              id: "th" + hi++,
+              vis: [
+                -75,
+                -170,
+                75,
+                0,
+              ],
+              door: {
+                x: 0,
+                y: 6,
+              },
+              roof: big ? "plum" : RF[Math.floor(r() * RF.length)],
+            },
+            {},
+          )}</g>`,
         });
       }
     houses.sort((a, b) => a.y - b.y);
@@ -1664,7 +2460,11 @@
   }
   const townOf = (t) =>
     t
-      ? { nature: t.nature || null, thin: t.thin != null ? +t.thin : null, wall: t.wall || null }
+      ? {
+          nature: t.nature || null,
+          thin: t.thin != null ? +t.thin : null,
+          wall: t.wall || null,
+        }
       : null;
 
   function artKey(sch, ver = VER, o = {}) {

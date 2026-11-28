@@ -1,5 +1,13 @@
 (() => {
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     let s = "";
     try {
@@ -180,7 +188,12 @@
     (document.head || document.documentElement).appendChild(e);
   })();
 
-  const CTX = { hero: null, who: "", api: null, apply: null };
+  const CTX = {
+    hero: null,
+    who: "",
+    api: null,
+    apply: null,
+  };
   const hwOn = () => {
     const t = document.getElementById("tab-hero");
     return !!(t && t.classList.contains("hw"));
@@ -252,9 +265,20 @@
     if (tab.classList.contains("gw-dk") !== dk) tab.classList.toggle("gw-dk", dk);
     if (R.classList.contains("hw-m") !== !!m) R.classList.toggle("hw-m", !!m);
     if (!open) {
-      for (const k of fr ? ["hwp"] : ["gst", "m", "hwv", "hwp"])
+      for (const k of fr
+        ? [
+            "hwp",
+          ]
+        : [
+            "gst",
+            "m",
+            "hwv",
+            "hwp",
+          ])
         if (k in tab.dataset) delete tab.dataset[k];
-      [...tab.classList]
+      [
+        ...tab.classList,
+      ]
         .filter((c) => /^hw-/.test(c) && c !== "hw-fr")
         .forEach((c) => tab.classList.remove(c));
       document.querySelectorAll(".ctxm.hw-pop, .lgi-tip.hw-pop").forEach((e) => {
@@ -383,7 +407,11 @@
       grid.appendChild(g);
     }
     if (grid)
-      for (const k of ["vitals", "stage", "bag"]) {
+      for (const k of [
+        "vitals",
+        "stage",
+        "bag",
+      ]) {
         if (!grid.querySelector(":scope > ." + k)) continue;
         let d = grid.querySelector(':scope > .hw-deco[data-for="' + k + '"]');
         if (!d) {
@@ -465,8 +493,22 @@
           extra: `<path d="M44 58h40M64 40v40" stroke="#ffcf4a" stroke-width="9" stroke-linecap="round"/><path d="M44 58h40M64 40v40" fill="none" stroke="${l}" stroke-width="2" opacity=".35"/>`,
         }),
       atk: (l) =>
-        sword({ l, f: "#e8eef2", d: "#a9b6c0", hi: "#ffffff", g: "#ffcf4a", h: "#8a5a2b" }),
-      mag: (l) => star({ l, f: "#6ab0ff", d: "#3a78c8", hi: "#e0f0ff", s: "#ffcf4a" }),
+        sword({
+          l,
+          f: "#e8eef2",
+          d: "#a9b6c0",
+          hi: "#ffffff",
+          g: "#ffcf4a",
+          h: "#8a5a2b",
+        }),
+      mag: (l) =>
+        star({
+          l,
+          f: "#6ab0ff",
+          d: "#3a78c8",
+          hi: "#e0f0ff",
+          s: "#ffcf4a",
+        }),
       def: (l) =>
         shield({
           l,
@@ -515,13 +557,26 @@
           hi: "#ff9a8a",
           extra: `<path d="M48 54c6 12 18 18 32 14 2-1 2-3 1-4-10 1-18-3-23-12-2-2-4-3-7-2-2 1-3 2-3 4z" fill="#ffd23f" stroke="${l}" stroke-width="3.5" stroke-linejoin="round"/>`,
         }),
-      atk: (l) => fist({ l, f: "#c99a5e", d: "#9a6e38", hi: "#f0d0a0" }),
+      atk: (l) =>
+        fist({
+          l,
+          f: "#c99a5e",
+          d: "#9a6e38",
+          hi: "#f0d0a0",
+        }),
       mag: (
         l,
       ) => `${shd(30)}<path d="M84 8c22 22 20 62-14 98L58 116l4-20C40 70 52 30 84 8z" fill="#7ab04a" stroke="${l}" ${SW}/><path d="M84 8c10 30 4 62-22 88l-4 20 12-10c34-36 36-76 14-98z" fill="#5a9a3a"/>
         <path d="M84 8C76 40 70 70 62 96" fill="none" stroke="${l}" stroke-width="4" stroke-linecap="round"/><path d="M84 8c10 6 14 14 12 22-6-2-10-8-12-22z" fill="#e0453a" stroke="${l}" stroke-width="4" stroke-linejoin="round"/>
         <path d="M66 40c-4 8-6 16-6 24" fill="none" stroke="#c9e0a8" stroke-width="5" stroke-linecap="round"/><path d="M58 116l4-20" stroke="${l}" stroke-width="6" stroke-linecap="round"/>`,
-      def: (l) => pelt({ l, f: "#b07a48", d: "#7e5028", hi: "#e0b080", sp: "#5a3a1e" }),
+      def: (l) =>
+        pelt({
+          l,
+          f: "#b07a48",
+          d: "#7e5028",
+          hi: "#e0b080",
+          sp: "#5a3a1e",
+        }),
     },
     veggies: {
       l: "#2f3a1e",
@@ -570,7 +625,14 @@
           hi: "#fff0dc",
           extra: `<path d="M38 42h60v12H38z" fill="#ffc83d" stroke="${l}" stroke-width="4" stroke-linejoin="round"/><path d="M44 46h18" stroke="#fff3c4" stroke-width="3" stroke-linecap="round"/>`,
         }),
-      mag: (l) => star({ l, f: "#ffc83d", d: "#d89a10", hi: "#fff3c4", s: "#ff5fa8" }),
+      mag: (l) =>
+        star({
+          l,
+          f: "#ffc83d",
+          d: "#d89a10",
+          hi: "#fff3c4",
+          s: "#ff5fa8",
+        }),
       def: (l) =>
         pelt({
           l,
@@ -596,7 +658,14 @@
       ) => `${shd(30)}<path d="M64 52v66" stroke="${l}" stroke-width="16" stroke-linecap="round"/><path d="M64 52v66" stroke="#7a4a30" stroke-width="7" stroke-linecap="round"/>
         <path d="M30 8v28c0 12 14 20 34 20s34-8 34-20V8M64 8v48" fill="none" stroke="${l}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 8v28c0 12 14 20 34 20s34-8 34-20V8M64 8v48" fill="none" stroke="#c8c0c0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="M22 16l8-12 8 12zM56 16l8-12 8 12zM90 16l8-12 8 12z" fill="#ff6a2a" stroke="${l}" stroke-width="4" stroke-linejoin="round"/>`,
-      mag: (l) => flame({ l, f: "#ff6a2a", d: "#d8401a", i: "#ffcf3f", hi: "#ffd0a0" }),
+      mag: (l) =>
+        flame({
+          l,
+          f: "#ff6a2a",
+          d: "#d8401a",
+          i: "#ffcf3f",
+          hi: "#ffd0a0",
+        }),
       def: (l) =>
         shield({
           l,
@@ -820,7 +889,12 @@
 
       const cur = b.getAttribute("title") || "",
         base = cur === (b.dataset.hwts || "\u0000") ? b.dataset.hwtb || "" : cur,
-        nt = [base, tip].filter(Boolean).join(". ");
+        nt = [
+          base,
+          tip,
+        ]
+          .filter(Boolean)
+          .join(". ");
       if (cur !== nt) {
         if (nt) b.setAttribute("title", nt);
         else b.removeAttribute("title");
@@ -854,9 +928,9 @@
     const st0 = tab.querySelector(":scope > .hero-grid > .stage"),
       side = !m && innerHeight <= 760 && !!st0 && st0.clientWidth < 540;
     tab.classList.toggle("hw-lcside", side);
-    const rows = [...lc.querySelectorAll(".lc-in .lc-row")].filter(
-      (r) => getComputedStyle(r).display !== "none",
-    );
+    const rows = [
+      ...lc.querySelectorAll(".lc-in .lc-row"),
+    ].filter((r) => getComputedStyle(r).display !== "none");
     const half = Math.ceil(rows.length / 2);
     rows.forEach((r, k) => {
       const gr = side ? String(2 + (k < half ? k : k - half)) : "",
@@ -877,7 +951,12 @@
         if (r.dataset.fitk === k) return;
         r.dataset.fitk = k;
         for (const [e, max, min, ok] of [
-          [n, 15, 9, () => n.scrollWidth <= n.clientWidth + 1],
+          [
+            n,
+            15,
+            9,
+            () => n.scrollWidth <= n.clientWidth + 1,
+          ],
           [
             v,
             12.5,
@@ -907,7 +986,9 @@
 
     if (!m)
       lc.querySelectorAll(".lc-row").forEach((r) => {
-        const t = [...r.querySelectorAll(".lc-n, .lc-v")]
+        const t = [
+          ...r.querySelectorAll(".lc-n, .lc-v"),
+        ]
           .map((e) => e.textContent.replace(/\s+/g, " ").trim())
           .join(": ");
         const mid = r.querySelector(".lc-m");
@@ -917,7 +998,11 @@
   function v14acc(tab, s, m, grid) {
     const look = tab.dataset.hwv === "look",
       lc = tab.querySelector(".lc[data-lcard]"),
-      real = lc ? [...lc.querySelectorAll(".lc-acc [data-lcacc]")] : [];
+      real = lc
+        ? [
+            ...lc.querySelectorAll(".lc-acc [data-lcacc]"),
+          ]
+        : [];
     let box = tab.querySelector(".hw-acc");
     if (!look || !real.length) {
       if (box) box.remove();
@@ -940,7 +1025,11 @@
           const r = tab.querySelector(`.lc-acc [data-lcacc="${CSS.escape(id)}"]`);
           if (r && !r.disabled) {
             r.click();
-            [60, 400, 1200].forEach((ms) => setTimeout(later, ms));
+            [
+              60,
+              400,
+              1200,
+            ].forEach((ms) => setTimeout(later, ms));
           }
         };
         const w = DOTW.get(id);
@@ -966,21 +1055,29 @@
         const o = dotOpts(heroNow(), who2, F)[p.k];
         if (o) v = o.v;
       }
-      if (F !== "capeColor") return { accColor: v };
+      if (F !== "capeColor")
+        return {
+          accColor: v,
+        };
       let pv = hcur.capePat;
       const pp = DOTP.get(id + "|capePat");
       if (pp) {
         const o = dotOpts(heroNow(), who2, "capePat")[pp.k];
         if (o) pv = o.v;
       }
-      return { capeColor: v, capePat: pv };
+      return {
+        capeColor: v,
+        capePat: pv,
+      };
     };
     const colr = {
       c: hcur.capeColor,
       cp: hcur.capePat,
       a: hcur.accColor,
       m: hcur.accColors || {},
-      p: [...DOTP],
+      p: [
+        ...DOTP,
+      ],
     };
     const D = window.MDDoodle,
       who = whoNow(),
@@ -994,8 +1091,15 @@
             D.jhash(who.toLowerCase()),
             "happy",
             false,
-            { who: who.toLowerCase() },
-            { acc: [id], ...colOf(id) },
+            {
+              who: who.toLowerCase(),
+            },
+            {
+              acc: [
+                id,
+              ],
+              ...colOf(id),
+            },
           ).replace(/<animate[^>]*\/>|<animate[^>]*>[\s\S]*?<\/animate[^>]*>/g, "");
         } catch (e) {
           return "";
@@ -1024,14 +1128,26 @@
               D.jhash(who.toLowerCase()),
               "happy",
               false,
-              { who: who.toLowerCase() },
-              { acc: [id], ...col },
+              {
+                who: who.toLowerCase(),
+              },
+              {
+                acc: [
+                  id,
+                ],
+                ...col,
+              },
             ).replace(/<animate[^>]*\/>|<animate[^>]*>[\s\S]*?<\/animate[^>]*>/g, "");
           } catch (e) {}
         }
       }
     });
-    const byId = new Map(real.map((r) => [r.dataset.lcacc, r]));
+    const byId = new Map(
+      real.map((r) => [
+        r.dataset.lcacc,
+        r,
+      ]),
+    );
     g.querySelectorAll("button[data-acc]").forEach((t) => {
       const r = byId.get(t.dataset.acc);
       if (!r) return;
@@ -1097,7 +1213,15 @@
   function v14(tab, s, m, grid) {
     tab.querySelectorAll("dl.stats:not(.xstats) .stat[data-k]").forEach((st) => {
       const k = st.dataset.k;
-      if (!["hp", "atk", "mag", "def"].includes(k)) return;
+      if (
+        ![
+          "hp",
+          "atk",
+          "mag",
+          "def",
+        ].includes(k)
+      )
+        return;
       let i = st.querySelector(":scope > .hw-sti");
       if (!i) {
         i = document.createElement("span");
@@ -1133,20 +1257,39 @@
   const tpEsc = (x) =>
     String(x == null ? "" : x).replace(
       /[&<>"]/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+        })[c],
     );
   const tpNorm = (o) =>
     JSON.stringify(
       Object.keys(o || {})
         .sort()
         .filter((k) => o[k] != null && !(Array.isArray(o[k]) && !o[k].length))
-        .map((k) => [k, Array.isArray(o[k]) ? o[k].slice().sort() : o[k]]),
+        .map((k) => [
+          k,
+          Array.isArray(o[k]) ? o[k].slice().sort() : o[k],
+        ]),
     );
 
   const tpApi = (p, body) =>
     Promise.resolve()
-      .then(() => (CTX.api ? CTX.api(p, body) : { ok: false, error: "нет связи с сайтом" }))
-      .catch(() => ({ ok: false, error: "нет связи с сайтом" }))
+      .then(() =>
+        CTX.api
+          ? CTX.api(p, body)
+          : {
+              ok: false,
+              error: "нет связи с сайтом",
+            },
+      )
+      .catch(() => ({
+        ok: false,
+        error: "нет связи с сайтом",
+      }))
       .then((r) => {
         if (r && r.ok && r.hero && CTX.apply) {
           try {
@@ -1155,7 +1298,12 @@
             console.warn("[окно «Персонаж»]", e);
           }
         }
-        return r || { ok: false, error: "нет связи с сайтом" };
+        return (
+          r || {
+            ok: false,
+            error: "нет связи с сайтом",
+          }
+        );
       });
 
   const TP_PEN =
@@ -1170,7 +1318,15 @@
     const host = cfg.host();
     if (!D0 || !host) return null;
     const S =
-      TPS[cfg.id] || (TPS[cfg.id] = { sel: -1, key: "", busy: false, msg: "", edit: -1, start: 0 });
+      TPS[cfg.id] ||
+      (TPS[cfg.id] = {
+        sel: -1,
+        key: "",
+        busy: false,
+        msg: "",
+        edit: -1,
+        start: 0,
+      });
     let box = tab.querySelector(`.hw-tpl[data-tk="${cfg.id}"]`);
     if (!box) {
       box = document.createElement("div");
@@ -1246,7 +1402,12 @@
             S.paint();
           }
         });
-        [80, 400, 1200, 2500].forEach((ms) => setTimeout(later, ms));
+        [
+          80,
+          400,
+          1200,
+          2500,
+        ].forEach((ms) => setTimeout(later, ms));
       }
     };
     async function save(nameIn) {
@@ -1281,7 +1442,10 @@
       if (D2 && S.sel >= D2.list.length + 1) S.sel = Math.max(0, D2.list.length - 1);
       S.key = "";
       S.paint();
-      [400, 1200].forEach((ms) => setTimeout(later, ms));
+      [
+        400,
+        1200,
+      ].forEach((ms) => setTimeout(later, ms));
     }
     function paint() {
       const D = cfg.data() || D0,
@@ -1298,16 +1462,21 @@
         word = cfg.word;
       const g = box.querySelector(".hw-tpg");
       g.style.setProperty("--n", String(w));
-      g.innerHTML = Array.from({ length: w }, (_, j) => {
-        const k = S.start + j,
-          y = L[k],
-          on = !!y && cfg.on(y),
-          sel = k === i;
-        const nm = y ? tpEsc(y.n || word + " " + (k + 1)) : "Пусто";
-        if (S.edit === k && y)
-          return `<span class="hw-tpc hw-tpc-ed"><input class="hw-tpin" type="text" maxlength="24" value="${nm}" aria-label="Новое название шаблона" autocomplete="off" spellcheck="false"${S.busy ? " disabled" : ""}></span>`;
-        return `<span class="hw-tpc"><button type="button" class="hw-tpt${y ? "" : " hw-tpt0"}${on ? " hw-tpt-on" : ""}" data-tpi="${k}" aria-pressed="${sel}"${!y && k > L.length ? " disabled" : ""} title="${y ? (on ? nm + " - надет" : "Надеть «" + nm + "»") : "Пустой шаблон " + (k + 1) + " - сохрани сюда то, что надето"}"><span class="hw-tptn">${nm}</span></button></span>`;
-      }).join("");
+      g.innerHTML = Array.from(
+        {
+          length: w,
+        },
+        (_, j) => {
+          const k = S.start + j,
+            y = L[k],
+            on = !!y && cfg.on(y),
+            sel = k === i;
+          const nm = y ? tpEsc(y.n || word + " " + (k + 1)) : "Пусто";
+          if (S.edit === k && y)
+            return `<span class="hw-tpc hw-tpc-ed"><input class="hw-tpin" type="text" maxlength="24" value="${nm}" aria-label="Новое название шаблона" autocomplete="off" spellcheck="false"${S.busy ? " disabled" : ""}></span>`;
+          return `<span class="hw-tpc"><button type="button" class="hw-tpt${y ? "" : " hw-tpt0"}${on ? " hw-tpt-on" : ""}" data-tpi="${k}" aria-pressed="${sel}"${!y && k > L.length ? " disabled" : ""} title="${y ? (on ? nm + " - надет" : "Надеть «" + nm + "»") : "Пустой шаблон " + (k + 1) + " - сохрани сюда то, что надето"}"><span class="hw-tptn">${nm}</span></button></span>`;
+        },
+      ).join("");
       const vis = i >= S.start && i < S.start + w;
       g.dataset.on = vis ? String(i - S.start) : "x";
 
@@ -1392,7 +1561,11 @@
         data: () => (heroNow().wardrobe || {}).sl,
         on: (x) => tpNorm(x.look) === tpNorm((heroNow().wardrobe || {}).cur || heroNow().look),
         load: (i) => {
-          if (heroNow().busy) return { ok: false, error: "Идёт бой - облик сменится после боя" };
+          if (heroNow().busy)
+            return {
+              ok: false,
+              error: "Идёт бой - облик сменится после боя",
+            };
           const b = document.createElement("button");
           b.type = "button";
           b.hidden = true;
@@ -1401,10 +1574,20 @@
           sec.append(b);
           b.click();
           setTimeout(() => b.remove(), 6000);
-          return { ok: true };
+          return {
+            ok: true,
+          };
         },
         save: async (i, name) => {
-          const r = await tpApi("/api/lookSlot", { a: "save", i, ...(name ? { name } : {}) });
+          const r = await tpApi("/api/lookSlot", {
+            a: "save",
+            i,
+            ...(name
+              ? {
+                  name,
+                }
+              : {}),
+          });
           const W2 = heroNow().wardrobe;
           if (r && r.ok && r.slots && W2) W2.sl = r.slots;
           return r;
@@ -1420,7 +1603,11 @@
       const bot = side
           ? lc.querySelector(".lc-in")
           : lc.querySelector(".lc-bot") || lc.querySelector(".lc-in"),
-        bs = bot ? [...bot.querySelectorAll("[data-lcs]")].filter((e) => e.offsetParent) : [];
+        bs = bot
+          ? [
+              ...bot.querySelectorAll("[data-lcs]"),
+            ].filter((e) => e.offsetParent)
+          : [];
       if (bs.length) {
         const L = Math.min(...bs.map((e) => e.getBoundingClientRect().left)),
           R = Math.max(...bs.map((e) => e.getBoundingClientRect().right)),
@@ -1454,13 +1641,39 @@
     try {
       const seed = D.jhash(who),
         draw = (lk) =>
-          String(D.jDoodle(seed, "happy", false, { alive: true, noAura: true, who }, lk)).replace(
-            /(id="|url\(#|href="#)([A-Za-z_-]+)\d+/g,
-            "$1$2",
-          );
-      for (const F of ["capeColor", "accColor"]) {
-        const b = { hat: "none", acc: [id] };
-        if (draw({ ...b, [F]: "#010203" }) !== draw({ ...b, [F]: "#fdfcfb" })) {
+          String(
+            D.jDoodle(
+              seed,
+              "happy",
+              false,
+              {
+                alive: true,
+                noAura: true,
+                who,
+              },
+              lk,
+            ),
+          ).replace(/(id="|url\(#|href="#)([A-Za-z_-]+)\d+/g, "$1$2");
+      for (const F of [
+        "capeColor",
+        "accColor",
+      ]) {
+        const b = {
+          hat: "none",
+          acc: [
+            id,
+          ],
+        };
+        if (
+          draw({
+            ...b,
+            [F]: "#010203",
+          }) !==
+          draw({
+            ...b,
+            [F]: "#fdfcfb",
+          })
+        ) {
           f = F;
           break;
         }
@@ -1497,8 +1710,18 @@
         pp = [];
       }
       return pp.length
-        ? [{ v: null, name: "Без узора", pat: "" }].concat(
-            pp.map(([pid, pn]) => ({ v: pid, name: pn + " ★", pat: pid })),
+        ? [
+            {
+              v: null,
+              name: "Без узора",
+              pat: "",
+            },
+          ].concat(
+            pp.map(([pid, pn]) => ({
+              v: pid,
+              name: pn + " ★",
+              pat: pid,
+            })),
           )
         : [];
     }
@@ -1538,12 +1761,29 @@
     } catch (e) {
       pm = [];
     }
-    return [{ v: null, name: def ? def.name : "Как по нику", sw: def ? def.v : null, nick: true }]
-      .concat(list.map((v) => ({ v, name: nameOf(v), sw: v })))
+    return [
+      {
+        v: null,
+        name: def ? def.name : "Как по нику",
+        sw: def ? def.v : null,
+        nick: true,
+      },
+    ]
+      .concat(
+        list.map((v) => ({
+          v,
+          name: nameOf(v),
+          sw: v,
+        })),
+      )
       .concat(
         pm
           .filter(([hx]) => !list.some((v) => same(v, hx)))
-          .map(([hx, nm]) => ({ v: hx, name: nm + " ★", sw: hx })),
+          .map(([hx, nm]) => ({
+            v: hx,
+            name: nm + " ★",
+            sw: hx,
+          })),
       );
   };
 
@@ -1592,12 +1832,19 @@
       key = [
         st,
         who,
-        JSON.stringify(W.own && [W.own.capeColor, W.own.accColor]),
+        JSON.stringify(
+          W.own && [
+            W.own.capeColor,
+            W.own.accColor,
+          ],
+        ),
         cur.capeColor,
         cur.capePat,
         cur.accColor,
         JSON.stringify(cur.accColors || {}),
-        JSON.stringify([...DOTP]),
+        JSON.stringify([
+          ...DOTP,
+        ]),
         box.querySelectorAll(".hw-accc").length,
       ].join("|");
     if (key === dotKey && box.querySelector(".hw-accc[data-dotf]")) return;
@@ -1672,7 +1919,10 @@
     if (!H || !H.wardrobe || H.busy) return;
     const o = dotOpts(H, who, F)[k];
     if (!o) return;
-    DOTP.set(id + "|" + F, { k, at: Date.now() });
+    DOTP.set(id + "|" + F, {
+      k,
+      at: Date.now(),
+    });
     dotKey = "";
     later();
     let done;
@@ -1683,7 +1933,11 @@
     const r = await tpApi("/api/wear", {
       field: F,
       value: o.v,
-      ...(F === "accColor" ? { acc: id } : {}),
+      ...(F === "accColor"
+        ? {
+            acc: id,
+          }
+        : {}),
     });
 
     setTimeout(
@@ -1702,7 +1956,11 @@
       }
     }
     dotKey = "";
-    [60, 400, 1200].forEach((ms) => setTimeout(later, ms));
+    [
+      60,
+      400,
+      1200,
+    ].forEach((ms) => setTimeout(later, ms));
   }
   new MutationObserver((ms) => {
     if (!hwOn()) return;
@@ -1712,7 +1970,9 @@
           n.querySelectorAll('button[role="menuitem"]').forEach((b) => {
             if (/^(Заточка|Починить)(\s|$)/.test(b.textContent.trim())) b.remove();
           });
-  }).observe(document.body, { childList: true });
+  }).observe(document.body, {
+    childList: true,
+  });
   const ST17 = {
     fold: (() => {
       try {
@@ -1762,9 +2022,17 @@
   function ddPick(sel, v) {
     if (sel.value !== v) {
       sel.value = v;
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      sel.dispatchEvent(
+        new Event("change", {
+          bubbles: true,
+        }),
+      );
     } else if (sel.dataset.bsort) {
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      sel.dispatchEvent(
+        new Event("change", {
+          bubbles: true,
+        }),
+      );
     }
   }
   function ddShow(btn, sel, skip) {
@@ -1778,7 +2046,9 @@
     pop.dataset.gst = tab.dataset.gst || "";
     pop.setAttribute("aria-label", btn.getAttribute("aria-label") || "");
     DD_VARS.forEach((k) => pop.style.setProperty(k, cs.getPropertyValue(k)));
-    const opts = [...sel.options].filter((o) => !skip.includes(o.value));
+    const opts = [
+      ...sel.options,
+    ].filter((o) => !skip.includes(o.value));
     pop.innerHTML = opts
       .map(
         (o, i) =>
@@ -1794,10 +2064,16 @@
     pop.style.minWidth = r.width + "px";
     pop.style.left = Math.max(8, Math.min(r.left, W - pw - 8)) + "px";
     pop.style.top = (r.bottom + 6 + ph < H - 8 ? r.bottom + 6 : Math.max(8, r.top - 6 - ph)) + "px";
-    ddOpen = { pop, btn, sel };
+    ddOpen = {
+      pop,
+      btn,
+      sel,
+    };
     btn.setAttribute("aria-expanded", "true");
     btn.setAttribute("aria-controls", "hw-ddp");
-    const items = [...pop.querySelectorAll(".hw-ddo")];
+    const items = [
+      ...pop.querySelectorAll(".hw-ddo"),
+    ];
     let k = Math.max(
       0,
       items.findIndex((x) => x.getAttribute("aria-selected") === "true"),
@@ -1920,16 +2196,14 @@
     } else if (kc) kc.remove();
     tab.classList.toggle("hw-kcin", kcOn);
 
-    tab
-      .querySelectorAll(".clsf > select[data-cls]")
-      .forEach((sel) =>
-        ddFor(sel, {
-          key: "cls",
-          aria: "Вещи для какого класса",
-          label: (s0) => (s0.options[s0.selectedIndex] || {}).textContent || "Все классы",
-          on: s0v(sel) !== "all",
-        }),
-      );
+    tab.querySelectorAll(".clsf > select[data-cls]").forEach((sel) =>
+      ddFor(sel, {
+        key: "cls",
+        aria: "Вещи для какого класса",
+        label: (s0) => (s0.options[s0.selectedIndex] || {}).textContent || "Все классы",
+        on: s0v(sel) !== "all",
+      }),
+    );
 
     const clsf = tab.querySelector(".bag > .clsf"),
       bsel = tab.querySelector(".bag select[data-bsort]");
@@ -1938,9 +2212,14 @@
         key: "sort",
         aria: "Сортировать сумку",
         label: () => "Сортировать",
-        skip: ["new"],
+        skip: [
+          "new",
+        ],
         ...(!m && clsf
-          ? { host: clsf, get: () => tab.querySelector(".bag select[data-bsort]") }
+          ? {
+              host: clsf,
+              get: () => tab.querySelector(".bag select[data-bsort]"),
+            }
           : {}),
       });
     tab.classList.toggle("hw-bagrow", !m && !!clsf);
@@ -1989,7 +2268,9 @@
       const name = (cmp.querySelector("b") || cmp).textContent
           .replace(/^Сравнение с надетым:\s*/, "")
           .trim(),
-        ems = [...ul.querySelectorAll(":scope > li > em")];
+        ems = [
+          ...ul.querySelectorAll(":scope > li > em"),
+        ];
       const up = ems.filter((e) => e.classList.contains("up")).length,
         dn = ems.filter((e) => e.classList.contains("dn")).length;
       ems.forEach((e) => {
@@ -2016,7 +2297,9 @@
       if (!tip) return setTimeout(hook, 500);
       new MutationObserver(() => {
         if (hwOn()) fix(tip);
-      }).observe(tip, { childList: true });
+      }).observe(tip, {
+        childList: true,
+      });
       if (hwOn()) fix(tip);
     };
     hook();
@@ -2031,7 +2314,10 @@
     JSON.stringify(
       Object.keys(o || {})
         .sort()
-        .map((k) => [k, o[k]]),
+        .map((k) => [
+          k,
+          o[k],
+        ]),
     );
   function v18gear(tab, m) {
     const stage = tab.querySelector(":scope > .hero-grid > .stage"),
@@ -2048,8 +2334,14 @@
         on: (x) => eqKey(x.eq) === eqKey(eqNow(heroNow())),
         load: async (i) => {
           if (heroNow().busy)
-            return { ok: false, error: "Идёт бой - снаряжение сменится после боя" };
-          const r = await tpApi("/api/gearSlot", { a: "load", i });
+            return {
+              ok: false,
+              error: "Идёт бой - снаряжение сменится после боя",
+            };
+          const r = await tpApi("/api/gearSlot", {
+            a: "load",
+            i,
+          });
           if (r && r.ok && r.gslots) heroNow().gsl = r.gslots;
           if (r && r.note) {
             TPS.gear.msg = r.note;
@@ -2058,12 +2350,24 @@
           return r;
         },
         save: async (i, name) => {
-          const r = await tpApi("/api/gearSlot", { a: "save", i, ...(name ? { name } : {}) });
+          const r = await tpApi("/api/gearSlot", {
+            a: "save",
+            i,
+            ...(name
+              ? {
+                  name,
+                }
+              : {}),
+          });
           if (r && r.ok && r.gslots) heroNow().gsl = r.gslots;
           return r;
         },
         rename: async (i, name) => {
-          const r = await tpApi("/api/gearSlot", { a: "name", i, name });
+          const r = await tpApi("/api/gearSlot", {
+            a: "name",
+            i,
+            name,
+          });
           if (r && r.ok && r.gslots) heroNow().gsl = r.gslots;
           return r;
         },
@@ -2082,7 +2386,9 @@
   };
   new MutationObserver(later).observe(document.documentElement, {
     attributes: true,
-    attributeFilter: ["class"],
+    attributeFilter: [
+      "class",
+    ],
   });
   const boot = () => {
     const tab = document.getElementById("tab-hero");
@@ -2091,7 +2397,9 @@
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ["class"],
+        attributeFilter: [
+          "class",
+        ],
       });
     new MutationObserver((ms) => {
       for (const m of ms)
@@ -2101,7 +2409,10 @@
             (n.matches(".ctxm, .lgi-tip") || n.querySelector(".ctxm, .lgi-tip"))
           )
             return later();
-    }).observe(document.body, { childList: true, subtree: true });
+    }).observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
     sync();
   };
   if (document.body) boot();

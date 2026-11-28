@@ -22,7 +22,15 @@
   const money = (n) => (T.X ? T.X.money(n) : String(n));
   const sec = (ms) => Math.max(0, Math.ceil(ms / 1000));
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     let s = "legion";
     try {
@@ -111,7 +119,13 @@
     if (inv)
       inv.onclick = (e) => {
         closeMenu();
-        op({ op: "invite", to: l }, e.currentTarget);
+        op(
+          {
+            op: "invite",
+            to: l,
+          },
+          e.currentTarget,
+        );
       };
     m.querySelectorAll("[data-trcm]").forEach((b) => {
       b.onclick = () => {
@@ -140,7 +154,9 @@
       document.addEventListener("keydown", escMenu);
     }, 0);
     try {
-      m.querySelector("button:not([disabled])").focus({ preventScroll: true });
+      m.querySelector("button:not([disabled])").focus({
+        preventScroll: true,
+      });
     } catch {}
   }
   const outMenu = (e) => {
@@ -166,7 +182,10 @@
     }
     if (tr === undefined) return;
     const was = T.tr && T.tr.s;
-    T.tr = tr || { inv: [], s: null };
+    T.tr = tr || {
+      inv: [],
+      s: null,
+    };
     const s = T.tr.s;
     if (s && s.cd != null && s.cd > 0) T.cdEnd = Date.now() + s.cd;
     else if (!s || s.cd == null) T.cdEnd = 0;
@@ -251,17 +270,46 @@
       (out
         ? `<div class="tr-ic out"><p>Ждём ответа: <b>${esc(out.n)}</b> <span class="tr-left" data-left="${now + out.left}">${sec(out.left)} с</span></p><div class="tr-ib"><button type="button" class="btn ghost sm" data-trout>Отменить</button></div></div>`
         : "");
-    T.inv
-      .querySelectorAll("[data-tracc]")
-      .forEach((b) => (b.onclick = () => op({ op: "accept", from: b.dataset.tracc }, b)));
-    T.inv
-      .querySelectorAll("[data-trdec]")
-      .forEach((b) => (b.onclick = () => op({ op: "decline", from: b.dataset.trdec }, b)));
+    T.inv.querySelectorAll("[data-tracc]").forEach(
+      (b) =>
+        (b.onclick = () =>
+          op(
+            {
+              op: "accept",
+              from: b.dataset.tracc,
+            },
+            b,
+          )),
+    );
+    T.inv.querySelectorAll("[data-trdec]").forEach(
+      (b) =>
+        (b.onclick = () =>
+          op(
+            {
+              op: "decline",
+              from: b.dataset.trdec,
+            },
+            b,
+          )),
+    );
     const o = T.inv.querySelector("[data-trout]");
-    if (o) o.onclick = () => op({ op: "cancel" }, o);
+    if (o)
+      o.onclick = () =>
+        op(
+          {
+            op: "cancel",
+          },
+          o,
+        );
   }
 
-  const cellOf = (it) => ({ it, n: Math.max(1, +it.n || 1), uids: [it.uid] });
+  const cellOf = (it) => ({
+    it,
+    n: Math.max(1, +it.n || 1),
+    uids: [
+      it.uid,
+    ],
+  });
   function sideCells(side, mine) {
     const chg = !mine && side.chg ? new Set(side.chg.add || []) : null;
     const L = IG(),
@@ -269,7 +317,10 @@
         .map((it) => {
           const c = cellOf(it),
             cls = chg && chg.has(it.uid) ? " tr-chg" : "";
-          return `<div class="tr-slot${cls}">${L.cell(c, { art: (x) => T.X.art(x), attr: `data-trit="${mine ? "me" : "th"}"` })}${mine ? `<button type="button" class="tr-rm" data-trrm="${esc(it.uid)}" aria-label="Убрать ${esc(it.name)}">×</button>` : ""}${chg && chg.has(it.uid) ? '<i class="tr-new">новое</i>' : ""}</div>`;
+          return `<div class="tr-slot${cls}">${L.cell(c, {
+            art: (x) => T.X.art(x),
+            attr: `data-trit="${mine ? "me" : "th"}"`,
+          })}${mine ? `<button type="button" class="tr-rm" data-trrm="${esc(it.uid)}" aria-label="Убрать ${esc(it.name)}">×</button>` : ""}${chg && chg.has(it.uid) ? '<i class="tr-new">новое</i>' : ""}</div>`;
         })
         .join("");
     const empty = Math.max(0, (T.tr.s.max || 6) - side.items.length);
@@ -366,7 +417,17 @@
         ${T.warn && s.warn ? warnHtml(s.warn) : ""}
         ${T.qty ? qtyHtml() : ""}
         <div class="tr-bagh"><h3>Твоя сумка</h3><span class="note">${full ? `Не больше ${s.max || 6} вещей` : "Перетащи вещь в «Ты отдаёшь» или нажми на неё"}</span></div>
-        ${inv2(h) ? '<div class="tr-inv2" data-trinv></div>' : cells.length ? IG().grid(cells, { art: (x) => T.X.art(x), drag: !full && !s.wait, label: "Сумка" }) : '<p class="note">В сумке пусто.</p>'}
+        ${
+          inv2(h)
+            ? '<div class="tr-inv2" data-trinv></div>'
+            : cells.length
+              ? IG().grid(cells, {
+                  art: (x) => T.X.art(x),
+                  drag: !full && !s.wait,
+                  label: "Сумка",
+                })
+              : '<p class="note">В сумке пусто.</p>'
+        }
         <p class="note">Надетое не отдаётся — сначала сними. Обмен без налога; игра проверит обе сумки и монеты и проведёт его целиком или никак.</p>
       </div>`;
     const sc2 = T.win.querySelector(".tr-body");
@@ -375,13 +436,17 @@
       const i = T.win.querySelector(".tr-coins input");
       if (i) {
         i.value = keepCoin;
-        i.focus({ preventScroll: true });
+        i.focus({
+          preventScroll: true,
+        });
       }
     }
     bindWin();
     if (first)
       try {
-        T.win.querySelector(".tr-rdy").focus({ preventScroll: true });
+        T.win.querySelector(".tr-rdy").focus({
+          preventScroll: true,
+        });
       } catch {}
   }
   function warnHtml(w) {
@@ -400,7 +465,10 @@
     if (!s) return;
     op({
       op: "offer",
-      items: items.map((x) => ({ uid: x.uid, n: Math.max(1, +x.n || 1) })),
+      items: items.map((x) => ({
+        uid: x.uid,
+        n: Math.max(1, +x.n || 1),
+      })),
       coins: Math.max(0, Math.floor(+coins || 0)),
     });
   }
@@ -414,14 +482,21 @@
       toast(`«${it.name}» привязана к тебе: легендарную вещь нельзя обменять или передать`, true);
       return;
     }
-    const items = s.me.items.map((x) => ({ uid: x.uid, n: x.n }));
+    const items = s.me.items.map((x) => ({
+      uid: x.uid,
+      n: x.n,
+    }));
     if (!it.wearable) {
       const total = (h.items || []).filter((x) => x.id === it.id && !x.on).length,
         had = s.me.items.find((x) => x.id === it.id);
       if (n == null) {
         const max = total - (had ? +had.n || 1 : 0);
         if (max > 1) {
-          T.qty = { it, max: had ? total : max, uid: had ? had.uid : uid };
+          T.qty = {
+            it,
+            max: had ? total : max,
+            uid: had ? had.uid : uid,
+          };
           winRender();
           return;
         }
@@ -440,18 +515,33 @@
       toast(`не больше ${s.max || 6} вещей`, true);
       return;
     }
-    items.push({ uid, n: n || 1 });
+    items.push({
+      uid,
+      n: n || 1,
+    });
     send(items, s.me.coins);
   }
   function bindWin() {
     const W = T.win,
       s = T.tr.s;
-    W.querySelector("[data-trx]").onclick = (e) => op({ op: "cancel" }, e.currentTarget);
+    W.querySelector("[data-trx]").onclick = (e) =>
+      op(
+        {
+          op: "cancel",
+        },
+        e.currentTarget,
+      );
     const rd = W.querySelector("[data-trrdy]");
     if (rd)
       rd.onclick = () => {
         T.warn = false;
-        op({ op: "ready", on: !s.me.ready }, rd);
+        op(
+          {
+            op: "ready",
+            on: !s.me.ready,
+          },
+          rd,
+        );
       };
     const cf = W.querySelector("[data-trconf]");
     if (cf)
@@ -461,13 +551,23 @@
           winRender();
           return;
         }
-        op({ op: "confirm" }, cf);
+        op(
+          {
+            op: "confirm",
+          },
+          cf,
+        );
       };
     const su = W.querySelector("[data-trsure]");
     if (su)
       su.onclick = () => {
         T.warn = false;
-        op({ op: "confirm" }, su);
+        op(
+          {
+            op: "confirm",
+          },
+          su,
+        );
       };
     const bk = W.querySelector("[data-trback]");
     if (bk)
@@ -526,7 +626,9 @@
         }
       };
       try {
-        qn.focus({ preventScroll: true });
+        qn.focus({
+          preventScroll: true,
+        });
         qn.select();
       } catch {}
     }
@@ -540,7 +642,11 @@
     };
     const tip = (el) => {
       const it = itemOf(el);
-      if (it && T.X.cardTip) T.X.cardTip(el, it, hero(), { cls: true, dur: true });
+      if (it && T.X.cardTip)
+        T.X.cardTip(el, it, hero(), {
+          cls: true,
+          dur: true,
+        });
     };
     W.onpointerover = (e) => {
       if (e.pointerType !== "mouse" || (T.drag && T.drag.active())) return;
@@ -622,8 +728,14 @@
     T.lgi = window.LGInventory.mount(el, {
       variant: "full",
       mode: "pick",
-      data: { hero: h, items: bag },
-      actions: { pick: (it) => tradePick(s, it), drop: (it) => tradePick(s, it) },
+      data: {
+        hero: h,
+        items: bag,
+      },
+      actions: {
+        pick: (it) => tradePick(s, it),
+        drop: (it) => tradePick(s, it),
+      },
       options: {
         header: false,
         vitals: false,
@@ -635,8 +747,15 @@
         dropSel: '[data-igdrop="give"]',
         can: (it) =>
           s.wait ? "Игра проводит обмен" : it && it.bound ? "Привязана: не передаётся" : true,
-        labels: { empty: "В сумке пусто." },
-        cardTip: T.X.cardTip ? (c, it) => T.X.cardTip(c, it, T.X.hero(), { cls: true }) : null,
+        labels: {
+          empty: "В сумке пусто.",
+        },
+        cardTip: T.X.cardTip
+          ? (c, it) =>
+              T.X.cardTip(c, it, T.X.hero(), {
+                cls: true,
+              })
+          : null,
         tipHide: T.X.tipHide ? () => T.X.tipHide() : null,
       },
     });
@@ -658,7 +777,14 @@
     clearTimeout(T.coinT);
     if (T.win) T.win.remove();
     if (T.inv) T.inv.remove();
-    Object.assign(T, { win: null, inv: null, tr: null, cdEnd: 0, warn: false, qty: null });
+    Object.assign(T, {
+      win: null,
+      inv: null,
+      tr: null,
+      cdEnd: 0,
+      warn: false,
+      qty: null,
+    });
   }
 
   function heroChanged() {
@@ -667,7 +793,10 @@
 
   const invite = (l, X) => {
     if (!T.X && X) T.X = X;
-    return op({ op: "invite", to: String(l || "").toLowerCase() });
+    return op({
+      op: "invite",
+      to: String(l || "").toLowerCase(),
+    });
   };
   window.LGTrade = {
     mount,

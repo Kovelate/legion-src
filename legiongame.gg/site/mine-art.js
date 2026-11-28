@@ -13,7 +13,11 @@
         .join("");
     if (!/^[0-9a-f]{6}$/i.test(s)) return null;
     const n = parseInt(s, 16);
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    return [
+      (n >> 16) & 255,
+      (n >> 8) & 255,
+      n & 255,
+    ];
   };
   const mix = (a, b, t) => {
     const A = hx(a),
@@ -35,7 +39,10 @@
   const rot = (px, py, cx, cy, a) => {
     const c = Math.cos(a),
       s = Math.sin(a);
-    return [cx + (px - cx) * c - (py - cy) * s, cy + (px - cx) * s + (py - cy) * c];
+    return [
+      cx + (px - cx) * c - (py - cy) * s,
+      cy + (px - cx) * s + (py - cy) * c,
+    ];
   };
 
   const twinkle = (x, y, k, c = "#fff") =>
@@ -46,7 +53,10 @@
     for (let i = 0; i < n; i++) {
       const a = a0 + (i / n) * Math.PI * 2,
         k = 1 - jit + r() * jit * 2;
-      pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]);
+      pts.push([
+        cx + Math.cos(a) * rx * k,
+        cy + Math.sin(a) * ry * k,
+      ]);
     }
     let d = "";
     for (let i = 0; i < n; i++) {
@@ -68,7 +78,10 @@
         end = k === 0 || k === n;
       const sy = Math.sin(a) ** full,
         sx = Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** 0.85;
-      top.push([x + sx * w * kx + peak * w * sy * 0.2, y - 3 - (end ? h * 0.12 : sy * h * ky)]);
+      top.push([
+        x + sx * w * kx + peak * w * sy * 0.2,
+        y - 3 - (end ? h * 0.12 : sy * h * ky),
+      ]);
     }
     return top;
   }
@@ -78,16 +91,41 @@
   function facets(top, x, y, w, h, s, C, r) {
     const n = top.length - 1,
       m = Math.max(1, Math.round(n * (0.45 + r() * 0.15)));
-    const R = [x - w * (0.12 - r() * 0.2), y - h * (0.42 + r() * 0.12)],
-      B = [x + w * (0.18 + r() * 0.12), y + 2 * s];
-    let g = `<path d="${P([...top.slice(1, m + 1), R])}" fill="${C.l}"/>`;
-    g += `<path d="${P([R, ...top.slice(m, n), B])}" fill="${C.d}" opacity=".78"/>`;
-    g += `<path d="${PL([top[0], [top[0][0] + w * 0.25, y - h * 0.08], [x + w * 0.2, y - h * 0.05], top[n]])} Q${f1(x)} ${f1(y + 7 * s)} ${f1(top[0][0])} ${f1(top[0][1])} Z" fill="${C.dd}" opacity=".4"/>`;
+    const R = [
+        x - w * (0.12 - r() * 0.2),
+        y - h * (0.42 + r() * 0.12),
+      ],
+      B = [
+        x + w * (0.18 + r() * 0.12),
+        y + 2 * s,
+      ];
+    let g = `<path d="${P([
+      ...top.slice(1, m + 1),
+      R,
+    ])}" fill="${C.l}"/>`;
+    g += `<path d="${P([
+      R,
+      ...top.slice(m, n),
+      B,
+    ])}" fill="${C.d}" opacity=".78"/>`;
+    g += `<path d="${PL([
+      top[0],
+      [
+        top[0][0] + w * 0.25,
+        y - h * 0.08,
+      ],
+      [
+        x + w * 0.2,
+        y - h * 0.05,
+      ],
+      top[n],
+    ])} Q${f1(x)} ${f1(y + 7 * s)} ${f1(top[0][0])} ${f1(top[0][1])} Z" fill="${C.dd}" opacity=".4"/>`;
     g += `<path d="M${f1(top[1][0])} ${f1(top[1][1])} L${f1(R[0])} ${f1(R[1])} L${f1(top[m][0])} ${f1(top[m][1])} M${f1(R[0])} ${f1(R[1])} L${f1(B[0])} ${f1(B[1] - 4 * s)}" stroke="${INK}" stroke-width="${f1(2.2 * s)}" opacity=".4" fill="none" stroke-linecap="round"/>`;
 
-    const hl = top
-      .slice(1, m + 1)
-      .map((p) => [p[0] + (R[0] - p[0]) * 0.18, p[1] + (R[1] - p[1]) * 0.18]);
+    const hl = top.slice(1, m + 1).map((p) => [
+      p[0] + (R[0] - p[0]) * 0.18,
+      p[1] + (R[1] - p[1]) * 0.18,
+    ]);
     if (hl.length > 1)
       g += `<path d="${PL(hl)}" stroke="${C.ll}" stroke-width="${f1(3.2 * s)}" fill="none" stroke-linecap="round" opacity=".9"/>`;
     return g;
@@ -154,7 +192,12 @@
     if (kind === "mossy") {
       const t2 = top.slice(1, Math.ceil(top.length * 0.7));
       g +=
-        `<path d="${PL(t2.map((p) => [p[0], p[1] - 3 * s]))} Q${f1(x + w * 0.1)} ${f1(y - h * 0.62)} ${f1(t2[0][0] + w * 0.12)} ${f1(t2[0][1] + h * 0.22)} Z" fill="#6fae4a" ${O(3)}/>` +
+        `<path d="${PL(
+          t2.map((p) => [
+            p[0],
+            p[1] - 3 * s,
+          ]),
+        )} Q${f1(x + w * 0.1)} ${f1(y - h * 0.62)} ${f1(t2[0][0] + w * 0.12)} ${f1(t2[0][1] + h * 0.22)} Z" fill="#6fae4a" ${O(3)}/>` +
         `<path d="M${f1(x - w * 0.3)} ${f1(y - h * 0.72)} q${f1(4 * s)} ${f1(-5 * s)} ${f1(9 * s)} ${f1(-2 * s)} M${f1(x)} ${f1(y - h * 0.82)} q${f1(4 * s)} ${f1(-4 * s)} ${f1(8 * s)} 0" stroke="#a8e070" stroke-width="${f1(2.5 * s)}" fill="none" stroke-linecap="round"/>` +
         `<path d="M${f1(x + w * 0.5)} ${f1(y - 4 * s)} v${f1(-10 * s)} M${f1(x + w * 0.66)} ${f1(y - 3 * s)} v${f1(-7 * s)}" stroke="#f3efd8" stroke-width="${f1(4 * s)}" stroke-linecap="round"/><path d="M${f1(x + w * 0.5 - 7 * s)} ${f1(y - 14 * s)} a${f1(7 * s)} ${f1(6 * s)} 0 0 1 ${f1(14 * s)} 0 Z" fill="#e8455c" ${O(2)}/><circle cx="${f1(x + w * 0.47)}" cy="${f1(y - 17 * s)}" r="${f1(1.6 * s)}" fill="#fff"/><path d="M${f1(x + w * 0.66 - 5 * s)} ${f1(y - 10 * s)} a${f1(5 * s)} ${f1(4.5 * s)} 0 0 1 ${f1(10 * s)} 0 Z" fill="#ffb03a" ${O(2)}/>`;
     }
@@ -170,7 +213,18 @@
     const k = 2 + Math.floor(r() * 2),
       a = top[k],
       b = top[k + 1];
-    g += `<path d="${P([a, b, [b[0] - 4 * s, b[1] + h * 0.3], [a[0] + 6 * s, a[1] + h * 0.26]])}" fill="${C.dd}" opacity=".35"/>`;
+    g += `<path d="${P([
+      a,
+      b,
+      [
+        b[0] - 4 * s,
+        b[1] + h * 0.3,
+      ],
+      [
+        a[0] + 6 * s,
+        a[1] + h * 0.26,
+      ],
+    ])}" fill="${C.dd}" opacity=".35"/>`;
 
     const vx = x - w * 0.5,
       vy = y - h * (0.35 + r() * 0.2);
@@ -213,7 +267,12 @@
   function sandRock(x, y, w, h, s, C, r, hard) {
     const top = outline(x, y, w * 1.04, h * (hard ? 1.1 : 0.98), r, 8, hard ? 0.14 : 0.08);
     let g = `<path d="${silPath(top, x, y, s)}" fill="${C.b}"/>` + facets(top, x, y, w, h, s, C, r);
-    const cols = [C.ll, C.d, C.l, C.dd];
+    const cols = [
+      C.ll,
+      C.d,
+      C.l,
+      C.dd,
+    ];
     for (let k = 0; k < 4; k++) {
       const yy = y - h * (0.14 + k * 0.2),
         half = w * Math.sqrt(Math.max(0, 1 - ((yy - (y - h * 0.3)) / h) ** 2)) * 0.95;
@@ -234,9 +293,12 @@
     const cols = hard ? 4 : 3,
       cw = ((w * 2) / cols) * 0.98;
     let g = "";
-    const order = Array.from({ length: cols }, (_, k) => k).sort(
-      (a, b) => Math.abs(b - (cols - 1) / 2) - Math.abs(a - (cols - 1) / 2),
-    );
+    const order = Array.from(
+      {
+        length: cols,
+      },
+      (_, k) => k,
+    ).sort((a, b) => Math.abs(b - (cols - 1) / 2) - Math.abs(a - (cols - 1) / 2));
     for (const k of order) {
       const cx = x - w + cw * (k + 0.5),
         ch = h * (0.75 + r() * 0.55) * (1 - Math.abs(k - (cols - 1) / 2) * 0.12),
@@ -245,26 +307,74 @@
         ty = yb - ch,
         e = hw * 0.42;
       g += `<path d="${P([
-        [cx - hw, yb],
-        [cx - hw, ty],
-        [cx - hw * 0.5, ty - e],
-        [cx + hw * 0.5, ty - e],
-        [cx + hw, ty],
-        [cx + hw, yb],
+        [
+          cx - hw,
+          yb,
+        ],
+        [
+          cx - hw,
+          ty,
+        ],
+        [
+          cx - hw * 0.5,
+          ty - e,
+        ],
+        [
+          cx + hw * 0.5,
+          ty - e,
+        ],
+        [
+          cx + hw,
+          ty,
+        ],
+        [
+          cx + hw,
+          yb,
+        ],
       ])}" fill="${C.b}" ${O(4)}/>`;
       g += `<path d="${P([
-        [cx + hw * 0.35, yb],
-        [cx + hw * 0.35, ty + e * 0.4],
-        [cx + hw, ty],
-        [cx + hw, yb],
+        [
+          cx + hw * 0.35,
+          yb,
+        ],
+        [
+          cx + hw * 0.35,
+          ty + e * 0.4,
+        ],
+        [
+          cx + hw,
+          ty,
+        ],
+        [
+          cx + hw,
+          yb,
+        ],
       ])}" fill="${C.d}"/>`;
       g += `<path d="${P([
-        [cx - hw, ty],
-        [cx - hw * 0.5, ty - e],
-        [cx + hw * 0.5, ty - e],
-        [cx + hw, ty],
-        [cx + hw * 0.5, ty + e * 0.7],
-        [cx - hw * 0.5, ty + e * 0.7],
+        [
+          cx - hw,
+          ty,
+        ],
+        [
+          cx - hw * 0.5,
+          ty - e,
+        ],
+        [
+          cx + hw * 0.5,
+          ty - e,
+        ],
+        [
+          cx + hw,
+          ty,
+        ],
+        [
+          cx + hw * 0.5,
+          ty + e * 0.7,
+        ],
+        [
+          cx - hw * 0.5,
+          ty + e * 0.7,
+        ],
       ])}" fill="${C.ll}" ${O(3)}/>`;
       g += `<path d="M${f1(cx - hw * 0.6)} ${f1(ty + ch * 0.45)} h${f1(hw * 0.5)}" stroke="${C.dd}" stroke-width="${f1(2.2 * s)}" opacity=".7"/>`;
       g += `<path d="M${f1(cx - hw)} ${f1(yb)} V${f1(ty)} L${f1(cx - hw * 0.5)} ${f1(ty - e)} H${f1(cx + hw * 0.5)} L${f1(cx + hw)} ${f1(ty)} V${f1(yb)}" fill="none" ${O(4)}/>`;
@@ -278,15 +388,32 @@
     const top = outline(x, y, w, h * (hard ? 1.2 : 1.05), r, hard ? 5 : 6, 0.18, -0.3);
     let g = `<path d="${silPath(top, x, y, s)}" fill="${C.b}"/>` + facets(top, x, y, w, h, s, C, r);
     g += `<path d="${P([
-      [x - w * 0.3, y - h * 0.2],
-      [x - w * 0.05, y - h * 0.75],
-      [x + w * 0.15, y - h * 0.6],
-      [x + w * 0.05, y - h * 0.18],
+      [
+        x - w * 0.3,
+        y - h * 0.2,
+      ],
+      [
+        x - w * 0.05,
+        y - h * 0.75,
+      ],
+      [
+        x + w * 0.15,
+        y - h * 0.6,
+      ],
+      [
+        x + w * 0.05,
+        y - h * 0.18,
+      ],
     ])}" fill="#ffffff" opacity=".28"/>`;
     g += `<path d="M${f1(x - w * 0.22)} ${f1(y - h * 0.3)} L${f1(x - w * 0.06)} ${f1(y - h * 0.66)}" stroke="#fff" stroke-width="${f1(3 * s)}" opacity=".8" stroke-linecap="round"/>`;
 
     const t2 = top.slice(1, top.length - 1);
-    g += `<path d="${PL(t2.map((p) => [p[0], p[1] + 3 * s]))}" stroke="#f4fbff" stroke-width="${f1(5 * s)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    g += `<path d="${PL(
+      t2.map((p) => [
+        p[0],
+        p[1] + 3 * s,
+      ]),
+    )}" stroke="#f4fbff" stroke-width="${f1(5 * s)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
     g += twinkle(x + w * 0.4, y - h * 0.55, 0.9 * s) + twinkle(x - w * 0.55, y - h * 0.3, 0.6 * s);
     g += `<path d="${silPath(top, x, y, s)}" fill="none" ${O(hard ? 5.5 : 4.5)}/>`;
 
@@ -297,11 +424,32 @@
   function rubbleRock(x, y, w, h, s, C, r, hard) {
     let g = "";
     const blocks = [
-      [-0.95, 0, 1.05, 0.5],
-      [0.08, 0, 0.9, 0.44],
-      [-0.6, 0.48, 1.15, 0.5],
+      [
+        -0.95,
+        0,
+        1.05,
+        0.5,
+      ],
+      [
+        0.08,
+        0,
+        0.9,
+        0.44,
+      ],
+      [
+        -0.6,
+        0.48,
+        1.15,
+        0.5,
+      ],
     ];
-    if (hard) blocks.push([-0.25, 0.96, 0.75, 0.38]);
+    if (hard)
+      blocks.push([
+        -0.25,
+        0.96,
+        0.75,
+        0.38,
+      ]);
     for (const [bx, by, bw, bh] of blocks) {
       const x0 = x + bx * w,
         y1 = y - by * h,
@@ -310,18 +458,48 @@
         tilt = (r() - 0.5) * 3 * s,
         ch = 4 * s;
       g += `<path d="${P([
-        [x0 + ch, y1],
-        [x0, y1 - ch],
-        [x0, y1 - hh],
-        [x0 + ww - ch, y1 - hh + tilt],
-        [x0 + ww, y1 - hh + ch + tilt],
-        [x0 + ww, y1],
+        [
+          x0 + ch,
+          y1,
+        ],
+        [
+          x0,
+          y1 - ch,
+        ],
+        [
+          x0,
+          y1 - hh,
+        ],
+        [
+          x0 + ww - ch,
+          y1 - hh + tilt,
+        ],
+        [
+          x0 + ww,
+          y1 - hh + ch + tilt,
+        ],
+        [
+          x0 + ww,
+          y1,
+        ],
       ])}" fill="${C.b}" ${O(4)}/>`;
       g += `<path d="${P([
-        [x0 + 3 * s, y1 - hh + 3 * s],
-        [x0 + ww - ch - 2 * s, y1 - hh + tilt + 3 * s],
-        [x0 + ww - ch - 2 * s, y1 - hh + tilt + 8 * s],
-        [x0 + 3 * s, y1 - hh + 8 * s],
+        [
+          x0 + 3 * s,
+          y1 - hh + 3 * s,
+        ],
+        [
+          x0 + ww - ch - 2 * s,
+          y1 - hh + tilt + 3 * s,
+        ],
+        [
+          x0 + ww - ch - 2 * s,
+          y1 - hh + tilt + 8 * s,
+        ],
+        [
+          x0 + 3 * s,
+          y1 - hh + 8 * s,
+        ],
       ])}" fill="${C.ll}" opacity=".85"/>`;
       g += `<path d="M${f1(x0 + ww - 7 * s)} ${f1(y1 - hh + 10 * s)} V${f1(y1 - 3 * s)}" stroke="${C.d}" stroke-width="${f1(5 * s)}" opacity=".9"/>`;
       if (r() < 0.6)
@@ -360,31 +538,123 @@
   }
 
   const ORE = {
-    coal: ["#2a2a34", "#5a5c72", "#121218"],
-    iron: ["#c8643a", "#f0965e", "#7a3018"],
-    copper: ["#e08a3e", "#ffc07a", "#8a4a1e"],
-    silver: ["#dfe6f2", "#ffffff", "#8a94aa"],
-    gold: ["#ffcf3a", "#fff0a0", "#c07a10"],
-    crystal: ["#7fe8ff", "#e0fbff", "#2a9ac0"],
-    sulfur: ["#f2e24a", "#fff8a8", "#a89418"],
-    peat: ["#6a4a32", "#9a7050", "#3a2618"],
-    bone_dust: ["#eee6cc", "#ffffff", "#a89a78"],
-    salt: ["#f4f8ff", "#ffffff", "#a8b8d0"],
-    relic: ["#e0b04a", "#fff0a0", "#8a6018"],
-    adamant: ["#9fc0e8", "#f0f8ff", "#4a6a9a"],
-    fire_opal: ["#ff6a2a", "#ffd08a", "#b02a10"],
-    emerald: ["#2fd07a", "#b0ffd0", "#0e7a40"],
-    amber: ["#ffa52a", "#ffe0a0", "#b0600a"],
-    sapphire: ["#3a7aff", "#b0d0ff", "#1a3aa8"],
-    topaz: ["#ffc23a", "#fff0b0", "#c07a0a"],
-    malachite: ["#1fa07a", "#7ae0b0", "#0a5a40"],
-    morion: ["#6a3a8a", "#c8a0e8", "#2a1440"],
-    aquamarine: ["#6fe8e8", "#e0ffff", "#2a9aa8"],
-    ruby: ["#ff2a4a", "#ffb0b8", "#a00a24"],
-    runestone: ["#a87aff", "#e8d8ff", "#5a3aa8"],
+    coal: [
+      "#2a2a34",
+      "#5a5c72",
+      "#121218",
+    ],
+    iron: [
+      "#c8643a",
+      "#f0965e",
+      "#7a3018",
+    ],
+    copper: [
+      "#e08a3e",
+      "#ffc07a",
+      "#8a4a1e",
+    ],
+    silver: [
+      "#dfe6f2",
+      "#ffffff",
+      "#8a94aa",
+    ],
+    gold: [
+      "#ffcf3a",
+      "#fff0a0",
+      "#c07a10",
+    ],
+    crystal: [
+      "#7fe8ff",
+      "#e0fbff",
+      "#2a9ac0",
+    ],
+    sulfur: [
+      "#f2e24a",
+      "#fff8a8",
+      "#a89418",
+    ],
+    peat: [
+      "#6a4a32",
+      "#9a7050",
+      "#3a2618",
+    ],
+    bone_dust: [
+      "#eee6cc",
+      "#ffffff",
+      "#a89a78",
+    ],
+    salt: [
+      "#f4f8ff",
+      "#ffffff",
+      "#a8b8d0",
+    ],
+    relic: [
+      "#e0b04a",
+      "#fff0a0",
+      "#8a6018",
+    ],
+    adamant: [
+      "#9fc0e8",
+      "#f0f8ff",
+      "#4a6a9a",
+    ],
+    fire_opal: [
+      "#ff6a2a",
+      "#ffd08a",
+      "#b02a10",
+    ],
+    emerald: [
+      "#2fd07a",
+      "#b0ffd0",
+      "#0e7a40",
+    ],
+    amber: [
+      "#ffa52a",
+      "#ffe0a0",
+      "#b0600a",
+    ],
+    sapphire: [
+      "#3a7aff",
+      "#b0d0ff",
+      "#1a3aa8",
+    ],
+    topaz: [
+      "#ffc23a",
+      "#fff0b0",
+      "#c07a0a",
+    ],
+    malachite: [
+      "#1fa07a",
+      "#7ae0b0",
+      "#0a5a40",
+    ],
+    morion: [
+      "#6a3a8a",
+      "#c8a0e8",
+      "#2a1440",
+    ],
+    aquamarine: [
+      "#6fe8e8",
+      "#e0ffff",
+      "#2a9aa8",
+    ],
+    ruby: [
+      "#ff2a4a",
+      "#ffb0b8",
+      "#a00a24",
+    ],
+    runestone: [
+      "#a87aff",
+      "#e8d8ff",
+      "#5a3aa8",
+    ],
   };
   const oc = (res) =>
-    ORE[res] || [((window.LGCraftWorld || {}).RES || {})[res] || "#ffcf3a", "#ffffff", "#6a5a40"];
+    ORE[res] || [
+      ((window.LGCraftWorld || {}).RES || {})[res] || "#ffcf3a",
+      "#ffffff",
+      "#6a5a40",
+    ];
 
   function vein(x, y, w, h, s, c, r, k = 1) {
     let d = "";
@@ -410,9 +680,27 @@
     for (let q = 0; q < n; q++) {
       const a = (q / n) * Math.PI * 2 + r() * 0.4,
         rr = k * (0.75 + r() * 0.4);
-      pts.push([px + Math.cos(a) * rr, py + Math.sin(a) * rr * 0.8]);
+      pts.push([
+        px + Math.cos(a) * rr,
+        py + Math.sin(a) * rr * 0.8,
+      ]);
     }
-    let g = `<path d="${P(pts)}" fill="${c[0]}" ${O(2.4)}/><path d="${P([pts[3], pts[4], pts[5], [px, py]])}" fill="${c[1]}" opacity=".85"/><path d="${P([pts[0], pts[1], [px, py]])}" fill="${c[2]}" opacity=".6"/>`;
+    let g = `<path d="${P(pts)}" fill="${c[0]}" ${O(2.4)}/><path d="${P([
+      pts[3],
+      pts[4],
+      pts[5],
+      [
+        px,
+        py,
+      ],
+    ])}" fill="${c[1]}" opacity=".85"/><path d="${P([
+      pts[0],
+      pts[1],
+      [
+        px,
+        py,
+      ],
+    ])}" fill="${c[2]}" opacity=".6"/>`;
     if (glint)
       g += `<circle cx="${f1(px - k * 0.3)}" cy="${f1(py - k * 0.35)}" r="${f1(k * 0.18)}" fill="#fff"/>`;
     return g;
@@ -422,23 +710,66 @@
     const a = (ang * Math.PI) / 180,
       hw = wd / 2,
       pts = [
-        [bx - hw, by],
-        [bx - hw, by - len * (1 - tip)],
-        [bx, by - len],
-        [bx + hw, by - len * (1 - tip)],
-        [bx + hw, by],
+        [
+          bx - hw,
+          by,
+        ],
+        [
+          bx - hw,
+          by - len * (1 - tip),
+        ],
+        [
+          bx,
+          by - len,
+        ],
+        [
+          bx + hw,
+          by - len * (1 - tip),
+        ],
+        [
+          bx + hw,
+          by,
+        ],
       ].map((p) => rot(p[0], p[1], bx, by, a));
     const mid = [
-      [bx - hw * 0.15, by],
-      [bx - hw * 0.15, by - len * (1 - tip)],
-      [bx, by - len],
+      [
+        bx - hw * 0.15,
+        by,
+      ],
+      [
+        bx - hw * 0.15,
+        by - len * (1 - tip),
+      ],
+      [
+        bx,
+        by - len,
+      ],
     ].map((p) => rot(p[0], p[1], bx, by, a));
-    const right = [mid[0], mid[1], mid[2], pts[3], pts[4]];
+    const right = [
+      mid[0],
+      mid[1],
+      mid[2],
+      pts[3],
+      pts[4],
+    ];
     const gl = [
-      [bx - hw * 0.55, by - len * 0.12],
-      [bx - hw * 0.55, by - len * (1 - tip) + 2],
+      [
+        bx - hw * 0.55,
+        by - len * 0.12,
+      ],
+      [
+        bx - hw * 0.55,
+        by - len * (1 - tip) + 2,
+      ],
     ].map((p) => rot(p[0], p[1], bx, by, a));
-    return `<path d="${P(pts)}" fill="${c[0]}"/><path d="${P(right)}" fill="${c[2]}" opacity=".55"/><path d="${P([pts[1], pts[2], mid[2], mid[1]])}" fill="${c[1]}" opacity=".9"/><path d="${PL(gl)}" stroke="#fff" stroke-width="${f1(wd * 0.16)}" stroke-linecap="round" opacity=".85"/><path d="${P(pts)}" fill="none" ${O(stroke)}/>`;
+    return `<path d="${P(pts)}" fill="${c[0]}"/><path d="${P(right)}" fill="${c[2]}" opacity=".55"/><path d="${P(
+      [
+        pts[1],
+        pts[2],
+        mid[2],
+        mid[1],
+      ],
+    )}" fill="${c[1]}" opacity=".9"/><path d="${PL(gl)}" stroke="#fff" stroke-width="${f1(wd * 0.16)}" stroke-linecap="round" opacity=".85"/><path d="${P(pts)}" fill="none" ${O(stroke)}/>`;
   }
 
   function cabochon(px, py, rx, ry, c, extra = "") {
@@ -446,12 +777,53 @@
   }
 
   function octa(px, py, k, c) {
-    const T = [px, py - k * 1.25],
-      B = [px, py + k * 0.95],
-      L = [px - k * 0.85, py - k * 0.1],
-      R = [px + k * 0.85, py - k * 0.1],
-      M = [px + k * 0.15, py + k * 0.05];
-    return `<path d="${P([T, R, B, L])}" fill="${c[0]}"/><path d="${P([T, L, M])}" fill="${c[1]}"/><path d="${P([T, M, R])}" fill="${c[0]}"/><path d="${P([L, M, B])}" fill="${c[2]}" opacity=".7"/><path d="${P([M, R, B])}" fill="${c[2]}"/><path d="${P([T, R, B, L])}" fill="none" ${O(2.8)}/><path d="M${f1(T[0])} ${f1(T[1])} L${f1(M[0])} ${f1(M[1])} L${f1(B[0])} ${f1(B[1])} M${f1(L[0])} ${f1(L[1])} L${f1(M[0])} ${f1(M[1])} L${f1(R[0])} ${f1(R[1])}" stroke="${INK}" stroke-width="1.4" opacity=".45" fill="none"/>`;
+    const T = [
+        px,
+        py - k * 1.25,
+      ],
+      B = [
+        px,
+        py + k * 0.95,
+      ],
+      L = [
+        px - k * 0.85,
+        py - k * 0.1,
+      ],
+      R = [
+        px + k * 0.85,
+        py - k * 0.1,
+      ],
+      M = [
+        px + k * 0.15,
+        py + k * 0.05,
+      ];
+    return `<path d="${P([
+      T,
+      R,
+      B,
+      L,
+    ])}" fill="${c[0]}"/><path d="${P([
+      T,
+      L,
+      M,
+    ])}" fill="${c[1]}"/><path d="${P([
+      T,
+      M,
+      R,
+    ])}" fill="${c[0]}"/><path d="${P([
+      L,
+      M,
+      B,
+    ])}" fill="${c[2]}" opacity=".7"/><path d="${P([
+      M,
+      R,
+      B,
+    ])}" fill="${c[2]}"/><path d="${P([
+      T,
+      R,
+      B,
+      L,
+    ])}" fill="none" ${O(2.8)}/><path d="M${f1(T[0])} ${f1(T[1])} L${f1(M[0])} ${f1(M[1])} L${f1(B[0])} ${f1(B[1])} M${f1(L[0])} ${f1(L[1])} L${f1(M[0])} ${f1(M[1])} L${f1(R[0])} ${f1(R[1])}" stroke="${INK}" stroke-width="1.4" opacity=".45" fill="none"/>`;
   }
 
   const cluster = (cx, cy, s, c, spec, tip, wdK = 1) =>
@@ -471,10 +843,15 @@
     const glow = (k = 1) =>
       `<ellipse cx="${f1(x)}" cy="${f1(y - h * 0.75)}" rx="${f1(w * 1.45 * k)}" ry="${f1(h * 1.05 * k)}" fill="${c[0]}" opacity=".16"/><ellipse cx="${f1(x)}" cy="${f1(y - h * 0.75)}" rx="${f1(w * 1.05 * k)}" ry="${f1(h * 0.75 * k)}" fill="${c[1]}" opacity=".12"/>`;
     const spots = (n) =>
-      Array.from({ length: n }, (_, k) => [
-        x + (k / Math.max(1, n - 1) - 0.5) * w * 1.15 + (r() - 0.5) * 8 * s,
-        y - h * (0.28 + r() * 0.4),
-      ]);
+      Array.from(
+        {
+          length: n,
+        },
+        (_, k) => [
+          x + (k / Math.max(1, n - 1) - 0.5) * w * 1.15 + (r() - 0.5) * 8 * s,
+          y - h * (0.28 + r() * 0.4),
+        ],
+      );
     const sparkle = (n, k = 1) => {
       let t = "";
       for (let q = 0; q < n; q++)
@@ -491,14 +868,35 @@
         for (const [px, py] of spots(rare ? 5 : 4)) {
           const k = (8 + r() * 4) * s;
           g += `<path d="${P([
-            [px - k, py + k * 0.4],
-            [px - k * 0.3, py - k],
-            [px + k, py - k * 0.3],
-            [px + k * 0.6, py + k * 0.8],
+            [
+              px - k,
+              py + k * 0.4,
+            ],
+            [
+              px - k * 0.3,
+              py - k,
+            ],
+            [
+              px + k,
+              py - k * 0.3,
+            ],
+            [
+              px + k * 0.6,
+              py + k * 0.8,
+            ],
           ])}" fill="${c[0]}" ${O(2.4)}/><path d="${P([
-            [px - k * 0.3, py - k],
-            [px + k, py - k * 0.3],
-            [px + k * 0.1, py - k * 0.05],
+            [
+              px - k * 0.3,
+              py - k,
+            ],
+            [
+              px + k,
+              py - k * 0.3,
+            ],
+            [
+              px + k * 0.1,
+              py - k * 0.05,
+            ],
           ])}" fill="${c[1]}"/><path d="M${f1(px - k * 0.5)} ${f1(py + k * 0.2)} l${f1(k * 0.5)} ${f1(-k * 0.6)}" stroke="#9aa0c0" stroke-width="${f1(1.6 * s)}" stroke-linecap="round"/>`;
         }
         break;
@@ -508,7 +906,20 @@
         g += `<path d="M${f1(x - w * 0.5)} ${f1(y - 6 * s)} q${f1(4 * s)} ${f1(-8 * s)} ${f1(8 * s)} 0" stroke="${c[2]}" stroke-width="${f1(3 * s)}" fill="none" opacity=".6"/>`;
         break;
       case "copper":
-        g += vein(x, y, w, h, s, ["#3aa88a", "#8ae8c8", "#1a5a48"], r, 2);
+        g += vein(
+          x,
+          y,
+          w,
+          h,
+          s,
+          [
+            "#3aa88a",
+            "#8ae8c8",
+            "#1a5a48",
+          ],
+          r,
+          2,
+        );
         for (const [px, py] of spots(3))
           g +=
             nugget(px, py, (7.5 + r() * 3) * s, c, r) +
@@ -532,10 +943,28 @@
           s,
           c,
           [
-            [-16, 34, -24],
-            [2, 48, -4, 15],
-            [18, 36, 20],
-            [-4, 22, 40, 10],
+            [
+              -16,
+              34,
+              -24,
+            ],
+            [
+              2,
+              48,
+              -4,
+              15,
+            ],
+            [
+              18,
+              36,
+              20,
+            ],
+            [
+              -4,
+              22,
+              40,
+              10,
+            ],
           ],
           0.3,
         );
@@ -560,7 +989,10 @@
             k = 3.4 * s;
           return (
             `<path d="M${f1(p1[0])} ${f1(p1[1])} L${f1(p2[0])} ${f1(p2[1])}" stroke="${INK}" stroke-width="${f1(7.5 * s)}" stroke-linecap="round"/><path d="M${f1(p1[0])} ${f1(p1[1])} L${f1(p2[0])} ${f1(p2[1])}" stroke="${c[0]}" stroke-width="${f1(4 * s)}" stroke-linecap="round"/>` +
-            [p1, p2]
+            [
+              p1,
+              p2,
+            ]
               .map(
                 (p) =>
                   `<circle cx="${f1(p[0])}" cy="${f1(p[1] - k * 0.6)}" r="${f1(k)}" fill="${c[0]}" ${O(2)}/><circle cx="${f1(p[0])}" cy="${f1(p[1] + k * 0.6)}" r="${f1(k)}" fill="${c[0]}" ${O(2)}/>`,
@@ -582,22 +1014,64 @@
         for (const [px, py] of spots(4)) {
           const k = (6 + r() * 3) * s;
           g += `<path d="${P([
-            [px - k, py - k * 0.5],
-            [px, py - k],
-            [px + k, py - k * 0.5],
-            [px + k, py + k * 0.6],
-            [px, py + k],
-            [px - k, py + k * 0.6],
+            [
+              px - k,
+              py - k * 0.5,
+            ],
+            [
+              px,
+              py - k,
+            ],
+            [
+              px + k,
+              py - k * 0.5,
+            ],
+            [
+              px + k,
+              py + k * 0.6,
+            ],
+            [
+              px,
+              py + k,
+            ],
+            [
+              px - k,
+              py + k * 0.6,
+            ],
           ])}" fill="${c[0]}" ${O(2.2)}/><path d="${P([
-            [px - k, py - k * 0.5],
-            [px, py - k],
-            [px + k, py - k * 0.5],
-            [px, py],
+            [
+              px - k,
+              py - k * 0.5,
+            ],
+            [
+              px,
+              py - k,
+            ],
+            [
+              px + k,
+              py - k * 0.5,
+            ],
+            [
+              px,
+              py,
+            ],
           ])}" fill="#fff"/><path d="${P([
-            [px, py],
-            [px + k, py - k * 0.5],
-            [px + k, py + k * 0.6],
-            [px, py + k],
+            [
+              px,
+              py,
+            ],
+            [
+              px + k,
+              py - k * 0.5,
+            ],
+            [
+              px + k,
+              py + k * 0.6,
+            ],
+            [
+              px,
+              py + k,
+            ],
           ])}" fill="${c[2]}" opacity=".6"/>`;
         }
         g += sparkle(1, 0.7);
@@ -609,10 +1083,22 @@
         g += `<circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(k)}" fill="${c[0]}" ${O(2.6)}/><circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(k * 0.65)}" fill="none" stroke="${c[2]}" stroke-width="${f1(2 * s)}"/><path d="M${f1(px - k * 0.3)} ${f1(py + k * 0.25)} l${f1(k * 0.3)} ${f1(-k * 0.6)} l${f1(k * 0.3)} ${f1(k * 0.6)}" stroke="${c[2]}" stroke-width="${f1(2 * s)}" fill="none"/><path d="M${f1(px - k * 0.55)} ${f1(py - k * 0.5)} a${f1(k * 0.7)} ${f1(k * 0.7)} 0 0 1 ${f1(k * 0.6)} ${f1(-k * 0.3)}" stroke="${c[1]}" stroke-width="${f1(2.4 * s)}" fill="none" stroke-linecap="round"/>`;
         g +=
           `<path d="${P([
-            [x + w * 0.2, y - h * 0.25],
-            [x + w * 0.35, y - h * 0.55],
-            [x + w * 0.7, y - h * 0.48],
-            [x + w * 0.62, y - h * 0.2],
+            [
+              x + w * 0.2,
+              y - h * 0.25,
+            ],
+            [
+              x + w * 0.35,
+              y - h * 0.55,
+            ],
+            [
+              x + w * 0.7,
+              y - h * 0.48,
+            ],
+            [
+              x + w * 0.62,
+              y - h * 0.2,
+            ],
           ])}" fill="#c8784a" ${O(2.4)}/><path d="M${f1(x + w * 0.3)} ${f1(y - h * 0.4)} h${f1(w * 0.3)}" stroke="#f3efd8" stroke-width="${f1(2 * s)}"/>` +
           sparkle(2);
         break;
@@ -628,7 +1114,12 @@
         break;
       case "fire_opal": {
         const fl = (px, py, k) =>
-          ["#ffe24a", "#ff2a8a", "#3affc0", "#ffffff"]
+          [
+            "#ffe24a",
+            "#ff2a8a",
+            "#3affc0",
+            "#ffffff",
+          ]
             .map(
               (col, q) =>
                 `<circle cx="${f1(px + Math.cos(q * 1.7) * k * 0.45)}" cy="${f1(py + Math.sin(q * 1.7) * k * 0.3)}" r="${f1(k * 0.12)}" fill="${col}" opacity=".9"/>`,
@@ -658,9 +1149,24 @@
             s,
             c,
             [
-              [-16, 36, -14, 16],
-              [3, 50, 2, 18],
-              [20, 32, 18, 15],
+              [
+                -16,
+                36,
+                -14,
+                16,
+              ],
+              [
+                3,
+                50,
+                2,
+                18,
+              ],
+              [
+                20,
+                32,
+                18,
+                15,
+              ],
             ],
             0.08,
           ) +
@@ -687,8 +1193,18 @@
             s,
             c,
             [
-              [-14, 40, -18, 15],
-              [6, 52, 6, 17],
+              [
+                -14,
+                40,
+                -18,
+                15,
+              ],
+              [
+                6,
+                52,
+                6,
+                17,
+              ],
             ],
             0.42,
           ) +
@@ -704,9 +1220,24 @@
             s,
             c,
             [
-              [-14, 44, -16, 14],
-              [6, 56, 3, 15],
-              [22, 34, 22, 12],
+              [
+                -14,
+                44,
+                -16,
+                14,
+              ],
+              [
+                6,
+                56,
+                3,
+                15,
+              ],
+              [
+                22,
+                34,
+                22,
+                12,
+              ],
             ],
             0.24,
           ) +
@@ -735,9 +1266,24 @@
             s,
             c,
             [
-              [-16, 38, -20, 14],
-              [2, 52, -2, 16],
-              [18, 40, 18, 14],
+              [
+                -16,
+                38,
+                -20,
+                14,
+              ],
+              [
+                2,
+                52,
+                -2,
+                16,
+              ],
+              [
+                18,
+                40,
+                18,
+                14,
+              ],
             ],
             0.3,
           ) +
@@ -752,10 +1298,30 @@
             s,
             c,
             [
-              [-18, 46, -22, 10],
-              [-4, 60, -6, 11],
-              [10, 54, 10, 10],
-              [22, 38, 26, 9],
+              [
+                -18,
+                46,
+                -22,
+                10,
+              ],
+              [
+                -4,
+                60,
+                -6,
+                11,
+              ],
+              [
+                10,
+                54,
+                10,
+                10,
+              ],
+              [
+                22,
+                38,
+                26,
+                9,
+              ],
             ],
             0.18,
           ) +
@@ -770,9 +1336,24 @@
             s,
             c,
             [
-              [-15, 30, -16, 18],
-              [6, 40, 4, 20],
-              [24, 24, 22, 15],
+              [
+                -15,
+                30,
+                -16,
+                18,
+              ],
+              [
+                6,
+                40,
+                4,
+                20,
+              ],
+              [
+                24,
+                24,
+                22,
+                15,
+              ],
             ],
             0.3,
           ) +
@@ -785,16 +1366,43 @@
         g +=
           glow() +
           `<path d="${P([
-            [px - k * 0.8, py + k * 0.9],
-            [px - k * 0.9, py - k * 0.6],
-            [px - k * 0.2, py - k * 1.1],
-            [px + k * 0.8, py - k * 0.7],
-            [px + k * 0.85, py + k * 0.9],
+            [
+              px - k * 0.8,
+              py + k * 0.9,
+            ],
+            [
+              px - k * 0.9,
+              py - k * 0.6,
+            ],
+            [
+              px - k * 0.2,
+              py - k * 1.1,
+            ],
+            [
+              px + k * 0.8,
+              py - k * 0.7,
+            ],
+            [
+              px + k * 0.85,
+              py + k * 0.9,
+            ],
           ])}" fill="#6a6478" ${O(2.8)}/><path d="${P([
-            [px - k * 0.9, py - k * 0.6],
-            [px - k * 0.2, py - k * 1.1],
-            [px + k * 0.8, py - k * 0.7],
-            [px - k * 0.1, py - k * 0.45],
+            [
+              px - k * 0.9,
+              py - k * 0.6,
+            ],
+            [
+              px - k * 0.2,
+              py - k * 1.1,
+            ],
+            [
+              px + k * 0.8,
+              py - k * 0.7,
+            ],
+            [
+              px - k * 0.1,
+              py - k * 0.45,
+            ],
           ])}" fill="#8a849a"/>`;
         const rn = `M${f1(px - k * 0.3)} ${f1(py + k * 0.6)} V${f1(py - k * 0.5)} L${f1(px + k * 0.3)} ${f1(py - k * 0.1)} L${f1(px - k * 0.3)} ${f1(py + k * 0.2)} M${f1(px + k * 0.35)} ${f1(py + k * 0.6)} V${f1(py + k * 0.1)}`;
         g +=
@@ -823,12 +1431,31 @@
   ]);
 
   function wall(x, y, pal, r) {
-    const C = tones([lit(pal[0], 0.12), lit(pal[1], 0.25), drk(pal[0], 0.25)]);
+    const C = tones([
+      lit(pal[0], 0.12),
+      lit(pal[1], 0.25),
+      drk(pal[0], 0.25),
+    ]);
     let g = `<ellipse cx="${x + 4}" cy="${y + 2}" rx="70" ry="14" fill="#000" opacity=".38"/>`;
     for (const [dx, ww, hh, dy] of [
-      [-30, 30, 120, -4],
-      [26, 32, 104, -2],
-      [-2, 40, 168, 0],
+      [
+        -30,
+        30,
+        120,
+        -4,
+      ],
+      [
+        26,
+        32,
+        104,
+        -2,
+      ],
+      [
+        -2,
+        40,
+        168,
+        0,
+      ],
     ]) {
       const bx = x + dx,
         by = y + dy,
@@ -914,7 +1541,11 @@
   }
   const stageOf = (p) => (p >= 0.75 ? 3 : p >= 0.45 ? 2 : p >= 0.15 ? 1 : 0);
 
-  const WOOD = ["#9a6636", "#c08a52", "#5e3a1c"];
+  const WOOD = [
+    "#9a6636",
+    "#c08a52",
+    "#5e3a1c",
+  ];
 
   function beam(x, y, w, h, r, o = {}) {
     const c = o.c || WOOD;
@@ -965,7 +1596,11 @@
       ORE.coal,
       ORE.gold,
       ORE.silver,
-      ["#a08a72", "#d0bca0", "#6a5a48"],
+      [
+        "#a08a72",
+        "#d0bca0",
+        "#6a5a48",
+      ],
       ORE.copper,
       ORE.crystal,
     ];
@@ -1000,7 +1635,13 @@
   function upLift(ex, top, n, done, r) {
     let s = `<circle cx="${ex}" cy="${top - 170}" r="150" fill="url(#cwLift)"/>`;
     s += `<path d="M${ex - 86} ${top - 30} V${top - 292} H${ex + 86} V${top - 30} Z" fill="#0c0910" ${O(5)}/>`;
-    s += [0, 1, 2, 3, 4]
+    s += [
+      0,
+      1,
+      2,
+      3,
+      4,
+    ]
       .map(
         (k) =>
           `<path d="M${ex - 82} ${top - 70 - k * 46} H${ex + 82}" stroke="#1e1824" stroke-width="5"/>`,
@@ -1010,26 +1651,48 @@
     s +=
       beam(ex - 104, top - 302, 18, 274, r, {
         nails: [
-          [ex - 95, top - 276],
-          [ex - 95, top - 54],
+          [
+            ex - 95,
+            top - 276,
+          ],
+          [
+            ex - 95,
+            top - 54,
+          ],
         ],
       }) +
       beam(ex + 86, top - 302, 18, 274, r, {
         nails: [
-          [ex + 95, top - 276],
-          [ex + 95, top - 54],
+          [
+            ex + 95,
+            top - 276,
+          ],
+          [
+            ex + 95,
+            top - 54,
+          ],
         ],
       });
     s += beam(ex - 128, top - 318, 256, 22, r, {
       nails: [
-        [ex - 116, top - 307],
-        [ex + 116, top - 307],
+        [
+          ex - 116,
+          top - 307,
+        ],
+        [
+          ex + 116,
+          top - 307,
+        ],
       ],
     });
 
     s +=
       `<circle cx="${ex}" cy="${top - 292}" r="20" fill="#6a6a78" ${O(3.5)}/><circle cx="${ex}" cy="${top - 292}" r="13" fill="none" stroke="#9a9aa8" stroke-width="3"/>` +
-      [0, 1, 2]
+      [
+        0,
+        1,
+        2,
+      ]
         .map((k) => {
           const a = (k * Math.PI) / 3;
           return `<path d="M${f1(ex - Math.cos(a) * 13)} ${f1(top - 292 - Math.sin(a) * 13)} L${f1(ex + Math.cos(a) * 13)} ${f1(top - 292 + Math.sin(a) * 13)}" stroke="#4a4a56" stroke-width="2.6"/>`;
@@ -1040,7 +1703,13 @@
 
     s +=
       `<rect x="${ex - 58}" y="${top - 174}" width="116" height="118" rx="4" fill="#2a2632" ${O(5)}/><rect x="${ex - 50}" y="${top - 166}" width="100" height="102" fill="#3a3442"/>` +
-      [0, 1, 2, 3, 4]
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+      ]
         .map(
           (k) =>
             `<path d="M${f1(ex - 40 + k * 20)} ${top - 166} V${top - 64}" stroke="#7a7a88" stroke-width="4"/><path d="M${f1(ex - 41.5 + k * 20)} ${top - 166} V${top - 64}" stroke="#b8b8c8" stroke-width="1.2"/>`,
@@ -1048,10 +1717,22 @@
         .join("") +
       `<path d="M${ex - 58} ${top - 140} H${ex + 58} M${ex - 58} ${top - 92} H${ex + 58}" stroke="#5a5a68" stroke-width="7"/><path d="M${ex - 58} ${top - 140} H${ex + 58} M${ex - 58} ${top - 92} H${ex + 58}" stroke="${INK}" stroke-width="1.6" opacity=".6"/>` +
       [
-        [-52, -168],
-        [52, -168],
-        [-52, -62],
-        [52, -62],
+        [
+          -52,
+          -168,
+        ],
+        [
+          52,
+          -168,
+        ],
+        [
+          -52,
+          -62,
+        ],
+        [
+          52,
+          -62,
+        ],
       ]
         .map(
           ([dx, dy]) =>
@@ -1083,7 +1764,12 @@
     s += `<ellipse cx="${lx + 6}" cy="${ly + 2}" rx="118" ry="14" fill="#000" opacity=".32"/>`;
     s +=
       `<rect x="${lx - 86}" y="${ly - 14}" width="172" height="16" rx="3" fill="#5a5260" ${O(3.5)}/>` +
-      [0, 1, 2, 3]
+      [
+        0,
+        1,
+        2,
+        3,
+      ]
         .map(
           (k) =>
             `<path d="M${lx - 64 + k * 42} ${ly - 12} v12" stroke="${INK}" stroke-width="2" opacity=".4"/>`,
@@ -1092,27 +1778,49 @@
     s +=
       beam(lx - 92, ly - 236, 18, 236, r, {
         nails: [
-          [lx - 83, ly - 210],
-          [lx - 83, ly - 30],
+          [
+            lx - 83,
+            ly - 210,
+          ],
+          [
+            lx - 83,
+            ly - 30,
+          ],
         ],
       }) +
       beam(lx + 74, ly - 236, 18, 236, r, {
         nails: [
-          [lx + 83, ly - 210],
-          [lx + 83, ly - 30],
+          [
+            lx + 83,
+            ly - 210,
+          ],
+          [
+            lx + 83,
+            ly - 30,
+          ],
         ],
       });
     s += `<path d="M${lx - 74} ${ly - 160} L${lx - 30} ${ly - 222} M${lx + 74} ${ly - 160} L${lx + 30} ${ly - 222}" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M${lx - 74} ${ly - 160} L${lx - 30} ${ly - 222} M${lx + 74} ${ly - 160} L${lx + 30} ${ly - 222}" stroke="#9a6636" stroke-width="7" stroke-linecap="round"/>`;
     s += beam(lx - 112, ly - 252, 224, 20, r, {
       nails: [
-        [lx - 100, ly - 242],
-        [lx + 100, ly - 242],
+        [
+          lx - 100,
+          ly - 242,
+        ],
+        [
+          lx + 100,
+          ly - 242,
+        ],
       ],
     });
 
     s +=
       `<circle cx="${lx}" cy="${ly - 228}" r="20" fill="#6a6a78" ${O(3.5)}/><circle cx="${lx}" cy="${ly - 228}" r="13" fill="none" stroke="#9a9aa8" stroke-width="3"/>` +
-      [0, 1, 2]
+      [
+        0,
+        1,
+        2,
+      ]
         .map((k) => {
           const a = (k * Math.PI) / 3;
           return `<path d="M${f1(lx - Math.cos(a) * 13)} ${f1(ly - 228 - Math.sin(a) * 13)} L${f1(lx + Math.cos(a) * 13)} ${f1(ly - 228 + Math.sin(a) * 13)}" stroke="${INK}" stroke-width="2.2"/>`;
@@ -1124,7 +1832,14 @@
     s += `<rect x="${lx - 64}" y="${ly - 138}" width="128" height="124" rx="4" fill="#2a2632" ${O(5)}/>`;
     s +=
       `<rect x="${lx - 56}" y="${ly - 130}" width="112" height="108" fill="#3a3442"/>` +
-      [0, 1, 2, 3, 4, 5]
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+      ]
         .map(
           (k) =>
             `<path d="M${lx - 46 + k * 18.4} ${ly - 130} V${ly - 22}" stroke="#7a7a88" stroke-width="4"/><path d="M${lx - 47.5 + k * 18.4} ${ly - 130} V${ly - 22}" stroke="#b8b8c8" stroke-width="1.2"/>`,
@@ -1132,14 +1847,38 @@
         .join("");
     s += `<path d="M${lx - 64} ${ly - 112} H${lx + 64} M${lx - 64} ${ly - 60} H${lx + 64}" stroke="#5a5a68" stroke-width="7"/><path d="M${lx - 64} ${ly - 112} H${lx + 64} M${lx - 64} ${ly - 60} H${lx + 64}" stroke="${INK}" stroke-width="1.6" opacity=".6"/>`;
     s += [
-      [-58, -132],
-      [58, -132],
-      [-58, -20],
-      [58, -20],
-      [-58, -112],
-      [58, -112],
-      [-58, -60],
-      [58, -60],
+      [
+        -58,
+        -132,
+      ],
+      [
+        58,
+        -132,
+      ],
+      [
+        -58,
+        -20,
+      ],
+      [
+        58,
+        -20,
+      ],
+      [
+        -58,
+        -112,
+      ],
+      [
+        58,
+        -112,
+      ],
+      [
+        -58,
+        -60,
+      ],
+      [
+        58,
+        -60,
+      ],
     ]
       .map(
         ([dx, dy]) =>
@@ -1153,15 +1892,32 @@
     s +=
       `<path d="M${lx - 54} ${ly - 252} l-4 -22 M${lx + 54} ${ly - 252} l4 -22" stroke="#8a8a9a" stroke-width="3" stroke-dasharray="3 3"/>` +
       sign(lx, ly - 270, "В ГОРОД ↑", 22, 150);
-    out.push({ obj: "lift", x: lx, y: ly, svg: s });
+    out.push({
+      obj: "lift",
+      x: lx,
+      y: ly,
+      svg: s,
+    });
 
     const nx = W - 210,
       ny = H - 120;
     s = "";
     s += `<ellipse cx="${nx + 6}" cy="${ny + 36}" rx="150" ry="16" fill="#000" opacity=".3"/>`;
     s +=
-      beam(nx - 150, ny - 186, 16, 222, r, { c: ["#7a4a24", "#a87040", "#4a2a12"] }) +
-      beam(nx + 134, ny - 186, 16, 222, r, { c: ["#7a4a24", "#a87040", "#4a2a12"] });
+      beam(nx - 150, ny - 186, 16, 222, r, {
+        c: [
+          "#7a4a24",
+          "#a87040",
+          "#4a2a12",
+        ],
+      }) +
+      beam(nx + 134, ny - 186, 16, 222, r, {
+        c: [
+          "#7a4a24",
+          "#a87040",
+          "#4a2a12",
+        ],
+      });
 
     s += crate(nx - 122, ny - 104, 64, 50, r) + orePile(nx - 90, ny - 106, 4, 40, 0.7, r);
     s +=
@@ -1170,7 +1926,10 @@
       nugget(nx - 14, ny - 58, 6, ORE.silver, r);
 
     s += `<path d="M${nx + 60} ${ny - 56} V${ny - 124}" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M${nx + 60} ${ny - 56} V${ny - 124}" stroke="#c8a050" stroke-width="4" stroke-linecap="round"/><path d="M${nx + 26} ${ny - 118} H${nx + 94}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M${nx + 26} ${ny - 118} H${nx + 94}" stroke="#e0b860" stroke-width="3.4" stroke-linecap="round"/><circle cx="${nx + 60}" cy="${ny - 126}" r="5" fill="#ffcf3a" ${O(2.2)}/>`;
-    s += [nx + 30, nx + 90]
+    s += [
+      nx + 30,
+      nx + 90,
+    ]
       .map(
         (px, k) =>
           `<path d="M${px} ${ny - 118} L${px - 12} ${ny - 92} M${px} ${ny - 118} L${px + 12} ${ny - 92}" stroke="#8a7a50" stroke-width="1.6"/><path d="M${px - 17} ${ny - 92} h34 q-4 9 -17 9 q-13 0 -17 -9 Z" fill="#ffcf3a" ${O(2.4)}/>` +
@@ -1180,7 +1939,14 @@
 
     s +=
       `<rect x="${nx - 124}" y="${ny - 40}" width="248" height="76" rx="4" fill="#9a6636" ${O(5)}/>` +
-      [0, 1, 2, 3, 4, 5]
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+      ]
         .map(
           (k) =>
             `<path d="M${nx - 124 + k * 41.3} ${ny - 38} V${ny + 34}" stroke="#5e3a1c" stroke-width="2.6"/>` +
@@ -1192,7 +1958,11 @@
     s += `<path d="M${nx - 96} ${ny - 8} q8 -6 16 0 M${nx + 10} ${ny + 8} q8 -6 16 0" stroke="#5e3a1c" stroke-width="1.8" fill="none"/>`;
     s += `<rect x="${nx - 136}" y="${ny - 58}" width="272" height="22" rx="6" fill="#6a4020" ${O(4)}/><path d="M${nx - 128} ${ny - 52} H${nx + 128}" stroke="#a87040" stroke-width="4" stroke-linecap="round"/>`;
     s +=
-      [0, 1, 2]
+      [
+        0,
+        1,
+        2,
+      ]
         .map(
           (k) =>
             `<ellipse cx="${nx - 4 + k * 3}" cy="${ny - 60 - k * 5}" rx="11" ry="4.5" fill="#ffcf3a" ${O(2.2)}/>`,
@@ -1202,7 +1972,14 @@
 
     s +=
       `<path d="M${nx - 158} ${ny - 228} h316 l10 48 h-336 Z" fill="#b5332a" ${O(4)}/>` +
-      [0, 1, 2, 3, 4, 5]
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+      ]
         .map((k) =>
           k % 2
             ? `<path d="M${f1(nx - 158 + k * 52.7)} ${ny - 228} h52.7 l${f1(1.6 + k * 0.2)} 48 h-${f1(56)} Z" fill="#f3efd8"/>`
@@ -1210,7 +1987,14 @@
         )
         .join("");
     s += `<path d="M${nx - 158} ${ny - 228} h316 l10 48 h-336 Z" fill="none" ${O(4)}/><path d="M${nx - 160} ${ny - 196} h320" stroke="#000" stroke-width="10" opacity=".12"/>`;
-    s += [0, 1, 2, 3, 4, 5]
+    s += [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+    ]
       .map(
         (k) =>
           `<path d="M${f1(nx - 168 + k * 56)} ${ny - 180} q28 26 56 0" fill="${k % 2 ? "#f3efd8" : "#b5332a"}" ${O(3)}/><path d="M${f1(nx - 160 + k * 56)} ${ny - 176} q20 14 40 0" stroke="${k % 2 ? "#d8d0b8" : "#8a2018"}" stroke-width="3" fill="none"/>`,
@@ -1222,32 +2006,64 @@
       nail(nx - 64, ny - 248) +
       nail(nx + 64, ny - 248);
     s += lantern(nx + 142, ny - 160, 0.85);
-    out.push({ obj: "buyer", x: nx, y: ny + 34, svg: s });
+    out.push({
+      obj: "buyer",
+      x: nx,
+      y: ny + 34,
+      svg: s,
+    });
 
     const bx = W / 2 - 10,
       by = H - 60;
     s = "";
     s += `<ellipse cx="${bx + 4}" cy="${by + 2}" rx="78" ry="11" fill="#000" opacity=".3"/>`;
     s +=
-      beam(bx - 58, by - 160, 14, 160, r, { c: ["#7a4a24", "#a87040", "#4a2a12"] }) +
-      beam(bx + 44, by - 160, 14, 160, r, { c: ["#7a4a24", "#a87040", "#4a2a12"] });
+      beam(bx - 58, by - 160, 14, 160, r, {
+        c: [
+          "#7a4a24",
+          "#a87040",
+          "#4a2a12",
+        ],
+      }) +
+      beam(bx + 44, by - 160, 14, 160, r, {
+        c: [
+          "#7a4a24",
+          "#a87040",
+          "#4a2a12",
+        ],
+      });
     s += `<rect x="${bx - 78}" y="${by - 202}" width="156" height="110" rx="6" fill="#7a4a24" ${O(5)}/><rect x="${bx - 68}" y="${by - 192}" width="136" height="90" rx="3" fill="#c49a62" ${O(2.5)}/>`;
     for (let k = 0; k < 14; k++)
       s += `<circle cx="${f1(bx - 62 + r() * 124)}" cy="${f1(by - 186 + r() * 78)}" r="${f1(1 + r() * 1.4)}" fill="#8a6038" opacity=".6"/>`;
-    s += [0, 1, 2]
+    s += [
+      0,
+      1,
+      2,
+    ]
       .map((k) => {
         const px = bx - 46 + k * 44,
           py = by - 182 + (k % 2) * 8,
           a = (k - 1) * 6;
         return (
           `<g transform="rotate(${a} ${px} ${py + 24})"><rect x="${px - 17}" y="${py}" width="34" height="46" fill="#f3efd8" ${O(2.5)}/><path d="M${px + 17} ${py + 46} l-9 0 l9 -9 Z" fill="#d8d0b8" ${O(1.8)}/>` +
-          [0, 1, 2, 3]
+          [
+            0,
+            1,
+            2,
+            3,
+          ]
             .map(
               (q) =>
                 `<path d="M${px - 11} ${py + 12 + q * 8} h${q === 3 ? 12 : 22}" stroke="#8a8070" stroke-width="2" stroke-linecap="round"/>`,
             )
             .join("") +
-          `<circle cx="${px}" cy="${py + 4}" r="4" fill="${["#e8455c", "#3a7aff", "#7ff07a"][k]}" ${O(1.8)}/></g>`
+          `<circle cx="${px}" cy="${py + 4}" r="4" fill="${
+            [
+              "#e8455c",
+              "#3a7aff",
+              "#7ff07a",
+            ][k]
+          }" ${O(1.8)}/></g>`
         );
       })
       .join("");
@@ -1258,13 +2074,25 @@
       nail(bx - 70, by - 100) +
       nail(bx + 70, by - 100);
     s += sign(bx, by - 226, "ПОРУЧЕНИЯ", 18, 156);
-    out.push({ obj: "board", x: bx, y: by, svg: s });
+    out.push({
+      obj: "board",
+      x: bx,
+      y: by,
+      svg: s,
+    });
 
     const cx = 330,
       cy = H - 150;
     s = "";
     s += `<ellipse cx="${cx + 4}" cy="${cy + 14}" rx="108" ry="10" fill="#000" opacity=".3"/>`;
-    s += [-96, -60, -24, 12, 48, 84]
+    s += [
+      -96,
+      -60,
+      -24,
+      12,
+      48,
+      84,
+    ]
       .map(
         (dx) =>
           `<rect x="${cx + dx}" y="${cy + 6}" width="14" height="12" rx="2" fill="#6a4020" ${O(2.2)}/>`,
@@ -1274,18 +2102,30 @@
     s += orePile(cx, cy - 78, 6, 120, 1, r);
     s += `<path d="M${cx - 86} ${cy - 76} h172 l-16 66 h-140 Z" fill="#6a6a78" ${O(5)}/><path d="M${cx - 86} ${cy - 76} h172 l-4 14 h-164 Z" fill="#8a8a9a" ${O(2.5)}/>`;
     s += `<path d="M${cx + 46} ${cy - 62} l-8 52 h24 l12 -52 Z" fill="#4a4a56" opacity=".55"/><path d="M${cx - 72} ${cy - 40} h144" stroke="#4a4a56" stroke-width="6"/><path d="M${cx - 72} ${cy - 40} h144" stroke="${INK}" stroke-width="1.6" opacity=".5"/>`;
-    s += [-70, -30, 10, 50]
+    s += [
+      -70,
+      -30,
+      10,
+      50,
+    ]
       .map(
         (dx) =>
           `<circle cx="${cx + dx + 8}" cy="${cy - 52}" r="2.6" fill="#c8c8d4" stroke="${INK}" stroke-width="1.3"/><circle cx="${cx + dx + 8}" cy="${cy - 28}" r="2.6" fill="#c8c8d4" stroke="${INK}" stroke-width="1.3"/>`,
       )
       .join("");
     s += `<path d="M${cx - 70} ${cy - 68} h40" stroke="#c8c8d8" stroke-width="3" stroke-linecap="round" opacity=".8"/>`;
-    s += [-46, 46]
+    s += [
+      -46,
+      46,
+    ]
       .map(
         (dx) =>
           `<circle cx="${cx + dx}" cy="${cy}" r="17" fill="#3a3a44" ${O(4)}/><circle cx="${cx + dx}" cy="${cy}" r="10" fill="none" stroke="#6a6a78" stroke-width="2.6"/>` +
-          [0, 1, 2]
+          [
+            0,
+            1,
+            2,
+          ]
             .map((k) => {
               const a = (k * Math.PI) / 3;
               return `<path d="M${f1(cx + dx - Math.cos(a) * 10)} ${f1(cy - Math.sin(a) * 10)} L${f1(cx + dx + Math.cos(a) * 10)} ${f1(cy + Math.sin(a) * 10)}" stroke="#6a6a78" stroke-width="2"/>`;
@@ -1295,7 +2135,12 @@
       )
       .join("");
     s += `<path d="M${cx + 86} ${cy - 50} l18 -6" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M${cx + 86} ${cy - 50} l18 -6" stroke="#8a8a9a" stroke-width="3" stroke-linecap="round"/>`;
-    out.push({ obj: "cart", x: cx, y: cy, svg: s });
+    out.push({
+      obj: "cart",
+      x: cx,
+      y: cy,
+      svg: s,
+    });
 
     let lampNpc = null;
     if (o.lampMan) {
@@ -1304,21 +2149,53 @@
       s = "";
       s += `<ellipse cx="${fx + 100}" cy="${fy + 2}" rx="80" ry="10" fill="#000" opacity=".3"/>`;
       s += beam(fx + 63, fy - 196, 14, 196, r, {
-        c: ["#7a4a24", "#a87040", "#4a2a12"],
-        nails: [[fx + 70, fy - 170]],
+        c: [
+          "#7a4a24",
+          "#a87040",
+          "#4a2a12",
+        ],
+        nails: [
+          [
+            fx + 70,
+            fy - 170,
+          ],
+        ],
       });
       s +=
-        beam(fx + 30, fy - 190, 82, 12, r, { c: ["#7a4a24", "#a87040", "#4a2a12"] }) +
+        beam(fx + 30, fy - 190, 82, 12, r, {
+          c: [
+            "#7a4a24",
+            "#a87040",
+            "#4a2a12",
+          ],
+        }) +
         `<path d="M${fx + 72} ${fy - 178} l22 22 M${fx + 68} ${fy - 178} l-22 22" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M${fx + 72} ${fy - 178} l22 22 M${fx + 68} ${fy - 178} l-22 22" stroke="#7a4a24" stroke-width="3.4" stroke-linecap="round"/>`;
       s += lantern(fx + 40, fy - 144, 1) + lantern(fx + 104, fy - 144, 1);
       s +=
         crate(fx + 92, fy - 48, 72, 48, r) +
         helmetIcon(fx + 112, fy - 48, 1) +
         helmetIcon(fx + 142, fy - 50, 0.95);
-      out.push({ obj: "lamp", x: fx + 70, y: fy, svg: s });
-      lampNpc = { x: fx + 215, y: fy + 10, name: "Фонарщик" };
+      out.push({
+        obj: "lamp",
+        x: fx + 70,
+        y: fy,
+        svg: s,
+      });
+      lampNpc = {
+        x: fx + 215,
+        y: fy + 10,
+        name: "Фонарщик",
+      };
     }
-    return { props: out, npc: { x: nx - 150, y: ny + 70, name: "Скупщик Гром" }, lampNpc };
+    return {
+      props: out,
+      npc: {
+        x: nx - 150,
+        y: ny + 70,
+        name: "Скупщик Гром",
+      },
+      lampNpc,
+    };
   }
 
   const defs = () =>
@@ -1368,19 +2245,39 @@
   const SYM = new Map();
   const DMG = new Map();
   const META = new Map();
-  const CUR = { theme: "roots" };
+  const CUR = {
+    theme: "roots",
+  };
   let GRASS = false;
   try {
     const m = /[?&]grass=([01])/.exec(location.search);
     if (m) GRASS = m[1] === "1";
   } catch (e) {}
   const THEMES = [
-    [26, "abyss"],
-    [21, "grotto"],
-    [16, "granite"],
-    [11, "stone"],
-    [6, "clay"],
-    [1, "roots"],
+    [
+      26,
+      "abyss",
+    ],
+    [
+      21,
+      "grotto",
+    ],
+    [
+      16,
+      "granite",
+    ],
+    [
+      11,
+      "stone",
+    ],
+    [
+      6,
+      "clay",
+    ],
+    [
+      1,
+      "roots",
+    ],
   ];
   const themeOfN = (n) => {
     n = +n || 1;
@@ -1418,14 +2315,23 @@
       const p = pts[i],
         q = pts[(i + 1) % n],
         u = pts[(i + 2) % n],
-        a = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2],
-        b = [(q[0] + u[0]) / 2, (q[1] + u[1]) / 2];
+        a = [
+          (p[0] + q[0]) / 2,
+          (p[1] + q[1]) / 2,
+        ],
+        b = [
+          (q[0] + u[0]) / 2,
+          (q[1] + u[1]) / 2,
+        ];
       for (let t = 0; t < k; t++) {
         const s = t / k,
           m0 = (1 - s) * (1 - s),
           m1 = 2 * (1 - s) * s,
           m2 = s * s;
-        out.push([m0 * a[0] + m1 * q[0] + m2 * b[0], m0 * a[1] + m1 * q[1] + m2 * b[1]]);
+        out.push([
+          m0 * a[0] + m1 * q[0] + m2 * b[0],
+          m0 * a[1] + m1 * q[1] + m2 * b[1],
+        ]);
       }
     }
     return out;
@@ -1457,7 +2363,10 @@
         if (sp >= 0) out.push(p);
         if (sp >= 0 !== sq >= 0) {
           const t = sp / (sp - sq);
-          out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
+          out.push([
+            p[0] + (q[0] - p[0]) * t,
+            p[1] + (q[1] - p[1]) * t,
+          ]);
         }
       }
     }
@@ -1483,7 +2392,10 @@
         q = pl[(i + 1) % pl.length],
         n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / st));
       for (let k = 0; k < n; k++)
-        out.push([p[0] + ((q[0] - p[0]) * k) / n, p[1] + ((q[1] - p[1]) * k) / n]);
+        out.push([
+          p[0] + ((q[0] - p[0]) * k) / n,
+          p[1] + ((q[1] - p[1]) * k) / n,
+        ]);
     }
     return out;
   };
@@ -1501,31 +2413,62 @@
   };
 
   function walk(st, dir, len, inside, r, step = 6.5, wob = 1) {
-    const pts = [st];
+    const pts = [
+      st,
+    ];
     let [x, y] = st,
       a = dir;
     for (let k = 0; k < len / step; k++) {
       a = dir + Math.max(-0.95, Math.min(0.95, a - dir + (r() - 0.5) * 1.2 * wob));
       let nx = x + Math.cos(a) * step,
         ny = y + Math.sin(a) * step;
-      if (!inside([nx, ny])) {
+      if (
+        !inside([
+          nx,
+          ny,
+        ])
+      ) {
         a = dir;
         nx = x + Math.cos(a) * step * 0.7;
         ny = y + Math.sin(a) * step * 0.7;
-        if (!inside([nx, ny])) break;
+        if (
+          !inside([
+            nx,
+            ny,
+          ])
+        )
+          break;
       }
-      pts.push([nx, ny]);
+      pts.push([
+        nx,
+        ny,
+      ]);
       x = nx;
       y = ny;
     }
     return pts;
   }
   const TINT = {
-    limestone: ["#e8dcc0", 0.4],
-    sandstone: ["#d8985a", 0.42],
-    frost_stone: ["#c2e0f4", 0.5],
-    basalt: ["#2c262e", 0.42],
-    rubble: ["#aaa496", 0.28],
+    limestone: [
+      "#e8dcc0",
+      0.4,
+    ],
+    sandstone: [
+      "#d8985a",
+      0.42,
+    ],
+    frost_stone: [
+      "#c2e0f4",
+      0.5,
+    ],
+    basalt: [
+      "#2c262e",
+      0.42,
+    ],
+    rubble: [
+      "#aaa496",
+      0.28,
+    ],
   };
   function tones2(pal, type) {
     let m = pal[0],
@@ -1558,60 +2501,174 @@
 
   const FC = {
     l1: [
-      [-1.5, -1.5],
-      [0.8, -1.5],
-      [0.58, -0.6],
-      [-0.18, -0.48],
-      [-1.5, -0.6],
+      [
+        -1.5,
+        -1.5,
+      ],
+      [
+        0.8,
+        -1.5,
+      ],
+      [
+        0.58,
+        -0.6,
+      ],
+      [
+        -0.18,
+        -0.48,
+      ],
+      [
+        -1.5,
+        -0.6,
+      ],
     ],
     l2: [
-      [-0.84, -1.5],
-      [0.18, -1.5],
-      [0.06, -0.8],
-      [-0.6, -0.7],
+      [
+        -0.84,
+        -1.5,
+      ],
+      [
+        0.18,
+        -1.5,
+      ],
+      [
+        0.06,
+        -0.8,
+      ],
+      [
+        -0.6,
+        -0.7,
+      ],
     ],
     d1: [
-      [0.48, -1.5],
-      [1.5, -1.5],
-      [1.5, 0.3],
-      [0.36, 0.3],
-      [0.26, -0.42],
+      [
+        0.48,
+        -1.5,
+      ],
+      [
+        1.5,
+        -1.5,
+      ],
+      [
+        1.5,
+        0.3,
+      ],
+      [
+        0.36,
+        0.3,
+      ],
+      [
+        0.26,
+        -0.42,
+      ],
     ],
     mr: [
-      [0.62, -0.96],
-      [0.98, -0.82],
-      [0.84, -0.62],
-      [0.6, -0.7],
+      [
+        0.62,
+        -0.96,
+      ],
+      [
+        0.98,
+        -0.82,
+      ],
+      [
+        0.84,
+        -0.62,
+      ],
+      [
+        0.6,
+        -0.7,
+      ],
     ],
     mr2: [
-      [0.5, -0.36],
-      [0.86, -0.32],
-      [0.8, -0.16],
-      [0.46, -0.18],
+      [
+        0.5,
+        -0.36,
+      ],
+      [
+        0.86,
+        -0.32,
+      ],
+      [
+        0.8,
+        -0.16,
+      ],
+      [
+        0.46,
+        -0.18,
+      ],
     ],
     ml: [
-      [-1.3, -0.56],
-      [-0.52, -0.46],
-      [-0.64, -0.2],
-      [-1.3, -0.2],
+      [
+        -1.3,
+        -0.56,
+      ],
+      [
+        -0.52,
+        -0.46,
+      ],
+      [
+        -0.64,
+        -0.2,
+      ],
+      [
+        -1.3,
+        -0.2,
+      ],
     ],
     md: [
-      [-0.12, -0.42],
-      [0.26, -0.4],
-      [0.2, -0.14],
-      [-0.16, -0.17],
+      [
+        -0.12,
+        -0.42,
+      ],
+      [
+        0.26,
+        -0.4,
+      ],
+      [
+        0.2,
+        -0.14,
+      ],
+      [
+        -0.16,
+        -0.17,
+      ],
     ],
     md2: [
-      [-1.4, -0.92],
-      [-0.86, -0.86],
-      [-0.96, -0.62],
-      [-1.4, -0.62],
+      [
+        -1.4,
+        -0.92,
+      ],
+      [
+        -0.86,
+        -0.86,
+      ],
+      [
+        -0.96,
+        -0.62,
+      ],
+      [
+        -1.4,
+        -0.62,
+      ],
     ],
     d2: [
-      [-1.5, -0.15],
-      [1.5, -0.22],
-      [1.5, 0.3],
-      [-1.5, 0.3],
+      [
+        -1.5,
+        -0.15,
+      ],
+      [
+        1.5,
+        -0.22,
+      ],
+      [
+        1.5,
+        0.3,
+      ],
+      [
+        -1.5,
+        0.3,
+      ],
     ],
   };
   const U = (c, pts, j = 0.05) =>
@@ -1639,26 +2696,50 @@
       U(
         c,
         [
-          [-0.2, -0.48],
-          [-0.1, -0.36],
-          [-0.15, -0.25],
+          [
+            -0.2,
+            -0.48,
+          ],
+          [
+            -0.1,
+            -0.36,
+          ],
+          [
+            -0.15,
+            -0.25,
+          ],
         ],
         0.03,
       ),
       U(
         c,
         [
-          [0.27, -0.42],
-          [0.33, -0.3],
-          [0.29, -0.18],
+          [
+            0.27,
+            -0.42,
+          ],
+          [
+            0.33,
+            -0.3,
+          ],
+          [
+            0.29,
+            -0.18,
+          ],
         ],
         0.03,
       ),
       U(
         c,
         [
-          [-0.78, -0.36],
-          [-0.64, -0.3],
+          [
+            -0.78,
+            -0.36,
+          ],
+          [
+            -0.64,
+            -0.3,
+          ],
         ],
         0.03,
       ),
@@ -1676,7 +2757,10 @@
           const dx = cx - p[0],
             dy = cy - p[1],
             L = Math.hypot(dx, dy) || 1;
-          return [p[0] + (dx / L) * 5, p[1] + (dy / L) * 5];
+          return [
+            p[0] + (dx / L) * 5,
+            p[1] + (dy / L) * 5,
+          ];
         });
     if (rim.length > 1)
       g += `<path d="${PL(rim)}" stroke="${C.rim}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -1695,393 +2779,1350 @@
   const SH3 = {
     roots: [
       [
-        [-1, -0.02],
-        [-1.04, -0.4],
-        [-0.86, -0.76],
-        [-0.44, -1],
-        [0.06, -1.04],
-        [0.52, -0.92],
-        [0.88, -0.6],
-        [1.04, -0.26],
-        [1, -0.02],
-        [0.45, 0.07],
-        [-0.45, 0.07],
+        [
+          -1,
+          -0.02,
+        ],
+        [
+          -1.04,
+          -0.4,
+        ],
+        [
+          -0.86,
+          -0.76,
+        ],
+        [
+          -0.44,
+          -1,
+        ],
+        [
+          0.06,
+          -1.04,
+        ],
+        [
+          0.52,
+          -0.92,
+        ],
+        [
+          0.88,
+          -0.6,
+        ],
+        [
+          1.04,
+          -0.26,
+        ],
+        [
+          1,
+          -0.02,
+        ],
+        [
+          0.45,
+          0.07,
+        ],
+        [
+          -0.45,
+          0.07,
+        ],
       ],
       [
-        [-1, -0.02],
-        [-1.02, -0.44],
-        [-0.8, -0.8],
-        [-0.38, -1.02],
-        [0.06, -0.99],
-        [0.3, -0.76],
-        [0.6, -0.8],
-        [0.92, -0.52],
-        [1.04, -0.2],
-        [1, -0.02],
-        [0.45, 0.07],
-        [-0.45, 0.07],
+        [
+          -1,
+          -0.02,
+        ],
+        [
+          -1.02,
+          -0.44,
+        ],
+        [
+          -0.8,
+          -0.8,
+        ],
+        [
+          -0.38,
+          -1.02,
+        ],
+        [
+          0.06,
+          -0.99,
+        ],
+        [
+          0.3,
+          -0.76,
+        ],
+        [
+          0.6,
+          -0.8,
+        ],
+        [
+          0.92,
+          -0.52,
+        ],
+        [
+          1.04,
+          -0.2,
+        ],
+        [
+          1,
+          -0.02,
+        ],
+        [
+          0.45,
+          0.07,
+        ],
+        [
+          -0.45,
+          0.07,
+        ],
       ],
       [
-        [-1.06, 0],
-        [-1.05, -0.32],
-        [-0.81, -0.66],
-        [-0.3, -0.84],
-        [0.3, -0.86],
-        [0.81, -0.67],
-        [1.05, -0.34],
-        [1.06, 0],
-        [0.5, 0.07],
-        [-0.5, 0.07],
+        [
+          -1.06,
+          0,
+        ],
+        [
+          -1.05,
+          -0.32,
+        ],
+        [
+          -0.81,
+          -0.66,
+        ],
+        [
+          -0.3,
+          -0.84,
+        ],
+        [
+          0.3,
+          -0.86,
+        ],
+        [
+          0.81,
+          -0.67,
+        ],
+        [
+          1.05,
+          -0.34,
+        ],
+        [
+          1.06,
+          0,
+        ],
+        [
+          0.5,
+          0.07,
+        ],
+        [
+          -0.5,
+          0.07,
+        ],
       ],
       [
-        [-0.98, 0],
-        [-1.02, -0.42],
-        [-0.82, -0.86],
-        [-0.4, -1.1],
-        [0.08, -1.04],
-        [0.56, -0.8],
-        [0.92, -0.48],
-        [1.02, -0.18],
-        [0.98, 0],
-        [0.45, 0.07],
-        [-0.45, 0.07],
+        [
+          -0.98,
+          0,
+        ],
+        [
+          -1.02,
+          -0.42,
+        ],
+        [
+          -0.82,
+          -0.86,
+        ],
+        [
+          -0.4,
+          -1.1,
+        ],
+        [
+          0.08,
+          -1.04,
+        ],
+        [
+          0.56,
+          -0.8,
+        ],
+        [
+          0.92,
+          -0.48,
+        ],
+        [
+          1.02,
+          -0.18,
+        ],
+        [
+          0.98,
+          0,
+        ],
+        [
+          0.45,
+          0.07,
+        ],
+        [
+          -0.45,
+          0.07,
+        ],
       ],
       [
-        [-1, 0],
-        [-1.04, -0.36],
-        [-0.84, -0.62],
-        [-0.56, -0.72],
-        [-0.36, -0.94],
-        [0.02, -1],
-        [0.3, -0.86],
-        [0.6, -0.9],
-        [0.88, -0.66],
-        [1.04, -0.3],
-        [1, 0],
-        [0.45, 0.07],
-        [-0.45, 0.07],
+        [
+          -1,
+          0,
+        ],
+        [
+          -1.04,
+          -0.36,
+        ],
+        [
+          -0.84,
+          -0.62,
+        ],
+        [
+          -0.56,
+          -0.72,
+        ],
+        [
+          -0.36,
+          -0.94,
+        ],
+        [
+          0.02,
+          -1,
+        ],
+        [
+          0.3,
+          -0.86,
+        ],
+        [
+          0.6,
+          -0.9,
+        ],
+        [
+          0.88,
+          -0.66,
+        ],
+        [
+          1.04,
+          -0.3,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          0.45,
+          0.07,
+        ],
+        [
+          -0.45,
+          0.07,
+        ],
       ],
     ],
     clay: [
       [
-        [-1.02, 0],
-        [-1.04, -0.5],
-        [-0.92, -0.78],
-        [-0.6, -0.86],
-        [0.6, -0.88],
-        [0.92, -0.8],
-        [1.04, -0.52],
-        [1.02, 0],
-        [0.5, 0.06],
-        [-0.5, 0.06],
+        [
+          -1.02,
+          0,
+        ],
+        [
+          -1.04,
+          -0.5,
+        ],
+        [
+          -0.92,
+          -0.78,
+        ],
+        [
+          -0.6,
+          -0.86,
+        ],
+        [
+          0.6,
+          -0.88,
+        ],
+        [
+          0.92,
+          -0.8,
+        ],
+        [
+          1.04,
+          -0.52,
+        ],
+        [
+          1.02,
+          0,
+        ],
+        [
+          0.5,
+          0.06,
+        ],
+        [
+          -0.5,
+          0.06,
+        ],
       ],
       [
-        [-1.02, 0],
-        [-1.04, -0.46],
-        [-0.9, -0.6],
-        [-0.3, -0.62],
-        [-0.18, -0.9],
-        [0.5, -0.94],
-        [0.86, -0.84],
-        [1.02, -0.5],
-        [1, 0],
-        [0.5, 0.06],
-        [-0.5, 0.06],
+        [
+          -1.02,
+          0,
+        ],
+        [
+          -1.04,
+          -0.46,
+        ],
+        [
+          -0.9,
+          -0.6,
+        ],
+        [
+          -0.3,
+          -0.62,
+        ],
+        [
+          -0.18,
+          -0.9,
+        ],
+        [
+          0.5,
+          -0.94,
+        ],
+        [
+          0.86,
+          -0.84,
+        ],
+        [
+          1.02,
+          -0.5,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          0.5,
+          0.06,
+        ],
+        [
+          -0.5,
+          0.06,
+        ],
       ],
       [
-        [-1, 0],
-        [-1.02, -0.6],
-        [-0.86, -0.98],
-        [-0.5, -1.02],
-        [0.4, -0.72],
-        [0.94, -0.5],
-        [1.04, -0.24],
-        [1, 0],
-        [0.5, 0.06],
-        [-0.5, 0.06],
+        [
+          -1,
+          0,
+        ],
+        [
+          -1.02,
+          -0.6,
+        ],
+        [
+          -0.86,
+          -0.98,
+        ],
+        [
+          -0.5,
+          -1.02,
+        ],
+        [
+          0.4,
+          -0.72,
+        ],
+        [
+          0.94,
+          -0.5,
+        ],
+        [
+          1.04,
+          -0.24,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          0.5,
+          0.06,
+        ],
+        [
+          -0.5,
+          0.06,
+        ],
       ],
       [
-        [-1.02, 0],
-        [-1.06, -0.4],
-        [-0.9, -0.74],
-        [-0.4, -0.92],
-        [0.4, -0.94],
-        [0.9, -0.74],
-        [1.06, -0.4],
-        [1.02, 0],
-        [0.5, 0.06],
-        [-0.5, 0.06],
+        [
+          -1.02,
+          0,
+        ],
+        [
+          -1.06,
+          -0.4,
+        ],
+        [
+          -0.9,
+          -0.74,
+        ],
+        [
+          -0.4,
+          -0.92,
+        ],
+        [
+          0.4,
+          -0.94,
+        ],
+        [
+          0.9,
+          -0.74,
+        ],
+        [
+          1.06,
+          -0.4,
+        ],
+        [
+          1.02,
+          0,
+        ],
+        [
+          0.5,
+          0.06,
+        ],
+        [
+          -0.5,
+          0.06,
+        ],
       ],
       [
-        [-1.04, 0],
-        [-1.06, -0.3],
-        [-0.94, -0.42],
-        [-1, -0.56],
-        [-0.8, -0.78],
-        [0.2, -0.88],
-        [0.8, -0.76],
-        [0.96, -0.58],
-        [0.88, -0.44],
-        [1.04, -0.3],
-        [1.02, 0],
-        [0.5, 0.06],
-        [-0.5, 0.06],
+        [
+          -1.04,
+          0,
+        ],
+        [
+          -1.06,
+          -0.3,
+        ],
+        [
+          -0.94,
+          -0.42,
+        ],
+        [
+          -1,
+          -0.56,
+        ],
+        [
+          -0.8,
+          -0.78,
+        ],
+        [
+          0.2,
+          -0.88,
+        ],
+        [
+          0.8,
+          -0.76,
+        ],
+        [
+          0.96,
+          -0.58,
+        ],
+        [
+          0.88,
+          -0.44,
+        ],
+        [
+          1.04,
+          -0.3,
+        ],
+        [
+          1.02,
+          0,
+        ],
+        [
+          0.5,
+          0.06,
+        ],
+        [
+          -0.5,
+          0.06,
+        ],
       ],
     ],
     stone: [
       [
-        [-1, 0],
-        [-1.02, -0.44],
-        [-0.8, -0.82],
-        [-0.36, -1],
-        [0.3, -0.98],
-        [0.78, -0.76],
-        [1.02, -0.4],
-        [1, 0],
-        [0.45, 0.07],
-        [-0.45, 0.07],
+        [
+          -1,
+          0,
+        ],
+        [
+          -1.02,
+          -0.44,
+        ],
+        [
+          -0.8,
+          -0.82,
+        ],
+        [
+          -0.36,
+          -1,
+        ],
+        [
+          0.3,
+          -0.98,
+        ],
+        [
+          0.78,
+          -0.76,
+        ],
+        [
+          1.02,
+          -0.4,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          0.45,
+          0.07,
+        ],
+        [
+          -0.45,
+          0.07,
+        ],
       ],
       [
-        [-0.9, 0],
-        [-0.94, -0.6],
-        [-0.78, -1.02],
-        [-0.2, -1.12],
-        [0.5, -1.06],
-        [0.86, -0.86],
-        [0.96, -0.4],
-        [0.92, 0],
-        [0.45, 0.07],
-        [-0.45, 0.07],
+        [
+          -0.9,
+          0,
+        ],
+        [
+          -0.94,
+          -0.6,
+        ],
+        [
+          -0.78,
+          -1.02,
+        ],
+        [
+          -0.2,
+          -1.12,
+        ],
+        [
+          0.5,
+          -1.06,
+        ],
+        [
+          0.86,
+          -0.86,
+        ],
+        [
+          0.96,
+          -0.4,
+        ],
+        [
+          0.92,
+          0,
+        ],
+        [
+          0.45,
+          0.07,
+        ],
+        [
+          -0.45,
+          0.07,
+        ],
       ],
       [
-        [-1, 0],
-        [-0.98, -0.36],
-        [-0.72, -0.7],
-        [-0.18, -0.96],
-        [0.46, -1.08],
-        [0.9, -0.9],
-        [1.04, -0.46],
-        [1, 0],
-        [0.45, 0.07],
-        [-0.45, 0.07],
+        [
+          -1,
+          0,
+        ],
+        [
+          -0.98,
+          -0.36,
+        ],
+        [
+          -0.72,
+          -0.7,
+        ],
+        [
+          -0.18,
+          -0.96,
+        ],
+        [
+          0.46,
+          -1.08,
+        ],
+        [
+          0.9,
+          -0.9,
+        ],
+        [
+          1.04,
+          -0.46,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          0.45,
+          0.07,
+        ],
+        [
+          -0.45,
+          0.07,
+        ],
       ],
       [
-        [-1, 0],
-        [-1.04, -0.48],
-        [-0.78, -0.86],
-        [-0.3, -0.94],
-        [-0.06, -0.8],
-        [0.22, -0.96],
-        [0.7, -0.88],
-        [1, -0.5],
-        [1, 0],
-        [0.45, 0.07],
-        [-0.45, 0.07],
+        [
+          -1,
+          0,
+        ],
+        [
+          -1.04,
+          -0.48,
+        ],
+        [
+          -0.78,
+          -0.86,
+        ],
+        [
+          -0.3,
+          -0.94,
+        ],
+        [
+          -0.06,
+          -0.8,
+        ],
+        [
+          0.22,
+          -0.96,
+        ],
+        [
+          0.7,
+          -0.88,
+        ],
+        [
+          1,
+          -0.5,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          0.45,
+          0.07,
+        ],
+        [
+          -0.45,
+          0.07,
+        ],
       ],
       [
-        [-1.02, 0],
-        [-0.96, -0.32],
-        [-0.6, -0.72],
-        [-0.1, -1.1],
-        [0.2, -1.08],
-        [0.66, -0.66],
-        [1, -0.3],
-        [1.02, 0],
-        [0.45, 0.07],
-        [-0.45, 0.07],
+        [
+          -1.02,
+          0,
+        ],
+        [
+          -0.96,
+          -0.32,
+        ],
+        [
+          -0.6,
+          -0.72,
+        ],
+        [
+          -0.1,
+          -1.1,
+        ],
+        [
+          0.2,
+          -1.08,
+        ],
+        [
+          0.66,
+          -0.66,
+        ],
+        [
+          1,
+          -0.3,
+        ],
+        [
+          1.02,
+          0,
+        ],
+        [
+          0.45,
+          0.07,
+        ],
+        [
+          -0.45,
+          0.07,
+        ],
       ],
     ],
     granite: [
       [
-        [-0.98, 0],
-        [-1.02, -0.52],
-        [-0.78, -0.9],
-        [-0.2, -1.04],
-        [0.46, -0.98],
-        [0.86, -0.7],
-        [1, -0.3],
-        [0.98, 0],
-        [0.4, 0.06],
-        [-0.4, 0.06],
+        [
+          -0.98,
+          0,
+        ],
+        [
+          -1.02,
+          -0.52,
+        ],
+        [
+          -0.78,
+          -0.9,
+        ],
+        [
+          -0.2,
+          -1.04,
+        ],
+        [
+          0.46,
+          -0.98,
+        ],
+        [
+          0.86,
+          -0.7,
+        ],
+        [
+          1,
+          -0.3,
+        ],
+        [
+          0.98,
+          0,
+        ],
+        [
+          0.4,
+          0.06,
+        ],
+        [
+          -0.4,
+          0.06,
+        ],
       ],
       [
-        [-0.86, 0],
-        [-0.94, -0.5],
-        [-0.6, -0.92],
-        [0, -1.18],
-        [0.5, -0.9],
-        [0.9, -0.48],
-        [0.9, 0],
-        [0.4, 0.06],
-        [-0.4, 0.06],
+        [
+          -0.86,
+          0,
+        ],
+        [
+          -0.94,
+          -0.5,
+        ],
+        [
+          -0.6,
+          -0.92,
+        ],
+        [
+          0,
+          -1.18,
+        ],
+        [
+          0.5,
+          -0.9,
+        ],
+        [
+          0.9,
+          -0.48,
+        ],
+        [
+          0.9,
+          0,
+        ],
+        [
+          0.4,
+          0.06,
+        ],
+        [
+          -0.4,
+          0.06,
+        ],
       ],
       [
-        [-0.94, 0],
-        [-0.96, -0.8],
-        [-0.7, -1],
-        [0.5, -1.02],
-        [0.62, -0.9],
-        [0.9, -0.86],
-        [0.96, -0.2],
-        [0.94, 0],
-        [0.4, 0.06],
-        [-0.4, 0.06],
+        [
+          -0.94,
+          0,
+        ],
+        [
+          -0.96,
+          -0.8,
+        ],
+        [
+          -0.7,
+          -1,
+        ],
+        [
+          0.5,
+          -1.02,
+        ],
+        [
+          0.62,
+          -0.9,
+        ],
+        [
+          0.9,
+          -0.86,
+        ],
+        [
+          0.96,
+          -0.2,
+        ],
+        [
+          0.94,
+          0,
+        ],
+        [
+          0.4,
+          0.06,
+        ],
+        [
+          -0.4,
+          0.06,
+        ],
       ],
       [
-        [-1.04, 0],
-        [-0.86, -0.7],
-        [-0.5, -0.86],
-        [0.48, -0.88],
-        [0.84, -0.68],
-        [1.04, 0],
-        [0.45, 0.06],
-        [-0.45, 0.06],
+        [
+          -1.04,
+          0,
+        ],
+        [
+          -0.86,
+          -0.7,
+        ],
+        [
+          -0.5,
+          -0.86,
+        ],
+        [
+          0.48,
+          -0.88,
+        ],
+        [
+          0.84,
+          -0.68,
+        ],
+        [
+          1.04,
+          0,
+        ],
+        [
+          0.45,
+          0.06,
+        ],
+        [
+          -0.45,
+          0.06,
+        ],
       ],
       [
-        [-0.98, 0],
-        [-1, -0.5],
-        [-0.66, -0.96],
-        [-0.36, -0.8],
-        [0.02, -1.1],
-        [0.5, -0.84],
-        [0.92, -0.56],
-        [0.98, 0],
-        [0.4, 0.06],
-        [-0.4, 0.06],
+        [
+          -0.98,
+          0,
+        ],
+        [
+          -1,
+          -0.5,
+        ],
+        [
+          -0.66,
+          -0.96,
+        ],
+        [
+          -0.36,
+          -0.8,
+        ],
+        [
+          0.02,
+          -1.1,
+        ],
+        [
+          0.5,
+          -0.84,
+        ],
+        [
+          0.92,
+          -0.56,
+        ],
+        [
+          0.98,
+          0,
+        ],
+        [
+          0.4,
+          0.06,
+        ],
+        [
+          -0.4,
+          0.06,
+        ],
       ],
     ],
     grotto: [
       [
-        [-0.94, 0],
-        [-1, -0.4],
-        [-0.76, -0.76],
-        [-0.32, -1],
-        [0, -1.16],
-        [0.34, -0.98],
-        [0.78, -0.72],
-        [1, -0.36],
-        [0.94, 0],
-        [0.45, 0.07],
-        [-0.45, 0.07],
+        [
+          -0.94,
+          0,
+        ],
+        [
+          -1,
+          -0.4,
+        ],
+        [
+          -0.76,
+          -0.76,
+        ],
+        [
+          -0.32,
+          -1,
+        ],
+        [
+          0,
+          -1.16,
+        ],
+        [
+          0.34,
+          -0.98,
+        ],
+        [
+          0.78,
+          -0.72,
+        ],
+        [
+          1,
+          -0.36,
+        ],
+        [
+          0.94,
+          0,
+        ],
+        [
+          0.45,
+          0.07,
+        ],
+        [
+          -0.45,
+          0.07,
+        ],
       ],
       [
-        [-0.8, 0],
-        [-0.96, -0.3],
-        [-1.06, -0.62],
-        [-0.8, -0.94],
-        [-0.2, -1.04],
-        [0.5, -0.98],
-        [0.98, -0.7],
-        [1, -0.34],
-        [0.82, 0],
-        [0.4, 0.07],
-        [-0.4, 0.07],
+        [
+          -0.8,
+          0,
+        ],
+        [
+          -0.96,
+          -0.3,
+        ],
+        [
+          -1.06,
+          -0.62,
+        ],
+        [
+          -0.8,
+          -0.94,
+        ],
+        [
+          -0.2,
+          -1.04,
+        ],
+        [
+          0.5,
+          -0.98,
+        ],
+        [
+          0.98,
+          -0.7,
+        ],
+        [
+          1,
+          -0.34,
+        ],
+        [
+          0.82,
+          0,
+        ],
+        [
+          0.4,
+          0.07,
+        ],
+        [
+          -0.4,
+          0.07,
+        ],
       ],
       [
-        [-0.96, 0],
-        [-1, -0.42],
-        [-0.66, -0.82],
-        [-0.12, -1.12],
-        [0.3, -1],
-        [0.8, -0.68],
-        [1.02, -0.3],
-        [0.96, 0],
-        [0.45, 0.07],
-        [-0.45, 0.07],
+        [
+          -0.96,
+          0,
+        ],
+        [
+          -1,
+          -0.42,
+        ],
+        [
+          -0.66,
+          -0.82,
+        ],
+        [
+          -0.12,
+          -1.12,
+        ],
+        [
+          0.3,
+          -1,
+        ],
+        [
+          0.8,
+          -0.68,
+        ],
+        [
+          1.02,
+          -0.3,
+        ],
+        [
+          0.96,
+          0,
+        ],
+        [
+          0.45,
+          0.07,
+        ],
+        [
+          -0.45,
+          0.07,
+        ],
       ],
       [
-        [-1.04, 0],
-        [-1.06, -0.36],
-        [-0.82, -0.7],
-        [-0.3, -0.88],
-        [0.3, -0.9],
-        [0.82, -0.72],
-        [1.06, -0.38],
-        [1.04, 0],
-        [0.6, 0.08],
-        [0.3, 0.02],
-        [-0.2, 0.08],
-        [-0.6, 0.03],
+        [
+          -1.04,
+          0,
+        ],
+        [
+          -1.06,
+          -0.36,
+        ],
+        [
+          -0.82,
+          -0.7,
+        ],
+        [
+          -0.3,
+          -0.88,
+        ],
+        [
+          0.3,
+          -0.9,
+        ],
+        [
+          0.82,
+          -0.72,
+        ],
+        [
+          1.06,
+          -0.38,
+        ],
+        [
+          1.04,
+          0,
+        ],
+        [
+          0.6,
+          0.08,
+        ],
+        [
+          0.3,
+          0.02,
+        ],
+        [
+          -0.2,
+          0.08,
+        ],
+        [
+          -0.6,
+          0.03,
+        ],
       ],
       [
-        [-1, 0],
-        [-1.04, -0.44],
-        [-0.8, -0.82],
-        [-0.42, -0.92],
-        [-0.18, -0.74],
-        [0.1, -1],
-        [0.6, -0.98],
-        [0.96, -0.62],
-        [1.02, -0.24],
-        [1, 0],
-        [0.45, 0.07],
-        [-0.45, 0.07],
+        [
+          -1,
+          0,
+        ],
+        [
+          -1.04,
+          -0.44,
+        ],
+        [
+          -0.8,
+          -0.82,
+        ],
+        [
+          -0.42,
+          -0.92,
+        ],
+        [
+          -0.18,
+          -0.74,
+        ],
+        [
+          0.1,
+          -1,
+        ],
+        [
+          0.6,
+          -0.98,
+        ],
+        [
+          0.96,
+          -0.62,
+        ],
+        [
+          1.02,
+          -0.24,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          0.45,
+          0.07,
+        ],
+        [
+          -0.45,
+          0.07,
+        ],
       ],
     ],
     abyss: [
       [
-        [-0.94, 0],
-        [-0.98, -0.44],
-        [-0.62, -0.78],
-        [-0.28, -0.7],
-        [0.06, -1.16],
-        [0.4, -0.82],
-        [0.8, -0.66],
-        [0.98, -0.3],
-        [0.94, 0],
-        [0.4, 0.06],
-        [-0.4, 0.06],
+        [
+          -0.94,
+          0,
+        ],
+        [
+          -0.98,
+          -0.44,
+        ],
+        [
+          -0.62,
+          -0.78,
+        ],
+        [
+          -0.28,
+          -0.7,
+        ],
+        [
+          0.06,
+          -1.16,
+        ],
+        [
+          0.4,
+          -0.82,
+        ],
+        [
+          0.8,
+          -0.66,
+        ],
+        [
+          0.98,
+          -0.3,
+        ],
+        [
+          0.94,
+          0,
+        ],
+        [
+          0.4,
+          0.06,
+        ],
+        [
+          -0.4,
+          0.06,
+        ],
       ],
       [
-        [-0.98, 0],
-        [-1, -0.7],
-        [-0.7, -1.02],
-        [-0.4, -0.66],
-        [-0.1, -0.7],
-        [0.36, -1.06],
-        [0.7, -0.8],
-        [0.98, -0.36],
-        [0.96, 0],
-        [0.4, 0.06],
-        [-0.4, 0.06],
+        [
+          -0.98,
+          0,
+        ],
+        [
+          -1,
+          -0.7,
+        ],
+        [
+          -0.7,
+          -1.02,
+        ],
+        [
+          -0.4,
+          -0.66,
+        ],
+        [
+          -0.1,
+          -0.7,
+        ],
+        [
+          0.36,
+          -1.06,
+        ],
+        [
+          0.7,
+          -0.8,
+        ],
+        [
+          0.98,
+          -0.36,
+        ],
+        [
+          0.96,
+          0,
+        ],
+        [
+          0.4,
+          0.06,
+        ],
+        [
+          -0.4,
+          0.06,
+        ],
       ],
       [
-        [-1, 0],
-        [-1.02, -0.6],
-        [-0.74, -0.84],
-        [-0.5, -0.76],
-        [-0.2, -0.96],
-        [0.2, -0.86],
-        [0.56, -0.98],
-        [0.9, -0.7],
-        [1, 0],
-        [0.4, 0.06],
-        [-0.4, 0.06],
+        [
+          -1,
+          0,
+        ],
+        [
+          -1.02,
+          -0.6,
+        ],
+        [
+          -0.74,
+          -0.84,
+        ],
+        [
+          -0.5,
+          -0.76,
+        ],
+        [
+          -0.2,
+          -0.96,
+        ],
+        [
+          0.2,
+          -0.86,
+        ],
+        [
+          0.56,
+          -0.98,
+        ],
+        [
+          0.9,
+          -0.7,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          0.4,
+          0.06,
+        ],
+        [
+          -0.4,
+          0.06,
+        ],
       ],
       [
-        [-1.02, 0],
-        [-0.7, -0.6],
-        [-0.2, -1.12],
-        [0.1, -1.08],
-        [0.62, -0.6],
-        [1, 0],
-        [0.4, 0.06],
-        [-0.4, 0.06],
+        [
+          -1.02,
+          0,
+        ],
+        [
+          -0.7,
+          -0.6,
+        ],
+        [
+          -0.2,
+          -1.12,
+        ],
+        [
+          0.1,
+          -1.08,
+        ],
+        [
+          0.62,
+          -0.6,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          0.4,
+          0.06,
+        ],
+        [
+          -0.4,
+          0.06,
+        ],
       ],
       [
-        [-0.98, 0],
-        [-1, -0.56],
-        [-0.8, -0.9],
-        [-0.56, -0.7],
-        [-0.3, -1],
-        [-0.02, -0.76],
-        [0.28, -1.04],
-        [0.56, -0.76],
-        [0.86, -0.88],
-        [1, -0.44],
-        [0.98, 0],
-        [0.4, 0.06],
-        [-0.4, 0.06],
+        [
+          -0.98,
+          0,
+        ],
+        [
+          -1,
+          -0.56,
+        ],
+        [
+          -0.8,
+          -0.9,
+        ],
+        [
+          -0.56,
+          -0.7,
+        ],
+        [
+          -0.3,
+          -1,
+        ],
+        [
+          -0.02,
+          -0.76,
+        ],
+        [
+          0.28,
+          -1.04,
+        ],
+        [
+          0.56,
+          -0.76,
+        ],
+        [
+          0.86,
+          -0.88,
+        ],
+        [
+          1,
+          -0.44,
+        ],
+        [
+          0.98,
+          0,
+        ],
+        [
+          0.4,
+          0.06,
+        ],
+        [
+          -0.4,
+          0.06,
+        ],
       ],
     ],
   };
@@ -2101,10 +4142,17 @@
       const o = pts[(i - 1 + pts.length) % pts.length],
         p = pts[i],
         q = pts[(i + 1) % pts.length];
-      out.push([p[0] + (o[0] - p[0]) * k, p[1] + (o[1] - p[1]) * k], p, [
-        p[0] + (q[0] - p[0]) * k,
-        p[1] + (q[1] - p[1]) * k,
-      ]);
+      out.push(
+        [
+          p[0] + (o[0] - p[0]) * k,
+          p[1] + (o[1] - p[1]) * k,
+        ],
+        p,
+        [
+          p[0] + (q[0] - p[0]) * k,
+          p[1] + (q[1] - p[1]) * k,
+        ],
+      );
     }
     return out;
   };
@@ -2123,7 +4171,10 @@
     for (let i = 0; i < pts.length; i++) {
       const p = pts[i],
         q = pts[(i + 1) % pts.length];
-      out.push([p[0], p[1] * (hard ? 1.08 : 1)]);
+      out.push([
+        p[0],
+        p[1] * (hard ? 1.08 : 1),
+      ]);
       if (p[1] < -0.2 * H && q[1] < -0.2 * H && r() < 0.6) {
         const mx = (p[0] + q[0]) / 2,
           my = (p[1] + q[1]) / 2,
@@ -2131,13 +4182,21 @@
           ny = p[0] - q[0],
           L = Math.hypot(nx, ny) || 1,
           k = (r() - 0.3) * 6;
-        out.push([mx - (nx / L) * k, (my - (ny / L) * k) * (hard ? 1.08 : 1)]);
+        out.push([
+          mx - (nx / L) * k,
+          (my - (ny / L) * k) * (hard ? 1.08 : 1),
+        ]);
       }
     }
     return dens(out, 7);
   }
 
-  const MOSS = ["#92933d", "#a9aa4c", "#6e6e31", "#5b532e"];
+  const MOSS = [
+    "#92933d",
+    "#a9aa4c",
+    "#6e6e31",
+    "#5b532e",
+  ];
   function mossOn(c) {
     let m = "",
       sh = "",
@@ -2147,39 +4206,89 @@
       U(
         c,
         [
-          [-1.5, -1.2],
-          [-0.6, -1.5],
-          [0.12, -1.5],
-          [0.04, -0.72],
-          [-0.38, -0.62],
-          [-0.95, -0.72],
-          [-1.5, -0.9],
+          [
+            -1.5,
+            -1.2,
+          ],
+          [
+            -0.6,
+            -1.5,
+          ],
+          [
+            0.12,
+            -1.5,
+          ],
+          [
+            0.04,
+            -0.72,
+          ],
+          [
+            -0.38,
+            -0.62,
+          ],
+          [
+            -0.95,
+            -0.72,
+          ],
+          [
+            -1.5,
+            -0.9,
+          ],
         ],
         0.03,
       ),
     );
     if (poly.length < 3) return "";
     m += P(poly) + " ";
-    sh += P(poly.map(([x, y]) => [x, y + 4])) + " ";
+    sh +=
+      P(
+        poly.map(([x, y]) => [
+          x,
+          y + 4,
+        ]),
+      ) + " ";
     const sg = area(poly) > 0 ? 1 : -1,
       ell = (x, y, rx, ry) =>
         P(
-          Array.from({ length: 10 }, (_, k) => [
-            x + Math.cos((sg * k * Math.PI) / 5) * rx,
-            y + Math.sin((sg * k * Math.PI) / 5) * ry,
-          ]),
+          Array.from(
+            {
+              length: 10,
+            },
+            (_, k) => [
+              x + Math.cos((sg * k * Math.PI) / 5) * rx,
+              y + Math.sin((sg * k * Math.PI) / 5) * ry,
+            ],
+          ),
         ) + " ";
     for (const p of U(
       c,
       [
-        [0, -0.7],
-        [-0.3, -0.62],
-        [-0.6, -0.66],
-        [-0.86, -0.74],
+        [
+          0,
+          -0.7,
+        ],
+        [
+          -0.3,
+          -0.62,
+        ],
+        [
+          -0.6,
+          -0.66,
+        ],
+        [
+          -0.86,
+          -0.74,
+        ],
       ],
       0.02,
     )) {
-      if (!c.inside([p[0], p[1] + 4])) continue;
+      if (
+        !c.inside([
+          p[0],
+          p[1] + 4,
+        ])
+      )
+        continue;
       const rx = 6 + c.r() * 3,
         ry = 5 + c.r() * 3;
       m += ell(p[0], p[1], rx, ry);
@@ -2188,13 +4297,28 @@
     for (const p of U(
       c,
       [
-        [-0.5, -0.86],
-        [-0.15, -0.9],
+        [
+          -0.5,
+          -0.86,
+        ],
+        [
+          -0.15,
+          -0.9,
+        ],
       ],
       0.04,
     )) {
       const rx = 7 + c.r() * 3;
-      if (c.inside([p[0] - rx, p[1] - 2]) && c.inside([p[0] + rx, p[1] - 2]))
+      if (
+        c.inside([
+          p[0] - rx,
+          p[1] - 2,
+        ]) &&
+        c.inside([
+          p[0] + rx,
+          p[1] - 2,
+        ])
+      )
         hi += ell(p[0], p[1], rx, 2.6);
     }
     const rp = clipPoly(
@@ -2202,26 +4326,55 @@
       U(
         c,
         [
-          [0.5, -0.86],
-          [0.7, -0.92],
-          [0.86, -0.78],
-          [0.8, -0.6],
-          [0.6, -0.56],
-          [0.46, -0.68],
+          [
+            0.5,
+            -0.86,
+          ],
+          [
+            0.7,
+            -0.92,
+          ],
+          [
+            0.86,
+            -0.78,
+          ],
+          [
+            0.8,
+            -0.6,
+          ],
+          [
+            0.6,
+            -0.56,
+          ],
+          [
+            0.46,
+            -0.68,
+          ],
         ],
         0.03,
       ),
     );
     let g = el(sh, `fill="${MOSS[3]}"`) + el(m, `fill="${MOSS[0]}"`) + el(hi, `fill="${MOSS[1]}"`);
     if (rp.length > 2)
-      g += `<path d="${P(rp.map(([x, y]) => [x, y + 3]))}" fill="${MOSS[3]}"/><path d="${P(rp)}" fill="${MOSS[2]}"/>`;
+      g += `<path d="${P(
+        rp.map(([x, y]) => [
+          x,
+          y + 3,
+        ]),
+      )}" fill="${MOSS[3]}"/><path d="${P(rp)}" fill="${MOSS[2]}"/>`;
     return g;
   }
   function grassAt(c) {
     let d = "";
     for (const [fx, n] of [
-      [-0.88, 3],
-      [0.74, 2 + (c.shape % 2)],
+      [
+        -0.88,
+        3,
+      ],
+      [
+        0.74,
+        2 + (c.shape % 2),
+      ],
     ]) {
       const bx = c.ox + fx * c.W,
         by = c.oy + 3;
@@ -2252,10 +4405,22 @@
         cl(
           c,
           [
-            [-1.5, -0.38],
-            [1.5, -0.47],
-            [1.5, -0.33],
-            [-1.5, -0.24],
+            [
+              -1.5,
+              -0.38,
+            ],
+            [
+              1.5,
+              -0.47,
+            ],
+            [
+              1.5,
+              -0.33,
+            ],
+            [
+              -1.5,
+              -0.24,
+            ],
           ],
           0.02,
         ),
@@ -2265,10 +4430,22 @@
         cl(
           c,
           [
-            [-1.5, -0.68],
-            [1.5, -0.75],
-            [1.5, -0.65],
-            [-1.5, -0.58],
+            [
+              -1.5,
+              -0.68,
+            ],
+            [
+              1.5,
+              -0.75,
+            ],
+            [
+              1.5,
+              -0.65,
+            ],
+            [
+              -1.5,
+              -0.58,
+            ],
           ],
           0.02,
         ) +
@@ -2276,10 +4453,22 @@
           cl(
             c,
             [
-              [-1.5, -0.16],
-              [1.5, -0.2],
-              [1.5, -0.12],
-              [-1.5, -0.08],
+              [
+                -1.5,
+                -0.16,
+              ],
+              [
+                1.5,
+                -0.2,
+              ],
+              [
+                1.5,
+                -0.12,
+              ],
+              [
+                -1.5,
+                -0.08,
+              ],
             ],
             0.02,
           ),
@@ -2289,7 +4478,13 @@
       for (let k = 0; k < 2; k++) {
         const px = ox + (-0.55 + k * 0.75 + (r() - 0.5) * 0.2) * W,
           py = oy - (0.3 + r() * 0.3) * H;
-        if (c.inside([px, py])) pb += dot(px, py, 3.2 + r() * 1.5);
+        if (
+          c.inside([
+            px,
+            py,
+          ])
+        )
+          pb += dot(px, py, 3.2 + r() * 1.5);
       }
       under += el(pb, `fill="${C.fresh}" stroke="${C.ink}" stroke-width="1.8"`);
       under += el(
@@ -2297,9 +4492,18 @@
           U(
             c,
             [
-              [-0.5, -0.86],
-              [-0.42, -0.78],
-              [-0.48, -0.7],
+              [
+                -0.5,
+                -0.86,
+              ],
+              [
+                -0.42,
+                -0.78,
+              ],
+              [
+                -0.48,
+                -0.7,
+              ],
             ],
             0.03,
           ),
@@ -2309,8 +4513,14 @@
             U(
               c,
               [
-                [-0.42, -0.78],
-                [-0.32, -0.76],
+                [
+                  -0.42,
+                  -0.78,
+                ],
+                [
+                  -0.32,
+                  -0.76,
+                ],
               ],
               0.02,
             ),
@@ -2322,11 +4532,26 @@
         sy = oy - 3,
         pb = smooth(
           [
-            [sx - 12, sy + 2],
-            [sx - 11, sy - 7],
-            [sx - 2, sy - 12],
-            [sx + 9, sy - 8],
-            [sx + 12, sy + 2],
+            [
+              sx - 12,
+              sy + 2,
+            ],
+            [
+              sx - 11,
+              sy - 7,
+            ],
+            [
+              sx - 2,
+              sy - 12,
+            ],
+            [
+              sx + 9,
+              sy - 8,
+            ],
+            [
+              sx + 12,
+              sy + 2,
+            ],
           ],
           3,
         );
@@ -2336,7 +4561,13 @@
       for (let k = 0; k < 3; k++) {
         const px = ox + (-0.55 + r() * 0.95) * W,
           py = oy - (0.5 + r() * 0.32) * H;
-        if (!c.inside([px, py])) continue;
+        if (
+          !c.inside([
+            px,
+            py,
+          ])
+        )
+          continue;
         li += blob(px, py, 4 + r() * 3, 3 + r() * 2, r, 6, 0.3) + " ";
         ld += dot(px + 1, py + 0.5, 1.1);
       }
@@ -2348,8 +4579,14 @@
           U(
             c,
             [
-              [-0.46, -0.66],
-              [-0.36, -0.58],
+              [
+                -0.46,
+                -0.66,
+              ],
+              [
+                -0.36,
+                -0.58,
+              ],
             ],
             0.02,
           ),
@@ -2359,8 +4596,14 @@
             U(
               c,
               [
-                [-0.38, -0.7],
-                [-0.28, -0.62],
+                [
+                  -0.38,
+                  -0.7,
+                ],
+                [
+                  -0.28,
+                  -0.62,
+                ],
               ],
               0.02,
             ),
@@ -2370,8 +4613,14 @@
             U(
               c,
               [
-                [-0.3, -0.74],
-                [-0.2, -0.66],
+                [
+                  -0.3,
+                  -0.74,
+                ],
+                [
+                  -0.2,
+                  -0.66,
+                ],
               ],
               0.02,
             ),
@@ -2384,7 +4633,13 @@
       for (let k = 0; k < 9; k++) {
         const px = ox + (r() - 0.5) * 1.6 * W,
           py = oy - (0.12 + r() * 0.72) * H;
-        if (!c.inside([px, py])) continue;
+        if (
+          !c.inside([
+            px,
+            py,
+          ])
+        )
+          continue;
         if (k % 3) dk += dot(px, py, 1.2 + r() * 1.1);
         else lt += dot(px, py, 1.3 + r());
       }
@@ -2392,17 +4647,44 @@
       const qx = ox + (c.shape % 2 ? 0.28 : -0.34) * W,
         qy = oy - 0.42 * H;
       under += `<path d="${P([
-        [qx - 6, qy + 4],
-        [qx - 7, qy - 5],
-        [qx - 2, qy - 12],
-        [qx + 5, qy - 10],
-        [qx + 7, qy],
-        [qx + 2, qy + 5],
+        [
+          qx - 6,
+          qy + 4,
+        ],
+        [
+          qx - 7,
+          qy - 5,
+        ],
+        [
+          qx - 2,
+          qy - 12,
+        ],
+        [
+          qx + 5,
+          qy - 10,
+        ],
+        [
+          qx + 7,
+          qy,
+        ],
+        [
+          qx + 2,
+          qy + 5,
+        ],
       ])}" fill="#e8e6fa" stroke="${C.ink}" stroke-width="2.2" stroke-linejoin="round"/><path d="${P(
         [
-          [qx - 7, qy - 5],
-          [qx - 2, qy - 12],
-          [qx + 1, qy - 4],
+          [
+            qx - 7,
+            qy - 5,
+          ],
+          [
+            qx - 2,
+            qy - 12,
+          ],
+          [
+            qx + 1,
+            qy - 4,
+          ],
         ],
       )}" fill="#ffffff"/>`;
       over += twinkle(qx + 9, qy - 14, 0.75, "#ffffff");
@@ -2411,7 +4693,13 @@
       for (let k = 0; k < 2; k++) {
         const x0 = ox + (-0.42 + k * 0.5 + (r() - 0.5) * 0.12) * W,
           y0 = topAt(c.sil, x0) + 7;
-        if (!c.inside([x0, y0 + 20])) continue;
+        if (
+          !c.inside([
+            x0,
+            y0 + 20,
+          ])
+        )
+          continue;
         st += `M${f1(x0)} ${f1(y0)} q${f1(-2)} ${f1(10)} ${f1(1)} ${f1(18 + r() * 8)} `;
       }
       under += el(
@@ -2419,20 +4707,33 @@
         `stroke="${mix(C.rim, "#a8f0ff", 0.45)}" stroke-width="2.4" fill="none" stroke-linecap="round"`,
       );
       const sh = [
-        [ox - 0.66 * W, oy - 0.08 * H, 1.45],
+        [
+          ox - 0.66 * W,
+          oy - 0.08 * H,
+          1.45,
+        ],
         [
           ox + (c.shape % 2 ? -0.28 : 0.3) * W,
           topAt(c.sil, ox + (c.shape % 2 ? -0.28 : 0.3) * W) + 5,
           1.15,
         ],
-        [ox + 0.66 * W, oy - 0.05 * H, 0.95],
+        [
+          ox + 0.66 * W,
+          oy - 0.05 * H,
+          0.95,
+        ],
       ];
       let halo = "",
         stem = "",
         cap = "",
         spot = "",
         spore = "";
-      for (const [x, y, k] of c.wall ? [sh[0], sh[2]] : sh) {
+      for (const [x, y, k] of c.wall
+        ? [
+            sh[0],
+            sh[2],
+          ]
+        : sh) {
         halo += dot(x, y - 9 * k, 15 * k);
         stem += `M${f1(x - 2.4 * k)} ${f1(y)} L${f1(x - 1.6 * k)} ${f1(y - 9 * k)} L${f1(x + 1.6 * k)} ${f1(y - 9 * k)} L${f1(x + 2.4 * k)} ${f1(y)} Z `;
         cap += `M${f1(x - 8.5 * k)} ${f1(y - 8 * k)} Q${f1(x)} ${f1(y - 20 * k)} ${f1(x + 8.5 * k)} ${f1(y - 8 * k)} Q${f1(x)} ${f1(y - 5 * k)} ${f1(x - 8.5 * k)} ${f1(y - 8 * k)} Z `;
@@ -2449,10 +4750,22 @@
         cl(
           c,
           [
-            [-0.66, -0.9],
-            [-0.56, -0.93],
-            [-0.2, -0.56],
-            [-0.3, -0.53],
+            [
+              -0.66,
+              -0.9,
+            ],
+            [
+              -0.56,
+              -0.93,
+            ],
+            [
+              -0.2,
+              -0.56,
+            ],
+            [
+              -0.3,
+              -0.53,
+            ],
           ],
           0.02,
         ) +
@@ -2460,17 +4773,32 @@
           cl(
             c,
             [
-              [-0.36, -0.95],
-              [-0.3, -0.97],
-              [-0.04, -0.7],
-              [-0.1, -0.68],
+              [
+                -0.36,
+                -0.95,
+              ],
+              [
+                -0.3,
+                -0.97,
+              ],
+              [
+                -0.04,
+                -0.7,
+              ],
+              [
+                -0.1,
+                -0.68,
+              ],
             ],
             0.02,
           ),
         `fill="${C.rim}"`,
       );
       const lv = walk(
-        [ox + (c.shape % 2 ? 0.5 : -0.55) * W, oy - 0.1 * H],
+        [
+          ox + (c.shape % 2 ? 0.5 : -0.55) * W,
+          oy - 0.1 * H,
+        ],
         c.shape % 2 ? -2.2 : -0.95,
         0.75 * W,
         c.inside,
@@ -2487,7 +4815,11 @@
 
       if (!c.wall) for (let k = 0; k < 9; k++) r();
     }
-    return { back, under, over };
+    return {
+      back,
+      under,
+      over,
+    };
   }
 
   function typeDeco(c) {
@@ -2500,12 +4832,30 @@
       const sp = clipPoly(
         c.sil,
         U(c, [
-          [-1.5, -1.5],
-          [1.5, -1.5],
-          [1.5, -0.74],
-          [0.45, -0.62],
-          [-0.35, -0.7],
-          [-1.5, -0.58],
+          [
+            -1.5,
+            -1.5,
+          ],
+          [
+            1.5,
+            -1.5,
+          ],
+          [
+            1.5,
+            -0.74,
+          ],
+          [
+            0.45,
+            -0.62,
+          ],
+          [
+            -0.35,
+            -0.7,
+          ],
+          [
+            -1.5,
+            -0.58,
+          ],
         ]),
       );
       if (sp.length > 2) {
@@ -2513,14 +4863,32 @@
         for (const p of U(
           c,
           [
-            [0.3, -0.64],
-            [-0.05, -0.66],
-            [-0.6, -0.64],
+            [
+              0.3,
+              -0.64,
+            ],
+            [
+              -0.05,
+              -0.66,
+            ],
+            [
+              -0.6,
+              -0.64,
+            ],
           ],
           0.02,
         ))
           if (c.inside(p)) dr += dot(p[0], p[1] + 2, 4 + r() * 2);
-        under += `<path d="${P(sp.map(([x, y]) => [x, y + 4])) + " " + dr}" fill="#a9cce4"/><path d="${P(sp) + " " + dr.replace(/M([\d.-]+) ([\d.-]+)/g, (m0, a, b) => `M${a} ${f1(+b - 3)}`)}" fill="#eef7fc"/>`;
+        under += `<path d="${
+          P(
+            sp.map(([x, y]) => [
+              x,
+              y + 4,
+            ]),
+          ) +
+          " " +
+          dr
+        }" fill="#a9cce4"/><path d="${P(sp) + " " + dr.replace(/M([\d.-]+) ([\d.-]+)/g, (m0, a, b) => `M${a} ${f1(+b - 3)}`)}" fill="#eef7fc"/>`;
       }
       over +=
         `<path d="M${f1(ox + 0.42 * W)} ${f1(oy - 3)} l3 10 l3 -10 Z M${f1(ox + 0.56 * W)} ${f1(oy - 2)} l2 7 l2 -7 Z" fill="#dff2ff" stroke="${C.ink}" stroke-width="2" stroke-linejoin="round"/>` +
@@ -2530,7 +4898,13 @@
       for (let k = 0; k < 6; k++) {
         const px = ox + (r() - 0.5) * 1.3 * W,
           py = oy - (0.15 + r() * 0.6) * H;
-        if (c.inside([px, py])) pr += dot(px, py, 1.2 + r() * 1.3);
+        if (
+          c.inside([
+            px,
+            py,
+          ])
+        )
+          pr += dot(px, py, 1.2 + r() * 1.3);
       }
       under += el(pr, `fill="${C.d3}" fill-opacity=".7"`);
       under += el(
@@ -2538,9 +4912,18 @@
           U(
             c,
             [
-              [-0.8, -0.3],
-              [0, -0.33],
-              [0.7, -0.29],
+              [
+                -0.8,
+                -0.3,
+              ],
+              [
+                0,
+                -0.33,
+              ],
+              [
+                0.7,
+                -0.29,
+              ],
             ],
             0.02,
           ),
@@ -2550,9 +4933,18 @@
             U(
               c,
               [
-                [-0.75, -0.6],
-                [0.1, -0.63],
-                [0.6, -0.58],
+                [
+                  -0.75,
+                  -0.6,
+                ],
+                [
+                  0.1,
+                  -0.63,
+                ],
+                [
+                  0.6,
+                  -0.58,
+                ],
               ],
               0.02,
             ),
@@ -2590,7 +4982,13 @@
       for (let k = 0; k < 2; k++) {
         const px = ox + (r() - 0.5) * W,
           py = oy - (0.3 + r() * 0.35) * H;
-        if (c.inside([px, py])) pit += dot(px, py, 4).replace(/a([\d.]+) ([\d.]+)/g, "a4 3");
+        if (
+          c.inside([
+            px,
+            py,
+          ])
+        )
+          pit += dot(px, py, 4).replace(/a([\d.]+) ([\d.]+)/g, "a4 3");
       }
       under += el(pit, `fill="${C.d3}" stroke="${C.ink}" stroke-width="1.6"`);
     }
@@ -2598,16 +4996,32 @@
       const v = U(
           c,
           [
-            [-0.3, -0.24],
-            [-0.14, -0.4],
-            [0.12, -0.46],
-            [0.36, -0.6],
+            [
+              -0.3,
+              -0.24,
+            ],
+            [
+              -0.14,
+              -0.4,
+            ],
+            [
+              0.12,
+              -0.46,
+            ],
+            [
+              0.36,
+              -0.6,
+            ],
           ],
           0.03,
         ),
         d = PL(v);
       under += `<path d="${d}" stroke="${C.ink}" stroke-width="6.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#f4f0ff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-      const Q = bins(["#e6e4fa", "#ffffff", "#9a96cc"]),
+      const Q = bins([
+          "#e6e4fa",
+          "#ffffff",
+          "#9a96cc",
+        ]),
         sx = ox + (c.shape % 2 ? -0.36 : -0.3) * W,
         sy = oy - 0.2 * H,
         k = c.shape % 2 ? -1 : 1;
@@ -2616,7 +5030,10 @@
       prism3(Q, sx, sy + 2, 32, 13, -4 * k);
       over += Q.out(C.ink, 2.6);
     }
-    return { under, over };
+    return {
+      under,
+      over,
+    };
   }
 
   function boulderBody(c) {
@@ -2660,12 +5077,30 @@
         e,
         ch,
         poly: [
-          [cx - hw, yb],
-          [cx - hw, tyy],
-          [cx - hw * 0.5, tyy - e],
-          [cx + hw * 0.5, tyy - e],
-          [cx + hw, tyy],
-          [cx + hw, yb],
+          [
+            cx - hw,
+            yb,
+          ],
+          [
+            cx - hw,
+            tyy,
+          ],
+          [
+            cx - hw * 0.5,
+            tyy - e,
+          ],
+          [
+            cx + hw * 0.5,
+            tyy - e,
+          ],
+          [
+            cx + hw,
+            tyy,
+          ],
+          [
+            cx + hw,
+            yb,
+          ],
         ],
       });
     }
@@ -2676,29 +5111,83 @@
       const { cx, yb, hw, ty: t, e, poly } = o;
       g += `<path d="${P(poly)}" fill="${C.m}"/>`;
       g += `<path d="${P([
-        [cx - hw, yb],
-        [cx - hw, t],
-        [cx - hw * 0.45, t + e * 0.6],
-        [cx - hw * 0.45, yb],
+        [
+          cx - hw,
+          yb,
+        ],
+        [
+          cx - hw,
+          t,
+        ],
+        [
+          cx - hw * 0.45,
+          t + e * 0.6,
+        ],
+        [
+          cx - hw * 0.45,
+          yb,
+        ],
       ])}" fill="${C.ml}"/><path d="${P([
-        [cx + hw * 0.38, yb],
-        [cx + hw * 0.38, t + e * 0.6],
-        [cx + hw, t],
-        [cx + hw, yb],
+        [
+          cx + hw * 0.38,
+          yb,
+        ],
+        [
+          cx + hw * 0.38,
+          t + e * 0.6,
+        ],
+        [
+          cx + hw,
+          t,
+        ],
+        [
+          cx + hw,
+          yb,
+        ],
       ])}" fill="${C.d1}"/>`;
       g += `<path d="${P([
-        [cx - hw, yb - 9],
-        [cx + hw, yb - 9],
-        [cx + hw, yb],
-        [cx - hw, yb],
+        [
+          cx - hw,
+          yb - 9,
+        ],
+        [
+          cx + hw,
+          yb - 9,
+        ],
+        [
+          cx + hw,
+          yb,
+        ],
+        [
+          cx - hw,
+          yb,
+        ],
       ])}" fill="${C.d2}"/>`;
       g += `<path d="${P([
-        [cx - hw, t],
-        [cx - hw * 0.5, t - e],
-        [cx + hw * 0.5, t - e],
-        [cx + hw, t],
-        [cx + hw * 0.5, t + e * 0.7],
-        [cx - hw * 0.5, t + e * 0.7],
+        [
+          cx - hw,
+          t,
+        ],
+        [
+          cx - hw * 0.5,
+          t - e,
+        ],
+        [
+          cx + hw * 0.5,
+          t - e,
+        ],
+        [
+          cx + hw,
+          t,
+        ],
+        [
+          cx + hw * 0.5,
+          t + e * 0.7,
+        ],
+        [
+          cx - hw * 0.5,
+          t + e * 0.7,
+        ],
       ])}" fill="${C.l2}" stroke="${C.ink}" stroke-width="2.4" stroke-linejoin="round"/>`;
       g += `<path d="M${f1(cx - hw * 0.6)} ${f1(t + o.ch * 0.45)} h${f1(hw * 0.5)} M${f1(cx + hw * 0.1)} ${f1(t + o.ch * 0.7)} h${f1(hw * 0.4)}" stroke="${C.d3}" stroke-width="2.2" stroke-linecap="round"/>`;
       g += outlineOf(poly, C, 5);
@@ -2718,12 +5207,33 @@
       W = W0,
       H = H0,
       specs = [
-        [-0.95, 0, 1.05, 0.5],
-        [0.08, 0, 0.9, 0.44],
-        [-0.6, 0.48, 1.15, 0.5],
+        [
+          -0.95,
+          0,
+          1.05,
+          0.5,
+        ],
+        [
+          0.08,
+          0,
+          0.9,
+          0.44,
+        ],
+        [
+          -0.6,
+          0.48,
+          1.15,
+          0.5,
+        ],
       ],
       polys = [];
-    if (c.hard) specs.push([-0.25, 0.96, 0.75, 0.36]);
+    if (c.hard)
+      specs.push([
+        -0.25,
+        0.96,
+        0.75,
+        0.36,
+      ]);
     if (c.shape % 2) for (const s of specs) s[0] = -s[0] - s[2];
     let g = "";
     for (const [bx, by, bw, bh] of specs) {
@@ -2734,14 +5244,38 @@
         tl = (r() - 0.5) * 4,
         ch = 5;
       const poly = [
-        [x0 + ch, y1],
-        [x0, y1 - ch],
-        [x0, y1 - hh],
-        [x0 + ch, y1 - hh - ch + tl * 0.3],
-        [x0 + ww - ch, y1 - hh + tl],
-        [x0 + ww, y1 - hh + ch + tl],
-        [x0 + ww, y1 - ch],
-        [x0 + ww - ch, y1],
+        [
+          x0 + ch,
+          y1,
+        ],
+        [
+          x0,
+          y1 - ch,
+        ],
+        [
+          x0,
+          y1 - hh,
+        ],
+        [
+          x0 + ch,
+          y1 - hh - ch + tl * 0.3,
+        ],
+        [
+          x0 + ww - ch,
+          y1 - hh + tl,
+        ],
+        [
+          x0 + ww,
+          y1 - hh + ch + tl,
+        ],
+        [
+          x0 + ww,
+          y1 - ch,
+        ],
+        [
+          x0 + ww - ch,
+          y1,
+        ],
       ];
       polys.push(poly);
       g +=
@@ -2749,10 +5283,22 @@
         el(
           D(
             clipPoly(poly, [
-              [x0 - 5, y1 - hh - 9],
-              [x0 + ww + 5, y1 - hh - 9],
-              [x0 + ww + 5, y1 - hh + 9 + tl],
-              [x0 - 5, y1 - hh + 9],
+              [
+                x0 - 5,
+                y1 - hh - 9,
+              ],
+              [
+                x0 + ww + 5,
+                y1 - hh - 9,
+              ],
+              [
+                x0 + ww + 5,
+                y1 - hh + 9 + tl,
+              ],
+              [
+                x0 - 5,
+                y1 - hh + 9,
+              ],
             ]),
           ),
           `fill="${C.l2}"`,
@@ -2760,10 +5306,22 @@
         el(
           D(
             clipPoly(poly, [
-              [x0 + ww - 9, y1 - hh - 9],
-              [x0 + ww + 5, y1 - hh - 9],
-              [x0 + ww + 5, y1 + 5],
-              [x0 + ww - 9, y1 + 5],
+              [
+                x0 + ww - 9,
+                y1 - hh - 9,
+              ],
+              [
+                x0 + ww + 5,
+                y1 - hh - 9,
+              ],
+              [
+                x0 + ww + 5,
+                y1 + 5,
+              ],
+              [
+                x0 + ww - 9,
+                y1 + 5,
+              ],
             ]),
           ),
           `fill="${C.d1}"`,
@@ -2771,10 +5329,22 @@
         el(
           D(
             clipPoly(poly, [
-              [x0 - 5, y1 - 7],
-              [x0 + ww + 5, y1 - 7],
-              [x0 + ww + 5, y1 + 5],
-              [x0 - 5, y1 + 5],
+              [
+                x0 - 5,
+                y1 - 7,
+              ],
+              [
+                x0 + ww + 5,
+                y1 - 7,
+              ],
+              [
+                x0 + ww + 5,
+                y1 + 5,
+              ],
+              [
+                x0 - 5,
+                y1 + 5,
+              ],
             ]),
           ),
           `fill="${C.d2}"`,
@@ -2791,7 +5361,10 @@
     const tx = (top[2][0] + top[4][0]) / 2,
       tyy = top[2][1] + 0.5 * 0.5 * H;
     g += `<path d="M${f1(tx - 7)} ${f1(tyy + 6)} l7 -11 l7 11 M${f1(tx)} ${f1(tyy - 5)} v16" stroke="${C.d3}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
-    const th = themeDeco({ ...c, oy: 0 }),
+    const th = themeDeco({
+        ...c,
+        oy: 0,
+      }),
       ty = typeDeco(c);
     return th.back + g + th.under + ty.under + outlineOf(top, C, 4.8) + ty.over + th.over;
   }
@@ -2809,13 +5382,19 @@
         dx = cx - p[0],
         dy = cy - p[1],
         L = Math.hypot(dx, dy) || 1;
-      return [p[0] + (dx / L) * k, p[1] + (dy / L) * k];
+      return [
+        p[0] + (dx / L) * k,
+        p[1] + (dy / L) * k,
+      ];
     };
     const xs = sil.map((p) => p[0]),
       xm = (Math.min(...xs) + Math.max(...xs)) / 2,
       xh = (Math.max(...xs) - Math.min(...xs)) / 2,
       ax = xm + (c.shape % 2 ? -0.12 : 0.14) * xh,
-      A0 = [ax, topAt(sil, ax)],
+      A0 = [
+        ax,
+        topAt(sil, ax),
+      ],
       A = inward(A0, 6);
     const c1 = walk(A, Math.PI / 2 + (c.shape % 2 ? -0.22 : 0.22), 0.9 * H, inside, r, 6.5),
       n1 = c1.length;
@@ -2823,7 +5402,13 @@
     let lp = null;
     for (const p of sil)
       if (p[0] < 0 && (!lp || Math.abs(p[1] - ly) < Math.abs(lp[1] - ly))) lp = p;
-    const L0 = inward(lp || [-W, ly], 3),
+    const L0 = inward(
+        lp || [
+          -W,
+          ly,
+        ],
+        3,
+      ),
       c2 = walk(L0, 0.2, 0.55 * W, inside, r, 6.5);
     const pre = (pts, t) => pts.slice(0, Math.max(2, Math.round(pts.length * t)));
     const br = (pts, t, dir, len) => {
@@ -2840,7 +5425,14 @@
         .join(" ");
       const sh = arr
         .filter((a) => a.length > 1)
-        .map((a) => PL(a.map(([x, y]) => [x + w * 0.42, y + w * 0.34])))
+        .map((a) =>
+          PL(
+            a.map(([x, y]) => [
+              x + w * 0.42,
+              y + w * 0.34,
+            ]),
+          ),
+        )
         .join(" ");
       return d
         ? `<path d="${sh}" stroke="${lip}" stroke-width="${f1(w * 0.55)}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${abyss ? "#c8380e" : deep}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
@@ -2873,13 +5465,34 @@
           t = i / Math.max(1, pts.length - 1),
           w = wmax * (1 - t) ** 0.8 + 0.8,
           jg = (r() - 0.5) * 2.2;
-        Lf.push([p[0] - nx * (w * 0.6 + jg), p[1] - ny * (w * 0.6 + jg)]);
-        Rt.push([p[0] + nx * w * 0.4, p[1] + ny * w * 0.4]);
-        In.push([p[0] - nx * w * 0.15, p[1] - ny * w * 0.15]);
+        Lf.push([
+          p[0] - nx * (w * 0.6 + jg),
+          p[1] - ny * (w * 0.6 + jg),
+        ]);
+        Rt.push([
+          p[0] + nx * w * 0.4,
+          p[1] + ny * w * 0.4,
+        ]);
+        In.push([
+          p[0] - nx * w * 0.15,
+          p[1] - ny * w * 0.15,
+        ]);
       }
       const lo = eL[0] < eR[0] ? eL : eR,
         hi2 = lo === eL ? eR : eL;
-      return { poly: [hi2, ...Lf, ...Rt.reverse(), lo], face: [hi2, ...Lf, ...In.reverse()] };
+      return {
+        poly: [
+          hi2,
+          ...Lf,
+          ...Rt.reverse(),
+          lo,
+        ],
+        face: [
+          hi2,
+          ...Lf,
+          ...In.reverse(),
+        ],
+      };
     };
     const chips = (pts) => {
       let d = "";
@@ -2896,12 +5509,44 @@
     const B0 = sil[(bi - 2 + sil.length) % sil.length],
       B1 = sil[(bi + 2) % sil.length],
       Bi = inward(sil[bi], 10);
-    const notch = `<path d="${P([B0, Bi, B1])}" fill="${deep}" stroke="${C.ink}" stroke-width="2.4" stroke-linejoin="round"/><path d="${P([B0, Bi, [(B0[0] + Bi[0]) / 2 + 2, (B0[1] + Bi[1]) / 2 + 1]])}" fill="${lip}"/>`;
-    const s1 = lines([pre(c1, 0.42), pre(b1, 0.8), pre(c2, 0.3)], 4.4);
+    const notch = `<path d="${P([
+      B0,
+      Bi,
+      B1,
+    ])}" fill="${deep}" stroke="${C.ink}" stroke-width="2.4" stroke-linejoin="round"/><path d="${P([
+      B0,
+      Bi,
+      [
+        (B0[0] + Bi[0]) / 2 + 2,
+        (B0[1] + Bi[1]) / 2 + 1,
+      ],
+    ])}" fill="${lip}"/>`;
+    const s1 = lines(
+      [
+        pre(c1, 0.42),
+        pre(b1, 0.8),
+        pre(c2, 0.3),
+      ],
+      4.4,
+    );
     const s2 =
-      lines([pre(c1, 0.66), b1, pre(b2, 0.8), pre(c2, 0.62)], 4.8) +
+      lines(
+        [
+          pre(c1, 0.66),
+          b1,
+          pre(b2, 0.8),
+          pre(c2, 0.62),
+        ],
+        4.8,
+      ) +
       notch +
-      chips([[-W * 0.8, 3, 4]]);
+      chips([
+        [
+          -W * 0.8,
+          3,
+          4,
+        ],
+      ]);
     const wd = wedge(pre(c1, 0.92), 13),
       wd4 = wedge(c1, 19);
     const core = abyss
@@ -2911,38 +5556,101 @@
       `<path d="${P(w.poly)}" fill="${abyss ? "#c2380e" : deep}" stroke="${C.ink}" stroke-width="2.4" stroke-linejoin="round"/><path d="${P(w.face)}" fill="${abyss ? "#ff7a1a" : mix(deep, C.d1, 0.45)}"/>` +
       core;
     const s3 =
-      lines([b1, b2, c2, b3], 4.8) +
+      lines(
+        [
+          b1,
+          b2,
+          c2,
+          b3,
+        ],
+        4.8,
+      ) +
       split(wd) +
       notch +
       chips([
-        [-W * 0.74, 3, 4.5],
-        [W * 0.2, 5, 3],
-        [-W * 0.9, 1, 3],
+        [
+          -W * 0.74,
+          3,
+          4.5,
+        ],
+        [
+          W * 0.2,
+          5,
+          3,
+        ],
+        [
+          -W * 0.9,
+          1,
+          3,
+        ],
       ]);
 
     const chunk = clipPoly(
       sil,
       [
-        [0.38 * W, -1.6 * H],
-        [1.6 * W, -1.6 * H],
-        [1.6 * W, -0.5 * H],
-        [0.78 * W, -0.42 * H],
-        [0.5 * W, -0.62 * H],
-      ].map(([x, y]) => [x + (r() - 0.5) * 4, y]),
+        [
+          0.38 * W,
+          -1.6 * H,
+        ],
+        [
+          1.6 * W,
+          -1.6 * H,
+        ],
+        [
+          1.6 * W,
+          -0.5 * H,
+        ],
+        [
+          0.78 * W,
+          -0.42 * H,
+        ],
+        [
+          0.5 * W,
+          -0.62 * H,
+        ],
+      ].map(([x, y]) => [
+        x + (r() - 0.5) * 4,
+        y,
+      ]),
     );
-    let s4 = lines([b1, b2, c2, b3], 5) + split(wd4);
+    let s4 =
+      lines(
+        [
+          b1,
+          b2,
+          c2,
+          b3,
+        ],
+        5,
+      ) + split(wd4);
     if (chunk.length > 2) {
       const ccx = chunk.reduce((a, p) => a + p[0], 0) / chunk.length,
         ccy = chunk.reduce((a, p) => a + p[1], 0) / chunk.length,
-        face = chunk.map(([x, y]) => [ccx + (x - ccx) * 0.62 - 2, ccy + (y - ccy) * 0.62 + 2]);
+        face = chunk.map(([x, y]) => [
+          ccx + (x - ccx) * 0.62 - 2,
+          ccy + (y - ccy) * 0.62 + 2,
+        ]);
 
       s4 += `<path d="${P(chunk)}" fill="${deep}" stroke="${C.ink}" stroke-width="3.4" stroke-linejoin="round"/><path d="${P(face)}" fill="${abyss ? "#ff7a1a" : mix(lip, C.d1, 0.35)}"/><path d="${PL(
         U(
-          { ...c, ox: 0, oy: 0 },
+          {
+            ...c,
+            ox: 0,
+            oy: 0,
+          },
           [
-            [0.62, -0.7],
-            [0.8, -0.64],
-            [0.9, -0.7],
+            [
+              0.62,
+              -0.7,
+            ],
+            [
+              0.8,
+              -0.64,
+            ],
+            [
+              0.9,
+              -0.7,
+            ],
           ],
           0.02,
         ),
@@ -2952,40 +5660,103 @@
       fy = 2,
       fb = smooth(
         [
-          [fx - 14, fy + 2],
-          [fx - 13, fy - 9],
-          [fx - 2, fy - 15],
-          [fx + 11, fy - 10],
-          [fx + 14, fy + 2],
+          [
+            fx - 14,
+            fy + 2,
+          ],
+          [
+            fx - 13,
+            fy - 9,
+          ],
+          [
+            fx - 2,
+            fy - 15,
+          ],
+          [
+            fx + 11,
+            fy - 10,
+          ],
+          [
+            fx + 14,
+            fy + 2,
+          ],
         ],
         3,
       );
     s4 +=
       `<path d="${P(fb)}" fill="${C.l1}" stroke="${C.ink}" stroke-width="3.2" stroke-linejoin="round"/><path d="${P(
         [
-          [fx - 13, fy - 9],
-          [fx - 2, fy - 15],
-          [fx + 2, fy - 6],
-          [fx - 6, fy - 2],
+          [
+            fx - 13,
+            fy - 9,
+          ],
+          [
+            fx - 2,
+            fy - 15,
+          ],
+          [
+            fx + 2,
+            fy - 6,
+          ],
+          [
+            fx - 6,
+            fy - 2,
+          ],
         ],
       )}" fill="${lip}"/>` +
       chips([
-        [W * 0.72, 4, 4.5],
-        [-W * 0.92, 2, 3.5],
-        [-W * 0.38, 5, 3],
-        [W * 0.2, 6, 3],
+        [
+          W * 0.72,
+          4,
+          4.5,
+        ],
+        [
+          -W * 0.92,
+          2,
+          3.5,
+        ],
+        [
+          -W * 0.38,
+          5,
+          3,
+        ],
+        [
+          W * 0.2,
+          6,
+          3,
+        ],
       ]);
-    return { st: [s1, s2, s3, s4], a: A };
+    return {
+      st: [
+        s1,
+        s2,
+        s3,
+        s4,
+      ],
+      a: A,
+    };
   }
 
-  const FR = [-100, -190, 200, 222];
+  const FR = [
+    -100,
+    -190,
+    200,
+    222,
+  ];
   const symOf = (id, fr, body) =>
     `<symbol id="${id}" viewBox="${fr.join(" ")}" overflow="visible">${body}</symbol>`;
   const useOf = (id, x, y, s, fr = FR) =>
     `<use href="#${id}" x="${f1(x + fr[0] * s)}" y="${f1(y + fr[1] * s)}" width="${f1(fr[2] * s)}" height="${f1(fr[3] * s)}"/>`;
 
   const fit = (s) => Math.min(1.06, 0.96 + Math.max(0, (+s || 1) - 1) * 0.35);
-  const TYPES = new Set(["stone", "basalt", "frost_stone", "limestone", "sandstone", "rubble"]);
+  const TYPES = new Set([
+    "stone",
+    "basalt",
+    "frost_stone",
+    "limestone",
+    "sandstone",
+    "rubble",
+  ]);
   function bodyId(theme, type, hard, shape, pal) {
     const grass = GRASS && theme === "roots" ? 1 : 0,
       id = `mrb-${theme}-${type}-${hard ? 1 : 0}-${shape}-${hs(pal.join(",")).toString(36)}-${grass}`;
@@ -3009,7 +5780,10 @@
       id,
       dm.st.map((s, k) => symOf(`${id}-d${k + 1}`, FR, s)),
     );
-    META.set(id, { C: c.C, a: dm.a });
+    META.set(id, {
+      C: c.C,
+      a: dm.a,
+    });
     return id;
   }
 
@@ -3068,15 +5842,32 @@
     for (let q = 0; q < n; q++) {
       const a = (q / n) * Math.PI * 2 + (r() - 0.5) * 0.5,
         rr = k * (0.8 + r() * 0.35);
-      pts.push([x + Math.cos(a) * rr, y + Math.sin(a) * rr * 0.82]);
+      pts.push([
+        x + Math.cos(a) * rr,
+        y + Math.sin(a) * rr * 0.82,
+      ]);
     }
-    const C = [x + k * 0.08, y + k * 0.05],
+    const C = [
+        x + k * 0.08,
+        y + k * 0.05,
+      ],
       h = Math.round(n / 2),
       d = P(pts) + " ";
     B.body += d;
     B.edge += d;
-    B.hi += P([pts[h], pts[h + 1], pts[(h + 2) % n], C]) + " ";
-    B.dark += P([pts[0], pts[1], C]) + " ";
+    B.hi +=
+      P([
+        pts[h],
+        pts[h + 1],
+        pts[(h + 2) % n],
+        C,
+      ]) + " ";
+    B.dark +=
+      P([
+        pts[0],
+        pts[1],
+        C,
+      ]) + " ";
     B.glint += dot(x - k * 0.32, y - k * 0.32, Math.max(1.4, k * 0.16));
   }
 
@@ -3089,25 +5880,59 @@
         x = -34 + t * 68,
         y = y0 + Math.sin(t * Math.PI * 1.6 + r() * 0.6) * 6 - t * 8,
         w = wd * (0.35 + Math.sin(t * Math.PI) * 0.75) * (0.85 + r() * 0.3);
-      ctr.push([x, y]);
-      top.push([x, y - w / 2]);
-      bot.push([x, y + w / 2]);
+      ctr.push([
+        x,
+        y,
+      ]);
+      top.push([
+        x,
+        y - w / 2,
+      ]);
+      bot.push([
+        x,
+        y + w / 2,
+      ]);
     }
-    let d = P([...top, ...bot.reverse()]) + " ";
+    let d =
+      P([
+        ...top,
+        ...bot.reverse(),
+      ]) + " ";
     if (branch) {
       const m = ctr[2],
-        e = [m[0] + 10, m[1] - 18 - r() * 6];
+        e = [
+          m[0] + 10,
+          m[1] - 18 - r() * 6,
+        ];
       d +=
         P([
-          [m[0] - 3, m[1]],
-          [e[0] - 2, e[1]],
-          [e[0] + 2, e[1] + 1],
-          [m[0] + 6, m[1]],
+          [
+            m[0] - 3,
+            m[1],
+          ],
+          [
+            e[0] - 2,
+            e[1],
+          ],
+          [
+            e[0] + 2,
+            e[1] + 1,
+          ],
+          [
+            m[0] + 6,
+            m[1],
+          ],
         ]) + " ";
     }
     B.band += d;
     B.edge += d;
-    B.line += PL(top.slice(1, 6).map(([x, y]) => [x, y + 2.2])) + " ";
+    B.line +=
+      PL(
+        top.slice(1, 6).map(([x, y]) => [
+          x,
+          y + 2.2,
+        ]),
+      ) + " ";
     return ctr;
   }
 
@@ -3117,11 +5942,26 @@
       R = (pts) => pts.map(([px, py]) => rot(px, py, bx, by, a)),
       sh = by - len * (1 - tip);
     const body = R([
-        [bx - hw, by],
-        [bx - hw, sh],
-        [bx, by - len],
-        [bx + hw, sh],
-        [bx + hw, by],
+        [
+          bx - hw,
+          by,
+        ],
+        [
+          bx - hw,
+          sh,
+        ],
+        [
+          bx,
+          by - len,
+        ],
+        [
+          bx + hw,
+          sh,
+        ],
+        [
+          bx + hw,
+          by,
+        ],
       ]),
       d = P(body) + " ";
     B.body += d;
@@ -3129,68 +5969,215 @@
     B.lite +=
       P(
         R([
-          [bx - hw, by],
-          [bx - hw, sh],
-          [bx - hw * 0.1, sh - len * tip * 0.1],
-          [bx - hw * 0.1, by],
+          [
+            bx - hw,
+            by,
+          ],
+          [
+            bx - hw,
+            sh,
+          ],
+          [
+            bx - hw * 0.1,
+            sh - len * tip * 0.1,
+          ],
+          [
+            bx - hw * 0.1,
+            by,
+          ],
         ]),
       ) + " ";
     B.hi +=
       P(
         R([
-          [bx - hw, sh],
-          [bx, by - len],
-          [bx - hw * 0.1, sh - len * tip * 0.1],
+          [
+            bx - hw,
+            sh,
+          ],
+          [
+            bx,
+            by - len,
+          ],
+          [
+            bx - hw * 0.1,
+            sh - len * tip * 0.1,
+          ],
         ]),
       ) + " ";
     B.dark +=
       P(
         R([
-          [bx + hw * 0.42, by],
-          [bx + hw * 0.42, sh + len * tip * 0.12],
-          [bx, by - len],
-          [bx + hw, sh],
-          [bx + hw, by],
+          [
+            bx + hw * 0.42,
+            by,
+          ],
+          [
+            bx + hw * 0.42,
+            sh + len * tip * 0.12,
+          ],
+          [
+            bx,
+            by - len,
+          ],
+          [
+            bx + hw,
+            sh,
+          ],
+          [
+            bx + hw,
+            by,
+          ],
         ]),
       ) + " ";
     B.glint +=
       P(
         R([
-          [bx - hw * 0.72, by - len * 0.14],
-          [bx - hw * 0.72, sh + 2],
-          [bx - hw * 0.44, sh + 4],
-          [bx - hw * 0.44, by - len * 0.14],
+          [
+            bx - hw * 0.72,
+            by - len * 0.14,
+          ],
+          [
+            bx - hw * 0.72,
+            sh + 2,
+          ],
+          [
+            bx - hw * 0.44,
+            sh + 4,
+          ],
+          [
+            bx - hw * 0.44,
+            by - len * 0.14,
+          ],
         ]),
       ) + " ";
   }
 
   function octa3(B, x, y, k) {
-    const T = [x, y - k * 1.25],
-      Bo = [x, y + k * 0.95],
-      L = [x - k * 0.85, y - k * 0.1],
-      Rr = [x + k * 0.85, y - k * 0.1],
-      M = [x + k * 0.12, y + k * 0.02],
-      d = P([T, Rr, Bo, L]) + " ";
+    const T = [
+        x,
+        y - k * 1.25,
+      ],
+      Bo = [
+        x,
+        y + k * 0.95,
+      ],
+      L = [
+        x - k * 0.85,
+        y - k * 0.1,
+      ],
+      Rr = [
+        x + k * 0.85,
+        y - k * 0.1,
+      ],
+      M = [
+        x + k * 0.12,
+        y + k * 0.02,
+      ],
+      d =
+        P([
+          T,
+          Rr,
+          Bo,
+          L,
+        ]) + " ";
     B.body += d;
     B.edge += d + `M${f1(L[0])} ${f1(L[1])} L${f1(M[0])} ${f1(M[1])} L${f1(Rr[0])} ${f1(Rr[1])} `;
-    B.hi += P([T, L, M]) + " ";
-    B.mid += P([L, M, Bo]) + " ";
-    B.dark += P([M, Rr, Bo]) + " ";
+    B.hi +=
+      P([
+        T,
+        L,
+        M,
+      ]) + " ";
+    B.mid +=
+      P([
+        L,
+        M,
+        Bo,
+      ]) + " ";
+    B.dark +=
+      P([
+        M,
+        Rr,
+        Bo,
+      ]) + " ";
     B.glint += star4(x - k * 0.35, y - k * 0.55, k * 0.32);
   }
 
   function cut3(B, x, y, k) {
-    const GL = [x - k, y],
-      TL = [x - k * 0.55, y - k * 0.55],
-      TR = [x + k * 0.55, y - k * 0.55],
-      GR = [x + k, y],
-      Cu = [x, y + k * 1.05],
-      d = P([GL, TL, TR, GR, Cu]) + " ";
+    const GL = [
+        x - k,
+        y,
+      ],
+      TL = [
+        x - k * 0.55,
+        y - k * 0.55,
+      ],
+      TR = [
+        x + k * 0.55,
+        y - k * 0.55,
+      ],
+      GR = [
+        x + k,
+        y,
+      ],
+      Cu = [
+        x,
+        y + k * 1.05,
+      ],
+      d =
+        P([
+          GL,
+          TL,
+          TR,
+          GR,
+          Cu,
+        ]) + " ";
     B.body += d;
     B.edge += d + `M${f1(GL[0])} ${f1(GL[1])} L${f1(GR[0])} ${f1(GR[1])} `;
-    B.hi += P([TL, [x + k * 0.1, y - k * 0.55], [x - k * 0.2, y], GL]) + " ";
-    B.lite += P([[x - k * 0.2, y], [x - k * 0.5, y], Cu]) + " ";
-    B.dark += P([TR, GR, [x + k * 0.4, y]]) + " " + P([[x + k * 0.3, y], GR, Cu]) + " ";
+    B.hi +=
+      P([
+        TL,
+        [
+          x + k * 0.1,
+          y - k * 0.55,
+        ],
+        [
+          x - k * 0.2,
+          y,
+        ],
+        GL,
+      ]) + " ";
+    B.lite +=
+      P([
+        [
+          x - k * 0.2,
+          y,
+        ],
+        [
+          x - k * 0.5,
+          y,
+        ],
+        Cu,
+      ]) + " ";
+    B.dark +=
+      P([
+        TR,
+        GR,
+        [
+          x + k * 0.4,
+          y,
+        ],
+      ]) +
+      " " +
+      P([
+        [
+          x + k * 0.3,
+          y,
+        ],
+        GR,
+        Cu,
+      ]) +
+      " ";
     B.glint += star4(x - k * 0.35, y - k * 0.75, k * 0.35);
   }
 
@@ -3207,19 +6194,31 @@
   const glowAt = (B, x, y, rx, ry) => {
     B.glow += `M${f1(x - rx)} ${f1(y)} a${f1(rx)} ${f1(ry)} 0 1 0 ${f1(rx * 2)} 0 a${f1(rx)} ${f1(ry)} 0 1 0 ${f1(-rx * 2)} 0 `;
   };
-  const PATINA = ["#3aa88a", "#8ae8c8", "#1a5a48"];
+  const PATINA = [
+    "#3aa88a",
+    "#8ae8c8",
+    "#1a5a48",
+  ];
 
   function ore3(res, r, rare, gem) {
     const c = oc(res),
       B = bins(c);
     const along = (ctr, n) =>
-      Array.from({ length: n }, (_, k) => {
-        const p =
-          ctr[
-            Math.min(ctr.length - 1, 1 + Math.round((k * (ctr.length - 3)) / Math.max(1, n - 1)))
+      Array.from(
+        {
+          length: n,
+        },
+        (_, k) => {
+          const p =
+            ctr[
+              Math.min(ctr.length - 1, 1 + Math.round((k * (ctr.length - 3)) / Math.max(1, n - 1)))
+            ];
+          return [
+            p[0] + (r() - 0.5) * 6,
+            p[1] + (r() - 0.5) * 5,
           ];
-        return [p[0] + (r() - 0.5) * 6, p[1] + (r() - 0.5) * 5];
-      });
+        },
+      );
     const metal = (n, k, kind) => {
       const ctr = band3(B, -30 - r() * 6, 13, r);
       for (const [x, y] of along(ctr, n))
@@ -3231,8 +6230,14 @@
       case "coal":
         metal(rare ? 4 : 3, 13, "coal");
         for (const [x, y] of [
-          [-24, -52],
-          [22, -16],
+          [
+            -24,
+            -52,
+          ],
+          [
+            22,
+            -16,
+          ],
         ])
           B.glint += `M${f1(x)} ${f1(y)} l6 -5 l1.6 1.6 l-6 5 Z `;
         break;
@@ -3260,10 +6265,22 @@
         break;
       case "sulfur":
         for (const [x, y] of [
-          [-24, -38],
-          [4, -26],
-          [24, -50],
-          [-2, -58],
+          [
+            -24,
+            -38,
+          ],
+          [
+            4,
+            -26,
+          ],
+          [
+            24,
+            -50,
+          ],
+          [
+            -2,
+            -58,
+          ],
         ])
           for (let q = 0; q < 3; q++) {
             const px = x + (q - 1) * 7,
@@ -3278,9 +6295,18 @@
         break;
       case "peat":
         for (const [x, y] of [
-          [-22, -30],
-          [10, -44],
-          [22, -20],
+          [
+            -22,
+            -30,
+          ],
+          [
+            10,
+            -44,
+          ],
+          [
+            22,
+            -20,
+          ],
         ]) {
           const d = blob(x, y, 13, 9, r, 7, 0.22);
           B.body += d;
@@ -3293,13 +6319,27 @@
         let sh = "",
           kn = "";
         for (const [x, y, a, L] of [
-          [-18, -32, 0.5, 13],
-          [16, -50, -0.4, 11],
+          [
+            -18,
+            -32,
+            0.5,
+            13,
+          ],
+          [
+            16,
+            -50,
+            -0.4,
+            11,
+          ],
         ]) {
           const p1 = rot(x - L, y, x, y, a),
             p2 = rot(x + L, y, x, y, a);
           sh += `M${f1(p1[0])} ${f1(p1[1])} L${f1(p2[0])} ${f1(p2[1])} `;
-          for (const p of [p1, p2]) kn += dot(p[0], p[1] - 2.4, 4) + dot(p[0], p[1] + 2.4, 4);
+          for (const p of [
+            p1,
+            p2,
+          ])
+            kn += dot(p[0], p[1] - 2.4, 4) + dot(p[0], p[1] + 2.4, 4);
         }
         const sx = 6,
           sy = -20,
@@ -3310,24 +6350,76 @@
       }
       case "salt":
         for (const [x, y, k] of [
-          [-22, -34, 9],
-          [6, -24, 8],
-          [22, -48, 9.5],
-          [-4, -54, 7],
+          [
+            -22,
+            -34,
+            9,
+          ],
+          [
+            6,
+            -24,
+            8,
+          ],
+          [
+            22,
+            -48,
+            9.5,
+          ],
+          [
+            -4,
+            -54,
+            7,
+          ],
         ]) {
           const pts = [
-              [x - k, y - k * 0.5],
-              [x, y - k],
-              [x + k, y - k * 0.5],
-              [x + k, y + k * 0.6],
-              [x, y + k],
-              [x - k, y + k * 0.6],
+              [
+                x - k,
+                y - k * 0.5,
+              ],
+              [
+                x,
+                y - k,
+              ],
+              [
+                x + k,
+                y - k * 0.5,
+              ],
+              [
+                x + k,
+                y + k * 0.6,
+              ],
+              [
+                x,
+                y + k,
+              ],
+              [
+                x - k,
+                y + k * 0.6,
+              ],
             ],
             d = P(pts) + " ";
           B.body += d;
           B.edge += d;
-          B.hi += P([pts[0], pts[1], pts[2], [x, y]]) + " ";
-          B.dark += P([[x, y], pts[2], pts[3], pts[4]]) + " ";
+          B.hi +=
+            P([
+              pts[0],
+              pts[1],
+              pts[2],
+              [
+                x,
+                y,
+              ],
+            ]) + " ";
+          B.dark +=
+            P([
+              [
+                x,
+                y,
+              ],
+              pts[2],
+              pts[3],
+              pts[4],
+            ]) + " ";
         }
         B.glint += star4(30, -64, 5);
         break;
@@ -3341,10 +6433,22 @@
         B.line += dot(px, py, k * 0.62) + `M${px - 4} ${py + 4} l4 -8 l4 8 `;
         B.hi += `M${px - 9} ${py - 6} a9 9 0 0 1 8 -5 l1 2.4 a7 7 0 0 0 -6 4 Z `;
         extra = `<path d="${P([
-          [14, -18],
-          [20, -42],
-          [38, -36],
-          [34, -14],
+          [
+            14,
+            -18,
+          ],
+          [
+            20,
+            -42,
+          ],
+          [
+            38,
+            -36,
+          ],
+          [
+            34,
+            -14,
+          ],
         ])}" fill="#c8784a" ${O(2.6)}/><path d="M19 -30 h15" stroke="#f3efd8" stroke-width="2.4"/>`;
         B.glint += star4(30, -56, 5.5);
         break;
@@ -3426,16 +6530,43 @@
           px = -2,
           py = -36;
         extra = `<path d="${P([
-          [px - k * 0.8, py + k * 0.9],
-          [px - k * 0.9, py - k * 0.6],
-          [px - k * 0.2, py - k * 1.1],
-          [px + k * 0.8, py - k * 0.7],
-          [px + k * 0.85, py + k * 0.9],
+          [
+            px - k * 0.8,
+            py + k * 0.9,
+          ],
+          [
+            px - k * 0.9,
+            py - k * 0.6,
+          ],
+          [
+            px - k * 0.2,
+            py - k * 1.1,
+          ],
+          [
+            px + k * 0.8,
+            py - k * 0.7,
+          ],
+          [
+            px + k * 0.85,
+            py + k * 0.9,
+          ],
         ])}" fill="#6a6478" ${O(3)}/><path d="${P([
-          [px - k * 0.9, py - k * 0.6],
-          [px - k * 0.2, py - k * 1.1],
-          [px + k * 0.8, py - k * 0.7],
-          [px - k * 0.1, py - k * 0.45],
+          [
+            px - k * 0.9,
+            py - k * 0.6,
+          ],
+          [
+            px - k * 0.2,
+            py - k * 1.1,
+          ],
+          [
+            px + k * 0.8,
+            py - k * 0.7,
+          ],
+          [
+            px - k * 0.1,
+            py - k * 0.45,
+          ],
         ])}" fill="#8a849a"/>`;
         const rn = `M${f1(px - k * 0.3)} ${f1(py + k * 0.6)} V${f1(py - k * 0.5)} L${f1(px + k * 0.3)} ${f1(py - k * 0.1)} L${f1(px - k * 0.3)} ${f1(py + k * 0.2)} M${f1(px + k * 0.35)} ${f1(py + k * 0.6)} V${f1(py + k * 0.1)}`;
         extra += `<path d="${rn}" stroke="${c[0]}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".6"/><path d="${rn}" stroke="${c[1]}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -3465,7 +6596,12 @@
     const k = Math.min(1.06, fit(s));
     return useOf(id, x - 4 * k, y - 8 * k, k);
   }
-  const BFR = [-60, -20, 120, 40];
+  const BFR = [
+    -60,
+    -20,
+    120,
+    40,
+  ];
 
   function badge2(x, y, lv, t, far) {
     const id = `mrg-${t === "rare" ? "r" : t === "hard" ? "h" : "n"}-${lv}${far ? "-f" : ""}`;
@@ -3487,118 +6623,301 @@
     return `<use href="#${id}" x="${f1(x + BFR[0])}" y="${f1(y + BFR[1])}" width="${BFR[2]}" height="${BFR[3]}"/>`;
   }
 
-  const WOOD2 = ["#a0602a", "#c07a34", "#6a3a18", "#e8a860", "#80461e"],
-    GOLD = ["#ffcf3a", "#fff0a0", "#b07a10"];
+  const WOOD2 = [
+      "#a0602a",
+      "#c07a34",
+      "#6a3a18",
+      "#e8a860",
+      "#80461e",
+    ],
+    GOLD = [
+      "#ffcf3a",
+      "#fff0a0",
+      "#b07a10",
+    ];
   const lidY = (x) => -36 - 17 * Math.sin((Math.PI * Math.max(0, Math.min(68, x + 34))) / 68);
 
-  const IRN = ["#5e5e6c", "#9a9aaa"];
+  const IRN = [
+    "#5e5e6c",
+    "#9a9aaa",
+  ];
   function chestBody(R, petri, C, lid = 0) {
     const t = (c) => (petri ? mix(c, C.m, petri) : c),
       cut = (pl) => (R ? clipPoly(pl, R) : pl);
-    const arch = Array.from({ length: 13 }, (_, k) => {
-      const x = -34 + (68 * k) / 12;
-      return [x, lidY(x)];
-    });
+    const arch = Array.from(
+      {
+        length: 13,
+      },
+      (_, k) => {
+        const x = -34 + (68 * k) / 12;
+        return [
+          x,
+          lidY(x),
+        ];
+      },
+    );
     const band = (x0, x1) => [
-      [x0, lidY(x0) - 0.5],
-      [x1, lidY(x1) - 0.5],
-      [x1, -6],
-      [x0, -6],
+      [
+        x0,
+        lidY(x0) - 0.5,
+      ],
+      [
+        x1,
+        lidY(x1) - 0.5,
+      ],
+      [
+        x1,
+        -6,
+      ],
+      [
+        x0,
+        -6,
+      ],
     ];
     const corner = (x, y, sx, sy) => [
-      [x, y],
-      [x + 9 * sx, y],
-      [x + 9 * sx, y + 3 * sy],
-      [x + 3 * sx, y + 3 * sy],
-      [x + 3 * sx, y + 9 * sy],
-      [x, y + 9 * sy],
+      [
+        x,
+        y,
+      ],
+      [
+        x + 9 * sx,
+        y,
+      ],
+      [
+        x + 9 * sx,
+        y + 3 * sy,
+      ],
+      [
+        x + 3 * sx,
+        y + 3 * sy,
+      ],
+      [
+        x + 3 * sx,
+        y + 9 * sy,
+      ],
+      [
+        x,
+        y + 9 * sy,
+      ],
     ];
 
     const up = lid === 1 ? -5 : 0;
-    const L = (pl) => (lid === 1 ? pl.map(([x, y]) => [x, y + up]) : pl);
+    const L = (pl) =>
+      lid === 1
+        ? pl.map(([x, y]) => [
+            x,
+            y + up,
+          ])
+        : pl;
     const box = [
       [
         [
-          [-34, -36],
-          [34, -36],
-          [34, -6],
-          [-34, -6],
+          [
+            -34,
+            -36,
+          ],
+          [
+            34,
+            -36,
+          ],
+          [
+            34,
+            -6,
+          ],
+          [
+            -34,
+            -6,
+          ],
         ],
         t(WOOD2[0]),
       ],
       [
         [
-          [24, -36],
-          [34, -36],
-          [34, -6],
-          [24, -6],
+          [
+            24,
+            -36,
+          ],
+          [
+            34,
+            -36,
+          ],
+          [
+            34,
+            -6,
+          ],
+          [
+            24,
+            -6,
+          ],
         ],
         t(WOOD2[4]),
       ],
       [
         [
-          [-34, -27.5],
-          [34, -27.5],
-          [34, -25.5],
-          [-34, -25.5],
+          [
+            -34,
+            -27.5,
+          ],
+          [
+            34,
+            -27.5,
+          ],
+          [
+            34,
+            -25.5,
+          ],
+          [
+            -34,
+            -25.5,
+          ],
         ],
         t(WOOD2[2]),
       ],
       [
         [
-          [-34, -17.5],
-          [34, -17.5],
-          [34, -15.5],
-          [-34, -15.5],
+          [
+            -34,
+            -17.5,
+          ],
+          [
+            34,
+            -17.5,
+          ],
+          [
+            34,
+            -15.5,
+          ],
+          [
+            -34,
+            -15.5,
+          ],
         ],
         t(WOOD2[2]),
       ],
       [
         [
-          [-11, -36],
-          [-9.6, -36],
-          [-9.6, -6],
-          [-11, -6],
+          [
+            -11,
+            -36,
+          ],
+          [
+            -9.6,
+            -36,
+          ],
+          [
+            -9.6,
+            -6,
+          ],
+          [
+            -11,
+            -6,
+          ],
         ],
         t(WOOD2[2]),
       ],
       [
         [
-          [9.6, -36],
-          [11, -36],
-          [11, -6],
-          [9.6, -6],
+          [
+            9.6,
+            -36,
+          ],
+          [
+            11,
+            -36,
+          ],
+          [
+            11,
+            -6,
+          ],
+          [
+            9.6,
+            -6,
+          ],
         ],
         t(WOOD2[2]),
       ],
-      [band(-25, -18).map(([x, y]) => [x, Math.max(y, -36)]), t(GOLD[0])],
-      [band(18, 25).map(([x, y]) => [x, Math.max(y, -36)]), t(GOLD[0])],
+      [
+        band(-25, -18).map(([x, y]) => [
+          x,
+          Math.max(y, -36),
+        ]),
+        t(GOLD[0]),
+      ],
+      [
+        band(18, 25).map(([x, y]) => [
+          x,
+          Math.max(y, -36),
+        ]),
+        t(GOLD[0]),
+      ],
       [
         [
-          [-25, -36],
-          [-23.4, -36],
-          [-23.4, -6],
-          [-25, -6],
+          [
+            -25,
+            -36,
+          ],
+          [
+            -23.4,
+            -36,
+          ],
+          [
+            -23.4,
+            -6,
+          ],
+          [
+            -25,
+            -6,
+          ],
         ],
         t(GOLD[1]),
       ],
       [
         [
-          [18, -36],
-          [19.6, -36],
-          [19.6, -6],
-          [18, -6],
+          [
+            18,
+            -36,
+          ],
+          [
+            19.6,
+            -36,
+          ],
+          [
+            19.6,
+            -6,
+          ],
+          [
+            18,
+            -6,
+          ],
         ],
         t(GOLD[1]),
       ],
-      [corner(-34, -6, 1, -1), t(IRN[0])],
-      [corner(34, -6, -1, -1), t(IRN[0])],
+      [
+        corner(-34, -6, 1, -1),
+        t(IRN[0]),
+      ],
+      [
+        corner(34, -6, -1, -1),
+        t(IRN[0]),
+      ],
       [
         [
-          [-33, -7],
-          [-27, -7],
-          [-27, -8.4],
-          [-33, -8.4],
+          [
+            -33,
+            -7,
+          ],
+          [
+            -27,
+            -7,
+          ],
+          [
+            -27,
+            -8.4,
+          ],
+          [
+            -33,
+            -8.4,
+          ],
         ],
         t(IRN[1]),
       ],
@@ -3607,17 +6926,36 @@
       lid === 2
         ? []
         : [
-            [L([...arch, [34, -36], [-34, -36]]), t(WOOD2[1])],
+            [
+              L([
+                ...arch,
+                [
+                  34,
+                  -36,
+                ],
+                [
+                  -34,
+                  -36,
+                ],
+              ]),
+              t(WOOD2[1]),
+            ],
             [
               L(
                 arch
                   .slice(2, 8)
-                  .map(([x, y]) => [x, y + 2])
+                  .map(([x, y]) => [
+                    x,
+                    y + 2,
+                  ])
                   .concat(
                     arch
                       .slice(2, 8)
                       .reverse()
-                      .map(([x, y]) => [x, y + 6]),
+                      .map(([x, y]) => [
+                        x,
+                        y + 6,
+                      ]),
                   ),
               ),
               t(WOOD2[3]),
@@ -3625,11 +6963,20 @@
             [
               L(
                 band(-25, -18)
-                  .map(([x, y]) => [x, Math.min(y, -36)])
+                  .map(([x, y]) => [
+                    x,
+                    Math.min(y, -36),
+                  ])
                   .filter(([, y]) => y <= -36)
                   .concat([
-                    [-18, -36],
-                    [-25, -36],
+                    [
+                      -18,
+                      -36,
+                    ],
+                    [
+                      -25,
+                      -36,
+                    ],
                   ]),
               ),
               t(GOLD[0]),
@@ -3637,87 +6984,213 @@
             [
               L(
                 band(18, 25)
-                  .map(([x, y]) => [x, Math.min(y, -36)])
+                  .map(([x, y]) => [
+                    x,
+                    Math.min(y, -36),
+                  ])
                   .filter(([, y]) => y <= -36)
                   .concat([
-                    [25, -36],
-                    [18, -36],
+                    [
+                      25,
+                      -36,
+                    ],
+                    [
+                      18,
+                      -36,
+                    ],
                   ]),
               ),
               t(GOLD[0]),
             ],
-            [L(corner(-34, -36, 1, -1)), t(IRN[0])],
-            [L(corner(34, -36, -1, -1)), t(IRN[0])],
+            [
+              L(corner(-34, -36, 1, -1)),
+              t(IRN[0]),
+            ],
+            [
+              L(corner(34, -36, -1, -1)),
+              t(IRN[0]),
+            ],
           ];
     const lock = [
       [
         [
-          [-7, -41],
-          [7, -41],
-          [7, -25],
-          [-7, -25],
-        ].map(lid ? ([x, y]) => [x, Math.max(y, -36)] : (q) => q),
+          [
+            -7,
+            -41,
+          ],
+          [
+            7,
+            -41,
+          ],
+          [
+            7,
+            -25,
+          ],
+          [
+            -7,
+            -25,
+          ],
+        ].map(
+          lid
+            ? ([x, y]) => [
+                x,
+                Math.max(y, -36),
+              ]
+            : (q) => q,
+        ),
         t(GOLD[0]),
       ],
       [
         [
-          [-5.6, -40],
-          [5.6, -40],
-          [5.6, -38.6],
-          [-5.6, -38.6],
+          [
+            -5.6,
+            -40,
+          ],
+          [
+            5.6,
+            -40,
+          ],
+          [
+            5.6,
+            -38.6,
+          ],
+          [
+            -5.6,
+            -38.6,
+          ],
         ],
         t(GOLD[1]),
       ],
       [
         [
-          [-1.6, -34],
-          [1.6, -34],
-          [2.2, -31.6],
-          [1, -30.6],
-          [1.6, -27],
-          [-1.6, -27],
-          [-1, -30.6],
-          [-2.2, -31.6],
+          [
+            -1.6,
+            -34,
+          ],
+          [
+            1.6,
+            -34,
+          ],
+          [
+            2.2,
+            -31.6,
+          ],
+          [
+            1,
+            -30.6,
+          ],
+          [
+            1.6,
+            -27,
+          ],
+          [
+            -1.6,
+            -27,
+          ],
+          [
+            -1,
+            -30.6,
+          ],
+          [
+            -2.2,
+            -31.6,
+          ],
         ],
         "#2a1a10",
       ],
     ];
     let g = "";
-    const T = (pl) => pl.map(([x, y]) => [x * 1.1, y * 1.1 - 7]);
+    const T = (pl) =>
+      pl.map(([x, y]) => [
+        x * 1.1,
+        y * 1.1 - 7,
+      ]);
 
     if (lid === 2) {
       const inn = T([
-        [-34, -36],
-        [-30, -64],
-        [30, -64],
-        [34, -36],
+        [
+          -34,
+          -36,
+        ],
+        [
+          -30,
+          -64,
+        ],
+        [
+          30,
+          -64,
+        ],
+        [
+          34,
+          -36,
+        ],
       ]);
       g +=
         `<path d="${P(inn)}" fill="${WOOD2[2]}"/><path d="${P(
           T([
-            [-30, -64],
-            [30, -64],
-            [31, -60],
-            [-31, -60],
+            [
+              -30,
+              -64,
+            ],
+            [
+              30,
+              -64,
+            ],
+            [
+              31,
+              -60,
+            ],
+            [
+              -31,
+              -60,
+            ],
           ]),
         )}" fill="${WOOD2[1]}"/><path d="${P(
           T([
-            [-25, -38],
-            [-22, -62],
-            [-18, -62],
-            [-19, -38],
+            [
+              -25,
+              -38,
+            ],
+            [
+              -22,
+              -62,
+            ],
+            [
+              -18,
+              -62,
+            ],
+            [
+              -19,
+              -38,
+            ],
           ]),
         )} ${P(
           T([
-            [19, -38],
-            [18, -62],
-            [22, -62],
-            [25, -38],
+            [
+              19,
+              -38,
+            ],
+            [
+              18,
+              -62,
+            ],
+            [
+              22,
+              -62,
+            ],
+            [
+              25,
+              -38,
+            ],
           ]),
         )}" fill="${GOLD[2]}"/>` +
         `<path d="${P(inn)}" fill="none" stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"/>`;
     }
-    for (const [pl, col] of [...box, ...(lid === 2 ? [] : []), ...lock]) {
+    for (const [pl, col] of [
+      ...box,
+      ...(lid === 2 ? [] : []),
+      ...lock,
+    ]) {
       const q = cut(T(pl));
       if (q.length > 2) g += `<path d="${P(q)}" fill="${col}"/>`;
     }
@@ -3725,17 +7198,41 @@
     if (lid === 1)
       g += `<path d="${P(
         T([
-          [-32, -36],
-          [32, -36],
-          [32, -41],
-          [-32, -41],
+          [
+            -32,
+            -36,
+          ],
+          [
+            32,
+            -36,
+          ],
+          [
+            32,
+            -41,
+          ],
+          [
+            -32,
+            -41,
+          ],
         ]),
       )}" fill="#ffe27a"/><path d="${P(
         T([
-          [-20, -37],
-          [20, -37],
-          [20, -39.4],
-          [-20, -39.4],
+          [
+            -20,
+            -37,
+          ],
+          [
+            20,
+            -37,
+          ],
+          [
+            20,
+            -39.4,
+          ],
+          [
+            -20,
+            -39.4,
+          ],
         ]),
       )}" fill="#fffbe0"/>`;
     for (const [pl, col] of top) {
@@ -3745,57 +7242,173 @@
 
     if (lid === 2) {
       const heap = T([
-        [-31, -36],
-        [-26, -42],
-        [-18, -44],
-        [-10, -49],
-        [0, -51],
-        [10, -48],
-        [18, -45],
-        [26, -41],
-        [31, -36],
+        [
+          -31,
+          -36,
+        ],
+        [
+          -26,
+          -42,
+        ],
+        [
+          -18,
+          -44,
+        ],
+        [
+          -10,
+          -49,
+        ],
+        [
+          0,
+          -51,
+        ],
+        [
+          10,
+          -48,
+        ],
+        [
+          18,
+          -45,
+        ],
+        [
+          26,
+          -41,
+        ],
+        [
+          31,
+          -36,
+        ],
       ]);
       g += `<path d="${P(heap)}" fill="#ffcf3a"/><path d="${P(
         T([
-          [-22, -42],
-          [-10, -47],
-          [0, -49],
-          [8, -46],
-          [-4, -45],
-          [-16, -42],
+          [
+            -22,
+            -42,
+          ],
+          [
+            -10,
+            -47,
+          ],
+          [
+            0,
+            -49,
+          ],
+          [
+            8,
+            -46,
+          ],
+          [
+            -4,
+            -45,
+          ],
+          [
+            -16,
+            -42,
+          ],
         ]),
       )}" fill="#fff0a0"/>`;
       let coins = "";
       for (const [x, y] of [
-        [-20, -41],
-        [-6, -46],
-        [8, -44],
-        [20, -40],
-        [-13, -38],
-        [14, -38],
+        [
+          -20,
+          -41,
+        ],
+        [
+          -6,
+          -46,
+        ],
+        [
+          8,
+          -44,
+        ],
+        [
+          20,
+          -40,
+        ],
+        [
+          -13,
+          -38,
+        ],
+        [
+          14,
+          -38,
+        ],
       ]) {
-        const [X, Y] = T([[x, y]])[0];
+        const [X, Y] = T([
+          [
+            x,
+            y,
+          ],
+        ])[0];
         coins += `M${f1(X - 4)} ${f1(Y)} a4 1.8 0 1 0 8 0 a4 1.8 0 1 0 -8 0 Z `;
       }
       g += `<path d="${coins}" fill="none" stroke="#b07a10" stroke-width="1.6"/><path d="${P(heap)}" fill="none" stroke="${C.ink}" stroke-width="2.6" stroke-linejoin="round"/>`;
       const gem = T([
-        [2, -50],
-        [6, -56],
-        [11, -55],
-        [13, -50],
-        [7, -45],
+        [
+          2,
+          -50,
+        ],
+        [
+          6,
+          -56,
+        ],
+        [
+          11,
+          -55,
+        ],
+        [
+          13,
+          -50,
+        ],
+        [
+          7,
+          -45,
+        ],
       ]);
       g += `<path d="${P(gem)}" fill="#ff2a4a"/><path d="${P(
         T([
-          [4, -51],
-          [6, -54.6],
-          [9, -54],
-          [7, -51],
+          [
+            4,
+            -51,
+          ],
+          [
+            6,
+            -54.6,
+          ],
+          [
+            9,
+            -54,
+          ],
+          [
+            7,
+            -51,
+          ],
         ]),
       )}" fill="#ffb0c0"/><path d="${P(gem)}" fill="none" stroke="${C.ink}" stroke-width="2"/>`;
     }
-    const outl = cut(T([...box[0][0]])),
-      lidO = lid === 2 ? [] : cut(T(L([...arch, [34, -36], [-34, -36]])));
+    const outl = cut(
+        T([
+          ...box[0][0],
+        ]),
+      ),
+      lidO =
+        lid === 2
+          ? []
+          : cut(
+              T(
+                L([
+                  ...arch,
+                  [
+                    34,
+                    -36,
+                  ],
+                  [
+                    -34,
+                    -36,
+                  ],
+                ]),
+              ),
+            );
     if (outl.length > 2)
       g += `<path d="${P(outl)}" fill="none" stroke="${C.ink}" stroke-width="3.2" stroke-linejoin="round"/>`;
     if (lidO.length > 2)
@@ -3805,17 +7418,36 @@
     return g;
   }
   const oct = (cx, cy, rx, ry, r, n = 9) =>
-    Array.from({ length: n }, (_, k) => {
-      const a = (k / n) * Math.PI * 2 - Math.PI / 2,
-        j = 0.9 + r() * 0.16;
-      return [cx + Math.cos(a) * rx * j, cy + Math.sin(a) * ry * j];
-    });
+    Array.from(
+      {
+        length: n,
+      },
+      (_, k) => {
+        const a = (k / n) * Math.PI * 2 - Math.PI / 2,
+          j = 0.9 + r() * 0.16;
+        return [
+          cx + Math.cos(a) * rx * j,
+          cy + Math.sin(a) * ry * j,
+        ];
+      },
+    );
   function chestSyms(id, pal) {
     const r = rngOf(hs(id)),
       C = tones2(pal, "stone"),
       W = 52,
       H = 84;
-    const c = { theme: CUR.theme, type: "stone", hard: false, shape: 2, C, r, W, H, ox: 0, oy: 0 };
+    const c = {
+      theme: CUR.theme,
+      type: "stone",
+      hard: false,
+      shape: 2,
+      C,
+      r,
+      W,
+      H,
+      ox: 0,
+      oy: 0,
+    };
     c.sil = silOf(0, false, r, W, H);
     c.inside = (p) => inPoly(p, c.sil);
     const th = themeDeco(c),
@@ -3824,16 +7456,27 @@
     const lip = c.theme === "abyss" ? "#ff8a3a" : C.fresh;
 
     const win = (R, petri, ncr) => {
-      const rim = R.map(([x, y]) => [x + (r() - 0.5) * 3, y + (r() - 0.5) * 3]);
+      const rim = R.map(([x, y]) => [
+        x + (r() - 0.5) * 3,
+        y + (r() - 0.5) * 3,
+      ]);
       let g =
         `<path d="${P(R)}" fill="${C.hole}"/>` +
         chestBody(
-          R.map(([x, y]) => [x * 0.97, (y + 36) * 0.97 - 36]),
+          R.map(([x, y]) => [
+            x * 0.97,
+            (y + 36) * 0.97 - 36,
+          ]),
           petri,
           C,
         );
       g +=
-        `<path d="${P(rim.map(([x, y]) => [x * 0.94, (y + 36) * 0.94 - 36]))}" fill="none" stroke="${lip}" stroke-width="2"/>` +
+        `<path d="${P(
+          rim.map(([x, y]) => [
+            x * 0.94,
+            (y + 36) * 0.94 - 36,
+          ]),
+        )}" fill="none" stroke="${lip}" stroke-width="2"/>` +
         `<path d="${P(rim)}" fill="none" stroke="${C.ink}" stroke-width="3.2" stroke-linejoin="round"/>`;
       let cr = "";
       for (let k = 0; k < ncr; k++) {
@@ -3856,10 +7499,22 @@
       const q = clipPoly(c.sil, poly);
       if (q.length < 3) return "";
       const top = clipPoly(q, [
-        [-80, -120],
-        [80, -120],
-        [80, -58],
-        [-80, -48],
+        [
+          -80,
+          -120,
+        ],
+        [
+          80,
+          -120,
+        ],
+        [
+          80,
+          -58,
+        ],
+        [
+          -80,
+          -48,
+        ],
       ]);
       return (
         `<path d="${P(q)}" fill="${C.m}"/>` +
@@ -3871,11 +7526,26 @@
     const rockBit = (x, y, rx, ry) => {
       const q = smooth(
         [
-          [x - rx, y + 2],
-          [x - rx, y - ry * 0.6],
-          [x - rx * 0.2, y - ry],
-          [x + rx * 0.8, y - ry * 0.7],
-          [x + rx, y + 2],
+          [
+            x - rx,
+            y + 2,
+          ],
+          [
+            x - rx,
+            y - ry * 0.6,
+          ],
+          [
+            x - rx * 0.2,
+            y - ry,
+          ],
+          [
+            x + rx * 0.8,
+            y - ry * 0.7,
+          ],
+          [
+            x + rx,
+            y + 2,
+          ],
         ],
         3,
       );
@@ -3884,10 +7554,22 @@
         el(
           D(
             clipPoly(q, [
-              [x - rx - 4, y - ry - 4],
-              [x + rx * 0.3, y - ry - 4],
-              [x, y - ry * 0.2],
-              [x - rx - 4, y - ry * 0.1],
+              [
+                x - rx - 4,
+                y - ry - 4,
+              ],
+              [
+                x + rx * 0.3,
+                y - ry - 4,
+              ],
+              [
+                x,
+                y - ry * 0.2,
+              ],
+              [
+                x - rx - 4,
+                y - ry * 0.1,
+              ],
             ]),
           ),
           `fill="${C.l1}"`,
@@ -3903,28 +7585,72 @@
         shell +
         win(oct(0, -38, 41, 28, r, 11), 0.3, 3) +
         chips([
-          [-W * 0.8, 3, 4],
-          [W * 0.62, 4, 3.5],
+          [
+            -W * 0.8,
+            3,
+            4,
+          ],
+          [
+            W * 0.62,
+            4,
+            3.5,
+          ],
         ]),
 
       shadow +
         chestBody(null, 0.16, C, 1) +
         chunk([
-          [-80, -74],
-          [-24, -58],
-          [-30, 10],
-          [-80, 10],
+          [
+            -80,
+            -74,
+          ],
+          [
+            -24,
+            -58,
+          ],
+          [
+            -30,
+            10,
+          ],
+          [
+            -80,
+            10,
+          ],
         ]) +
         chunk([
-          [32, -56],
-          [80, -72],
-          [80, 10],
-          [35, 10],
+          [
+            32,
+            -56,
+          ],
+          [
+            80,
+            -72,
+          ],
+          [
+            80,
+            10,
+          ],
+          [
+            35,
+            10,
+          ],
         ]) +
         chips([
-          [-W * 0.86, 3, 4.5],
-          [-W * 0.3, 5, 3.5],
-          [W * 0.82, 3, 4],
+          [
+            -W * 0.86,
+            3,
+            4.5,
+          ],
+          [
+            -W * 0.3,
+            5,
+            3.5,
+          ],
+          [
+            W * 0.82,
+            3,
+            4,
+          ],
         ]) +
         twinkle(30, -56, 0.6, "#fff6c0"),
 
@@ -3934,10 +7660,26 @@
         rockBit(-36, -2, 12, 12) +
         rockBit(38, -3, 10, 10) +
         chips([
-          [-W * 0.9, 3, 4],
-          [-W * 0.55, 5, 3],
-          [W * 0.5, 5, 3.5],
-          [W * 0.92, 2, 3],
+          [
+            -W * 0.9,
+            3,
+            4,
+          ],
+          [
+            -W * 0.55,
+            5,
+            3,
+          ],
+          [
+            W * 0.5,
+            5,
+            3.5,
+          ],
+          [
+            W * 0.92,
+            2,
+            3,
+          ],
         ]) +
         twinkle(22, -66, 0.9, "#fff6c0") +
         twinkle(-18, -68, 0.65, "#ffffff") +
@@ -3948,7 +7690,13 @@
       id,
       st.slice(1).map((g, k) => symOf(`${id}-s${k + 1}`, FR, g)),
     );
-    META.set(id, { C, a: [0, -70] });
+    META.set(id, {
+      C,
+      a: [
+        0,
+        -70,
+      ],
+    });
   }
 
   function coalHeap(x, y, r) {
@@ -3959,15 +7707,42 @@
     for (let q = 0; q <= 10; q++) {
       const t = q / 10,
         a = Math.PI * t;
-      hill.push([x - 54 + 108 * t, y - Math.sin(a) * (34 + r() * 6) - 2]);
+      hill.push([
+        x - 54 + 108 * t,
+        y - Math.sin(a) * (34 + r() * 6) - 2,
+      ]);
     }
-    hill.push([x + 54, y + 2], [x - 54, y + 2]);
+    hill.push(
+      [
+        x + 54,
+        y + 2,
+      ],
+      [
+        x - 54,
+        y + 2,
+      ],
+    );
     g += `<path d="${P(hill)}" fill="${C[2]}" ${O(3.5)}/>`;
 
     const rows = [
-      [-40, -6, 5, 17],
-      [-28, -22, 4, 15],
-      [-14, -36, 2, 14],
+      [
+        -40,
+        -6,
+        5,
+        17,
+      ],
+      [
+        -28,
+        -22,
+        4,
+        15,
+      ],
+      [
+        -14,
+        -36,
+        2,
+        14,
+      ],
     ];
     for (const [x0, dy, n, k] of rows)
       for (let q = 0; q < n; q++)
@@ -4001,30 +7776,87 @@
     return useOf(id, x, y, fit(s));
   }
 
-  const WFR = [-120, -270, 240, 300];
+  const WFR = [
+    -120,
+    -270,
+    240,
+    300,
+  ];
   function wall2(x, y, pal, r) {
     const v = Math.floor(r() * 3),
       id = `mrw-${CUR.theme}-${v}-${hs(pal.join(",")).toString(36)}`;
     if (!SYM.has(id)) {
       const rr = rngOf(hs(id)),
-        C = tones2([lit(pal[0], 0.1), lit(pal[1] || pal[0], 0.22), drk(pal[0], 0.3)], "stone");
+        C = tones2(
+          [
+            lit(pal[0], 0.1),
+            lit(pal[1] || pal[0], 0.22),
+            drk(pal[0], 0.3),
+          ],
+          "stone",
+        );
       let g = `<ellipse cx="2" cy="2" rx="60" ry="12" fill="#000" fill-opacity=".38"/>`;
       const TALL = [
-        [-1, 0],
-        [-1.06, -0.4],
-        [-0.86, -0.78],
-        [-0.4, -1],
-        [0.3, -0.97],
-        [0.82, -0.74],
-        [1.03, -0.36],
-        [1, 0],
-        [0.4, 0.05],
-        [-0.4, 0.05],
+        [
+          -1,
+          0,
+        ],
+        [
+          -1.06,
+          -0.4,
+        ],
+        [
+          -0.86,
+          -0.78,
+        ],
+        [
+          -0.4,
+          -1,
+        ],
+        [
+          0.3,
+          -0.97,
+        ],
+        [
+          0.82,
+          -0.74,
+        ],
+        [
+          1.03,
+          -0.36,
+        ],
+        [
+          1,
+          0,
+        ],
+        [
+          0.4,
+          0.05,
+        ],
+        [
+          -0.4,
+          0.05,
+        ],
       ];
       const specs = [
-        [-30 + v * 2, 26, 84, -4],
-        [29 - v * 2, 27, 74 + v * 5, -2],
-        [-2, 34, 100 + v * 3, 0],
+        [
+          -30 + v * 2,
+          26,
+          84,
+          -4,
+        ],
+        [
+          29 - v * 2,
+          27,
+          74 + v * 5,
+          -2,
+        ],
+        [
+          -2,
+          34,
+          100 + v * 3,
+          0,
+        ],
       ];
       for (const [dx, ww, hh, dy] of specs) {
         const sil = TALL.map(([a, b]) => [
@@ -4050,18 +7882,36 @@
           U(
             c,
             [
-              [-0.6, -0.3],
-              [-0.1, -0.36],
-              [0.4, -0.3],
+              [
+                -0.6,
+                -0.3,
+              ],
+              [
+                -0.1,
+                -0.36,
+              ],
+              [
+                0.4,
+                -0.3,
+              ],
             ],
             0.03,
           ),
           U(
             c,
             [
-              [-0.5, -0.62],
-              [0, -0.68],
-              [0.5, -0.6],
+              [
+                -0.5,
+                -0.62,
+              ],
+              [
+                0,
+                -0.68,
+              ],
+              [
+                0.5,
+                -0.6,
+              ],
             ],
             0.03,
           ),
@@ -4073,16 +7923,41 @@
         } else g += outlineOf(sil, C, 5.5);
       }
       for (const [bx, by, rx, ry] of [
-        [-46, -4, 12, 8],
-        [48, -3, 10, 7],
+        [
+          -46,
+          -4,
+          12,
+          8,
+        ],
+        [
+          48,
+          -3,
+          10,
+          7,
+        ],
       ]) {
         const sil = smooth(
           [
-            [bx - rx, by + 3],
-            [bx - rx, by - ry * 0.6],
-            [bx - rx * 0.2, by - ry],
-            [bx + rx * 0.8, by - ry * 0.7],
-            [bx + rx, by + 3],
+            [
+              bx - rx,
+              by + 3,
+            ],
+            [
+              bx - rx,
+              by - ry * 0.6,
+            ],
+            [
+              bx - rx * 0.2,
+              by - ry,
+            ],
+            [
+              bx + rx * 0.8,
+              by - ry * 0.7,
+            ],
+            [
+              bx + rx,
+              by + 3,
+            ],
           ],
           3,
         );
@@ -4128,7 +8003,11 @@
       const dx = (R() - 0.5) * 90,
         dy = 40 + R() * 50,
         z = (3 + R() * 3) * s,
-        c = [M.C.l1, M.C.m, M.C.d1][q % 3];
+        c = [
+          M.C.l1,
+          M.C.m,
+          M.C.d1,
+        ][q % 3];
       g += `<path d="M${f1(ax - z)} ${f1(ay)} L${f1(ax - z * 0.3)} ${f1(ay - z)} L${f1(ax + z)} ${f1(ay - z * 0.4)} L${f1(ax + z * 0.5)} ${f1(ay + z * 0.7)} Z" fill="${c}" stroke="${M.C.ink}" stroke-width="1.6" style="--dx:${dx.toFixed(0)}px;--dy:${dy.toFixed(0)}px;--rt:${((R() - 0.5) * 540).toFixed(0)}deg;animation-delay:${(q * 0.03).toFixed(2)}s"/>`;
     }
     return g + "</g>";
@@ -4190,8 +8069,11 @@
     }
     if (need.size)
       h =
-        `<svg class="mna-defs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>${[...need].map((id) => DMG.get(id).join("")).join("")}</defs></svg>` +
-        h;
+        `<svg class="mna-defs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>${[
+          ...need,
+        ]
+          .map((id) => DMG.get(id).join(""))
+          .join("")}</defs></svg>` + h;
     return h;
   }
 
@@ -4235,70 +8117,371 @@
     chop: {
       t: 1.1,
       k: [
-        [0, 0, 0, 1, 0, 0],
-        [0.12, 8, 2, 0.97, 0, 1],
-        [0.42, -46, -12, 1.05, 0, -3],
-        [0.5, -50, -14, 1.06, 0, -3],
-        [0.57, 66, 9, 0.88, 1, 5],
-        [0.65, 40, 4, 1.03, 0, 3],
-        [0.74, 54, 6, 0.97, 0, 3],
-        [1.1, 0, 0, 1, 0, 0],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+        ],
+        [
+          0.12,
+          8,
+          2,
+          0.97,
+          0,
+          1,
+        ],
+        [
+          0.42,
+          -46,
+          -12,
+          1.05,
+          0,
+          -3,
+        ],
+        [
+          0.5,
+          -50,
+          -14,
+          1.06,
+          0,
+          -3,
+        ],
+        [
+          0.57,
+          66,
+          9,
+          0.88,
+          1,
+          5,
+        ],
+        [
+          0.65,
+          40,
+          4,
+          1.03,
+          0,
+          3,
+        ],
+        [
+          0.74,
+          54,
+          6,
+          0.97,
+          0,
+          3,
+        ],
+        [
+          1.1,
+          0,
+          0,
+          1,
+          0,
+          0,
+        ],
       ],
     },
     side: {
       t: 1.15,
       k: [
-        [0, 0, 0, 1, 0, 0],
-        [0.14, 6, 3, 0.98, 0, 1],
-        [0.46, -14, -16, 1.01, 0, -5],
-        [0.53, -18, -17, 1.01, 0, -5],
-        [0.62, 70, 12, 0.91, 1, 6],
-        [0.7, 46, 5, 1.02, 0, 3],
-        [0.8, 58, 7, 0.98, 0, 3],
-        [1.15, 0, 0, 1, 0, 0],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+        ],
+        [
+          0.14,
+          6,
+          3,
+          0.98,
+          0,
+          1,
+        ],
+        [
+          0.46,
+          -14,
+          -16,
+          1.01,
+          0,
+          -5,
+        ],
+        [
+          0.53,
+          -18,
+          -17,
+          1.01,
+          0,
+          -5,
+        ],
+        [
+          0.62,
+          70,
+          12,
+          0.91,
+          1,
+          6,
+        ],
+        [
+          0.7,
+          46,
+          5,
+          1.02,
+          0,
+          3,
+        ],
+        [
+          0.8,
+          58,
+          7,
+          0.98,
+          0,
+          3,
+        ],
+        [
+          1.15,
+          0,
+          0,
+          1,
+          0,
+          0,
+        ],
       ],
     },
     tap2: {
       t: 1.0,
       k: [
-        [0, 0, 0, 1, 0, 0],
-        [0.16, 18, -4, 1.02, 0, -1],
-        [0.24, 64, 6, 0.93, 1, 3],
-        [0.32, 34, 0, 1.02, 0, 1],
-        [0.42, 64, 6, 0.93, 1, 3],
-        [0.5, 38, 1, 1.02, 0, 1],
-        [0.6, 50, 3, 0.99, 0, 2],
-        [1.0, 0, 0, 1, 0, 0],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+        ],
+        [
+          0.16,
+          18,
+          -4,
+          1.02,
+          0,
+          -1,
+        ],
+        [
+          0.24,
+          64,
+          6,
+          0.93,
+          1,
+          3,
+        ],
+        [
+          0.32,
+          34,
+          0,
+          1.02,
+          0,
+          1,
+        ],
+        [
+          0.42,
+          64,
+          6,
+          0.93,
+          1,
+          3,
+        ],
+        [
+          0.5,
+          38,
+          1,
+          1.02,
+          0,
+          1,
+        ],
+        [
+          0.6,
+          50,
+          3,
+          0.99,
+          0,
+          2,
+        ],
+        [
+          1.0,
+          0,
+          0,
+          1,
+          0,
+          0,
+        ],
       ],
     },
     power: {
       t: 1.9,
       k: [
-        [0, 0, 0, 1, 0, 0],
-        [0.18, 12, 4, 0.93, 0, 2],
-        [0.6, -68, -17, 1.07, 0, -5],
-        [0.7, -73, -18, 1.08, 0, -5],
-        [0.78, -70, -17, 1.07, 0, -5],
-        [0.86, -75, -19, 1.09, 0, -6],
-        [0.96, -72, -18, 1.08, 0, -6],
-        [1.05, 74, 13, 0.84, 2, 8],
-        [1.15, 30, 2, 1.06, 0, 3],
-        [1.26, 60, 8, 0.95, 0, 4],
-        [1.36, 50, 5, 1.0, 0, 3],
-        [1.9, 0, 0, 1, 0, 0],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+        ],
+        [
+          0.18,
+          12,
+          4,
+          0.93,
+          0,
+          2,
+        ],
+        [
+          0.6,
+          -68,
+          -17,
+          1.07,
+          0,
+          -5,
+        ],
+        [
+          0.7,
+          -73,
+          -18,
+          1.08,
+          0,
+          -5,
+        ],
+        [
+          0.78,
+          -70,
+          -17,
+          1.07,
+          0,
+          -5,
+        ],
+        [
+          0.86,
+          -75,
+          -19,
+          1.09,
+          0,
+          -6,
+        ],
+        [
+          0.96,
+          -72,
+          -18,
+          1.08,
+          0,
+          -6,
+        ],
+        [
+          1.05,
+          74,
+          13,
+          0.84,
+          2,
+          8,
+        ],
+        [
+          1.15,
+          30,
+          2,
+          1.06,
+          0,
+          3,
+        ],
+        [
+          1.26,
+          60,
+          8,
+          0.95,
+          0,
+          4,
+        ],
+        [
+          1.36,
+          50,
+          5,
+          1.0,
+          0,
+          3,
+        ],
+        [
+          1.9,
+          0,
+          0,
+          1,
+          0,
+          0,
+        ],
       ],
     },
 
     rest: {
       t: 1.6,
       k: [
-        [0, 0, 0, 1, 0, 0],
-        [0.3, 64, 3, 1, 0, 1],
-        [0.55, 66, 4, 0.97, 0, 1],
-        [0.8, 64, 3, 1.02, 0, 1],
-        [1.05, 66, 4, 0.97, 0, 1],
-        [1.3, 40, -6, 1.04, 0, -1],
-        [1.6, 0, 0, 1, 0, 0],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+        ],
+        [
+          0.3,
+          64,
+          3,
+          1,
+          0,
+          1,
+        ],
+        [
+          0.55,
+          66,
+          4,
+          0.97,
+          0,
+          1,
+        ],
+        [
+          0.8,
+          64,
+          3,
+          1.02,
+          0,
+          1,
+        ],
+        [
+          1.05,
+          66,
+          4,
+          0.97,
+          0,
+          1,
+        ],
+        [
+          1.3,
+          40,
+          -6,
+          1.04,
+          0,
+          -1,
+        ],
+        [
+          1.6,
+          0,
+          0,
+          1,
+          0,
+          0,
+        ],
       ],
     },
   };
@@ -4307,67 +8490,282 @@
     chop: {
       t: 1.05,
       k: [
-        [0, 20, 0, 1],
-        [0.12, 26, 0, 0.97],
-        [0.44, 56, 0, 0.92],
-        [0.5, 58, 0, 0.9],
-        [0.57, -16, 0, 1.1, 1],
-        [0.65, 6, 0, 0.98],
-        [0.74, -6, 0, 1.03],
-        [1.05, 20, 0, 1],
+        [
+          0,
+          20,
+          0,
+          1,
+        ],
+        [
+          0.12,
+          26,
+          0,
+          0.97,
+        ],
+        [
+          0.44,
+          56,
+          0,
+          0.92,
+        ],
+        [
+          0.5,
+          58,
+          0,
+          0.9,
+        ],
+        [
+          0.57,
+          -16,
+          0,
+          1.1,
+          1,
+        ],
+        [
+          0.65,
+          6,
+          0,
+          0.98,
+        ],
+        [
+          0.74,
+          -6,
+          0,
+          1.03,
+        ],
+        [
+          1.05,
+          20,
+          0,
+          1,
+        ],
       ],
     },
     tap2: {
       t: 1.0,
       k: [
-        [0, 20, 0, 1],
-        [0.16, 30, 0, 0.97],
-        [0.24, -14, 0, 1.07, 1],
-        [0.33, 10, 0, 0.99],
-        [0.42, -14, 0, 1.07, 1],
-        [0.5, 8, 0, 0.99],
-        [0.6, 0, 0, 1.01],
-        [1.0, 20, 0, 1],
+        [
+          0,
+          20,
+          0,
+          1,
+        ],
+        [
+          0.16,
+          30,
+          0,
+          0.97,
+        ],
+        [
+          0.24,
+          -14,
+          0,
+          1.07,
+          1,
+        ],
+        [
+          0.33,
+          10,
+          0,
+          0.99,
+        ],
+        [
+          0.42,
+          -14,
+          0,
+          1.07,
+          1,
+        ],
+        [
+          0.5,
+          8,
+          0,
+          0.99,
+        ],
+        [
+          0.6,
+          0,
+          0,
+          1.01,
+        ],
+        [
+          1.0,
+          20,
+          0,
+          1,
+        ],
       ],
     },
     power: {
       t: 1.8,
       k: [
-        [0, 20, 0, 1],
-        [0.18, 30, 0, 0.93],
-        [0.6, 70, 0, 0.88],
-        [0.7, 74, 0, 0.86],
-        [0.78, 71, 0, 0.87],
-        [0.86, 75, 0, 0.85],
-        [0.96, 72, 0, 0.86],
-        [1.05, -18, 0, 1.14, 2],
-        [1.15, 14, 0, 0.95],
-        [1.26, -8, 0, 1.04],
-        [1.36, 0, 0, 1],
-        [1.8, 20, 0, 1],
+        [
+          0,
+          20,
+          0,
+          1,
+        ],
+        [
+          0.18,
+          30,
+          0,
+          0.93,
+        ],
+        [
+          0.6,
+          70,
+          0,
+          0.88,
+        ],
+        [
+          0.7,
+          74,
+          0,
+          0.86,
+        ],
+        [
+          0.78,
+          71,
+          0,
+          0.87,
+        ],
+        [
+          0.86,
+          75,
+          0,
+          0.85,
+        ],
+        [
+          0.96,
+          72,
+          0,
+          0.86,
+        ],
+        [
+          1.05,
+          -18,
+          0,
+          1.14,
+          2,
+        ],
+        [
+          1.15,
+          14,
+          0,
+          0.95,
+        ],
+        [
+          1.26,
+          -8,
+          0,
+          1.04,
+        ],
+        [
+          1.36,
+          0,
+          0,
+          1,
+        ],
+        [
+          1.8,
+          20,
+          0,
+          1,
+        ],
       ],
     },
     rest: {
       t: 1.5,
       k: [
-        [0, 20, 0, 1],
-        [0.35, 46, 0, 1],
-        [0.6, 48, 0, 0.97],
-        [0.85, 46, 0, 1.02],
-        [1.1, 48, 0, 0.98],
-        [1.5, 20, 0, 1],
+        [
+          0,
+          20,
+          0,
+          1,
+        ],
+        [
+          0.35,
+          46,
+          0,
+          1,
+        ],
+        [
+          0.6,
+          48,
+          0,
+          0.97,
+        ],
+        [
+          0.85,
+          46,
+          0,
+          1.02,
+        ],
+        [
+          1.1,
+          48,
+          0,
+          0.98,
+        ],
+        [
+          1.5,
+          20,
+          0,
+          1,
+        ],
       ],
     },
   };
   const SEQS = [
-    ["chop", "chop", "tap2", "chop", "power", "rest"],
-    ["tap2", "chop", "side", "chop", "chop", "power"],
-    ["side", "side", "chop", "rest", "power", "tap2"],
-    ["chop", "power", "chop", "side", "tap2", "rest"],
+    [
+      "chop",
+      "chop",
+      "tap2",
+      "chop",
+      "power",
+      "rest",
+    ],
+    [
+      "tap2",
+      "chop",
+      "side",
+      "chop",
+      "chop",
+      "power",
+    ],
+    [
+      "side",
+      "side",
+      "chop",
+      "rest",
+      "power",
+      "tap2",
+    ],
+    [
+      "chop",
+      "power",
+      "chop",
+      "side",
+      "tap2",
+      "rest",
+    ],
   ];
   const SEQ_UP = [
-    ["chop", "chop", "tap2", "power", "rest"],
-    ["tap2", "chop", "chop", "power", "chop", "rest"],
+    [
+      "chop",
+      "chop",
+      "tap2",
+      "power",
+      "rest",
+    ],
+    [
+      "tap2",
+      "chop",
+      "chop",
+      "power",
+      "chop",
+      "rest",
+    ],
   ];
   const BASE_T = 1.2;
   function seqFrames(names, M) {
@@ -4378,12 +8776,26 @@
       const m = M[n] || M.chop;
       for (const [t, a, b, s, h, dx] of m.k) {
         if (t === 0 && fr.length) continue;
-        fr.push([t0 + t, a, b, s, dx || 0]);
-        if (h) hits.push([t0 + t, h]);
+        fr.push([
+          t0 + t,
+          a,
+          b,
+          s,
+          dx || 0,
+        ]);
+        if (h)
+          hits.push([
+            t0 + t,
+            h,
+          ]);
       }
       t0 += m.t;
     }
-    return { fr, hits, T: t0 };
+    return {
+      fr,
+      hits,
+      T: t0,
+    };
   }
   const pc = (t, T) => +((Math.max(0, Math.min(T, t)) / T) * 100).toFixed(2);
 
@@ -4417,9 +8829,15 @@
           )
           .join("") +
         "}";
-      const hk = ["0%{opacity:0;transform:scale(.2)}"],
-        ck = ["0%{opacity:0;transform:translate(0,0) scale(.3)}"],
-        sk = ["0%{transform:translate(0,0) scale(1,1)}"];
+      const hk = [
+          "0%{opacity:0;transform:scale(.2)}",
+        ],
+        ck = [
+          "0%{opacity:0;transform:translate(0,0) scale(.3)}",
+        ],
+        sk = [
+          "0%{transform:translate(0,0) scale(1,1)}",
+        ];
       hits.forEach(([t, h], k) => {
         const nx = k + 1 < hits.length ? hits[k + 1][0] - 0.02 : T,
           end = (d) => pc(Math.min(t + d, nx), T),
@@ -4471,21 +8889,67 @@
     );
   }
 
-  const PK_U = [Math.cos((-100 * Math.PI) / 180), Math.sin((-100 * Math.PI) / 180)],
-    PK_N = [-PK_U[1], PK_U[0]];
-  const pk = (a, b) => [PK_U[0] * a + PK_N[0] * b, PK_U[1] * a + PK_N[1] * b],
+  const PK_U = [
+      Math.cos((-100 * Math.PI) / 180),
+      Math.sin((-100 * Math.PI) / 180),
+    ],
+    PK_N = [
+      -PK_U[1],
+      PK_U[0],
+    ];
+  const pk = (a, b) => [
+      PK_U[0] * a + PK_N[0] * b,
+      PK_U[1] * a + PK_N[1] * b,
+    ],
     pp = (p) => `${f1(p[0])} ${f1(p[1])}`;
   const PICK_TIP = pk(45, 31);
 
   const PICK_TIER = [
-    ["#8a5a30", "#c99a62", "#6a4424", "#f1d2a4"],
-    ["#b4602c", "#f2a56c", "#8a4420", "#ffe0c4"],
-    ["#6f7888", "#c8d0da", "#575f6e", "#ffffff"],
-    ["#4c6585", "#e6f0fa", "#34485f", "#ffffff"],
-    ["#c8921a", "#ffe27a", "#94690c", "#fffbe0"],
-    ["#3d5f9a", "#b4dcff", "#28406c", "#e8fbff"],
+    [
+      "#8a5a30",
+      "#c99a62",
+      "#6a4424",
+      "#f1d2a4",
+    ],
+    [
+      "#b4602c",
+      "#f2a56c",
+      "#8a4420",
+      "#ffe0c4",
+    ],
+    [
+      "#6f7888",
+      "#c8d0da",
+      "#575f6e",
+      "#ffffff",
+    ],
+    [
+      "#4c6585",
+      "#e6f0fa",
+      "#34485f",
+      "#ffffff",
+    ],
+    [
+      "#c8921a",
+      "#ffe27a",
+      "#94690c",
+      "#fffbe0",
+    ],
+    [
+      "#3d5f9a",
+      "#b4dcff",
+      "#28406c",
+      "#e8fbff",
+    ],
   ];
-  const PICK_NAMES = ["Деревянная", "Медная", "Железная", "Стальная", "Золотая", "Адамантитовая"];
+  const PICK_NAMES = [
+    "Деревянная",
+    "Медная",
+    "Железная",
+    "Стальная",
+    "Золотая",
+    "Адамантитовая",
+  ];
   const pickSvg = (T) => {
     const B = pk(46, -23),
       F = PICK_TIP,
@@ -4517,7 +8981,13 @@
 
   function pickIcon(k, size = 44) {
     const n = Math.max(0, pickTierOf(k)),
-      T = PICK_TIER[n].concat(n >= 4 ? [1] : []);
+      T = PICK_TIER[n].concat(
+        n >= 4
+          ? [
+              1,
+            ]
+          : [],
+      );
     return `<svg class="mna-pki" data-pk="${n}" width="${size}" height="${size}" viewBox="-30 -78 92 92" aria-hidden="true" focusable="false"><g transform="rotate(38)">${pickSvg(T)}</g></svg>`;
   }
 
@@ -4527,14 +8997,54 @@
       ch1 = "",
       ch2 = "";
     [
-      [150, 7, 22, 3.4],
-      [178, 6, 26, 3.8],
-      [204, 7, 24, 3.4],
-      [228, 6, 21, 3],
-      [254, 7, 23, 3.2],
-      [282, 6, 18, 2.6],
-      [124, 8, 16, 2.4],
-      [306, 8, 14, 2.2],
+      [
+        150,
+        7,
+        22,
+        3.4,
+      ],
+      [
+        178,
+        6,
+        26,
+        3.8,
+      ],
+      [
+        204,
+        7,
+        24,
+        3.4,
+      ],
+      [
+        228,
+        6,
+        21,
+        3,
+      ],
+      [
+        254,
+        7,
+        23,
+        3.2,
+      ],
+      [
+        282,
+        6,
+        18,
+        2.6,
+      ],
+      [
+        124,
+        8,
+        16,
+        2.4,
+      ],
+      [
+        306,
+        8,
+        14,
+        2.2,
+      ],
     ].forEach(([deg, r1, r2, w], k) => {
       const a = (deg * Math.PI) / 180,
         c = Math.cos(a),
@@ -4547,11 +9057,36 @@
       else sp += d;
     });
     for (const [x, y, z, k] of [
-      [-13, 4, 4.6, 0],
-      [-7, 12, 3.6, 1],
-      [-19, -4, 3.2, 1],
-      [-3, 17, 2.8, 0],
-      [-16, 13, 3, 0],
+      [
+        -13,
+        4,
+        4.6,
+        0,
+      ],
+      [
+        -7,
+        12,
+        3.6,
+        1,
+      ],
+      [
+        -19,
+        -4,
+        3.2,
+        1,
+      ],
+      [
+        -3,
+        17,
+        2.8,
+        0,
+      ],
+      [
+        -16,
+        13,
+        3,
+        0,
+      ],
     ]) {
       const d = `M${x - z} ${y} L${f1(x - z * 0.2)} ${f1(y - z)} L${x + z} ${f1(y - z * 0.2)} L${f1(x + z * 0.3)} ${y + z} Z `;
       if (k) ch2 += d;
@@ -4567,7 +9102,18 @@
   const symV = (id, body) => `<symbol id="${id}" overflow="visible">${body}</symbol>`;
   const DIG_DEFS =
     symV("mna-pick", PICK_SVG) +
-    PICK_TIER.map((T, k) => symV("mna-pick" + k, pickSvg(k >= 4 ? T.concat([1]) : T))).join("") +
+    PICK_TIER.map((T, k) =>
+      symV(
+        "mna-pick" + k,
+        pickSvg(
+          k >= 4
+            ? T.concat([
+                1,
+              ])
+            : T,
+        ),
+      ),
+    ).join("") +
     symV("mna-sp", BURST.s) +
     symV("mna-ch", BURST.c) +
     symV("mna-sp-u", `<g transform="rotate(-125)">${BURST.s}</g>`) +
@@ -4581,7 +9127,13 @@
     "mna-ch-u": `<g transform="rotate(-125)">${BURST.c}</g>`,
   };
   PICK_TIER.forEach((T, k) => {
-    DIG_IN["mna-pick" + k] = pickSvg(k >= 4 ? T.concat([1]) : T);
+    DIG_IN["mna-pick" + k] = pickSvg(
+      k >= 4
+        ? T.concat([
+            1,
+          ])
+        : T,
+    );
   });
   let digDefsDone = false;
   function digDefs() {
@@ -4611,7 +9163,10 @@
       else if (!t[1]) depth++;
       if (!depth) {
         const end = t.index + 4;
-        return { g: svg.slice(m.index, end), rest: svg.slice(0, m.index) + svg.slice(end) };
+        return {
+          g: svg.slice(m.index, end),
+          rest: svg.slice(0, m.index) + svg.slice(end),
+        };
       }
     }
     return null;
@@ -4641,10 +9196,18 @@
           {
             alive: true,
             armed: true,
-            gear: { ...((v && v.g) || {}), w: undefined, s: undefined },
+            gear: {
+              ...((v && v.g) || {}),
+              w: undefined,
+              s: undefined,
+            },
             who: String(login).toLowerCase(),
             kit: "peace",
-            ...(o.minerHat ? { minerHat: true } : {}),
+            ...(o.minerHat
+              ? {
+                  minerHat: true,
+                }
+              : {}),
           },
           (v && v.lk) || null,
         ),
@@ -4667,14 +9230,20 @@
     if (!arm) return "";
     const sh = /M\s*([-\d.]+)[ ,]([-\d.]+)/.exec(arm.g);
     if (!sh) return "";
-    const S0 = [+sh[1], +sh[2]];
+    const S0 = [
+      +sh[1],
+      +sh[2],
+    ];
     svg = arm.rest;
     const w2 =
       /<g class="jd-weapon" data-w="[^"]*" style="transform-origin:[-\d.]+px [-\d.]+px">/.exec(svg);
     const wg = cutGroup(svg, /<g class="jd-weapon"[^>]*>/);
     if (!w2 || !wg) return "";
 
-    const tip = [hx + PICK_TIP[0], hy + PICK_TIP[1]],
+    const tip = [
+        hx + PICK_TIP[0],
+        hy + PICK_TIP[1],
+      ],
       hs1 = rot2(tip, S0, 66),
       hs2 = rot2(tip, S0, -15);
 
@@ -4701,7 +9270,9 @@
   function digSync(heroesEl, barsEl) {
     if (!heroesEl) return;
     const rocks = barsEl
-      ? [...barsEl.querySelectorAll(".mn-rk")].map((el) => ({
+      ? [
+          ...barsEl.querySelectorAll(".mn-rk"),
+        ].map((el) => ({
           el,
           i: el.dataset ? el.dataset.rk : undefined,
           x: parseFloat(el.style.left) + 90,
@@ -4759,7 +9330,10 @@
         const tr = `${ux.toFixed(1)}px ${uy.toFixed(1)}px`;
         if (fig.style.translate !== tr) fig.style.translate = tr;
       }
-      for (const v of ["--ch1", "--ch2"]) {
+      for (const v of [
+        "--ch1",
+        "--ch2",
+      ]) {
         const c = best.el.style.getPropertyValue(v);
         if (c && h.style.getPropertyValue(v) !== c) h.style.setProperty(v, c);
       }
@@ -4767,7 +9341,10 @@
         best.done = true;
         const sq = up ? "u" + f.dataset.squ : f.dataset.sq;
         if (best.el.dataset.sq !== sq) best.el.dataset.sq = sq;
-        for (const v of ["--dd", "--dl"]) {
+        for (const v of [
+          "--dd",
+          "--dl",
+        ]) {
           const x = h.style.getPropertyValue(v) || (v === "--dd" ? "1.2s" : "0s");
           if (best.el.style.getPropertyValue(v) !== x) best.el.style.setProperty(v, x);
         }
@@ -4776,7 +9353,10 @@
         if (best.el._syncF !== f || best.el._syncV !== vk) {
           best.el._syncF = f;
           best.el._syncV = vk;
-          sync.push([f, best.el]);
+          sync.push([
+            f,
+            best.el,
+          ]);
         }
       }
     }
@@ -4788,7 +9368,12 @@
           if (!f.isConnected || !r.isConnected) return null;
           const a = f.getAnimations()[0],
             b = r.getAnimations()[0];
-          return a && b && a.currentTime != null ? [b, a.currentTime] : null;
+          return a && b && a.currentTime != null
+            ? [
+                b,
+                a.currentTime,
+              ]
+            : null;
         } catch (e) {
           return null;
         }
@@ -4906,7 +9491,12 @@
     const grow = (b) => {
       if (!b) return;
       B = B
-        ? [Math.min(B[0], b[0]), Math.min(B[1], b[1]), Math.max(B[2], b[2]), Math.max(B[3], b[3])]
+        ? [
+            Math.min(B[0], b[0]),
+            Math.min(B[1], b[1]),
+            Math.max(B[2], b[2]),
+            Math.max(B[3], b[3]),
+          ]
         : b.slice();
     };
     for (const m of String(svg).matchAll(/<(path|ellipse|circle|rect|use|text)\b([^>]*?)\/?>/g)) {
@@ -4928,7 +9518,12 @@
           k = +a.width / vb[2],
           X = (v) => +a.x + (v - vb[0]) * k,
           Y = (v) => +a.y + (v - vb[1]) * k;
-        grow([X(lb[0]), Y(lb[1]), X(lb[2]), Y(lb[3])]);
+        grow([
+          X(lb[0]),
+          Y(lb[1]),
+          X(lb[2]),
+          Y(lb[3]),
+        ]);
         continue;
       }
       const fo2 =
@@ -4942,8 +9537,18 @@
       let b = null;
       const add = (px, py) => {
         b = b
-          ? [Math.min(b[0], px), Math.min(b[1], py), Math.max(b[2], px), Math.max(b[3], py)]
-          : [px, py, px, py];
+          ? [
+              Math.min(b[0], px),
+              Math.min(b[1], py),
+              Math.max(b[2], px),
+              Math.max(b[3], py),
+            ]
+          : [
+              px,
+              py,
+              px,
+              py,
+            ];
       };
       if (m[1] === "path") pathBox(a.d, add);
       else if (m[1] === "ellipse" || m[1] === "circle") {
@@ -4959,7 +9564,13 @@
         add(+a.x - fs * 0.6, +a.y - fs * 0.8);
         add(+a.x + fs * 0.6, +a.y + fs * 0.2);
       }
-      if (b) grow([b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad]);
+      if (b)
+        grow([
+          b[0] - pad,
+          b[1] - pad,
+          b[2] + pad,
+          b[3] + pad,
+        ]);
     }
     return B;
   }
@@ -4970,7 +9581,10 @@
     const layers = [];
     let cur = null;
     const L = () => {
-      cur = { f: new Map(), s: new Map() };
+      cur = {
+        f: new Map(),
+        s: new Map(),
+      };
       layers.push(cur);
       return api;
     };
@@ -5003,8 +9617,16 @@
         layers
           .map(
             (l) =>
-              [...l.f].map(([k, a]) => `<path d="${a.join(" ")}" ${k}/>`).join("") +
-              [...l.s].map(([k, a]) => `<path d="${a.join(" ")}" ${k}/>`).join("") +
+              [
+                ...l.f,
+              ]
+                .map(([k, a]) => `<path d="${a.join(" ")}" ${k}/>`)
+                .join("") +
+              [
+                ...l.s,
+              ]
+                .map(([k, a]) => `<path d="${a.join(" ")}" ${k}/>`)
+                .join("") +
               (l.raw || ""),
           )
           .join(""),
@@ -5022,10 +9644,29 @@
     `M${f1(cx - rx)} ${f1(cy)} a${f1(rx)} ${f1(ry)} 0 1 0 ${f1(rx * 2)} 0 a${f1(rx)} ${f1(ry)} 0 1 0 ${f1(-rx * 2)} 0 Z `;
   const G_ = (pts) => P(pts) + " ";
   const LN = (pts) => PL(pts) + " ";
-  const WD = { b: "#9a6636", l: "#c8925a", d: "#6a4020", g: "#5a3418" };
-  const WD2 = { b: "#7a4a24", l: "#a8703e", d: "#4e2c12", g: "#3e220e" };
-  const IR = { b: "#5e5e6c", l: "#9a9aaa", d: "#3a3a46", h: "#c8c8d6" };
-  const BR = { b: "#c8a050", l: "#f0d080", d: "#8a6a28" };
+  const WD = {
+    b: "#9a6636",
+    l: "#c8925a",
+    d: "#6a4020",
+    g: "#5a3418",
+  };
+  const WD2 = {
+    b: "#7a4a24",
+    l: "#a8703e",
+    d: "#4e2c12",
+    g: "#3e220e",
+  };
+  const IR = {
+    b: "#5e5e6c",
+    l: "#9a9aaa",
+    d: "#3a3a46",
+    h: "#c8c8d6",
+  };
+  const BR = {
+    b: "#c8a050",
+    l: "#f0d080",
+    d: "#8a6a28",
+  };
 
   function plank(p, x, y, w, h, r, c = WD, o = {}) {
     p.f(c.b, R_(x, y, w, h));
@@ -5061,13 +9702,34 @@
   }
 
   const NUG = [
-    ["#c8643a", "#e88a5a"],
-    ["#2a2830", "#5a5866"],
-    ["#ffcf3a", "#fff0a0"],
-    ["#d8dce8", "#ffffff"],
-    ["#a08a72", "#d0bca0"],
-    ["#d8803a", "#f0b070"],
-    ["#7fe8ff", "#d8f8ff"],
+    [
+      "#c8643a",
+      "#e88a5a",
+    ],
+    [
+      "#2a2830",
+      "#5a5866",
+    ],
+    [
+      "#ffcf3a",
+      "#fff0a0",
+    ],
+    [
+      "#d8dce8",
+      "#ffffff",
+    ],
+    [
+      "#a08a72",
+      "#d0bca0",
+    ],
+    [
+      "#d8803a",
+      "#f0b070",
+    ],
+    [
+      "#7fe8ff",
+      "#d8f8ff",
+    ],
   ];
   function nuggets(p, list, r) {
     const by = new Map();
@@ -5078,16 +9740,34 @@
       for (let i = 0; i < n; i++) {
         const a = a0 + (i / n) * 6.28,
           j = 0.8 + r() * 0.35;
-        pts.push([x + Math.cos(a) * k * j, y + Math.sin(a) * k * 0.82 * j]);
+        pts.push([
+          x + Math.cos(a) * k * j,
+          y + Math.sin(a) * k * 0.82 * j,
+        ]);
       }
       const c = NUG[ci % NUG.length],
-        e = by.get(ci) || { b: "", l: "" };
+        e = by.get(ci) || {
+          b: "",
+          l: "",
+        };
       e.b += G_(pts);
       e.l += G_([
-        [x - k * 0.7, y - k * 0.1],
-        [x - k * 0.2, y - k * 0.7],
-        [x + k * 0.45, y - k * 0.5],
-        [x + k * 0.05, y - k * 0.05],
+        [
+          x - k * 0.7,
+          y - k * 0.1,
+        ],
+        [
+          x - k * 0.2,
+          y - k * 0.7,
+        ],
+        [
+          x + k * 0.45,
+          y - k * 0.5,
+        ],
+        [
+          x + k * 0.05,
+          y - k * 0.05,
+        ],
       ]);
       by.set(ci, e);
     }
@@ -5109,24 +9789,51 @@
       .f(
         "#3a3442",
         G_([
-          [-12, -16],
-          [0, -27],
-          [12, -16],
+          [
+            -12,
+            -16,
+          ],
+          [
+            0,
+            -27,
+          ],
+          [
+            12,
+            -16,
+          ],
         ]),
       )
       .f(
         "#5a5466",
         G_([
-          [-8, -17],
-          [0, -24],
-          [0, -17],
+          [
+            -8,
+            -17,
+          ],
+          [
+            0,
+            -24,
+          ],
+          [
+            0,
+            -17,
+          ],
         ]),
       )
       .o(
         G_([
-          [-12, -16],
-          [0, -27],
-          [12, -16],
+          [
+            -12,
+            -16,
+          ],
+          [
+            0,
+            -27,
+          ],
+          [
+            12,
+            -16,
+          ],
         ]),
         2.6,
       );
@@ -5141,22 +9848,60 @@
       .f("#3a3442", R_(-11, 7, 22, 5, 1.5))
       .f("#5a5466", R_(-11, 7, 22, 2, 1))
       .o(R_(-11, 7, 22, 5, 1.5), 2.4);
-    SYM.set(LANT, symOf(LANT, [-70, -70, 140, 140], p.out()));
+    SYM.set(
+      LANT,
+      symOf(
+        LANT,
+        [
+          -70,
+          -70,
+          140,
+          140,
+        ],
+        p.out(),
+      ),
+    );
   }
   const lantern2 = (x, y, k = 1) => {
     lanternSym();
-    return useOf(LANT, x, y, k, [-70, -70, 140, 140]);
+    return useOf(
+      LANT,
+      x,
+      y,
+      k,
+      [
+        -70,
+        -70,
+        140,
+        140,
+      ],
+    );
   };
 
   function signBoard(p, x, y, w, h, c = WD2, point = 0) {
     const L0 = x - w / 2,
       sh = point
         ? [
-            [L0, y - h / 2],
-            [L0 + w - point, y - h / 2],
-            [L0 + w, y],
-            [L0 + w - point, y + h / 2],
-            [L0, y + h / 2],
+            [
+              L0,
+              y - h / 2,
+            ],
+            [
+              L0 + w - point,
+              y - h / 2,
+            ],
+            [
+              L0 + w,
+              y,
+            ],
+            [
+              L0 + w - point,
+              y + h / 2,
+            ],
+            [
+              L0,
+              y + h / 2,
+            ],
           ]
         : null;
     const body = sh ? G_(sh) : R_(L0, y - h / 2, w, h, 6);
@@ -5187,7 +9932,10 @@
       .o(R_(lx - 74, ly - 150, 148, 140), 3.2);
 
     p.L();
-    for (const sx of [lx - 98, lx + 68]) {
+    for (const sx of [
+      lx - 98,
+      lx + 68,
+    ]) {
       p.f("#6a6270", R_(sx, ly - 22, 30, 22, 4)).f("#8a8290", R_(sx + 3, ly - 20, 24, 6, 3));
       p.o(R_(sx, ly - 22, 30, 22, 4), 3);
     }
@@ -5197,15 +9945,39 @@
     plank(p, lx + 74, ly - 236, 18, 220, r, WD2);
 
     p.L();
-    for (const sg of [-1, 1]) {
-      const a = [lx + sg * 74, ly - 158],
-        b = [lx + sg * 30, ly - 230],
-        n = [sg * 6, 4];
+    for (const sg of [
+      -1,
+      1,
+    ]) {
+      const a = [
+          lx + sg * 74,
+          ly - 158,
+        ],
+        b = [
+          lx + sg * 30,
+          ly - 230,
+        ],
+        n = [
+          sg * 6,
+          4,
+        ];
       const q = [
-        [a[0], a[1]],
-        [b[0], b[1]],
-        [b[0] + n[0] * 2, b[1] + n[1] * 2.6],
-        [a[0] + n[0] * 2, a[1] + n[1] * 2.6],
+        [
+          a[0],
+          a[1],
+        ],
+        [
+          b[0],
+          b[1],
+        ],
+        [
+          b[0] + n[0] * 2,
+          b[1] + n[1] * 2.6,
+        ],
+        [
+          a[0] + n[0] * 2,
+          a[1] + n[1] * 2.6,
+        ],
       ];
       p.f(WD.b, G_(q))
         .f(
@@ -5213,8 +9985,14 @@
           G_([
             q[0],
             q[1],
-            [b[0] + n[0] * 0.7, b[1] + n[1] * 0.9],
-            [a[0] + n[0] * 0.7, a[1] + n[1] * 0.9],
+            [
+              b[0] + n[0] * 0.7,
+              b[1] + n[1] * 0.9,
+            ],
+            [
+              a[0] + n[0] * 0.7,
+              a[1] + n[1] * 0.9,
+            ],
           ]),
         )
         .o(G_(q), 3.4);
@@ -5228,12 +10006,30 @@
       C_(lx - 108.5, ly - 242, 2.5) + C_(lx + 108.5, ly - 242, 2.5),
     );
     rivets(p, [
-      [lx - 100, ly - 242],
-      [lx + 100, ly - 242],
-      [lx - 83, ly - 214],
-      [lx + 83, ly - 214],
-      [lx - 83, ly - 40],
-      [lx + 83, ly - 40],
+      [
+        lx - 100,
+        ly - 242,
+      ],
+      [
+        lx + 100,
+        ly - 242,
+      ],
+      [
+        lx - 83,
+        ly - 214,
+      ],
+      [
+        lx + 83,
+        ly - 214,
+      ],
+      [
+        lx - 83,
+        ly - 40,
+      ],
+      [
+        lx + 83,
+        ly - 40,
+      ],
     ]);
 
     p.L()
@@ -5268,27 +10064,63 @@
       .f(
         IR.b,
         G_([
-          [lx - 70, ly - 138],
-          [lx - 62, ly - 152],
-          [lx + 62, ly - 152],
-          [lx + 70, ly - 138],
+          [
+            lx - 70,
+            ly - 138,
+          ],
+          [
+            lx - 62,
+            ly - 152,
+          ],
+          [
+            lx + 62,
+            ly - 152,
+          ],
+          [
+            lx + 70,
+            ly - 138,
+          ],
         ]),
       )
       .f(
         IR.l,
         G_([
-          [lx - 64, ly - 141],
-          [lx - 58, ly - 150],
-          [lx + 58, ly - 150],
-          [lx + 64, ly - 141],
+          [
+            lx - 64,
+            ly - 141,
+          ],
+          [
+            lx - 58,
+            ly - 150,
+          ],
+          [
+            lx + 58,
+            ly - 150,
+          ],
+          [
+            lx + 64,
+            ly - 141,
+          ],
         ]),
       )
       .o(
         G_([
-          [lx - 70, ly - 138],
-          [lx - 62, ly - 152],
-          [lx + 62, ly - 152],
-          [lx + 70, ly - 138],
+          [
+            lx - 70,
+            ly - 138,
+          ],
+          [
+            lx - 62,
+            ly - 152,
+          ],
+          [
+            lx + 62,
+            ly - 152,
+          ],
+          [
+            lx + 70,
+            ly - 138,
+          ],
         ]),
         3.4,
       )
@@ -5316,14 +10148,38 @@
     rivets(
       p,
       [
-        [lx - 58, ly - 132],
-        [lx + 58, ly - 132],
-        [lx - 58, ly - 20],
-        [lx + 58, ly - 20],
-        [lx - 58, ly - 112],
-        [lx + 58, ly - 112],
-        [lx - 58, ly - 60],
-        [lx + 58, ly - 60],
+        [
+          lx - 58,
+          ly - 132,
+        ],
+        [
+          lx + 58,
+          ly - 132,
+        ],
+        [
+          lx - 58,
+          ly - 20,
+        ],
+        [
+          lx + 58,
+          ly - 20,
+        ],
+        [
+          lx - 58,
+          ly - 112,
+        ],
+        [
+          lx + 58,
+          ly - 112,
+        ],
+        [
+          lx - 58,
+          ly - 60,
+        ],
+        [
+          lx + 58,
+          ly - 60,
+        ],
       ],
       2.6,
     );
@@ -5371,12 +10227,23 @@
     rivets(
       p,
       [
-        [lx - 70, ly - 275],
-        [lx + 70, ly - 275],
+        [
+          lx - 70,
+          ly - 275,
+        ],
+        [
+          lx + 70,
+          ly - 275,
+        ],
       ],
       2.4,
     );
-    const box = [30, 2096, 290, 330];
+    const box = [
+      30,
+      2096,
+      290,
+      330,
+    ];
     return {
       svg:
         objSym("mre-lift", box, p.out()) +
@@ -5404,17 +10271,31 @@
     for (let k = 1; k < 9; k++) bw += `M${f1(nx - 134 + k * 29.8)} ${ny - 170} V${ny - 58} `;
     p.s(WD2.g, 2, bw).o(R_(nx - 134, ny - 180, 268, 124), 3);
     p.L();
-    plank(p, nx - 118, ny - 150, 150, 9, r, WD, { ow: 3 });
+    plank(p, nx - 118, ny - 150, 150, 9, r, WD, {
+      ow: 3,
+    });
     p.s(INK, 4, `M${nx - 104} ${ny - 141} l8 10 M${nx + 18} ${ny - 141} l-8 10 `);
     p.L();
     let jar = "",
       jarL = "",
       lid = "";
     const JR = [
-      [nx - 96, "#2fd07a"],
-      [nx - 64, "#3a7aff"],
-      [nx - 32, "#ff2a4a"],
-      [nx, "#ffc23a"],
+      [
+        nx - 96,
+        "#2fd07a",
+      ],
+      [
+        nx - 64,
+        "#3a7aff",
+      ],
+      [
+        nx - 32,
+        "#ff2a4a",
+      ],
+      [
+        nx,
+        "#ffc23a",
+      ],
     ];
     for (const [jx] of JR) {
       jar += R_(jx - 10, ny - 174, 20, 24, 5);
@@ -5426,28 +10307,57 @@
       p.f(
         c,
         G_([
-          [jx - 7, ny - 152],
-          [jx - 4, ny - 162],
-          [jx, ny - 156],
-          [jx + 5, ny - 164],
-          [jx + 7, ny - 152],
+          [
+            jx - 7,
+            ny - 152,
+          ],
+          [
+            jx - 4,
+            ny - 162,
+          ],
+          [
+            jx,
+            ny - 156,
+          ],
+          [
+            jx + 5,
+            ny - 164,
+          ],
+          [
+            jx + 7,
+            ny - 152,
+          ],
         ]),
       );
     p.f("#ffffff", jarL, 0.8)
       .f("#8a6a28", lid)
       .o(jar + lid, 2.4);
     p.L();
-    plank(p, nx - 122, ny - 104, 64, 50, r, WD, { ow: 3.6 });
+    plank(p, nx - 122, ny - 104, 64, 50, r, WD, {
+      ow: 3.6,
+    });
     p.f(WD.d, `M${nx - 118} ${ny - 58} L${nx - 62} ${ny - 100} `)
       .s(WD.d, 6, `M${nx - 117} ${ny - 60} L${nx - 63} ${ny - 98} `)
       .s(WD.l, 2.4, `M${nx - 117} ${ny - 62} L${nx - 63} ${ny - 100} `);
     rivets(
       p,
       [
-        [nx - 116, ny - 98],
-        [nx - 64, ny - 98],
-        [nx - 116, ny - 60],
-        [nx - 64, ny - 60],
+        [
+          nx - 116,
+          ny - 98,
+        ],
+        [
+          nx - 64,
+          ny - 98,
+        ],
+        [
+          nx - 116,
+          ny - 60,
+        ],
+        [
+          nx - 64,
+          ny - 60,
+        ],
       ],
       2.2,
     );
@@ -5455,18 +10365,48 @@
     nuggets(
       p,
       [
-        [nx - 110, ny - 108, 9, 0],
-        [nx - 96, ny - 112, 10, 1],
-        [nx - 82, ny - 108, 9, 2],
-        [nx - 70, ny - 110, 8, 3],
+        [
+          nx - 110,
+          ny - 108,
+          9,
+          0,
+        ],
+        [
+          nx - 96,
+          ny - 112,
+          10,
+          1,
+        ],
+        [
+          nx - 82,
+          ny - 108,
+          9,
+          2,
+        ],
+        [
+          nx - 70,
+          ny - 110,
+          8,
+          3,
+        ],
       ],
       r,
     );
 
     p.L();
     for (const [mx, w, h, t] of [
-      [nx - 30, 22, 50, 0],
-      [nx - 2, 18, 40, 1],
+      [
+        nx - 30,
+        22,
+        50,
+        0,
+      ],
+      [
+        nx - 2,
+        18,
+        40,
+        1,
+      ],
     ]) {
       const sk = `M${mx - w} ${ny - 58} Q${mx - w - 4} ${ny - 58 - h * 0.7} ${mx - 6} ${ny - 58 - h * 0.92} L${mx - 8} ${ny - 58 - h - 4} Q${mx} ${ny - 58 - h - 10} ${mx + 8} ${ny - 58 - h - 4} L${mx + 6} ${ny - 58 - h * 0.92} Q${mx + w + 4} ${ny - 58 - h * 0.7} ${mx + w} ${ny - 58} Z `;
       p.f(t ? "#b89868" : "#c8a878", sk)
@@ -5485,9 +10425,24 @@
     nuggets(
       p,
       [
-        [nx - 36, ny - 112, 6, 2],
-        [nx - 26, ny - 114, 5.5, 3],
-        [nx - 4, ny - 102, 5, 0],
+        [
+          nx - 36,
+          ny - 112,
+          6,
+          2,
+        ],
+        [
+          nx - 26,
+          ny - 114,
+          5.5,
+          3,
+        ],
+        [
+          nx - 4,
+          ny - 102,
+          5,
+          0,
+        ],
       ],
       r,
     );
@@ -5506,7 +10461,10 @@
     let st = "",
       pan = "",
       panL = "";
-    for (const px of [vx - 30, vx + 30]) {
+    for (const px of [
+      vx - 30,
+      vx + 30,
+    ]) {
       st += `M${px} ${ny - 118} L${px - 13} ${ny - 92} M${px} ${ny - 118} L${px + 13} ${ny - 92} `;
       pan += `M${px - 18} ${ny - 92} h36 q-4 10 -18 10 q-14 0 -18 -10 Z `;
       panL += `M${px - 14} ${ny - 91} h22 q-3 4 -10 5 q-9 0 -12 -5 Z `;
@@ -5516,8 +10474,18 @@
     nuggets(
       p,
       [
-        [vx + 30, ny - 99, 6.5, 0],
-        [vx + 36, ny - 103, 4.5, 2],
+        [
+          vx + 30,
+          ny - 99,
+          6.5,
+          0,
+        ],
+        [
+          vx + 36,
+          ny - 103,
+          4.5,
+          2,
+        ],
       ],
       r,
     );
@@ -5540,64 +10508,172 @@
       .f(
         IR.b,
         G_([
-          [nx - 124, ny - 40],
-          [nx - 104, ny - 40],
-          [nx - 124, ny - 20],
+          [
+            nx - 124,
+            ny - 40,
+          ],
+          [
+            nx - 104,
+            ny - 40,
+          ],
+          [
+            nx - 124,
+            ny - 20,
+          ],
         ]) +
           G_([
-            [nx + 124, ny - 40],
-            [nx + 104, ny - 40],
-            [nx + 124, ny - 20],
+            [
+              nx + 124,
+              ny - 40,
+            ],
+            [
+              nx + 104,
+              ny - 40,
+            ],
+            [
+              nx + 124,
+              ny - 20,
+            ],
           ]) +
           G_([
-            [nx - 124, ny + 36],
-            [nx - 104, ny + 36],
-            [nx - 124, ny + 16],
+            [
+              nx - 124,
+              ny + 36,
+            ],
+            [
+              nx - 104,
+              ny + 36,
+            ],
+            [
+              nx - 124,
+              ny + 16,
+            ],
           ]) +
           G_([
-            [nx + 124, ny + 36],
-            [nx + 104, ny + 36],
-            [nx + 124, ny + 16],
+            [
+              nx + 124,
+              ny + 36,
+            ],
+            [
+              nx + 104,
+              ny + 36,
+            ],
+            [
+              nx + 124,
+              ny + 16,
+            ],
           ]),
       )
       .o(
         G_([
-          [nx - 124, ny - 40],
-          [nx - 104, ny - 40],
-          [nx - 124, ny - 20],
+          [
+            nx - 124,
+            ny - 40,
+          ],
+          [
+            nx - 104,
+            ny - 40,
+          ],
+          [
+            nx - 124,
+            ny - 20,
+          ],
         ]) +
           G_([
-            [nx + 124, ny - 40],
-            [nx + 104, ny - 40],
-            [nx + 124, ny - 20],
+            [
+              nx + 124,
+              ny - 40,
+            ],
+            [
+              nx + 104,
+              ny - 40,
+            ],
+            [
+              nx + 124,
+              ny - 20,
+            ],
           ]) +
           G_([
-            [nx - 124, ny + 36],
-            [nx - 104, ny + 36],
-            [nx - 124, ny + 16],
+            [
+              nx - 124,
+              ny + 36,
+            ],
+            [
+              nx - 104,
+              ny + 36,
+            ],
+            [
+              nx - 124,
+              ny + 16,
+            ],
           ]) +
           G_([
-            [nx + 124, ny + 36],
-            [nx + 104, ny + 36],
-            [nx + 124, ny + 16],
+            [
+              nx + 124,
+              ny + 36,
+            ],
+            [
+              nx + 104,
+              ny + 36,
+            ],
+            [
+              nx + 124,
+              ny + 16,
+            ],
           ]),
         2.4,
       );
     rivets(
       p,
       [
-        [nx - 116, ny - 34],
-        [nx + 116, ny - 34],
-        [nx - 116, ny + 28],
-        [nx + 116, ny + 28],
-        [nx - 70, ny - 28],
-        [nx - 29, ny - 28],
-        [nx + 12, ny - 28],
-        [nx + 53, ny - 28],
-        [nx - 70, ny + 24],
-        [nx - 29, ny + 24],
-        [nx + 12, ny + 24],
-        [nx + 53, ny + 24],
+        [
+          nx - 116,
+          ny - 34,
+        ],
+        [
+          nx + 116,
+          ny - 34,
+        ],
+        [
+          nx - 116,
+          ny + 28,
+        ],
+        [
+          nx + 116,
+          ny + 28,
+        ],
+        [
+          nx - 70,
+          ny - 28,
+        ],
+        [
+          nx - 29,
+          ny - 28,
+        ],
+        [
+          nx + 12,
+          ny - 28,
+        ],
+        [
+          nx + 53,
+          ny - 28,
+        ],
+        [
+          nx - 70,
+          ny + 24,
+        ],
+        [
+          nx - 29,
+          ny + 24,
+        ],
+        [
+          nx + 12,
+          ny + 24,
+        ],
+        [
+          nx + 53,
+          ny + 24,
+        ],
       ],
       2.4,
     );
@@ -5611,19 +10687,43 @@
       .f(
         "#5a2a3a",
         G_([
-          [nx + 92, ny - 58],
-          [nx + 96, ny - 72],
-          [nx + 128, ny - 72],
-          [nx + 124, ny - 58],
+          [
+            nx + 92,
+            ny - 58,
+          ],
+          [
+            nx + 96,
+            ny - 72,
+          ],
+          [
+            nx + 128,
+            ny - 72,
+          ],
+          [
+            nx + 124,
+            ny - 58,
+          ],
         ]),
       )
       .f(
         "#f3efd8",
         G_([
-          [nx + 98, ny - 61],
-          [nx + 100, ny - 69],
-          [nx + 124, ny - 69],
-          [nx + 122, ny - 61],
+          [
+            nx + 98,
+            ny - 61,
+          ],
+          [
+            nx + 100,
+            ny - 69,
+          ],
+          [
+            nx + 124,
+            ny - 69,
+          ],
+          [
+            nx + 122,
+            ny - 61,
+          ],
         ]),
       )
       .s(
@@ -5633,10 +10733,22 @@
       )
       .o(
         G_([
-          [nx + 92, ny - 58],
-          [nx + 96, ny - 72],
-          [nx + 128, ny - 72],
-          [nx + 124, ny - 58],
+          [
+            nx + 92,
+            ny - 58,
+          ],
+          [
+            nx + 96,
+            ny - 72,
+          ],
+          [
+            nx + 128,
+            ny - 72,
+          ],
+          [
+            nx + 124,
+            ny - 58,
+          ],
         ]),
         2.6,
       )
@@ -5650,9 +10762,18 @@
       cl = "",
       ce = "";
     for (const [cx, n] of [
-      [nx - 2, 4],
-      [nx + 22, 2],
-      [nx + 40, 1],
+      [
+        nx - 2,
+        4,
+      ],
+      [
+        nx + 22,
+        2,
+      ],
+      [
+        nx + 40,
+        1,
+      ],
     ])
       for (let k = 0; k < n; k++) {
         const cy = ny - 60 - k * 5;
@@ -5678,16 +10799,40 @@
       xm = (k) => x0 - 3 + (k * (wS + 6)) / n;
     for (let k = 0; k < n; k++) {
       const q = G_([
-          [xt(k), ay],
-          [xt(k + 1), ay],
-          [xb(k + 1), ay + ah],
-          [xb(k), ay + ah],
+          [
+            xt(k),
+            ay,
+          ],
+          [
+            xt(k + 1),
+            ay,
+          ],
+          [
+            xb(k + 1),
+            ay + ah,
+          ],
+          [
+            xb(k),
+            ay + ah,
+          ],
         ]),
         ql = G_([
-          [xt(k), ay],
-          [xt(k + 1), ay],
-          [xm(k + 1), ay + 14],
-          [xm(k), ay + 14],
+          [
+            xt(k),
+            ay,
+          ],
+          [
+            xt(k + 1),
+            ay,
+          ],
+          [
+            xm(k + 1),
+            ay + 14,
+          ],
+          [
+            xm(k),
+            ay + 14,
+          ],
         ]);
       if (k % 2) {
         wht += q;
@@ -5704,10 +10849,22 @@
       .f("#000", R_(x0, ay + ah - 12, wS + 10, 12), 0.14)
       .o(
         G_([
-          [x0, ay],
-          [x0 + wS, ay],
-          [x0 + wS + 10, ay + ah],
-          [x0 - 10, ay + ah],
+          [
+            x0,
+            ay,
+          ],
+          [
+            x0 + wS,
+            ay,
+          ],
+          [
+            x0 + wS + 10,
+            ay + ah,
+          ],
+          [
+            x0 - 10,
+            ay + ah,
+          ],
         ]),
         4,
       );
@@ -5747,14 +10904,25 @@
     rivets(
       p,
       [
-        [nx - 66, ny - 246],
-        [nx + 66, ny - 246],
+        [
+          nx - 66,
+          ny - 246,
+        ],
+        [
+          nx + 66,
+          ny - 246,
+        ],
       ],
       2.4,
     );
 
     p.L().s(INK, 5, `M${nx + 150} ${ny - 186} h-8 V${ny - 190} `);
-    const box = [640, 2084, 372, 330];
+    const box = [
+      640,
+      2084,
+      372,
+      330,
+    ];
     return {
       svg:
         objSym("mre-buyer", box, p.out()) +
@@ -5797,9 +10965,21 @@
       lines = "",
       ol = "";
     const notes = [
-      [bx - 46, by - 182, -6],
-      [bx - 2, by - 176, 0],
-      [bx + 42, by - 182, 6],
+      [
+        bx - 46,
+        by - 182,
+        -6,
+      ],
+      [
+        bx - 2,
+        by - 176,
+        0,
+      ],
+      [
+        bx + 42,
+        by - 182,
+        6,
+      ],
     ];
     for (const [px, py, a] of notes) {
       const rt = (x, y) => rot(x, y, px, py + 24, (a * Math.PI) / 180);
@@ -5811,10 +10991,17 @@
         rt(px - 17, py + 46),
       ];
       paper += G_(q);
-      fold += G_([rt(px + 17, py + 37), rt(px + 8, py + 37), rt(px + 8, py + 46)]);
+      fold += G_([
+        rt(px + 17, py + 37),
+        rt(px + 8, py + 37),
+        rt(px + 8, py + 46),
+      ]);
       ol += G_(q);
       for (let k = 0; k < 3; k++)
-        lines += LN([rt(px - 11, py + 12 + k * 8), rt(px + (k === 2 ? 2 : 11), py + 12 + k * 8)]);
+        lines += LN([
+          rt(px - 11, py + 12 + k * 8),
+          rt(px + (k === 2 ? 2 : 11), py + 12 + k * 8),
+        ]);
     }
     p.f("#f3efd8", paper).f("#d8d0b8", fold).s("#8a8070", 2, lines).o(ol, 2.4);
 
@@ -5826,26 +11013,62 @@
       .f(
         "#7fe8ff",
         G_([
-          [bx + 38, by - 140],
-          [bx + 34, by - 146],
-          [bx + 38, by - 152],
-          [bx + 42, by - 146],
+          [
+            bx + 38,
+            by - 140,
+          ],
+          [
+            bx + 34,
+            by - 146,
+          ],
+          [
+            bx + 38,
+            by - 152,
+          ],
+          [
+            bx + 42,
+            by - 146,
+          ],
         ]),
       )
       .o(
         G_([
-          [bx + 38, by - 140],
-          [bx + 34, by - 146],
-          [bx + 38, by - 152],
-          [bx + 42, by - 146],
+          [
+            bx + 38,
+            by - 140,
+          ],
+          [
+            bx + 34,
+            by - 146,
+          ],
+          [
+            bx + 38,
+            by - 152,
+          ],
+          [
+            bx + 42,
+            by - 146,
+          ],
         ]),
         1.6,
       );
     p.L();
     const pins = [
-      [bx - 46, by - 178, "#e8455c"],
-      [bx - 2, by - 172, "#3a7aff"],
-      [bx + 42, by - 178, "#7ff07a"],
+      [
+        bx - 46,
+        by - 178,
+        "#e8455c",
+      ],
+      [
+        bx - 2,
+        by - 172,
+        "#3a7aff",
+      ],
+      [
+        bx + 42,
+        by - 178,
+        "#7ff07a",
+      ],
     ];
     for (const [x, y, c] of pins) p.f(c, C_(x, y, 4));
     p.f("#ffffff", pins.map(([x, y]) => C_(x - 1.2, y - 1.2, 1.3)).join("")).o(
@@ -5862,12 +11085,30 @@
 
     p.L();
     const roof = G_([
-      [bx - 92, by - 198],
-      [bx, by - 228],
-      [bx + 92, by - 198],
-      [bx + 86, by - 192],
-      [bx, by - 220],
-      [bx - 86, by - 192],
+      [
+        bx - 92,
+        by - 198,
+      ],
+      [
+        bx,
+        by - 228,
+      ],
+      [
+        bx + 92,
+        by - 198,
+      ],
+      [
+        bx + 86,
+        by - 192,
+      ],
+      [
+        bx,
+        by - 220,
+      ],
+      [
+        bx - 86,
+        by - 192,
+      ],
     ]);
     p.f("#6a4020", roof);
     let sh = "",
@@ -5888,18 +11129,37 @@
     rivets(
       p,
       [
-        [bx - 70, by - 194],
-        [bx + 70, by - 194],
-        [bx - 70, by - 100],
-        [bx + 70, by - 100],
+        [
+          bx - 70,
+          by - 194,
+        ],
+        [
+          bx + 70,
+          by - 194,
+        ],
+        [
+          bx - 70,
+          by - 100,
+        ],
+        [
+          bx + 70,
+          by - 100,
+        ],
       ],
       2.4,
     );
 
     p.L();
     signBoard(p, bx, by - 231, 156, 24, WD2, 0);
-    const box = [404, 2160, 196, 274];
-    return { svg: objSym("mre-board", box, p.out()) + signText(bx, by - 225, "ПОРУЧЕНИЯ", 16) };
+    const box = [
+      404,
+      2160,
+      196,
+      274,
+    ];
+    return {
+      svg: objSym("mre-board", box, p.out()) + signText(bx, by - 225, "ПОРУЧЕНИЯ", 16),
+    };
   }
 
   function cart2(r) {
@@ -5913,7 +11173,14 @@
     p.L();
     let ties = "",
       tiesL = "";
-    for (const dx of [-100, -64, -28, 8, 44, 80]) {
+    for (const dx of [
+      -100,
+      -64,
+      -28,
+      8,
+      44,
+      80,
+    ]) {
       ties += R_(cx + dx, cy + 5, 16, 13, 2);
       tiesL += R_(cx + dx + 1, cy + 6, 14, 4, 1.5);
     }
@@ -5933,27 +11200,63 @@
       .f(
         "#7a7a88",
         G_([
-          [cx + 56, cy - 94],
-          [cx + 70, cy - 100],
-          [cx + 76, cy - 92],
-          [cx + 62, cy - 84],
+          [
+            cx + 56,
+            cy - 94,
+          ],
+          [
+            cx + 70,
+            cy - 100,
+          ],
+          [
+            cx + 76,
+            cy - 92,
+          ],
+          [
+            cx + 62,
+            cy - 84,
+          ],
         ]),
       )
       .f(
         "#a8a8b8",
         G_([
-          [cx + 58, cy - 93],
-          [cx + 69, cy - 98],
-          [cx + 71, cy - 95],
-          [cx + 60, cy - 90],
+          [
+            cx + 58,
+            cy - 93,
+          ],
+          [
+            cx + 69,
+            cy - 98,
+          ],
+          [
+            cx + 71,
+            cy - 95,
+          ],
+          [
+            cx + 60,
+            cy - 90,
+          ],
         ]),
       )
       .o(
         G_([
-          [cx + 56, cy - 94],
-          [cx + 70, cy - 100],
-          [cx + 76, cy - 92],
-          [cx + 62, cy - 84],
+          [
+            cx + 56,
+            cy - 94,
+          ],
+          [
+            cx + 70,
+            cy - 100,
+          ],
+          [
+            cx + 76,
+            cy - 92,
+          ],
+          [
+            cx + 62,
+            cy - 84,
+          ],
         ]),
         2.4,
       );
@@ -5961,43 +11264,124 @@
     nuggets(
       p,
       [
-        [cx - 66, cy - 80, 13, 4],
-        [cx - 44, cy - 86, 14, 0],
-        [cx - 20, cy - 88, 14, 1],
-        [cx + 4, cy - 89, 13, 2],
-        [cx + 26, cy - 86, 13, 3],
-        [cx + 48, cy - 82, 13, 5],
-        [cx + 66, cy - 78, 11, 6],
-        [cx - 30, cy - 80, 11, 2],
-        [cx + 14, cy - 80, 12, 4],
+        [
+          cx - 66,
+          cy - 80,
+          13,
+          4,
+        ],
+        [
+          cx - 44,
+          cy - 86,
+          14,
+          0,
+        ],
+        [
+          cx - 20,
+          cy - 88,
+          14,
+          1,
+        ],
+        [
+          cx + 4,
+          cy - 89,
+          13,
+          2,
+        ],
+        [
+          cx + 26,
+          cy - 86,
+          13,
+          3,
+        ],
+        [
+          cx + 48,
+          cy - 82,
+          13,
+          5,
+        ],
+        [
+          cx + 66,
+          cy - 78,
+          11,
+          6,
+        ],
+        [
+          cx - 30,
+          cy - 80,
+          11,
+          2,
+        ],
+        [
+          cx + 14,
+          cy - 80,
+          12,
+          4,
+        ],
       ],
       r,
     );
 
     const body = G_([
-      [cx - 86, cy - 76],
-      [cx + 86, cy - 76],
-      [cx + 70, cy - 10],
-      [cx - 70, cy - 10],
+      [
+        cx - 86,
+        cy - 76,
+      ],
+      [
+        cx + 86,
+        cy - 76,
+      ],
+      [
+        cx + 70,
+        cy - 10,
+      ],
+      [
+        cx - 70,
+        cy - 10,
+      ],
     ]);
     p.L()
       .f(IR.b, body)
       .f(
         IR.l,
         G_([
-          [cx - 86, cy - 76],
-          [cx + 86, cy - 76],
-          [cx + 83, cy - 64],
-          [cx - 83, cy - 64],
+          [
+            cx - 86,
+            cy - 76,
+          ],
+          [
+            cx + 86,
+            cy - 76,
+          ],
+          [
+            cx + 83,
+            cy - 64,
+          ],
+          [
+            cx - 83,
+            cy - 64,
+          ],
         ]),
       )
       .f(
         IR.d,
         G_([
-          [cx + 46, cy - 64],
-          [cx + 83, cy - 64],
-          [cx + 70, cy - 10],
-          [cx + 40, cy - 10],
+          [
+            cx + 46,
+            cy - 64,
+          ],
+          [
+            cx + 83,
+            cy - 64,
+          ],
+          [
+            cx + 70,
+            cy - 10,
+          ],
+          [
+            cx + 40,
+            cy - 10,
+          ],
         ]),
       )
       .f("#4a4a56", R_(cx - 78, cy - 46, 156, 9))
@@ -6012,14 +11396,38 @@
     rivets(
       p,
       [
-        [cx - 66, cy - 58],
-        [cx - 66, cy - 26],
-        [cx - 22, cy - 58],
-        [cx - 22, cy - 26],
-        [cx + 22, cy - 58],
-        [cx + 22, cy - 26],
-        [cx + 60, cy - 58],
-        [cx + 58, cy - 26],
+        [
+          cx - 66,
+          cy - 58,
+        ],
+        [
+          cx - 66,
+          cy - 26,
+        ],
+        [
+          cx - 22,
+          cy - 58,
+        ],
+        [
+          cx - 22,
+          cy - 26,
+        ],
+        [
+          cx + 22,
+          cy - 58,
+        ],
+        [
+          cx + 22,
+          cy - 26,
+        ],
+        [
+          cx + 60,
+          cy - 58,
+        ],
+        [
+          cx + 58,
+          cy - 26,
+        ],
       ],
       2.5,
       IR,
@@ -6036,7 +11444,10 @@
       whl = "",
       hubs = "",
       spk = "";
-    for (const dx of [-46, 46]) {
+    for (const dx of [
+      -46,
+      46,
+    ]) {
       const wx = cx + dx;
       wh += C_(wx, cy, 18);
       whl += `M${f1(wx - 14)} ${f1(cy - 6)} A15 15 0 0 1 ${f1(wx + 6)} ${f1(cy - 14)} `;
@@ -6047,13 +11458,28 @@
       }
     }
     p.f("#3a3a44", wh)
-      .f("#24222c", [-46, 46].map((dx) => C_(cx + dx, cy, 12)).join(""))
+      .f(
+        "#24222c",
+        [
+          -46,
+          46,
+        ]
+          .map((dx) => C_(cx + dx, cy, 12))
+          .join(""),
+      )
       .s("#7a7a88", 2.6, spk)
       .s("#8a8a9a", 3, whl)
       .f(BR.b, hubs)
       .o(wh + hubs, 3.6);
-    const box = [212, 2214, 236, 142];
-    return { svg: objSym("mre-cart", box, p.out()) };
+    const box = [
+      212,
+      2214,
+      236,
+      142,
+    ];
+    return {
+      svg: objSym("mre-cart", box, p.out()),
+    };
   }
 
   function lamp2(r) {
@@ -6084,8 +11510,14 @@
     rivets(
       p,
       [
-        [fx + 70, fy - 184],
-        [fx + 70, fy - 120],
+        [
+          fx + 70,
+          fy - 184,
+        ],
+        [
+          fx + 70,
+          fy - 120,
+        ],
       ],
       2.4,
     );
@@ -6108,17 +11540,31 @@
       );
 
     p.L();
-    plank(p, fx + 92, fy - 48, 72, 48, r, WD, { ow: 3.8 });
+    plank(p, fx + 92, fy - 48, 72, 48, r, WD, {
+      ow: 3.8,
+    });
     p.s(WD.g, 2.2, `M${fx + 95} ${fy - 32} H${fx + 161} M${fx + 95} ${fy - 16} H${fx + 161} `)
       .s(WD.d, 6, `M${fx + 98} ${fy - 6} L${fx + 158} ${fy - 42} `)
       .s(WD.l, 2.4, `M${fx + 98} ${fy - 8} L${fx + 158} ${fy - 44} `);
     rivets(
       p,
       [
-        [fx + 98, fy - 42],
-        [fx + 158, fy - 42],
-        [fx + 98, fy - 6],
-        [fx + 158, fy - 6],
+        [
+          fx + 98,
+          fy - 42,
+        ],
+        [
+          fx + 158,
+          fy - 42,
+        ],
+        [
+          fx + 98,
+          fy - 6,
+        ],
+        [
+          fx + 158,
+          fy - 6,
+        ],
       ],
       2.2,
     );
@@ -6135,9 +11581,21 @@
       br = "",
       lm = "";
     for (const [hx, hy, k] of [
-      [fx + 112, fy - 48, 1],
-      [fx + 142, fy - 50, 0.95],
-      [fx + 127, fy - 62, 0.9],
+      [
+        fx + 112,
+        fy - 48,
+        1,
+      ],
+      [
+        fx + 142,
+        fy - 50,
+        0.95,
+      ],
+      [
+        fx + 127,
+        fy - 62,
+        0.9,
+      ],
     ]) {
       hm += `M${f1(hx - 14 * k)} ${f1(hy)} Q${f1(hx)} ${f1(hy - 26 * k)} ${f1(hx + 14 * k)} ${f1(hy)} Z `;
       hmL += `M${f1(hx - 9 * k)} ${f1(hy - 3 * k)} Q${f1(hx - 4 * k)} ${f1(hy - 18 * k)} ${f1(hx + 4 * k)} ${f1(hy - 16 * k)} Q${f1(hx - 3 * k)} ${f1(hy - 13 * k)} ${f1(hx - 5 * k)} ${f1(hy - 3 * k)} Z `;
@@ -6149,7 +11607,12 @@
       .f("#e8a82a", br)
       .f("#fff6c0", lm)
       .o(hm + br + lm, 2.4);
-    const box = [186, 1950, 210, 222];
+    const box = [
+      186,
+      1950,
+      210,
+      222,
+    ];
     return {
       svg:
         objSym("mre-lamp", box, p.out()) +
@@ -6159,7 +11622,13 @@
   }
 
   const TRADER_LOOK = {
-    look: { hat: "none", acc: ["mustache"], color: "#c8865a" },
+    look: {
+      hat: "none",
+      acc: [
+        "mustache",
+      ],
+      color: "#c8865a",
+    },
     minerHat: true,
     apron: true,
   };
@@ -6181,7 +11650,14 @@
       for (let lv = 0; lv < 6; lv++)
         g += `<g transform="translate(${x0 + 17 + lv * 19.4} ${fy - 94}) scale(.44)">${PAr.held(lv)}</g>`;
     } else
-      ["#a0703a", "#d8803a", "#6f7888", "#8aa2c0", "#ffcf3a", "#7a8cff"].forEach((c, i) => {
+      [
+        "#a0703a",
+        "#d8803a",
+        "#6f7888",
+        "#8aa2c0",
+        "#ffcf3a",
+        "#7a8cff",
+      ].forEach((c, i) => {
         const x = x0 + 18 + i * 19,
           y0 = fy - 66,
           y1 = fy - 146;
@@ -6191,22 +11667,43 @@
 
     g +=
       `<rect x="${x0}" y="${top}" width="${x1 - x0}" height="${fy - top}" fill="#a0703a" ${o(3.6)}/>` +
-      [top + 17, top + 34]
+      [
+        top + 17,
+        top + 34,
+      ]
         .map((y) => `<path d="M${x0 + 4} ${y} H${x1 - 4}" stroke="#6b4423" stroke-width="2.2"/>`)
         .join("") +
       `<rect x="${x0 - 8}" y="${top - 10}" width="${x1 - x0 + 16}" height="12" rx="4" fill="#6b4423" ${o(3)}/>` +
       [
-        [x0 + 8, top + 8],
-        [x1 - 8, top + 8],
-        [x0 + 8, fy - 8],
-        [x1 - 8, fy - 8],
+        [
+          x0 + 8,
+          top + 8,
+        ],
+        [
+          x1 - 8,
+          top + 8,
+        ],
+        [
+          x0 + 8,
+          fy - 8,
+        ],
+        [
+          x1 - 8,
+          fy - 8,
+        ],
       ]
         .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2" fill="${INK}"/>`)
         .join("");
 
     for (const [hx, c] of [
-      [x0 + 22, "#ffcf3a"],
-      [x0 + 52, "#ff8a5c"],
+      [
+        x0 + 22,
+        "#ffcf3a",
+      ],
+      [
+        x0 + 52,
+        "#ff8a5c",
+      ],
     ])
       g += `<path d="M${hx - 13} ${top - 10} Q${hx - 13} ${top - 30} ${hx} ${top - 30} Q${hx + 13} ${top - 30} ${hx + 13} ${top - 10}Z" fill="${c}" ${o(2.6)}/><rect x="${hx - 16}" y="${top - 13}" width="32" height="5" rx="2.5" fill="#c07a10" ${o(2)}/><circle cx="${hx}" cy="${top - 21}" r="4" fill="#fff6c0" ${o(1.8)}/>`;
     if (!(PAr && PAr.held))
@@ -6231,16 +11728,43 @@
       `<path d="M${fx + 118} ${fy - 188} q0 -12 12 -12 q12 0 12 12Z" fill="#ffcf3a" ${o(1.8)}/><rect x="${fx + 115}" y="${fy - 190}" width="30" height="4" rx="2" fill="#c07a10" ${o(1.4)}/>`;
 
     g += `<circle cx="${x0 - 18}" cy="${fy - 140}" r="26" fill="#ffd76a" fill-opacity=".22"/><path d="M${x0 - 4} ${fy - 170} h-14 v10" stroke="${INK}" stroke-width="3" fill="none"/><path d="M${x0 - 27} ${fy - 160} h18 l-3 4 h-12Z" fill="#4a4a58" ${o(2)}/><path d="M${x0 - 26} ${fy - 156} h16 l-2 22 h-12Z" fill="#ffd76a" ${o(2.6)}/><path d="M${x0 - 18} ${fy - 152} v14" stroke="#fffbe0" stroke-width="2.4" stroke-linecap="round"/><rect x="${x0 - 27}" y="${fy - 134}" width="18" height="5" rx="2" fill="#4a4a58" ${o(2)}/>`;
-    const box = [186, 1950, 210, 222];
-    return { svg: objSym("mre-trader", box, g) };
+    const box = [
+      186,
+      1950,
+      210,
+      222,
+    ];
+    return {
+      svg: objSym("mre-trader", box, g),
+    };
   }
 
   function entry2(F, L, r, o) {
     const out = [];
-    out.push({ obj: "lift", x: 150, y: 2406, svg: lift2(rngOf(11)).svg });
-    out.push({ obj: "buyer", x: 814, y: 2390, svg: buyer2(rngOf(23)).svg });
-    out.push({ obj: "board", x: 502, y: 2416, svg: board2(rngOf(37)).svg });
-    out.push({ obj: "cart", x: 330, y: 2326, svg: cart2(rngOf(41)).svg });
+    out.push({
+      obj: "lift",
+      x: 150,
+      y: 2406,
+      svg: lift2(rngOf(11)).svg,
+    });
+    out.push({
+      obj: "buyer",
+      x: 814,
+      y: 2390,
+      svg: buyer2(rngOf(23)).svg,
+    });
+    out.push({
+      obj: "board",
+      x: 502,
+      y: 2416,
+      svg: board2(rngOf(37)).svg,
+    });
+    out.push({
+      obj: "cart",
+      x: 330,
+      y: 2326,
+      svg: cart2(rngOf(41)).svg,
+    });
     let lampNpc = null;
     if (o && o.lampMan) {
       out.push({
@@ -6250,10 +11774,27 @@
         svg: o.trader ? traderArt().svg : lamp2(rngOf(53)).svg,
       });
       lampNpc = o.trader
-        ? { x: 425, y: 2166, name: "Торговец снаряжением", look: TRADER_LOOK }
-        : { x: 425, y: 2166, name: "Фонарщик" };
+        ? {
+            x: 425,
+            y: 2166,
+            name: "Торговец снаряжением",
+            look: TRADER_LOOK,
+          }
+        : {
+            x: 425,
+            y: 2166,
+            name: "Фонарщик",
+          };
     }
-    return { props: out, npc: { x: 664, y: 2426, name: "Скупщик Гром" }, lampNpc };
+    return {
+      props: out,
+      npc: {
+        x: 664,
+        y: 2426,
+        name: "Скупщик Гром",
+      },
+      lampNpc,
+    };
   }
 
   window.LGMineArt = {

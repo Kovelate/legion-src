@@ -8,6 +8,8 @@
       );
     }
 
-    return { body: (h) => magicBody(h) };
+    return {
+      body: (h) => magicBody(h),
+    };
   };
 })();

@@ -10,19 +10,40 @@
     KDOWN = 1.6;
   const fits = (kb, kn) => kb > 0 && kb * KUP >= kn && kb <= kn * KDOWN;
 
-  const P_LV = [0.25, 0.35, 0.5, 0.71, 1, 1.41, 2, K_MAX];
+  const P_LV = [
+    0.25,
+    0.35,
+    0.5,
+    0.71,
+    1,
+    1.41,
+    2,
+    K_MAX,
+  ];
   const propLv = (kn) => {
     for (const L of P_LV) if (L >= kn) return L;
     return K_MAX;
   };
-  const RAST = { tile: 0, prop: 0, dead: 0, look: 0, ol: 0 };
+  const RAST = {
+    tile: 0,
+    prop: 0,
+    dead: 0,
+    look: 0,
+    ol: 0,
+  };
 
   const CSS =
     "*{animation:none!important;transition:none!important}.jl-doodle{overflow:visible;filter:none}";
   const ESC = (s) =>
     String(s ?? "").replace(
       /[&<>"]/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+        })[c],
     );
 
   let loading = null,
@@ -68,7 +89,11 @@
   }
   async function fontGet(V) {
     try {
-      const b = await (await fetch(vend(V, "font"), { credentials: "same-origin" })).blob();
+      const b = await (
+        await fetch(vend(V, "font"), {
+          credentials: "same-origin",
+        })
+      ).blob();
       FONT = await new Promise((ok) => {
         const r = new FileReader();
         r.onload = () => ok(String(r.result || ""));
@@ -115,7 +140,13 @@
     if (box)
       try {
         const b = g.getBBox();
-        if (b.width > 0 && b.height > 0) bb = { x: b.x, y: b.y, w: b.width, h: b.height };
+        if (b.width > 0 && b.height > 0)
+          bb = {
+            x: b.x,
+            y: b.y,
+            w: b.width,
+            h: b.height,
+          };
       } catch {}
     let x = "";
     for (const n of g.childNodes)
@@ -126,7 +157,10 @@
             ? ESC(n.nodeValue)
             : "";
     p.innerHTML = "";
-    return { xml: x, bb };
+    return {
+      xml: x,
+      bb,
+    };
   }
 
   function npcBoxes(inner) {
@@ -138,7 +172,13 @@
       for (const e of p.querySelectorAll(".cy-npc")) {
         const r = e.getBoundingClientRect();
         if (r.width > 0 && r.height > 0)
-          out.push({ x: r.left - h.left, y: r.top - h.top, w: r.width, h: r.height, f: 0 });
+          out.push({
+            x: r.left - h.left,
+            y: r.top - h.top,
+            w: r.width,
+            h: r.height,
+            f: 0,
+          });
       }
     } catch {}
     p.innerHTML = "";
@@ -151,7 +191,16 @@
       W = cw + pad * 2,
       H = ch + pad * 2;
     const svg = `<svg xmlns="${NS}" xmlns:xlink="http://www.w3.org/1999/xlink" width="${W}" height="${H}" viewBox="${x - pad / k} ${y - pad / k} ${W / k} ${H / k}" preserveAspectRatio="none"><style>${CSS}${fontCss(xml)}</style>${xml}</svg>`;
-    const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+    const url = URL.createObjectURL(
+      new Blob(
+        [
+          svg,
+        ],
+        {
+          type: "image/svg+xml",
+        },
+      ),
+    );
     try {
       const img = new Image();
       img.decoding = "async";
@@ -161,8 +210,15 @@
       c.width = W;
       c.height = H;
 
-      c.getContext("2d", { willReadFrequently: true }).drawImage(img, 0, 0, W, H);
-      return { c, cw, ch, pad };
+      c.getContext("2d", {
+        willReadFrequently: true,
+      }).drawImage(img, 0, 0, W, H);
+      return {
+        c,
+        cw,
+        ch,
+        pad,
+      };
     } finally {
       URL.revokeObjectURL(url);
     }
@@ -176,7 +232,9 @@
       const c = document.createElement("canvas");
       c.width = mw;
       c.height = mh;
-      const g = c.getContext("2d", { willReadFrequently: true });
+      const g = c.getContext("2d", {
+        willReadFrequently: true,
+      });
       g.drawImage(
         r.c,
         r.sx != null ? r.sx : r.pad,
@@ -191,7 +249,11 @@
       const d = g.getImageData(0, 0, mw, mh).data,
         m = new Uint8Array(mw * mh);
       for (let i = 0; i < m.length; i++) m[i] = d[i * 4 + 3] > 64 ? 1 : 0;
-      return { mw, mh, m };
+      return {
+        mw,
+        mh,
+        m,
+      };
     } catch (e) {
       console.warn("[город] маска предмета", e);
       return null;
@@ -199,8 +261,13 @@
   }
   function texOf(r) {
     const P = window.PIXI;
-    const source = new P.CanvasSource({ resource: r.c });
-    return new P.Texture({ source, frame: new P.Rectangle(r.pad, r.pad, r.cw, r.ch) });
+    const source = new P.CanvasSource({
+      resource: r.c,
+    });
+    return new P.Texture({
+      source,
+      frame: new P.Rectangle(r.pad, r.pad, r.cw, r.ch),
+    });
   }
 
   const bakeOff = () => {
@@ -227,7 +294,11 @@
     )
       .then(() => {
         if (!window.LGCityBake) throw new Error("нет LGCityBake");
-        B = window.LGCityBake.attach(o, { P, need, ...env });
+        B = window.LGCityBake.attach(o, {
+          P,
+          need,
+          ...env,
+        });
         return B.ready;
       })
       .catch(off);
@@ -244,7 +315,11 @@
           ? B.stats()
           : {
               s: fail ? "off" : "wait",
-              ...(fail ? { why: "загрузчик citybake.js не загрузился" } : {}),
+              ...(fail
+                ? {
+                    why: "загрузчик citybake.js не загрузился",
+                  }
+                : {}),
             },
       misses: () => (B ? B.misses() : []),
       destroy: () => {
@@ -261,7 +336,9 @@
   function deadPaint(c) {
     let x;
     try {
-      x = c.getContext("2d", { willReadFrequently: true });
+      x = c.getContext("2d", {
+        willReadFrequently: true,
+      });
     } catch {
       x = null;
     }
@@ -316,7 +393,10 @@
         .filter((p) => !/^(to\s|[\d.]+deg)/i.test(p))
         .map((p) => {
           const q = /^(.*?)(?:\s+([\d.]+)%)?$/.exec(p);
-          return { c: q[1], at: q[2] != null ? +q[2] / 100 : null };
+          return {
+            c: q[1],
+            at: q[2] != null ? +q[2] / 100 : null,
+          };
         });
       cs.forEach((s, i) => {
         if (s.at == null) s.at = cs.length > 1 ? i / (cs.length - 1) : 0;
@@ -343,7 +423,11 @@
         d.textContent = "x";
         host.appendChild(d);
         const cs = getComputedStyle(d);
-        const r = { bg: cs.backgroundColor, color: cs.color, family: cs.fontFamily };
+        const r = {
+          bg: cs.backgroundColor,
+          color: cs.color,
+          family: cs.fontFamily,
+        };
         d.remove();
         return r;
       };
@@ -364,7 +448,11 @@
   const awColors = new Map();
   function awColor(st, t) {
     if (awColors.has(t)) return awColors.get(t);
-    let r = { bg: "#8b5cf6", fg: "#fff", ring: false };
+    let r = {
+      bg: "#8b5cf6",
+      fg: "#fff",
+      ring: false,
+    };
     try {
       const nm = document.createElement("div");
       nm.className = "cy-nm";
@@ -373,7 +461,11 @@
       st.host.appendChild(nm);
       const cs = getComputedStyle(nm.firstChild),
         tr = /rgba\([^)]*,\s*0\)|transparent/.test(cs.backgroundColor);
-      r = { bg: tr ? cs.color : cs.backgroundColor, fg: tr ? cs.color : cs.color, ring: tr };
+      r = {
+        bg: tr ? cs.color : cs.backgroundColor,
+        fg: tr ? cs.color : cs.color,
+        ring: tr,
+      };
       nm.remove();
     } catch {}
     awColors.set(t, r);
@@ -471,7 +563,11 @@
       }
       x += bd;
     }
-    return { c, w, h };
+    return {
+      c,
+      w,
+      h,
+    };
   }
 
   const OL = {
@@ -484,7 +580,12 @@
   };
   function outliner(sources) {
     let cuts = null;
-    const st = { prep: 0, bakes: 0, bakeMs: 0, px: 0 };
+    const st = {
+      prep: 0,
+      bakes: 0,
+      bakeMs: 0,
+      px: 0,
+    };
     const cache = new Map();
     const ser = (n) => new XMLSerializer().serializeToString(n);
 
@@ -515,11 +616,13 @@
           });
 
           const glow = new Set(
-            [...p.querySelectorAll("radialGradient")]
+            [
+              ...p.querySelectorAll("radialGradient"),
+            ]
               .filter((g) =>
-                [...g.querySelectorAll("stop")].some(
-                  (s) => +(s.getAttribute("stop-opacity") ?? 1) === 0,
-                ),
+                [
+                  ...g.querySelectorAll("stop"),
+                ].some((s) => +(s.getAttribute("stop-opacity") ?? 1) === 0),
               )
               .map((g) => g.id),
           );
@@ -530,7 +633,11 @@
             const m = /url\(#([^)]+)\)/.exec(n.getAttribute("fill") || "");
             if (n.getAttribute("opacity") === "0" || (m && glow.has(m[1]))) n.remove();
           });
-          const defs = [...p.querySelectorAll("defs")].map(ser).join("");
+          const defs = [
+            ...p.querySelectorAll("defs"),
+          ]
+            .map(ser)
+            .join("");
           const o = p.getBoundingClientRect();
           for (const el of p.querySelectorAll("[data-ol]")) {
             const r = el.getBoundingClientRect();
@@ -542,7 +649,12 @@
               sh.appendChild(node);
               node = sh;
             }
-            const bb = [r.left - o.left, r.top - o.top, r.right - o.left, r.bottom - o.top];
+            const bb = [
+              r.left - o.left,
+              r.top - o.top,
+              r.right - o.left,
+              r.bottom - o.top,
+            ];
             for (const id of el.getAttribute("data-ol").split(/\s+/).filter(Boolean)) {
               const c =
                 cuts[id] ||
@@ -550,7 +662,12 @@
                   xml: "",
                   defs: "",
                   src: new Set(),
-                  bb: [Infinity, Infinity, -Infinity, -Infinity],
+                  bb: [
+                    Infinity,
+                    Infinity,
+                    -Infinity,
+                    -Infinity,
+                  ],
                 });
               if (!c.src.has(si)) {
                 c.src.add(si);
@@ -590,7 +707,15 @@
         y = Math.floor((cut.bb[1] - m) * k) / k;
       const r = await raster(cut.defs + cut.xml, x, y, w0 + 1 / k, h0 + 1 / k, k, 0);
       RAST.ol++;
-      return glow({ c: r.c, x, y, k }, z);
+      return glow(
+        {
+          c: r.c,
+          x,
+          y,
+          k,
+        },
+        z,
+      );
     }
 
     function glow(mk, z) {
@@ -608,7 +733,10 @@
       const ring = canvas(W, H),
         g = ring.getContext("2d");
       const n = Math.max(12, Math.min(32, Math.ceil(L * 5)));
-      for (const rr of [L, L * 0.55])
+      for (const rr of [
+        L,
+        L * 0.55,
+      ])
         for (let i = 0; i < n; i++) {
           const a = (i / n) * Math.PI * 2;
           g.drawImage(mask, Math.cos(a) * rr, Math.sin(a) * rr);
@@ -639,7 +767,15 @@
       st.bakes++;
       st.bakeMs += performance.now() - t0;
       st.px = Math.max(st.px, W * H);
-      return { c: out, x, y, k, z, tex: null, on: 0 };
+      return {
+        c: out,
+        x,
+        y,
+        k,
+        z,
+        tex: null,
+        on: 0,
+      };
     }
     return {
       prep,
@@ -714,7 +850,15 @@
           cache.set(key, e);
           return Promise.resolve(e);
         }
-        e = make({ xml, defs: "", bb }, k, z).then(
+        e = make(
+          {
+            xml,
+            defs: "",
+            bb,
+          },
+          k,
+          z,
+        ).then(
           (r) => {
             if (r) r.kq = k;
             cache.set(key, r);
@@ -735,7 +879,11 @@
       set(tag, list) {
         for (let i = sources.length - 1; i >= 0; i--)
           if (sources[i] && sources[i].tag === tag) sources.splice(i, 1);
-        for (const l of list || []) sources.push({ ...l, tag });
+        for (const l of list || [])
+          sources.push({
+            ...l,
+            tag,
+          });
         cuts = null;
         for (const [key, e] of cache)
           if (e && typeof e.then !== "function" && !(e.on > 0)) {
@@ -770,12 +918,29 @@
     }
   }
 
-  const extOf = (o) => (o.ext ? o.ext : [0, 0, o.W, o.H]);
-  const BAKE_IN = { raster, measure, deadPaint, OL };
+  const extOf = (o) =>
+    o.ext
+      ? o.ext
+      : [
+          0,
+          0,
+          o.W,
+          o.H,
+        ];
+  const BAKE_IN = {
+    raster,
+    measure,
+    deadPaint,
+    OL,
+  };
 
   function create(o) {
     const P = window.PIXI;
-    const G = { mode: "", ok: false, dead: false };
+    const G = {
+      mode: "",
+      ok: false,
+      dead: false,
+    };
 
     const dpr = () =>
       Math.min(
@@ -795,7 +960,13 @@
     let renderer = null,
       canvas = null,
       dirty = true;
-    let cam = { x: 0, y: 0, z: 0.6, vw: 360, vh: 400 },
+    let cam = {
+        x: 0,
+        y: 0,
+        z: 0.6,
+        vw: 360,
+        vh: 400,
+      },
       k = 1,
       kT = 1,
       gen = 0,
@@ -840,7 +1011,9 @@
       wave = null,
       maskG = null;
 
-    const BK = bakeOf(o, P, need, { dart: () => deadArt });
+    const BK = bakeOf(o, P, need, {
+      dart: () => deadArt,
+    });
 
     const kill = (s) => {
       if (s) s.destroy(!s.__bk);
@@ -885,7 +1058,10 @@
     const tiles = new Map();
     let old = [];
 
-    let deadArt = { under: "", over: "" };
+    let deadArt = {
+      under: "",
+      over: "",
+    };
     function tileXml(x, y, s, dd, raw) {
       const hit = (l) => l.x < x + s && l.x + l.w > x && l.y < y + s && l.y + l.h > y;
 
@@ -959,7 +1135,13 @@
             continue;
           }
           if (inView) missing++;
-          t = { gen: g0, used: now, spr: null, md, k: kk };
+          t = {
+            gen: g0,
+            used: now,
+            spr: null,
+            md,
+            k: kk,
+          };
           tiles.set(key, t);
           const x = i * TS,
             y = j * TS,
@@ -1012,7 +1194,9 @@
 
       const pxPer = TILE * TILE;
       if (tiles.size * pxPer > TILE_BUDGET) {
-        const far = [...tiles.entries()]
+        const far = [
+          ...tiles.entries(),
+        ]
           .filter(([, t]) => t.used < now && t.spr && !t.spr.visible)
           .sort((a, b) => a[1].used - b[1].used);
         while (tiles.size * pxPer > TILE_BUDGET && far.length) {
@@ -1029,15 +1213,45 @@
       spr: null,
       gen: -1,
       q: false,
-      box: [p.x + (p.dx || 0) - 160, p.y - 160, p.w + 320, p.h + 320],
+      box: [
+        p.x + (p.dx || 0) - 160,
+        p.y - 160,
+        p.w + 320,
+        p.h + 320,
+      ],
     }));
 
     const FLK = [
-      [0, 1, 1, 1],
-      [0.3, 0.94, 1.07, 0.92],
-      [0.55, 1.04, 0.95, 1],
-      [0.8, 0.97, 1.04, 0.95],
-      [1, 1, 1, 1],
+      [
+        0,
+        1,
+        1,
+        1,
+      ],
+      [
+        0.3,
+        0.94,
+        1.07,
+        0.92,
+      ],
+      [
+        0.55,
+        1.04,
+        0.95,
+        1,
+      ],
+      [
+        0.8,
+        0.97,
+        1.04,
+        0.95,
+      ],
+      [
+        1,
+        1,
+        1,
+        1,
+      ],
     ];
     const flickAt = (t) => {
       const u = (t / 1700) % 1;
@@ -1047,7 +1261,11 @@
         b = FLK[i],
         v = (u - a[0]) / (b[0] - a[0]),
         e = v * v * (3 - 2 * v);
-      return [a[1] + (b[1] - a[1]) * e, a[2] + (b[2] - a[2]) * e, a[3] + (b[3] - a[3]) * e];
+      return [
+        a[1] + (b[1] - a[1]) * e,
+        a[2] + (b[2] - a[2]) * e,
+        a[3] + (b[3] - a[3]) * e,
+      ];
     };
     const waveR = () =>
       wave ? Math.max(0, (performance.now() - wave.t0) / wave.ms) * wave.R : Infinity;
@@ -1109,7 +1327,12 @@
             if (bt) ({ tex, x0, y0, k: kp, cw, ch } = bt);
             else {
               if (!p.m) p.m = measure(p.svg, true);
-              const b = p.m.bb || { x: p.x, y: p.y, w: p.w, h: p.h };
+              const b = p.m.bb || {
+                x: p.x,
+                y: p.y,
+                w: p.w,
+                h: p.h,
+              };
               kp = propLv(kk);
 
               x0 = Math.floor((b.x - 8 + (p.dx || 0)) * kp) / kp - (p.dx || 0);
@@ -1150,13 +1373,29 @@
             p.spr = spr;
             p.gen = g0;
             p.k = kp;
-            p.box = [x0 + (p.dx || 0), y0, cw / kp, ch / kp];
+            p.box = [
+              x0 + (p.dx || 0),
+              y0,
+              cw / kp,
+              ch / kp,
+            ];
 
             p.mask =
               p.spin || p.flick || p.pulse
                 ? null
                 : p.mask ||
-                  maskOf(bt ? { c: bt.sh.img, sx: bt.fr[1], sy: bt.fr[2], cw, ch } : rr, kp);
+                  maskOf(
+                    bt
+                      ? {
+                          c: bt.sh.img,
+                          sx: bt.fr[1],
+                          sy: bt.fr[2],
+                          cw,
+                          ch,
+                        }
+                      : rr,
+                    kp,
+                  );
             seeLast = -1;
             walk.addChild(spr);
             need();
@@ -1176,7 +1415,11 @@
       }
       if (s0.parent) s0.parent.removeChild(s0);
       p.alts = p.alts || [];
-      p.alts.unshift({ spr: s0, k: p.k, box: p.box });
+      p.alts.unshift({
+        spr: s0,
+        k: p.k,
+        box: p.box,
+      });
       for (const a of p.alts.splice(2)) kill(a.spr);
     }
     function altBack(p) {
@@ -1186,7 +1429,11 @@
         s0 = p.spr;
       if (s0 && !s0.__bk && p.k) {
         if (s0.parent) s0.parent.removeChild(s0);
-        p.alts.unshift({ spr: s0, k: p.k, box: p.box });
+        p.alts.unshift({
+          spr: s0,
+          k: p.k,
+          box: p.box,
+        });
       } else if (s0) kill(s0);
       p.spr = a.spr;
       p.k = a.k;
@@ -1218,13 +1465,20 @@
           const bt = BK ? await BK.prop(p, kk, "d") : null;
           if (G.dead || g0 !== gen || p.dead || !mort) return;
           const spr = bt
-            ? Object.assign(new P.Sprite(bt.tex), { __bk: 1 })
+            ? Object.assign(new P.Sprite(bt.tex), {
+                __bk: 1,
+              })
             : await (async () => {
                 const own = !!p.svgDead;
                 if (own && !p.md) p.md = measure(p.svgDead, true);
                 if (!p.m) p.m = measure(p.svg, true);
                 const m = own ? p.md : p.m,
-                  b = m.bb || { x: p.x, y: p.y, w: p.w, h: p.h };
+                  b = m.bb || {
+                    x: p.x,
+                    y: p.y,
+                    w: p.w,
+                    h: p.h,
+                  };
                 const x0 = Math.floor((b.x - 8 + (p.dx || 0)) * kk) / kk - (p.dx || 0),
                   y0 = Math.floor((b.y - 8) * kk) / kk;
                 const r = await raster(
@@ -1263,7 +1517,14 @@
 
     const looks = new Map();
 
-    const LOOK_LV = [0.5, 0.71, 1, 1.41, 2, K_MAX];
+    const LOOK_LV = [
+      0.5,
+      0.71,
+      1,
+      1.41,
+      2,
+      K_MAX,
+    ];
     const lookLv = (kn) => {
       for (const L of LOOK_LV) if (L * KUP >= kn) return L;
       return K_MAX;
@@ -1276,7 +1537,14 @@
     function look(svg) {
       let L = looks.get(svg);
       if (!L) {
-        L = { tex: null, refs: 0, gen: -1, p: null, bb: null, used: 0 };
+        L = {
+          tex: null,
+          refs: 0,
+          gen: -1,
+          p: null,
+          bb: null,
+          used: 0,
+        };
         looks.set(svg, L);
       }
       return L;
@@ -1291,7 +1559,11 @@
       const ai = !o.lookK && L.alts ? L.alts.findIndex((a) => a.bb.k === kk) : -1;
       if (ai >= 0) {
         const a = L.alts.splice(ai, 1)[0];
-        if (L.tex) L.alts.unshift({ tex: L.tex, bb: L.bb });
+        if (L.tex)
+          L.alts.unshift({
+            tex: L.tex,
+            bb: L.bb,
+          });
         L.tex = a.tex;
         L.bb = a.bb;
         L.gen = gen;
@@ -1318,7 +1590,12 @@
               true,
             );
           const m = L.m,
-            b = m.bb || { x: 0, y: 0, w: 120, h: 170 };
+            b = m.bb || {
+              x: 0,
+              y: 0,
+              w: 120,
+              h: 170,
+            };
           const x0 = b.x - 10,
             y0 = b.y - 10;
           const r = await raster(m.xml, x0, y0, b.w + 20, b.h + 20, kk, 1);
@@ -1328,12 +1605,19 @@
           const t = texOf(r);
           if (L.tex && !o.lookK) {
             L.alts = L.alts || [];
-            L.alts.unshift({ tex: L.tex, bb: L.bb });
+            L.alts.unshift({
+              tex: L.tex,
+              bb: L.bb,
+            });
             for (const a of L.alts.splice(2)) a.tex.destroy(true);
           } else if (L.tex) L.tex.destroy(true);
           L.tex = t;
           L.gen = g0;
-          L.bb = { x: x0, y: y0, k: kk };
+          L.bb = {
+            x: x0,
+            y: y0,
+            k: kk,
+          };
           for (const w of walkers) if (w.gl && w.gl.svg === svg) skin(w);
           if (g0 !== gen && L.refs && !o.lookK) bakeLook(svg, L);
           need();
@@ -1358,7 +1642,9 @@
       L.refs--;
       L.used = performance.now();
 
-      const idle = [...looks.entries()].filter(([, x]) => x.refs <= 0);
+      const idle = [
+        ...looks.entries(),
+      ].filter(([, x]) => x.refs <= 0);
       if (idle.length > 40) {
         idle.sort((a, b) => a[1].used - b[1].used);
         for (const [key, x] of idle.slice(0, idle.length - 40)) {
@@ -1372,7 +1658,11 @@
     function labelTex(w) {
       const d = res(),
         r = labelCanvas(w.gl.lab, lst, d);
-      const t = new P.Texture({ source: new P.CanvasSource({ resource: r.c }) });
+      const t = new P.Texture({
+        source: new P.CanvasSource({
+          resource: r.c,
+        }),
+      });
       if (w.gl.nm.texture && w.gl.nm.texture !== P.Texture.EMPTY) w.gl.nm.texture.destroy(true);
       w.gl.nm.texture = t;
       w.gl.lw = r.w;
@@ -1382,7 +1672,15 @@
 
     const rips = [];
 
-    const pref = o.mode === "canvas" ? ["canvas"] : ["webgl", "canvas"];
+    const pref =
+      o.mode === "canvas"
+        ? [
+            "canvas",
+          ]
+        : [
+            "webgl",
+            "canvas",
+          ];
     const ready = (async () => {
       await loadFont(o.V);
       try {
@@ -1404,7 +1702,12 @@
           powerPreference: "low-power",
           clearBeforeRender: true,
           eventMode: "none",
-          eventFeatures: { move: false, globalMove: false, click: false, wheel: false },
+          eventFeatures: {
+            move: false,
+            globalMove: false,
+            click: false,
+            wheel: false,
+          },
         });
       renderer = await make(pref);
 
@@ -1422,7 +1725,9 @@
           try {
             renderer.destroy();
           } catch {}
-          renderer = await make(["canvas"]);
+          renderer = await make([
+            "canvas",
+          ]);
         }
       }
       if (G.dead) {
@@ -1431,7 +1736,10 @@
       }
 
       try {
-        for (const T of [P.Ticker.system, P.Ticker.shared]) {
+        for (const T of [
+          P.Ticker.system,
+          P.Ticker.shared,
+        ]) {
           T.autoStart = false;
           T.stop();
         }
@@ -1465,7 +1773,13 @@
     G.ready = ready;
     G.view = (x, y, z, vw, vh, now) => {
       const resized = vw !== cam.vw || vh !== cam.vh;
-      cam = { x, y, z, vw: vw || cam.vw, vh: vh || cam.vh };
+      cam = {
+        x,
+        y,
+        z,
+        vw: vw || cam.vw,
+        vh: vh || cam.vh,
+      };
       if (renderer && (resized || renderer.resolution !== res()))
         renderer.resize(cam.vw, cam.vh, res());
 
@@ -1515,7 +1829,16 @@
       body.addChild(bob);
       root.addChild(body);
       spr.visible = false;
-      w.gl = { root, body, bob, spr, nm, svg, lab, ph: Math.random() * 10 };
+      w.gl = {
+        root,
+        body,
+        bob,
+        spr,
+        nm,
+        svg,
+        lab,
+        ph: Math.random() * 10,
+      };
       if (lab.gh) body.alpha = 0.75;
       walk.addChild(root);
       names.addChild(nm);
@@ -1571,7 +1894,14 @@
     }
     G.badgeOf = (w, i = 0) => {
       const aw = w && awOfW(w);
-      return aw && aw[i] ? { a: aw[i], l: w.l, i, ...badgeXY(w, i, aw.length) } : null;
+      return aw && aw[i]
+        ? {
+            a: aw[i],
+            l: w.l,
+            i,
+            ...badgeXY(w, i, aw.length),
+          }
+        : null;
     };
     G.badgeAt = (x, y, pad = 6) => {
       const z = cam.z;
@@ -1586,7 +1916,12 @@
             Math.abs(x - b.x) <= (6.5 + pad) / z &&
             (!hit || w.mine)
           )
-            hit = { a: aw[i], l: w.l, i, ...b };
+            hit = {
+              a: aw[i],
+              l: w.l,
+              i,
+              ...b,
+            };
         }
       }
       return hit;
@@ -1624,20 +1959,28 @@
       if (!g) return;
       walkers.delete(w);
       release(g.svg);
-      g.root.destroy({ children: true });
+      g.root.destroy({
+        children: true,
+      });
       if (g.nm.texture && g.nm.texture !== P.Texture.EMPTY) g.nm.texture.destroy(true);
       g.nm.destroy();
       w.gl = null;
       dirty = true;
     };
     G.ripple = (x, y) => {
-      const r = new P.Graphics().ellipse(0, 0, 28, 9).stroke({ width: 4, color: 0xffffff });
+      const r = new P.Graphics().ellipse(0, 0, 28, 9).stroke({
+        width: 4,
+        color: 0xffffff,
+      });
       r.position.set(x, y);
       r.zIndex = Math.round(y) - 1;
       r.alpha = 0.9;
       r.scale.set(0.3);
       walk.addChild(r);
-      rips.push({ r, t0: performance.now() });
+      rips.push({
+        r,
+        t0: performance.now(),
+      });
       dirty = true;
     };
 
@@ -1653,14 +1996,25 @@
           o.t0 = now;
         }
       if (e) {
-        if (!e.tex) e.tex = new P.Texture({ source: new P.CanvasSource({ resource: e.c }) });
+        if (!e.tex)
+          e.tex = new P.Texture({
+            source: new P.CanvasSource({
+              resource: e.c,
+            }),
+          });
         const s = new P.Sprite(e.tex);
         s.position.set(e.x, e.y);
         s.scale.set(1 / e.k);
         s.alpha = 0;
         hl.addChild(s);
         e.on++;
-        ols.push({ s, e, a0: 0, a1: 1, t0: now });
+        ols.push({
+          s,
+          e,
+          a0: 0,
+          a1: 1,
+          t0: now,
+        });
       }
       need();
     };
@@ -1676,7 +2030,12 @@
           spr: null,
           gen: -1,
           q: false,
-          box: [p.x + (p.dx || 0) - 160, p.y - 160, p.w + 320, p.h + 320],
+          box: [
+            p.x + (p.dx || 0) - 160,
+            p.y - 160,
+            p.w + 320,
+            p.h + 320,
+          ],
         });
       dirty = true;
       need();
@@ -1720,7 +2079,11 @@
         g.addColorStop(1, "rgba(140,180,255,0)");
         x.fillStyle = g;
         x.fillRect(0, 0, 128, 128);
-        flT = new P.Texture({ source: new P.CanvasSource({ resource: c }) });
+        flT = new P.Texture({
+          source: new P.CanvasSource({
+            resource: c,
+          }),
+        });
       }
       const s = new P.Sprite(flT);
       s.anchor.set(0.5);
@@ -1730,7 +2093,11 @@
       const k = (Math.max(b.w, b.h) * 1.3) / 128;
       s.scale.set(k * 0.45);
       walk.addChild(s);
-      fls.push({ s, t0: t, k });
+      fls.push({
+        s,
+        t0: t,
+        k,
+      });
     }
 
     G.setDead = (on, w) => {
@@ -1762,7 +2129,9 @@
           }
           p.genD = -1;
         }
-      for (const [key, t] of [...tiles])
+      for (const [key, t] of [
+        ...tiles,
+      ])
         if (t.md === "d" && !on) {
           if (t.spr) t.spr.destroy(true);
           tiles.delete(key);
@@ -1773,13 +2142,18 @@
     G.isDead = () => mort;
 
     G.setDeadArt = (a) => {
-      const n = { under: (a && a.under) || "", over: (a && a.over) || "" };
+      const n = {
+        under: (a && a.under) || "",
+        over: (a && a.over) || "",
+      };
       if (n.under === deadArt.under && n.over === deadArt.over) return;
       deadArt = {
         under: n.under ? measure(n.under, false).xml : "",
         over: n.over ? measure(n.over, false).xml : "",
       };
-      for (const [key, t] of [...tiles])
+      for (const [key, t] of [
+        ...tiles,
+      ])
         if (t.md === "d") {
           if (t.spr) old.push(t);
           tiles.delete(key);
@@ -1825,7 +2199,14 @@
       seeLast = -1;
     function seeThrough(t, reduce) {
       let busy = false;
-      const me = seeMe || seeLast < 0 ? seeMe || [...walkers].find((w) => w.mine) || null : null;
+      const me =
+        seeMe || seeLast < 0
+          ? seeMe ||
+            [
+              ...walkers,
+            ].find((w) => w.mine) ||
+            null
+          : null;
       if (me && me.gl) {
         seeMe = null;
         seeLast = 0;
@@ -1833,8 +2214,20 @@
           hz = Math.round(me.y) + 1;
 
         const pts = [];
-        for (const dy of [104, 72, 40])
-          for (const dx of [-16, 0, 16]) pts.push([me.x + dx * sc, me.y - dy * sc]);
+        for (const dy of [
+          104,
+          72,
+          40,
+        ])
+          for (const dx of [
+            -16,
+            0,
+            16,
+          ])
+            pts.push([
+              me.x + dx * sc,
+              me.y - dy * sc,
+            ]);
         const want = new Set();
         for (const p of props) {
           if (!p.spr || !p.mask || p.flick || p.pulse || p.spin || p.dead || p.z <= hz) continue;
@@ -1865,7 +2258,9 @@
             p.seeA1 = 1;
           }
       }
-      for (const p of [...seeOn]) {
+      for (const p of [
+        ...seeOn,
+      ]) {
         if (!p.spr || p.dead) {
           seeOn.delete(p);
           continue;
@@ -1883,7 +2278,9 @@
       return busy;
     }
     G.seeThrough = () =>
-      [...seeOn]
+      [
+        ...seeOn,
+      ]
         .filter((p) => p.seeA1 < 1)
         .map((p) => ({
           x: Math.round(p.box[0]),
@@ -2080,7 +2477,9 @@
       }));
 
     G.stats = () => ({
-      see: [...seeOn].filter((p) => p.seeA1 < 1 && p.spr && p.spr.alpha < 0.9).length,
+      see: [
+        ...seeOn,
+      ].filter((p) => p.seeA1 < 1 && p.spr && p.spr.alpha < 0.9).length,
       dl: layers.filter((l) => l.dxml).length,
       pd: props.filter((p) => p.svgDead).length,
       art: !!(deadArt.under || deadArt.over),
@@ -2095,17 +2494,25 @@
       ms: G.ms,
       js: G.js,
       looks: looks.size,
-      baked: [...looks.values()].filter((x) => x.tex).length,
+      baked: [
+        ...looks.values(),
+      ].filter((x) => x.tex).length,
       tiles: tiles.size,
-      tilesBaked: [...tiles.values()].filter((t) => t.spr).length,
+      tilesBaked: [
+        ...tiles.values(),
+      ].filter((t) => t.spr).length,
       props: props.filter((p) => p.spr).length,
       queue: Q.length,
       zooming: !!G.zooming,
       k,
       gen,
       bake: BK ? BK.stats() : null,
-      rast: { ...RAST },
-      walkers: [...walkers]
+      rast: {
+        ...RAST,
+      },
+      walkers: [
+        ...walkers,
+      ]
         .slice(0, 3)
         .map((w) => ({
           x: w.x,
@@ -2113,11 +2520,21 @@
           vis: w.gl && w.gl.root.visible,
           sv: w.gl && w.gl.spr.visible,
           tex: w.gl && w.gl.spr.texture && w.gl.spr.texture.width,
-          pos: w.gl && [w.gl.spr.x, w.gl.spr.y, w.gl.spr.scale.x],
+          pos: w.gl && [
+            w.gl.spr.x,
+            w.gl.spr.y,
+            w.gl.spr.scale.x,
+          ],
         })),
     });
 
-    G.bakeSrc = () => ({ tileXml, layers, props, mort, dead: () => deadArt });
+    G.bakeSrc = () => ({
+      tileXml,
+      layers,
+      props,
+      mort,
+      dead: () => deadArt,
+    });
     G.hide = (on) => {
       if (canvas) canvas.style.visibility = on ? "hidden" : "";
       if (!on) dirty = true;
@@ -2151,10 +2568,17 @@
         }
       } catch {}
       try {
-        stage.destroy({ children: true, texture: true, textureSource: true });
+        stage.destroy({
+          children: true,
+          texture: true,
+          textureSource: true,
+        });
       } catch {}
       try {
-        if (renderer) renderer.destroy({ removeView: true });
+        if (renderer)
+          renderer.destroy({
+            removeView: true,
+          });
       } catch {}
       if (probe) {
         probe.remove();
@@ -2164,6 +2588,12 @@
     return G;
   }
 
-  window.LGCityGL = { load, create, skyDef, _in: BAKE_IN, outliner };
+  window.LGCityGL = {
+    load,
+    create,
+    skyDef,
+    _in: BAKE_IN,
+    outliner,
+  };
   window.LGCityGL.rast = RAST;
 })();

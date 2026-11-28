@@ -30,12 +30,16 @@
           ...(body
             ? {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                  "Content-Type": "application/json",
+                },
                 body: JSON.stringify(body),
               }
             : {}),
           ...(typeof AbortSignal !== "undefined" && AbortSignal.timeout
-            ? { signal: AbortSignal.timeout(20000) }
+            ? {
+                signal: AbortSignal.timeout(20000),
+              }
             : {}),
         }).then((r) => {
           try {
@@ -47,7 +51,11 @@
           SU.holdFrom(r);
           return r.json().then((j) => SU.withCode(j));
         })
-    ).catch(() => ({ ok: false, error: "нет связи с сайтом", net: 1 }));
+    ).catch(() => ({
+      ok: false,
+      error: "нет связи с сайтом",
+      net: 1,
+    }));
 
   const ACT_OPS = new Set([
     "equip",
@@ -139,7 +147,10 @@
     const b =
       body[f] != null && body[f] !== ""
         ? body
-        : { ...body, [f]: f === "rid" ? actId().slice(0, 32) : actId() };
+        : {
+            ...body,
+            [f]: f === "rid" ? actId().slice(0, 32) : actId(),
+          };
     return apiOnce(p, b)
       .then((r) =>
         r && (r.net || (r.ok === false && r.retryAfter))
@@ -204,7 +215,12 @@
       if (!x || x.ok === false || Date.now() - BOOT.at > BOOT_MS) return apiNet(p);
 
       return SU.withCode(
-        typeof x.now === "number" && x.now > 0 ? { ...x, now: x.now + (Date.now() - BOOT.at) } : x,
+        typeof x.now === "number" && x.now > 0
+          ? {
+              ...x,
+              now: x.now + (Date.now() - BOOT.at),
+            }
+          : x,
       );
     });
   }
@@ -247,8 +263,18 @@
     if (h && (ME.jail || ME.jl) && $("#tab-city") && $("#tab-city").classList.contains("on"))
       want.add("jail");
     BOOT.st = 2;
-    BOOT.want = new Set([...want].filter((k) => !got.has(k)));
-    apiNet((window.LG_BASE || "") + "/api/boot?p=" + [...want].join(",")).then((r) => {
+    BOOT.want = new Set(
+      [
+        ...want,
+      ].filter((k) => !got.has(k)),
+    );
+    apiNet(
+      (window.LG_BASE || "") +
+        "/api/boot?p=" +
+        [
+          ...want,
+        ].join(","),
+    ).then((r) => {
       BOOT.at = Date.now();
       if (r && r.ok && r.ref && typeof r.ref === "object") BOOT.ref = r.ref;
       setTimeout(() => BOOT.want.clear(), BOOT_MS);
@@ -366,7 +392,10 @@
     const b = e.target.closest && e.target.closest(".awb");
     if (b && !(e.relatedTarget && b.contains(e.relatedTarget))) awHide();
   });
-  window.addEventListener("scroll", () => awHide(), { capture: true, passive: true });
+  window.addEventListener("scroll", () => awHide(), {
+    capture: true,
+    passive: true,
+  });
   const toast = (t, err) => SU.toast(t, err);
   const plural = SU.plural;
   const D = () => window.MDDoodle;
@@ -443,12 +472,30 @@
     return h >>> 0;
   };
 
-  const SLOTS = ["helmet", "weapon", "armor", "shield", "trinket"];
+  const SLOTS = [
+    "helmet",
+    "weapon",
+    "armor",
+    "shield",
+    "trinket",
+  ];
   const SLOT = GD.slotNames();
-  const ST = { hp: "Макс. здоровье", atk: "Физ. урон", mag: "Магия", def: "Броня" };
-  const STW = { hp: 0.35, atk: 1, mag: 1, def: 1.2 };
+  const ST = {
+    hp: "Макс. здоровье",
+    atk: "Физ. урон",
+    mag: "Магия",
+    def: "Броня",
+  };
+  const STW = {
+    hp: 0.35,
+    atk: 1,
+    mag: 1,
+    def: 1.2,
+  };
 
-  const XST = { ...GD.xstats.label };
+  const XST = {
+    ...GD.xstats.label,
+  };
   const XSTW = {
     crit: 0.8,
     critDmg: 0.25,
@@ -458,14 +505,31 @@
     luck: 0.2,
     resist: 0.6,
   };
-  const XPCT = { crit: 1, critDmg: 1, dodge: 1, pierce: 1, healPow: 1 };
+  const XPCT = {
+    crit: 1,
+    critDmg: 1,
+    dodge: 1,
+    pierce: 1,
+    healPow: 1,
+  };
   const stOk = (k, h) => !!ST[k] || !!(h && h.xs && XST[k]);
   const stNum = (k, v) => `${v > 0 ? "+" : ""}${String(v).replace(".", ",")}${XPCT[k] ? "%" : ""}`;
   const RAR = GD.rarityNames();
   const RORD = Object.fromEntries(
-    GD.RARITIES.map((r) => [r, GD.RARITIES.length - 1 - GD.rarityRank(r)]),
+    GD.RARITIES.map((r) => [
+      r,
+      GD.RARITIES.length - 1 - GD.rarityRank(r),
+    ]),
   );
-  const GROUP_OF = Object.fromEntries([...GD.classIds(), "recruit"].map((r) => [r, GD.groupOf(r)]));
+  const GROUP_OF = Object.fromEntries(
+    [
+      ...GD.classIds(),
+      "recruit",
+    ].map((r) => [
+      r,
+      GD.groupOf(r),
+    ]),
+  );
 
   const IC = {
     star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/>',
@@ -504,7 +568,10 @@
     `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[k] || ""}</svg>`;
 
   const INV = window.LGInventory;
-  INV.configure({ engine: () => D(), part: (n) => part(n) });
+  INV.configure({
+    engine: () => D(),
+    part: (n) => part(n),
+  });
   const still = INV.still,
     art = (it, cls) => INV.art(it, cls),
     lgx = INV.lgx;
@@ -541,7 +608,17 @@
       who = String(login).toLowerCase();
     if (look && look.ps) stylePack(look.ps);
     try {
-      if (hero && hero.ghost) return d.jDoodle(seed, "happy", false, { ghost: true, who }, look);
+      if (hero && hero.ghost)
+        return d.jDoodle(
+          seed,
+          "happy",
+          false,
+          {
+            ghost: true,
+            who,
+          },
+          look,
+        );
       if (hero && kit === "peace")
         return d.jDoodle(
           seed,
@@ -552,7 +629,11 @@
             gear: hero.gear || {},
             who,
             kit,
-            ...(hero.minerHat ? { minerHat: true } : {}),
+            ...(hero.minerHat
+              ? {
+                  minerHat: true,
+                }
+              : {}),
           },
           look,
         );
@@ -561,8 +642,20 @@
         mood || "stern",
         false,
         hero
-          ? { alive: true, armed: true, gear: hero.gear || {}, who, ...(kit ? { kit } : {}) }
-          : { who },
+          ? {
+              alive: true,
+              armed: true,
+              gear: hero.gear || {},
+              who,
+              ...(kit
+                ? {
+                    kit,
+                  }
+                : {}),
+            }
+          : {
+              who,
+            },
         look,
       );
     } catch (e) {
@@ -579,7 +672,11 @@
           look: (v && v.lk) || null,
           gear: (v && v.g) || {},
           ghost: !!(v && v.gh),
-          ...(o && o.minerHat ? { minerHat: true } : {}),
+          ...(o && o.minerHat
+            ? {
+                minerHat: true,
+              }
+            : {}),
         },
         "walk",
         "peace",
@@ -637,7 +734,10 @@
     if (verP) return verP;
     if (Date.now() - verAt < gap) return Promise.resolve(false);
     verAt = Date.now();
-    verP = fetch("/site/ver", { cache: "no-store", credentials: "same-origin" })
+    verP = fetch("/site/ver", {
+      cache: "no-store",
+      credentials: "same-origin",
+    })
       .then((r) => (r.ok ? r.json() : null))
       .then(
         (j) => {
@@ -672,7 +772,11 @@
         if (old && !$("#tab-streamer").classList.contains("on")) verReload();
       });
   });
-  window.LG_VER = { check: verCheck, reload: verReload, old: () => siteOld };
+  window.LG_VER = {
+    check: verCheck,
+    reload: verReload,
+    old: () => siteOld,
+  };
 
   let tabNoteT = 0;
   function tabNote(b, text) {
@@ -700,14 +804,41 @@
   }
 
   const LAZY = {
-    news: { css: ["news.css"], js: ["news.js"], g: "LGNews" },
+    news: {
+      css: [
+        "news.css",
+      ],
+      js: [
+        "news.js",
+      ],
+      g: "LGNews",
+    },
     skills: {
-      css: ["skills.css", "skillmap.css"],
-      js: ["skillmap.js", "skills.js"],
+      css: [
+        "skills.css",
+        "skillmap.css",
+      ],
+      js: [
+        "skillmap.js",
+        "skills.js",
+      ],
       g: "LGSkills",
     },
-    pick: { js: ["pick-art.js"], g: "LGPickArt" },
-    ach: { css: ["achievements.css"], js: ["achievements.js"], g: "LGAch" },
+    pick: {
+      js: [
+        "pick-art.js",
+      ],
+      g: "LGPickArt",
+    },
+    ach: {
+      css: [
+        "achievements.css",
+      ],
+      js: [
+        "achievements.js",
+      ],
+      g: "LGAch",
+    },
   };
   const lazyP = {};
   const lazySrc = (n) => `/site/${n}?v=${(window.LG_SITEF || {})[n] || ""}`;
@@ -788,7 +919,11 @@
       out = [];
     const add = (k) => {
       const L = LAZY[k];
-      if (L) [...(L.css || []), ...(L.js || [])].forEach((f) => out.push(lazySrc(f)));
+      if (L)
+        [
+          ...(L.css || []),
+          ...(L.js || []),
+        ].forEach((f) => out.push(lazySrc(f)));
     };
     const addTab = (id) => {
       if (!TABS[id]) return;
@@ -815,7 +950,9 @@
         "/site/friends.js" + (v.js ? "?v=" + v.js : ""),
       );
     }
-    return [...new Set(out)];
+    return [
+      ...new Set(out),
+    ];
   }
   function lazyWarm() {
     if (warmOn || DOCK || DEMO) return;
@@ -838,17 +975,26 @@
           `link[href="${CSS.escape(src)}"], script[src="${CSS.escape(src)}"]`,
         );
       lazyWarmList().forEach((src) => {
-        if (!has(src)) preJs(src, { idle: true });
+        if (!has(src))
+          preJs(src, {
+            idle: true,
+          });
       });
     };
 
     const later = () => {
-      if (window.requestIdleCallback) window.requestIdleCallback(go, { timeout: 15000 });
+      if (window.requestIdleCallback)
+        window.requestIdleCallback(go, {
+          timeout: 15000,
+        });
       else setTimeout(go, 3000);
     };
     const start = () => setTimeout(later, WARM_MS);
     if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+    else
+      window.addEventListener("load", start, {
+        once: true,
+      });
   }
   function tab(id) {
     if (
@@ -996,7 +1142,13 @@
   }
 
   const DOCK = !!window.LG_DOCK;
-  const SM = { data: null, loading: false, cur: "", frames: {}, pages: null };
+  const SM = {
+    data: null,
+    loading: false,
+    cur: "",
+    frames: {},
+    pages: null,
+  };
   let smWant = false;
   const smOk = () => DOCK || !!(ME && ME.streamer);
   function smVis() {
@@ -1110,7 +1262,10 @@
   async function smRefresh(force, style) {
     if (!SM.data || SM.loading || (!force && Date.now() - smAt < 20000)) return;
     if (smBusy) {
-      if (force) smAgain = { style: style || (smAgain && smAgain.style) };
+      if (force)
+        smAgain = {
+          style: style || (smAgain && smAgain.style),
+        };
       return;
     }
     smAt = Date.now();
@@ -1141,7 +1296,14 @@
     if (st && SM.data.style && st !== SM.data.style) smRestyle(st);
     if (r.style || st) SM.data.style = st || r.style;
     const same =
-      JSON.stringify([SM.data.sections, SM.data.ready]) === JSON.stringify([r.sections, r.ready]);
+      JSON.stringify([
+        SM.data.sections,
+        SM.data.ready,
+      ]) ===
+      JSON.stringify([
+        r.sections,
+        r.ready,
+      ]);
     const gone =
       SM.cur && !r.sections.some((x) => x.id === SM.cur)
         ? (SM.data.sections.find((x) => x.id === SM.cur) || {}).t
@@ -1231,7 +1393,13 @@
       }
       smStyleLine();
       try {
-        document.dispatchEvent(new CustomEvent("lg-style", { detail: { style: st } }));
+        document.dispatchEvent(
+          new CustomEvent("lg-style", {
+            detail: {
+              style: st,
+            },
+          }),
+        );
       } catch {}
       return true;
     };
@@ -1320,7 +1488,10 @@
     for (const b of Object.values(SM.frames)) {
       try {
         b.querySelector("iframe").contentWindow.postMessage(
-          { lg: "sm", why: Array.isArray(why) ? why : [] },
+          {
+            lg: "sm",
+            why: Array.isArray(why) ? why : [],
+          },
           location.origin,
         );
       } catch {}
@@ -1346,8 +1517,17 @@
       (x) => !x.panel || !SM.pages || smStale || SM.pages.includes(x.id),
     );
 
-  const SM_GROUP = { game: "Стрим", ply: "Игроки", set: "Канал" };
-  const SM_ADM = { adm: "", aw: "Мир и сезон", at: "Новинки и тесты", ab: "Баланс и экономика" };
+  const SM_GROUP = {
+    game: "Стрим",
+    ply: "Игроки",
+    set: "Канал",
+  };
+  const SM_ADM = {
+    adm: "",
+    aw: "Мир и сезон",
+    at: "Новинки и тесты",
+    ab: "Баланс и экономика",
+  };
 
   const smMd = (page) =>
     ((SM.data && SM.data.pult) ||
@@ -1509,7 +1689,9 @@
       if (b)
         setTimeout(() => {
           try {
-            b.focus({ preventScroll: true });
+            b.focus({
+              preventScroll: true,
+            });
             smSeen(b);
           } catch {}
         }, 30);
@@ -1588,7 +1770,12 @@
         if (f.has(k)) f.delete(k);
         else f.add(k);
         try {
-          localStorage.setItem("lgSmFold", JSON.stringify([...f]));
+          localStorage.setItem(
+            "lgSmFold",
+            JSON.stringify([
+              ...f,
+            ]),
+          );
         } catch {}
         smNav();
         const t = $(`#tab-streamer .sm-gh[data-grp="${k}"]`);
@@ -1681,11 +1868,17 @@
       body.appendChild(box);
       SM.frames[key] = box;
     } else if (sec.md) {
-      smPost(box, { lg: "show", page: mdp });
+      smPost(box, {
+        lg: "show",
+        page: mdp,
+      });
     } else if (sec.panel && smStale) {
       smStaleCheck(sec.id);
     } else if (sec.panel) {
-      smPost(box, { lg: "show", page: sec.id });
+      smPost(box, {
+        lg: "show",
+        page: sec.id,
+      });
     }
     Object.values(SM.frames).forEach((b) => {
       b.hidden = b !== box;
@@ -1711,13 +1904,22 @@
   }
 
   function smVisible() {
-    for (const k of ["panel", "mdx"]) {
+    for (const k of [
+      "panel",
+      "mdx",
+    ]) {
       const b = SM.frames[k],
         f = b && b.querySelector("iframe");
       if (!f) continue;
       const on = !b.hidden && $("#tab-streamer").classList.contains("on") && !document.hidden;
       try {
-        f.contentWindow.postMessage({ lg: "visible", on }, location.origin);
+        f.contentWindow.postMessage(
+          {
+            lg: "visible",
+            on,
+          },
+          location.origin,
+        );
       } catch {}
     }
   }
@@ -1775,7 +1977,10 @@
     const pf = SM.frames.panel && SM.frames.panel.querySelector("iframe");
     if (!pf || e.source !== pf.contentWindow) return;
     if (e.data.lg === "ready" && SM.data) {
-      const nx = { ok: !!e.data.ok, left: Number(e.data.left) || 0 },
+      const nx = {
+          ok: !!e.data.ok,
+          left: Number(e.data.left) || 0,
+        },
         was = SM.data.ready;
       if (!was || was.ok !== nx.ok || was.left !== nx.left) {
         SM.data.ready = nx;
@@ -1853,7 +2058,9 @@
       }
       if (hadFocus)
         try {
-          w.focus({ preventScroll: true });
+          w.focus({
+            preventScroll: true,
+          });
         } catch (e) {}
     }
     if (POP.el && POP.kind) popRender();
@@ -1928,8 +2135,17 @@
   }
 
   let FRL = null;
-  const FRLT = { btn: null, n: 0, known: new Map() };
-  const frCtx = () => ({ api, toast, me: () => ME, lite: FRLT });
+  const FRLT = {
+    btn: null,
+    n: 0,
+    known: new Map(),
+  };
+  const frCtx = () => ({
+    api,
+    toast,
+    me: () => ME,
+    lite: FRLT,
+  });
   const frTell = () => {
     try {
       window.dispatchEvent(new Event("lgfriends"));
@@ -1965,7 +2181,9 @@
           rel: "stylesheet",
           href: "/site/friends.css" + (v.css ? "?v=" + v.css : ""),
         }),
-        add("script", { src: "/site/friends.js" + (v.js ? "?v=" + v.js : "") }),
+        add("script", {
+          src: "/site/friends.js" + (v.js ? "?v=" + v.js : ""),
+        }),
       ])
         .then(() => {
           if (!window.LGFriends || window.LGFriends.lite)
@@ -2003,11 +2221,39 @@
     menuItems(nk) {
       const st = FRLT.known.get(String(nk || "").toLowerCase()),
         out = [];
-      if (st === "friends") out.push(["fr-on", "В друзьях", true]);
-      else if (st === "out") out.push(["fr-on", "Заявка отправлена", true]);
-      else if (st === "in") out.push(["fr-acc", "Принять в друзья"]);
-      else if (st !== "blocked") out.push(["fr-add", "Добавить в друзья"]);
-      out.push(st === "blocked" ? ["fr-unb", "Разблокировать"] : ["fr-blk", "Заблокировать"]);
+      if (st === "friends")
+        out.push([
+          "fr-on",
+          "В друзьях",
+          true,
+        ]);
+      else if (st === "out")
+        out.push([
+          "fr-on",
+          "Заявка отправлена",
+          true,
+        ]);
+      else if (st === "in")
+        out.push([
+          "fr-acc",
+          "Принять в друзья",
+        ]);
+      else if (st !== "blocked")
+        out.push([
+          "fr-add",
+          "Добавить в друзья",
+        ]);
+      out.push(
+        st === "blocked"
+          ? [
+              "fr-unb",
+              "Разблокировать",
+            ]
+          : [
+              "fr-blk",
+              "Заблокировать",
+            ],
+      );
       return out;
     },
     menuAct: (k, nk) => frFull().then((F) => F.menuAct(k, nk), frFail),
@@ -2064,8 +2310,13 @@
         document.head.appendChild(x);
       });
     START = Promise.all([
-      add("link", { rel: "stylesheet", href: "/site/start.css" + (v.css ? "?v=" + v.css : "") }),
-      add("script", { src: "/site/start.js" + (v.js ? "?v=" + v.js : "") }),
+      add("link", {
+        rel: "stylesheet",
+        href: "/site/start.css" + (v.css ? "?v=" + v.css : ""),
+      }),
+      add("script", {
+        src: "/site/start.js" + (v.js ? "?v=" + v.js : ""),
+      }),
     ])
       .then(() => {
         if (window.LGStart)
@@ -2116,7 +2367,15 @@
           sel: (ME.hero && ME.hero.look && ME.hero.look.ps) || sty(),
           ok: "Применить печать",
           confirm: "Печать сгорит - точно?",
-          pick: (style) => act("/api/seal", { uid, style }, "Печать применяется…"),
+          pick: (style) =>
+            act(
+              "/api/seal",
+              {
+                uid,
+                style,
+              },
+              "Печать применяется…",
+            ),
         }),
       () => toast("Окно не загрузилось - проверь связь", true),
     );
@@ -2140,8 +2399,13 @@
         });
 
       PSL = Promise.all([
-        add("link", { rel: "stylesheet", href: tabSrc("playerstart.css") }),
-        add("script", { src: tabSrc("playerstart.js") }),
+        add("link", {
+          rel: "stylesheet",
+          href: tabSrc("playerstart.css"),
+        }),
+        add("script", {
+          src: tabSrc("playerstart.js"),
+        }),
       ])
         .then(() => {
           if (window.LGPlayerStart)
@@ -2149,7 +2413,10 @@
               me: () => ME,
               money: (n) => money(n),
               ch: CH,
-              quest: () => ({ on: !!questOn, party: questParty || null }),
+              quest: () => ({
+                on: !!questOn,
+                party: questParty || null,
+              }),
               jail: () => inJail(),
             });
         })
@@ -2188,7 +2455,14 @@
   }
 
   const CH = window.LG_CH || null;
-  const POP = { el: null, kind: "", from: null, list: null, loading: false, err: "" };
+  const POP = {
+    el: null,
+    kind: "",
+    from: null,
+    list: null,
+    loading: false,
+    err: "",
+  };
   const chUrl = (l) => `/c/${encodeURIComponent(l)}/`;
   function popToggle(btn, kind) {
     if (POP.el && POP.kind === kind) popClose(true);
@@ -2207,7 +2481,11 @@
       btn.setAttribute("aria-controls", "pop");
     }
     document.body.appendChild(el);
-    Object.assign(POP, { el, kind, from: btn });
+    Object.assign(POP, {
+      el,
+      kind,
+      from: btn,
+    });
     btn.setAttribute("aria-expanded", "true");
     popRender();
     popPlace();
@@ -2228,7 +2506,9 @@
     const f = el.querySelector("a, button");
     if (f)
       try {
-        f.focus({ preventScroll: true });
+        f.focus({
+          preventScroll: true,
+        });
       } catch {}
   }
   function popClose(back) {
@@ -2316,7 +2596,9 @@
           x.tabIndex = x === t ? 0 : -1;
         });
         try {
-          t.focus({ preventScroll: true });
+          t.focus({
+            preventScroll: true,
+          });
         } catch {}
       }
     }
@@ -2383,7 +2665,11 @@
     if (f) f.tabIndex = 0;
   }
   const menuItems = () =>
-    POP.el ? [...POP.el.querySelectorAll('[role="menuitem"], [role="menuitemcheckbox"]')] : [];
+    POP.el
+      ? [
+          ...POP.el.querySelectorAll('[role="menuitem"], [role="menuitemcheckbox"]'),
+        ]
+      : [];
 
   const gwDarkCan = () => !!(ME && ME.hero && ME.hero.dk);
   function gwDarkSync() {
@@ -2446,7 +2732,15 @@
   const SETS = [];
   let setShut = null;
 
-  const SET_GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const SET_GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const setGst = () => {
     let s = "";
     try {
@@ -2528,10 +2822,15 @@
     });
 
     try {
-      box.querySelector("[data-x]").focus({ preventScroll: true });
+      box.querySelector("[data-x]").focus({
+        preventScroll: true,
+      });
     } catch {}
     const t = id && box.querySelector(`[data-set="${CSS.escape(id)}"]`);
-    if (t) t.scrollIntoView({ block: "start" });
+    if (t)
+      t.scrollIntoView({
+        block: "start",
+      });
     return setShut;
   }
   window.LGSettings = {
@@ -2552,7 +2851,9 @@
     if (e.key === "Escape" && POP.el) popClose(true);
   });
   window.addEventListener("resize", () => popPlace());
-  window.addEventListener("scroll", () => popPlace(), { passive: true });
+  window.addEventListener("scroll", () => popPlace(), {
+    passive: true,
+  });
 
   let chswAdm = null;
   function chswLabel() {
@@ -2621,7 +2922,9 @@
               ((window.LGSiteUi && window.LGSiteUi.closedCode && window.LGSiteUi.closedCode(j)) ||
                 "")
             : (j && j.error) || "Не вышло - попробуй ещё раз.";
-        let st = { email: null },
+        let st = {
+            email: null,
+          },
           wait = null,
           closed = false;
         const draw = (msg, bad) => {
@@ -2654,14 +2957,21 @@
           busy(true);
           const j = await api(
             kind === "unlink" ? "/api/email/unlink" : "/api/email/link",
-            kind === "unlink" ? {} : { email },
+            kind === "unlink"
+              ? {}
+              : {
+                  email,
+                },
           );
           if (!j || !j.ok) {
             busy(false);
             draw(errOf(j), true);
             return;
           }
-          wait = { kind, to: kind === "unlink" ? st.email : email };
+          wait = {
+            kind,
+            to: kind === "unlink" ? st.email : email,
+          };
           draw(
             kind === "unlink"
               ? ""
@@ -2694,7 +3004,10 @@
             return;
           }
           busy(true);
-          const j = await api("/api/email/confirm", { code, kind: wait.kind });
+          const j = await api("/api/email/confirm", {
+            code,
+            kind: wait.kind,
+          });
           if (!j || !j.ok) {
             busy(false);
             if (j && (j.error === "too_many" || j.error === "expired")) {
@@ -2748,7 +3061,9 @@
             if (sec) sec.hidden = true;
             return;
           }
-          st = { email: (j && j.email) || null };
+          st = {
+            email: (j && j.email) || null,
+          };
           draw();
         });
         return () => {
@@ -2757,12 +3072,33 @@
       },
     });
 
-  const PM_NAME = { 1: "Премиум", 2: "Премиум+" };
+  const PM_NAME = {
+    1: "Премиум",
+    2: "Премиум+",
+  };
 
   const PERKS = [
-    ["e", "Смайлы в чате", "простые", "анимированные", "анимированные"],
-    ["n", "Цвет ника", "-", "свой цвет", "градиент"],
-    ["m", "Рамка сообщений в чате", "-", "✓", "✓ + особые"],
+    [
+      "e",
+      "Смайлы в чате",
+      "простые",
+      "анимированные",
+      "анимированные",
+    ],
+    [
+      "n",
+      "Цвет ника",
+      "-",
+      "свой цвет",
+      "градиент",
+    ],
+    [
+      "m",
+      "Рамка сообщений в чате",
+      "-",
+      "✓",
+      "✓ + особые",
+    ],
     [
       "s",
       "Стикеры с героями игры",
@@ -2770,16 +3106,68 @@
       "расширенная коллекция",
       "расширенная коллекция",
     ],
-    ["f", "Рамка героя в бою отряда на стриме и в рейтинге Легиона", "-", "✓", "✓ + мерцающие"],
-    ["a", "Живой аватар (шапка сайта, окно «Герой»)", "-", "✓", "✓ + сияние"],
-    ["c", "Цвета облика и узоры плаща", "-", "8 цветов", "цвета и узоры"],
-    ["o", "Слоты сохранённых обликов", "2", "5", "10"],
-    ["l", "Бланки писем: печать, бумага, сургуч", "-", "✓", "✓ + особые"],
-    ["w", "Витрина достижений в профиле", "✓", "✓ + подложка", "✓ + подложки"],
-    ["h", "Летопись героя (походы и бои, можно поделиться)", "-", "✓", "✓"],
-    ["g", "Подарить подписку другу или зрителю в чате", "-", "✓", "✓"],
+    [
+      "f",
+      "Рамка героя в бою отряда на стриме и в рейтинге Легиона",
+      "-",
+      "✓",
+      "✓ + мерцающие",
+    ],
+    [
+      "a",
+      "Живой аватар (шапка сайта, окно «Герой»)",
+      "-",
+      "✓",
+      "✓ + сияние",
+    ],
+    [
+      "c",
+      "Цвета облика и узоры плаща",
+      "-",
+      "8 цветов",
+      "цвета и узоры",
+    ],
+    [
+      "o",
+      "Слоты сохранённых обликов",
+      "2",
+      "5",
+      "10",
+    ],
+    [
+      "l",
+      "Бланки писем: печать, бумага, сургуч",
+      "-",
+      "✓",
+      "✓ + особые",
+    ],
+    [
+      "w",
+      "Витрина достижений в профиле",
+      "✓",
+      "✓ + подложка",
+      "✓ + подложки",
+    ],
+    [
+      "h",
+      "Летопись героя (походы и бои, можно поделиться)",
+      "-",
+      "✓",
+      "✓",
+    ],
+    [
+      "g",
+      "Подарить подписку другу или зрителю в чате",
+      "-",
+      "✓",
+      "✓",
+    ],
   ];
-  const pmOf = (me) => (me && me.hero && me.hero.pm) || { t: 0, u: 0 };
+  const pmOf = (me) =>
+    (me && me.hero && me.hero.pm) || {
+      t: 0,
+      u: 0,
+    };
   const pmOpen = (me, c) =>
     !!(me && me.hero && typeof me.hero.pf === "string" && me.hero.pf.includes(c));
   const pmDate = (u) => {
@@ -2796,51 +3184,162 @@
   };
 
   const PM_NC = [
-    ["gold", "Золото"],
-    ["red", "Алый"],
-    ["green", "Изумруд"],
-    ["blue", "Лазурь"],
-    ["violet", "Аметист"],
-    ["orange", "Янтарь"],
-    ["pink", "Роза"],
-    ["teal", "Бирюза"],
+    [
+      "gold",
+      "Золото",
+    ],
+    [
+      "red",
+      "Алый",
+    ],
+    [
+      "green",
+      "Изумруд",
+    ],
+    [
+      "blue",
+      "Лазурь",
+    ],
+    [
+      "violet",
+      "Аметист",
+    ],
+    [
+      "orange",
+      "Янтарь",
+    ],
+    [
+      "pink",
+      "Роза",
+    ],
+    [
+      "teal",
+      "Бирюза",
+    ],
   ];
   const PM_NG = [
-    ["fire", "Пламя"],
-    ["sea", "Море"],
-    ["aurora", "Сияние"],
-    ["royal", "Корона"],
+    [
+      "fire",
+      "Пламя",
+    ],
+    [
+      "sea",
+      "Море",
+    ],
+    [
+      "aurora",
+      "Сияние",
+    ],
+    [
+      "royal",
+      "Корона",
+    ],
   ];
   const PM_MF = [
-    ["gold", "Золотая", 1],
-    ["leaf", "Листва", 1],
-    ["iron", "Железо", 1],
-    ["flame", "Пламя", 2],
-    ["star", "Звёзды", 2],
+    [
+      "gold",
+      "Золотая",
+      1,
+    ],
+    [
+      "leaf",
+      "Листва",
+      1,
+    ],
+    [
+      "iron",
+      "Железо",
+      1,
+    ],
+    [
+      "flame",
+      "Пламя",
+      2,
+    ],
+    [
+      "star",
+      "Звёзды",
+      2,
+    ],
   ];
 
   const PM_HF = [
-    ["gold", "Золотая", 1],
-    ["silver", "Серебряная", 1],
-    ["leaf", "Листва", 1],
-    ["ember", "Угли", 2],
-    ["star", "Звёздная", 2],
+    [
+      "gold",
+      "Золотая",
+      1,
+    ],
+    [
+      "silver",
+      "Серебряная",
+      1,
+    ],
+    [
+      "leaf",
+      "Листва",
+      1,
+    ],
+    [
+      "ember",
+      "Угли",
+      2,
+    ],
+    [
+      "star",
+      "Звёздная",
+      2,
+    ],
   ];
   const PM_AV = [
-    ["bob", "Покачивание", 1],
-    ["wave", "Привет рукой", 1],
-    ["glow", "Сияние", 2],
-    ["sparkle", "Искры", 2],
+    [
+      "bob",
+      "Покачивание",
+      1,
+    ],
+    [
+      "wave",
+      "Привет рукой",
+      1,
+    ],
+    [
+      "glow",
+      "Сияние",
+      2,
+    ],
+    [
+      "sparkle",
+      "Искры",
+      2,
+    ],
   ];
 
-  const PM_KEY = { n: "nc", m: "mf", f: "hf", a: "av" };
-  const PM_CLS = { n: "pnc pnc-", m: "pmf pmf-", f: "phf phf-", a: "pav pav-" };
+  const PM_KEY = {
+    n: "nc",
+    m: "mf",
+    f: "hf",
+    a: "av",
+  };
+  const PM_CLS = {
+    n: "pnc pnc-",
+    m: "pmf pmf-",
+    f: "phf phf-",
+    a: "pav pav-",
+  };
   function pmStyle(box, me) {
     const pm = pmOf(me),
       p = pm.p || {},
       t = pm.t,
       on = (c) => pmOpen(me, c);
-    if (!t || !["n", "m", "f", "a"].some(on)) return "";
+    if (
+      !t ||
+      ![
+        "n",
+        "m",
+        "f",
+        "a",
+      ].some(on)
+    )
+      return "";
     const nick = esc((me.user && me.user.name) || (me.hero && me.hero.name) || "ник");
     const sw = (k, label, lock, kind) => {
       const cur = p[PM_KEY[kind]] === k;
@@ -2869,14 +3368,23 @@
     box.addEventListener("click", async (e) => {
       const b = e.target.closest("[data-n], [data-m], [data-f], [data-a]");
       if (!b || b.disabled) return;
-      const kind = ["n", "m", "f", "a"].find((k) => k in b.dataset),
-        body = { [PM_KEY[kind]]: b.dataset[kind] },
+      const kind = [
+          "n",
+          "m",
+          "f",
+          "a",
+        ].find((k) => k in b.dataset),
+        body = {
+          [PM_KEY[kind]]: b.dataset[kind],
+        },
         msg = box.querySelector(".pm-msg");
       try {
         const r = await fetch("/api/premium/prefs", {
           method: "POST",
           credentials: "same-origin",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+          },
           body: JSON.stringify(body),
         });
         const j = await r.json().catch(() => null);
@@ -2938,7 +3446,9 @@
     box.querySelector("[data-x]").onclick = () => pmShut && pmShut();
     pmStyleBind(box);
     try {
-      box.querySelector("[data-x]").focus({ preventScroll: true });
+      box.querySelector("[data-x]").focus({
+        preventScroll: true,
+      });
     } catch (e) {}
     return pmShut;
   }
@@ -3029,14 +3539,21 @@
   function deltas(it, h) {
     const c = it.wearable && !it.on ? equipped(h, it.slot) : null;
     const keys = Array.from(
-      new Set([...Object.keys(it.stats || {}), ...Object.keys((c && c.stats) || {})]),
+      new Set([
+        ...Object.keys(it.stats || {}),
+        ...Object.keys((c && c.stats) || {}),
+      ]),
     ).filter((k) => stOk(k, h));
     const cs = (c && c.stats) || {},
       own = it.stats || {};
     const rows = keys.map((k) => {
       const v = (it.stats || {})[k] || 0,
         dv = c ? Math.round(((own[k] || 0) - (cs[k] || 0)) * 10) / 10 : 0;
-      return { k, v, dv };
+      return {
+        k,
+        v,
+        dv,
+      };
     });
     const score = rows.reduce((a, r) => a + r.dv * (STW[r.k] || XSTW[r.k] || 1), 0);
     return {
@@ -3116,9 +3633,22 @@
           stacks[k].uids.push(it.uid);
           continue;
         }
-        stacks[k] = { ...it, n: 1, uids: [it.uid] };
+        stacks[k] = {
+          ...it,
+          n: 1,
+          uids: [
+            it.uid,
+          ],
+        };
         out.push(stacks[k]);
-      } else out.push({ ...it, n: 1, uids: [it.uid] });
+      } else
+        out.push({
+          ...it,
+          n: 1,
+          uids: [
+            it.uid,
+          ],
+        });
     }
 
     return out.sort(
@@ -3144,7 +3674,9 @@
         ? ME.classes
         : Object.keys((ME && ME.roles) || ROLE_BASE)
             .filter((k) => k !== "recruit")
-            .map((id) => ({ id }));
+            .map((id) => ({
+              id,
+            }));
     return L.filter(
       (c) =>
         c &&
@@ -3165,9 +3697,13 @@
     .map((c) => c.id);
   const clsOf = (it) =>
     it.slot === "weapon" && it.role
-      ? [it.role]
+      ? [
+          it.role,
+        ]
       : it.slot === "trinket" && it.role
-        ? [it.role]
+        ? [
+            it.role,
+          ]
         : it.slot === "shield"
           ? it.gear === "cloth"
             ? GEAR_CLS.cloth
@@ -3283,11 +3819,20 @@
     items: h.items.slice().sort((a, b) => (a.no || 1e9) - (b.no || 1e9)),
     stack: (h.sg && h.sg.bs) || 20,
     bagCap: h.sg && cls === "all" ? h.sg.cap : null,
-    ...(+h.ob > 0 ? { obCap: +h.ob } : {}),
+    ...(+h.ob > 0
+      ? {
+          obCap: +h.ob,
+        }
+      : {}),
     pins: candyPins(h),
 
     ...(h.sg && (h.sg.sx || h.sg.fb) && cls === "all"
-      ? { lay: { bag: (h.sg.lay && h.sg.lay.b) || [], ob: (h.sg.lay && h.sg.lay.o) || [] } }
+      ? {
+          lay: {
+            bag: (h.sg.lay && h.sg.lay.b) || [],
+            ob: (h.sg.lay && h.sg.lay.o) || [],
+          },
+        }
       : {}),
   });
   const inv2Busy = () => {
@@ -3316,32 +3861,88 @@
         mode: "equip",
         data: inv2Data(h),
         actions: {
-          equip: (uid) => (inv2Busy() ? null : act("/api/equip", { uid }, word("on", "Надето"))),
+          equip: (uid) =>
+            inv2Busy()
+              ? null
+              : act(
+                  "/api/equip",
+                  {
+                    uid,
+                  },
+                  word("on", "Надето"),
+                ),
           unequip: (slot) =>
-            inv2Busy() ? null : act("/api/unequip", { slot }, word("off", "Снято")),
+            inv2Busy()
+              ? null
+              : act(
+                  "/api/unequip",
+                  {
+                    slot,
+                  },
+                  word("off", "Снято"),
+                ),
           use: (uid) => {
             const it = ME.hero.items.find((x) => x.uid === uid);
-            return act("/api/use", { uid }, it && eatVerb(it) === "Выпить" ? "Выпито" : "Съедено");
+            return act(
+              "/api/use",
+              {
+                uid,
+              },
+              it && eatVerb(it) === "Выпить" ? "Выпито" : "Съедено",
+            );
           },
           reorder: (from, to) =>
             ordOk(ME && ME.hero) ? ordSave(ordMove(ME.hero, from, to), from) : null,
 
-          lay: (box, keys) => act("/api/stLay", { box: box === "ob" ? "o" : "b", lay: keys }, ""),
+          lay: (box, keys) =>
+            act(
+              "/api/stLay",
+              {
+                box: box === "ob" ? "o" : "b",
+                lay: keys,
+              },
+              "",
+            ),
 
-          ...(ht ? { discard: (uids, it, n) => trashGo(uids, it, n) } : {}),
+          ...(ht
+            ? {
+                discard: (uids, it, n) => trashGo(uids, it, n),
+              }
+            : {}),
         },
         options: {
-          ...(ht ? { trashWhy: (it) => (GD.discardWhy ? GD.discardWhy(it) : "") } : {}),
+          ...(ht
+            ? {
+                trashWhy: (it) => (GD.discardWhy ? GD.discardWhy(it) : ""),
+              }
+            : {}),
           header: false,
           vitals: false,
           detail: false,
           storeKey: fb ? "lgInv2f" : "lgInv2",
-          ...(fb ? { sortDefault: "new" } : {}),
-          ...(hg ? { sortLay: true } : {}),
+          ...(fb
+            ? {
+                sortDefault: "new",
+              }
+            : {}),
+          ...(hg
+            ? {
+                sortLay: true,
+              }
+            : {}),
           label: word("bag", "Сумка"),
           dollEl,
           dragRoot: $("#tab-hero"),
-          filters: ["all", "weapon", "armor", "helmet", "shield", "trinket", "use", "other"],
+          filters: [
+            "all",
+            "weapon",
+            "armor",
+            "helmet",
+            "shield",
+            "trinket",
+            "use",
+            "other",
+          ],
           art: (it) => art(it),
           only: (it) => fitsCls(it, cls),
           figure: (hh) => {
@@ -3372,7 +3973,9 @@
               Object.values(TIPS).find((x) => x.uids && x.uids.includes(it.uid)) || {
                 ...it,
                 n: 1,
-                uids: [it.uid],
+                uids: [
+                  it.uid,
+                ],
               };
             ctxMenu(e.clientX, e.clientY, t, ME.hero, trashMore(ME.hero));
           },
@@ -3388,7 +3991,15 @@
           say: (t) => toast(t, true),
         },
       });
-      INV2 = { host, dollEl, inv, v, fb, ht, hg };
+      INV2 = {
+        host,
+        dollEl,
+        inv,
+        v,
+        fb,
+        ht,
+        hg,
+      };
     } else INV2.inv.update(inv2Data(h));
     INV2.inv.select(selUid || "");
     return INV2.host;
@@ -3404,7 +4015,12 @@
   }
 
   const trashOk = (h) => !!(h && h.ht && INV && INV.trashAsk);
-  const trashMore = (h) => (trashOk(h) ? { discard: (uid) => trashFor(uid) } : undefined);
+  const trashMore = (h) =>
+    trashOk(h)
+      ? {
+          discard: (uid) => trashFor(uid),
+        }
+      : undefined;
   const trashWhyOf = (it) =>
     !it
       ? "Такой вещи нет"
@@ -3412,7 +4028,13 @@
         ? "Надетую вещь не выбросить - сначала сними"
         : (GD.discardWhy && GD.discardWhy(it)) || "";
   const trashGo = (uids, it, n) =>
-    act("/api/discard", { uids }, `Выброшено: ${it.name}${n > 1 ? ` ×${n}` : ""}`);
+    act(
+      "/api/discard",
+      {
+        uids,
+      },
+      `Выброшено: ${it.name}${n > 1 ? ` ×${n}` : ""}`,
+    );
   function trashFor(uid, back) {
     const h = ME && ME.hero;
     if (!trashOk(h)) return;
@@ -3427,7 +4049,11 @@
       toast(why[0].toUpperCase() + why.slice(1), true);
       return;
     }
-    const uids = (it.uids || [uid]).slice(0, 200),
+    const uids = (
+        it.uids || [
+          uid,
+        ]
+      ).slice(0, 200),
       n = uids.length;
     INV.trashAsk({
       name: it.name,
@@ -3490,7 +4116,9 @@
       return;
     }
     if (view === "skills" && window.LGSkills) {
-      const skB = `${hv}<div class="sk-wrap sk-tab">${window.LGSkills.html(h, SKX, { tree: true })}</div>`;
+      const skB = `${hv}<div class="sk-wrap sk-tab">${window.LGSkills.html(h, SKX, {
+        tree: true,
+      })}</div>`;
 
       const skKey = skB.replace(/<i class="skm-dot"[^>]*>\d+<\/i>/, "");
       if (h.sk && h.sk.nv && el.__sk === skKey && el.querySelector(".skmw")) {
@@ -3561,21 +4189,42 @@
     const bag = bagList(h),
       i2 = inv2On(h);
     const cats = [
-      ["all", "Всё"],
-      ...SLOTS.map((k) => [k, SLOT[k]]),
-      ["mat", "Материалы"],
-      ["relic", "Особое"],
-      ["other", "Расходники"],
+      [
+        "all",
+        "Всё",
+      ],
+      ...SLOTS.map((k) => [
+        k,
+        SLOT[k],
+      ]),
+      [
+        "mat",
+        "Материалы",
+      ],
+      [
+        "relic",
+        "Особое",
+      ],
+      [
+        "other",
+        "Расходники",
+      ],
     ].filter(([k]) => k === "all" || bag.some((x) => catOf(x) === k));
     if (!cats.some(([k]) => k === filter)) filter = "all";
     const ids = classIds(h),
       myCls = ids.includes(h.role) ? h.role : null;
     const clsBtns = bag.some((x) => x.wearable && clsOf(x))
       ? [
-          ["all", "Все классы"],
+          [
+            "all",
+            "Все классы",
+          ],
           ...ids.map((k) => {
             const l = roleOf(k, ((ME && ME.roles) || {})[k]);
-            return [k, k === myCls ? `${l} (ты)` : l];
+            return [
+              k,
+              k === myCls ? `${l} (ты)` : l,
+            ];
           }),
         ]
       : [];
@@ -3588,7 +4237,14 @@
     const nOn = h.items.filter((x) => x.on).length;
 
     let cur = sel && (h.items.find((x) => x.uid === sel) || bag.find((x) => x.uids.includes(sel)));
-    if (cur && !cur.uids) cur = { ...cur, n: 1, uids: [cur.uid] };
+    if (cur && !cur.uids)
+      cur = {
+        ...cur,
+        n: 1,
+        uids: [
+          cur.uid,
+        ],
+      };
 
     if (!cur) {
       sheet = false;
@@ -3598,7 +4254,15 @@
 
     TIPS = {};
     TIPHERO = h;
-    for (const it of h.items) if (it.on) TIPS[it.uid] = { ...it, n: 1, uids: [it.uid] };
+    for (const it of h.items)
+      if (it.on)
+        TIPS[it.uid] = {
+          ...it,
+          n: 1,
+          uids: [
+            it.uid,
+          ],
+        };
     for (const it of bag) TIPS[it.uids[0]] = it;
 
     const freeCells = (hh, all) => {
@@ -3625,7 +4289,11 @@
 
     const colSt =
       guSt >= 0
-        ? ["vitals", "stage", "bag"].map((k) => {
+        ? [
+            "vitals",
+            "stage",
+            "bag",
+          ].map((k) => {
             const c = $(`:scope > .hero-grid > .${k}`, el);
             return c ? c.scrollTop : 0;
           })
@@ -3660,9 +4328,34 @@
     };
     const gearHtml = `${hv}<div class="hero-grid${h.ghost ? " is-ghost" : ""}${i2 ? " inv2" : ""}${lc ? " lc-on" : ""}">
       <section class="panel stage" aria-label="Герой и снаряжение">
-        ${view === "look" ? (lc ? lcHtml(h, plate) : lookHtml(h)) : `${dollHtml(h, { sel: selUid, mood: hpMax && hpNow / hpMax < 0.3 ? "hurt" : "stern", kit, off: i2 })}${i2 ? "<div data-inv2-doll></div>" : ""}${h.ghost ? "" : `<div class="kit filters" role="group" aria-label="Вид героя"><button type="button" data-kit="battle" aria-pressed="${kit === "battle"}" title="Как в бою: оружие, шлем вместо шапки, доспех, амулет">Боевой</button><button type="button" data-kit="peace" aria-pressed="${kit === "peace"}" title="Как на привале и в городе: своя шапка и облик">Походный</button></div>`}`}
+        ${
+          view === "look"
+            ? lc
+              ? lcHtml(h, plate)
+              : lookHtml(h)
+            : `${dollHtml(h, {
+                sel: selUid,
+                mood: hpMax && hpNow / hpMax < 0.3 ? "hurt" : "stern",
+                kit,
+                off: i2,
+              })}${i2 ? "<div data-inv2-doll></div>" : ""}${h.ghost ? "" : `<div class="kit filters" role="group" aria-label="Вид героя"><button type="button" data-kit="battle" aria-pressed="${kit === "battle"}" title="Как в бою: оружие, шлем вместо шапки, доспех, амулет">Боевой</button><button type="button" data-kit="peace" aria-pressed="${kit === "peace"}" title="Как на привале и в городе: своя шапка и облик">Походный</button></div>`}`
+        }
         ${lc ? "" : `<div class="plate">${plate}</div>`}
-        ${h.ghost ? `<div class="ghostnote"><div class="gt">Пал в Походе</div><div class="cd" data-until="${+h.deadUntil || 0}">${left(h.deadUntil)}</div><div class="gs">до воскрешения${h.deadUntil ? " · " + new Date(h.deadUntil).toLocaleString("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : ""}</div><p class="gh">Раньше — свиток возрождения, молитва жреца или донат от 100 ₽ с текстом <b>воскресить @${esc(h.login)}</b></p></div>` : ""}
+        ${
+          h.ghost
+            ? `<div class="ghostnote"><div class="gt">Пал в Походе</div><div class="cd" data-until="${+h.deadUntil || 0}">${left(h.deadUntil)}</div><div class="gs">до воскрешения${
+                h.deadUntil
+                  ? " · " +
+                    new Date(h.deadUntil).toLocaleString("ru-RU", {
+                      day: "numeric",
+                      month: "long",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })
+                  : ""
+              }</div><p class="gh">Раньше — свиток возрождения, молитва жреца или донат от 100 ₽ с текстом <b>воскресить @${esc(h.login)}</b></p></div>`
+            : ""
+        }
         ${h.busy && !h.ghost ? `<div class="busybar" role="status">⚔ ${BUSY_NOTE}</div>` : ""}
       </section>
       <section class="panel vitals" aria-label="Характеристики">
@@ -3699,7 +4392,14 @@
       <aside class="panel detail${sheet ? " open" : ""}" aria-label="Вещь" ${cur ? "" : "data-none"}>${cur ? detailHtml(cur, h) : `<p class="empty">${word("none", "Выбери вещь в сумке или на герое")}</p>`}</aside>
       <div class="scrim${sheet ? " open" : ""}" data-close></div>
     </div>
-    <p class="foot">Детали облика покупаются в Шатре города за монеты, надеть купленное можно в «Облике» · обновлено ${ME.synced ? new Date(ME.synced).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : "—"}</p>`;
+    <p class="foot">Детали облика покупаются в Шатре города за монеты, надеть купленное можно в «Облике» · обновлено ${
+      ME.synced
+        ? new Date(ME.synced).toLocaleTimeString("ru-RU", {
+            hour: "2-digit",
+            minute: "2-digit",
+          })
+        : "—"
+    }</p>`;
 
     const inv2H = i2 ? inv2Host(h, selUid) : null;
     const keepTip = soft && tipFor && tipFor.isConnected ? tipFor : null;
@@ -3751,7 +4451,11 @@
           sheet = false;
           renderHero();
           const g = $(".bag", el);
-          if (g && !mqWide.matches) g.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (g && !mqWide.matches)
+            g.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
         }),
     );
 
@@ -3802,14 +4506,26 @@
           try {
             val = JSON.parse(v);
           } catch {}
-          act("/api/wear", { field: b.dataset.wear, value: val }, "Облик изменён", b);
+          act(
+            "/api/wear",
+            {
+              field: b.dataset.wear,
+              value: val,
+            },
+            "Облик изменён",
+            b,
+          );
         }),
     );
     calm(el);
     auraLive(el.querySelector(".stage .fig"), true);
     if (guSt >= 0 && el.scrollTop !== guSt) el.scrollTop = guSt;
     if (colSt)
-      ["vitals", "stage", "bag"].forEach((k, i) => {
+      [
+        "vitals",
+        "stage",
+        "bag",
+      ].forEach((k, i) => {
         const c = colSt[i] && $(`:scope > .hero-grid > .${k}`, el);
         if (c && c.scrollTop !== colSt[i]) c.scrollTop = colSt[i];
       });
@@ -3819,11 +4535,28 @@
         if (el.isConnected) heroDetPlace(el, cur);
       });
     el.querySelectorAll("[data-on]").forEach(
-      (b) => (b.onclick = () => act("/api/equip", { uid: b.dataset.on }, word("on", "Надето"), b)),
+      (b) =>
+        (b.onclick = () =>
+          act(
+            "/api/equip",
+            {
+              uid: b.dataset.on,
+            },
+            word("on", "Надето"),
+            b,
+          )),
     );
     el.querySelectorAll("[data-off]").forEach(
       (b) =>
-        (b.onclick = () => act("/api/unequip", { slot: b.dataset.off }, word("off", "Снято"), b)),
+        (b.onclick = () =>
+          act(
+            "/api/unequip",
+            {
+              slot: b.dataset.off,
+            },
+            word("off", "Снято"),
+            b,
+          )),
     );
     el.querySelectorAll("[data-use]").forEach(
       (b) =>
@@ -3831,7 +4564,9 @@
           const it = TIPS[b.dataset.use];
           act(
             "/api/use",
-            { uid: b.dataset.use },
+            {
+              uid: b.dataset.use,
+            },
             it && eatVerb(it) === "Выпить" ? "Выпито" : "Съедено",
             b,
           );
@@ -3847,13 +4582,30 @@
     );
 
     el.querySelectorAll("[data-bagsort]").forEach(
-      (b) => (b.onclick = () => act("/api/stSort", { box: "b" }, "Сумка отсортирована", b)),
+      (b) =>
+        (b.onclick = () =>
+          act(
+            "/api/stSort",
+            {
+              box: "b",
+            },
+            "Сумка отсортирована",
+            b,
+          )),
     );
     if (ordOk(h)) {
       const g = $(".bag .grid", el);
       if (g)
         g.onkeydown = (e) => {
-          if (!e.altKey || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key))
+          if (
+            !e.altKey ||
+            ![
+              "ArrowLeft",
+              "ArrowRight",
+              "ArrowUp",
+              "ArrowDown",
+            ].includes(e.key)
+          )
             return;
           const c = e.target.closest(".cell[data-sel]");
           if (!c) return;
@@ -3900,14 +4652,23 @@
   }
   async function ordSave(uids, focusUid) {
     if (!uids) return;
-    await act("/api/stOrder", { uids }, "Порядок сохранён");
+    await act(
+      "/api/stOrder",
+      {
+        uids,
+      },
+      "Порядок сохранён",
+    );
     if (focusUid) {
       const b = document.querySelector(`#tab-hero .bag [data-sel="${CSS.escape(focusUid)}"]`);
       if (b) b.focus();
     }
   }
 
-  let lastXY = [0, 0],
+  let lastXY = [
+      0,
+      0,
+    ],
     scrollRaf = 0;
   function autoScroll() {
     scrollRaf = 0;
@@ -4006,7 +4767,10 @@
     return e.closest("#tab-hero .bag");
   }
   function dragMove(x, y) {
-    lastXY = [x, y];
+    lastXY = [
+      x,
+      y,
+    ];
     if (DR.active && !scrollRaf) scrollRaf = requestAnimationFrame(autoScroll);
     if (DR.ghost) DR.ghost.style.transform = `translate(${x - 36}px, ${y - 36}px)`;
     const t = targetAt(x, y);
@@ -4031,8 +4795,22 @@
       ordSave(ordMove(ME.hero, uid, t.dataset.sel), uid);
       return;
     }
-    if (mode === "on") act("/api/equip", { uid }, word("on", "Надето"));
-    else act("/api/unequip", { slot }, word("off", "Снято"));
+    if (mode === "on")
+      act(
+        "/api/equip",
+        {
+          uid,
+        },
+        word("on", "Надето"),
+      );
+    else
+      act(
+        "/api/unequip",
+        {
+          slot,
+        },
+        word("off", "Снято"),
+      );
   }
   const heroTab = $("#tab-hero");
   heroTab.addEventListener("pointerdown", (e) => {
@@ -4069,7 +4847,9 @@
       e.preventDefault();
       dragMove(e.clientX, e.clientY);
     },
-    { passive: false },
+    {
+      passive: false,
+    },
   );
 
   window.addEventListener(
@@ -4077,7 +4857,9 @@
     (e) => {
       if (DR.active) e.preventDefault();
     },
-    { passive: false },
+    {
+      passive: false,
+    },
   );
   window.addEventListener("pointerup", (e) => {
     if (!DR.src || e.pointerId !== DR.id) return;
@@ -4124,7 +4906,10 @@
   }
 
   const ST_HELP = {
-    hp: ["Здоровье", "Сколько урона герой выдержит. На нуле герой падает и становится призраком."],
+    hp: [
+      "Здоровье",
+      "Сколько урона герой выдержит. На нуле герой падает и становится призраком.",
+    ],
     atk: [
       "Физический урон",
       "Сила ударов оружием: «удар», «выстрел». Главное для легионеров и лучников.",
@@ -4133,7 +4918,10 @@
       "Магический урон",
       "Сила заклинаний («магия») и лечения жреца. Главное для магов и жрецов.",
     ],
-    def: ["Броня", "Уменьшает урон, который герой получает в боях и ловушках."],
+    def: [
+      "Броня",
+      "Уменьшает урон, который герой получает в боях и ловушках.",
+    ],
   };
 
   const XS_HELP = {
@@ -4193,12 +4981,36 @@
   }
 
   const CRAFTS = [
-    ["mine", "Горное дело", "Шахта: камень, руда, кристаллы"],
-    ["wood", "Лесное дело", "Лесопилка: дерево, смола"],
-    ["farm", "Земледелие", "Поля и пастбища: зерно, лён, шерсть"],
-    ["herb", "Травничество", "Топи: травы, грибы, торф"],
-    ["fish", "Рыболовство", "Море и полыньи: рыба, соль, жемчуг"],
-    ["dig", "Раскопки", "Дюны и руины: глина, древности"],
+    [
+      "mine",
+      "Горное дело",
+      "Шахта: камень, руда, кристаллы",
+    ],
+    [
+      "wood",
+      "Лесное дело",
+      "Лесопилка: дерево, смола",
+    ],
+    [
+      "farm",
+      "Земледелие",
+      "Поля и пастбища: зерно, лён, шерсть",
+    ],
+    [
+      "herb",
+      "Травничество",
+      "Топи: травы, грибы, торф",
+    ],
+    [
+      "fish",
+      "Рыболовство",
+      "Море и полыньи: рыба, соль, жемчуг",
+    ],
+    [
+      "dig",
+      "Раскопки",
+      "Дюны и руины: глина, древности",
+    ],
   ];
   const CRAFT_MAX = 20;
   let xTab = "fight";
@@ -4341,7 +5153,9 @@
       )
         tipHide();
     },
-    { passive: true },
+    {
+      passive: true,
+    },
   );
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && tipFor) tipHide();
@@ -4359,7 +5173,10 @@
       )
         tipHide();
     },
-    { capture: true, passive: true },
+    {
+      capture: true,
+      passive: true,
+    },
   );
 
   function cardTip(el, it, h, o) {
@@ -4371,7 +5188,15 @@
     tip.classList.add("card");
     tip.dataset.r = it.rarity || "common";
     tip.innerHTML = `<div class="t-h"><span class="t-n" data-r="${esc(it.rarity)}">${esc(it.name)}</span>${it.qty ? `<span class="muted">${esc(oreQty(it.q))}</span>` : it.n > 1 ? `<span class="muted">×${it.n}</span>` : ""}</div>
-      <div class="t-s"><span class="rar" data-r="${esc(it.rarity)}">${RAR[it.rarity] || ""}</span><span class="muted">${SLOT[it.slot] || ""}</span>${it.on ? `<span class="on">${ico("check")}надето</span>` : ""}</div>${itemBody(it, h, { dur: true, ...(o || {}), tip: true })}`;
+      <div class="t-s"><span class="rar" data-r="${esc(it.rarity)}">${RAR[it.rarity] || ""}</span><span class="muted">${SLOT[it.slot] || ""}</span>${it.on ? `<span class="on">${ico("check")}надето</span>` : ""}</div>${itemBody(
+        it,
+        h,
+        {
+          dur: true,
+          ...(o || {}),
+          tip: true,
+        },
+      )}`;
     tip.hidden = false;
     tip.scrollTop = 0;
     tipPlace(el);
@@ -4401,8 +5226,14 @@
     clearTimeout(scrT);
     scrT = setTimeout(scrOff, 160);
   };
-  for (const t of ["scroll", "wheel"])
-    document.addEventListener(t, scrMark, { capture: true, passive: true });
+  for (const t of [
+    "scroll",
+    "wheel",
+  ])
+    document.addEventListener(t, scrMark, {
+      capture: true,
+      passive: true,
+    });
   const scrollHot = () => Date.now() - scrollAt < 160;
 
   function tipOn(root) {
@@ -4461,7 +5292,9 @@
     });
   }
   tipOn(heroTab);
-  window.addEventListener("scroll", tipHide, { passive: true });
+  window.addEventListener("scroll", tipHide, {
+    passive: true,
+  });
 
   function closeSheet() {
     if (!sheet) return;
@@ -4589,7 +5422,18 @@
       const q = P.lore + P.cmp + P.gear + P.role + P.pts + P.dur;
       return P.st + P.eff + P.au + P.en + (q ? `<div class="d-q">${q}</div>` : "");
     }
-    return [P.st, P.eff, P.lore, P.au, P.cmp, P.gear, P.role, P.en, P.pts, P.dur].join("");
+    return [
+      P.st,
+      P.eff,
+      P.lore,
+      P.au,
+      P.cmp,
+      P.gear,
+      P.role,
+      P.en,
+      P.pts,
+      P.dur,
+    ].join("");
   }
   function detailHtml(it, h) {
     const dv = deltas(it, h);
@@ -4712,56 +5556,117 @@
     const uid = it.uids ? it.uids[0] : it.uid,
       rows = [],
       cur = it.slot ? equipped(h, it.slot) : null;
-    if (h.ghost) rows.push({ t: "Призрак — ничего нельзя", off: true });
+    if (h.ghost)
+      rows.push({
+        t: "Призрак — ничего нельзя",
+        off: true,
+      });
     else if (it.wearable) {
       if (it.on)
         rows.push(
           h.busy
-            ? { t: "Снять — в бою нельзя", off: true }
+            ? {
+                t: "Снять — в бою нельзя",
+                off: true,
+              }
             : {
                 t: "Снять",
-                fn: () => act("/api/unequip", { slot: it.slot }, word("off", "Снято")),
+                fn: () =>
+                  act(
+                    "/api/unequip",
+                    {
+                      slot: it.slot,
+                    },
+                    word("off", "Снято"),
+                  ),
               },
         );
       else
         rows.push(
           h.busy
-            ? { t: (cur ? "Заменить" : "Надеть") + " — в бою нельзя", off: true }
+            ? {
+                t: (cur ? "Заменить" : "Надеть") + " — в бою нельзя",
+                off: true,
+              }
             : {
                 t: cur ? `Заменить «${cur.name}»` : "Надеть",
                 main: true,
-                fn: () => act("/api/equip", { uid }, word("on", "Надето")),
+                fn: () =>
+                  act(
+                    "/api/equip",
+                    {
+                      uid,
+                    },
+                    word("on", "Надето"),
+                  ),
               },
         );
     } else if (edible(it))
       rows.push(
         eatCd(it, h)
-          ? { t: `${eatVerb(it)} — ещё не готово (${mmss(cdUntil(it, h))})`, off: true }
+          ? {
+              t: `${eatVerb(it)} — ещё не готово (${mmss(cdUntil(it, h))})`,
+              off: true,
+            }
           : {
               t: eatVerb(it),
               main: true,
-              fn: () => act("/api/use", { uid }, eatVerb(it) === "Выпить" ? "Выпито" : "Съедено"),
+              fn: () =>
+                act(
+                  "/api/use",
+                  {
+                    uid,
+                  },
+                  eatVerb(it) === "Выпить" ? "Выпито" : "Съедено",
+                ),
             },
       );
     else if (it.effect && it.effect.revive)
-      rows.push({ t: "Свиток — командой на стриме", off: true });
+      rows.push({
+        t: "Свиток — командой на стриме",
+        off: true,
+      });
     else if (it.id === "metamorph_seal" && ME && ME.seal)
       rows.push(
         h.busy
-          ? { t: "Применить печать - в бою нельзя", off: true }
-          : { t: "Применить печать", main: true, fn: () => sealPick(uid) },
+          ? {
+              t: "Применить печать - в бою нельзя",
+              off: true,
+            }
+          : {
+              t: "Применить печать",
+              main: true,
+              fn: () => sealPick(uid),
+            },
       );
-    else if (it.relic || it.slot === "relic") rows.push({ t: "Пока недоступно", off: true });
+    else if (it.relic || it.slot === "relic")
+      rows.push({
+        t: "Пока недоступно",
+        off: true,
+      });
 
-    if (canEnch(it) && !h.ghost && h.ef) rows.push({ t: "Заточка - в Кузне «Города»", off: true });
+    if (canEnch(it) && !h.ghost && h.ef)
+      rows.push({
+        t: "Заточка - в Кузне «Города»",
+        off: true,
+      });
     if (it.wearable && it.dur != null && REP().on !== false)
-      rows.push({ t: "Починить - в кузне у наковальни", off: true });
+      rows.push({
+        t: "Починить - в кузне у наковальни",
+        off: true,
+      });
     if (more && more.discard && !it.on) {
       const why = GD.discardWhy ? GD.discardWhy(it) : "";
       rows.push(
         why
-          ? { t: "Выбросить - " + why, off: true }
-          : { t: "🗑 Выбросить…", fn: () => more.discard(uid) },
+          ? {
+              t: "Выбросить - " + why,
+              off: true,
+            }
+          : {
+              t: "🗑 Выбросить…",
+              fn: () => more.discard(uid),
+            },
       );
     }
     rows.push({
@@ -4808,7 +5713,14 @@
   }
 
   async function act(p, body, ok, btn, o) {
-    if (busy) return o && o.wait ? { ok: false, wait: 1, error: "" } : undefined;
+    if (busy)
+      return o && o.wait
+        ? {
+            ok: false,
+            wait: 1,
+            error: "",
+          }
+        : undefined;
     busy = true;
     if (btn) {
       btn.disabled = true;
@@ -4822,7 +5734,11 @@
         btn.disabled = false;
         btn.textContent = btn.dataset.label;
       }
-      return { ok: false, wait: 1, error: r.error || "" };
+      return {
+        ok: false,
+        wait: 1,
+        error: r.error || "",
+      };
     }
 
     if (!r.ok) {
@@ -4831,7 +5747,10 @@
         btn.textContent = btn.dataset.label;
       }
       toast(r.error || "Не получилось", true);
-      return { ok: false, error: r.error || "Не получилось" };
+      return {
+        ok: false,
+        error: r.error || "Не получилось",
+      };
     }
 
     if (p === "/api/use" && r.hero) {
@@ -4851,7 +5770,9 @@
         if (ME && ME.hero && ME.hero.pending)
           toast("Сохранено — применится, когда игра стримера будет в сети");
       }, 6000);
-    return { ok: true };
+    return {
+      ok: true,
+    };
   }
 
   const heroWide = (el) =>
@@ -4866,10 +5787,17 @@
     if (!d) return;
     g.__hdCur = cur;
     if (!heroWide(el) || !cur || d.hasAttribute("data-none")) {
-      ["--hd-x", "--hd-y", "--hd-h", "--hd-cw"].forEach((k) => d.style.removeProperty(k));
+      [
+        "--hd-x",
+        "--hd-y",
+        "--hd-h",
+        "--hd-cw",
+      ].forEach((k) => d.style.removeProperty(k));
       return;
     }
-    const uids = cur.uids || [cur.uid];
+    const uids = cur.uids || [
+      cur.uid,
+    ];
     const vis = (b) => {
       const r = b.getBoundingClientRect();
       return r.width > 0 && r.height > 0;
@@ -4939,7 +5867,9 @@
         });
       };
       for (const c of $$(":scope > .vitals, :scope > .stage, :scope > .bag", g))
-        c.addEventListener("scroll", again, { passive: true });
+        c.addEventListener("scroll", again, {
+          passive: true,
+        });
       if (!heroDetPlace.rs) {
         heroDetPlace.rs = 1;
         window.addEventListener("resize", () => {
@@ -4957,7 +5887,13 @@
   function heroSheetHist(on) {
     if (on && !hsH && !mqWide.matches) {
       try {
-        history.pushState({ ...(history.state || {}), lgSheet: 1 }, "");
+        history.pushState(
+          {
+            ...(history.state || {}),
+            lgSheet: 1,
+          },
+          "",
+        );
         hsH = 1;
       } catch {}
     } else if (!on && hsH) {
@@ -4983,7 +5919,12 @@
         closeSheet();
         sel = null;
       }
-    }).observe(heroTab, { attributes: true, attributeFilter: ["class"] });
+    }).observe(heroTab, {
+      attributes: true,
+      attributeFilter: [
+        "class",
+      ],
+    });
   }
 
   function hpTick(h) {
@@ -5025,7 +5966,11 @@
     if (!h || !h.hg || gwLoad || DEMO) return;
     gwLoad = tabFiles("herogw").then(
       () => {
-        if (window.LGHeroGw) window.LGHeroGw.sync({ ...o, hero: (ME && ME.hero) || null });
+        if (window.LGHeroGw)
+          window.LGHeroGw.sync({
+            ...o,
+            hero: (ME && ME.hero) || null,
+          });
       },
       (e) => {
         gwLoad = null;
@@ -5034,8 +5979,14 @@
     );
   }
 
-  const ENCH0 = { on: true, ...GD.enchant };
-  const EN = () => ({ ...ENCH0, ...((ME && ME.ench) || {}) });
+  const ENCH0 = {
+    on: true,
+    ...GD.enchant,
+  };
+  const EN = () => ({
+    ...ENCH0,
+    ...((ME && ME.ench) || {}),
+  });
   const canEnch = (it) => !!(it && it.wearable && (EN().slots || ENCH0.slots).includes(it.slot));
   const fmtPct = (x) => String(Math.round((+x || 0) * 10) / 10).replace(".", ",") + "%";
   const FG = {
@@ -5079,23 +6030,35 @@
     FG.queued = !!(FG.wait && q.some((x) => x.id === FG.wait && !x.s));
   }
   async function fgCancel() {
-    const r = await api("/api/enchant", { cancel: 1 });
+    const r = await api("/api/enchant", {
+      cancel: 1,
+    });
     if (r && Array.isArray(r.fq)) ME.fq = r.fq;
     if (r && r.ok) {
       FG.wait = null;
       FG.queued = false;
-      FG.res = { cls: "save", t: "Заказ отменён - монеты и материалы не тронуты" };
+      FG.res = {
+        cls: "save",
+        t: "Заказ отменён - монеты и материалы не тронуты",
+      };
       try {
         if (window.LGCity && window.LGCity.forgeCancel) window.LGCity.forgeCancel();
       } catch {}
     } else {
-      FG.res = { cls: "err", t: (r && r.error) || "Не получилось" };
+      FG.res = {
+        cls: "err",
+        t: (r && r.error) || "Не получилось",
+      };
       fgSync();
     }
     fgRender();
   }
   function matsOf(h) {
-    const m = { star: 0, sphere: 0, seals: {} };
+    const m = {
+      star: 0,
+      sphere: 0,
+      seals: {},
+    };
     for (const it of (h && h.items) || []) {
       if (it.mat === "star") m.star++;
       else if (it.mat === "sphere") m.sphere++;
@@ -5122,7 +6085,11 @@
       fail: "break",
       err: "",
     };
-    if (en >= E.max) return { ...q, err: "Вещь заточена до предела" };
+    if (en >= E.max)
+      return {
+        ...q,
+        err: "Вещь заточена до предела",
+      };
     if (way === "seal") {
       const own = Object.keys(m.seals).map(Number),
         lv = own.filter((n) => n >= tg && n >= E.sealMin).sort((a, b) => a - b)[0];
@@ -5135,7 +6102,11 @@
             ? `Нужна Печать Ауруса ${Math.max(tg, E.sealMin)} или старше`
             : "Нет Печати Ауруса — она только выпадает (босс, данж)",
         };
-      Object.assign(q, { seal: lv, chance: 100, fail: "none" });
+      Object.assign(q, {
+        seal: lv,
+        chance: 100,
+        fail: "none",
+      });
     } else {
       const star = way === "star" || way === "both",
         sph = way === "sphere" || way === "both";
@@ -5199,7 +6170,9 @@
         const f = FG.el.querySelector("[data-fgo]:not([disabled]), [data-way]");
         if (f) {
           try {
-            f.focus({ preventScroll: true });
+            f.focus({
+              preventScroll: true,
+            });
           } catch (e) {}
         }
       }
@@ -5248,10 +6221,22 @@
   }
 
   const WAYS = [
-    ["plain", "Обычная"],
-    ["star", "Звезда"],
-    ["sphere", "Сфера"],
-    ["seal", "Печать"],
+    [
+      "plain",
+      "Обычная",
+    ],
+    [
+      "star",
+      "Звезда",
+    ],
+    [
+      "sphere",
+      "Сфера",
+    ],
+    [
+      "seal",
+      "Печать",
+    ],
   ];
 
   const ANIK = "lgAnvSkip";
@@ -5279,9 +6264,18 @@
     fgRender();
   }
   const FAIL = {
-    break: ["bad", "вещь сломается и исчезнет"],
-    down: ["save", "заточка −1, вещь цела"],
-    none: ["ok", "неудачи не бывает"],
+    break: [
+      "bad",
+      "вещь сломается и исчезнет",
+    ],
+    down: [
+      "save",
+      "заточка −1, вещь цела",
+    ],
+    none: [
+      "ok",
+      "неудачи не бывает",
+    ],
   };
   function fgRender() {
     if (!FG.el) return;
@@ -5291,7 +6285,10 @@
 
     const it = it0 || FG.gone;
     if (!it) return forgeClose();
-    if (it0) FG.gone = { ...it0 };
+    if (it0)
+      FG.gone = {
+        ...it0,
+      };
     const E = EN(),
       m = matsOf(h),
       q = enchQuote(it, h, FG.way),
@@ -5356,7 +6353,15 @@
         ${q.way === "seal" && q.seal ? `<p class="note">Уйдёт Печать Ауруса ${q.seal} — она гарантирует успех до +${q.seal}.</p>` : q.way === "star" || q.way === "both" ? `<p class="note">Счастливая звезда: +${E.star}% к шансу${q.way === "both" ? ", сфера сбережёт вещь" : ""}.</p>` : q.way === "sphere" ? '<p class="note">Сфера сохранения: при неудаче вещь не сломается, а потеряет один уровень.</p>' : ""}
         ${q.lack ? lackHtml(q.price, h.money, "fg-why") : balHtml(q.price, h.money, "fg-bal")}${off || (q.err && !q.lack) ? `<p class="note fg-why" role="note">${esc(off || q.err)}</p>` : ""}
         <div class="fg-go">${go}${FG.nw && !broken ? `<label class="fg-skip"><input type="checkbox" data-fskip${animSkip() ? " checked" : ""}> Пропустить анимацию</label>` : ""}${qd}</div>
-        <p class="note fg-cmd"><span>На стриме — в Кузне города: <b class="cmd">точить${it.no ? " " + it.no : it.on ? " " + (GD.WEAR_SLOTS.includes(it.slot) ? GD.SLOT[it.slot].low : "") : " N"}${{ plain: "", star: " звезда", sphere: " сфера", both: " звезда сфера", seal: " печать" }[FG.way]}</b></span></p>`
+        <p class="note fg-cmd"><span>На стриме — в Кузне города: <b class="cmd">точить${it.no ? " " + it.no : it.on ? " " + (GD.WEAR_SLOTS.includes(it.slot) ? GD.SLOT[it.slot].low : "") : " N"}${
+          {
+            plain: "",
+            star: " звезда",
+            sphere: " сфера",
+            both: " звезда сфера",
+            seal: " печать",
+          }[FG.way]
+        }</b></span></p>`
         }
         <details class="fg-more"${crafts.length ? " open" : ""}><summary>Материалы: звёзд ${m.star} · сфер ${m.sphere} · печатей ${sealOwn.reduce((a, n) => a + m.seals[n], 0)}</summary>
           <p class="note fg-find" role="note">Звёзды и сферы не продаются - их находят: боссы, данжи и сокровищницы, Шахта, сундуки рыбалки, ежедневные задания, монстры у стен, поход гильдии.</p>
@@ -5372,7 +6377,14 @@
   const thTxt = (k) => "×" + String(k).replace(".", ",");
   const thNote = (h) =>
     thK(h) > 1
-      ? `<p class="note thiefl" role="note">Торговцы тебя запомнили: поймали на краже ${h.thN || ""} раз — для тебя цены ${thTxt(thK(h))}.${h.thU ? ` Одна поимка забудется ${new Date(h.thU).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}.` : ""}</p>`
+      ? `<p class="note thiefl" role="note">Торговцы тебя запомнили: поймали на краже ${h.thN || ""} раз — для тебя цены ${thTxt(thK(h))}.${
+          h.thU
+            ? ` Одна поимка забудется ${new Date(h.thU).toLocaleDateString("ru-RU", {
+                day: "numeric",
+                month: "long",
+              })}.`
+            : ""
+        }</p>`
       : "";
 
   function thArm(btn, h, base) {
@@ -5385,7 +6397,12 @@
       once: true,
     });
   }
-  window.LGThief = { k: thK, price: thPrice, note: thNote, arm: thArm };
+  window.LGThief = {
+    k: thK,
+    price: thPrice,
+    note: thNote,
+    arm: thArm,
+  };
   async function fgPost(path, body) {
     FG.res = null;
     const r = await api(path, body);
@@ -5394,7 +6411,10 @@
         ME.fq = r.fq;
         fgSync();
       }
-      FG.res = { cls: "err", t: r.error || "Не получилось" };
+      FG.res = {
+        cls: "err",
+        t: r.error || "Не получилось",
+      };
       fgRender();
       return null;
     }
@@ -5418,7 +6438,10 @@
       if (FG.wait === id) toast("Сохранено — кузнец ударит, когда игра стримера будет в сети");
     }, 9000);
 
-    for (const ms of [30000, 90000])
+    for (const ms of [
+      30000,
+      90000,
+    ])
       setTimeout(() => {
         if (FG.wait === id) load().catch(() => {});
       }, ms);
@@ -5438,7 +6461,10 @@
       if (b) b.focus();
       return;
     }
-    if (t.dataset.craft) return void fgPost("/api/craft", { lvl: +t.dataset.craft });
+    if (t.dataset.craft)
+      return void fgPost("/api/craft", {
+        lvl: +t.dataset.craft,
+      });
     if (t.hasAttribute("data-fgo")) {
       const h = ME.hero,
         it = h && h.items.find((x) => x.uid === FG.uid);
@@ -5460,7 +6486,15 @@
         return;
       }
       FG.sure = 0;
-      fgPost("/api/enchant", { uid: it.uid, way: FG.way, ...(q.seal ? { seal: q.seal } : {}) });
+      fgPost("/api/enchant", {
+        uid: it.uid,
+        way: FG.way,
+        ...(q.seal
+          ? {
+              seal: q.seal,
+            }
+          : {}),
+      });
     }
   }
 
@@ -5516,7 +6550,11 @@
           console.warn("[кузня] снять удары", e);
         }
       }
-      if (mine && FG.el) FG.res = { cls: "err", t: r.error || "Не вышло" };
+      if (mine && FG.el)
+        FG.res = {
+          cls: "err",
+          t: r.error || "Не вышло",
+        };
       else toast("Кузня: " + (r.error || "не вышло"), true);
       return;
     }
@@ -5526,31 +6564,51 @@
     }
     const res =
       x.out === "up"
-        ? { cls: "ok", big: `+${x.to}`, t: "Заточка удалась!" }
+        ? {
+            cls: "ok",
+            big: `+${x.to}`,
+            t: "Заточка удалась!",
+          }
         : x.out === "broken"
-          ? { cls: "bad", big: "Сломалось", t: `«${x.item}» не выдержала заточки на +${x.target}` }
+          ? {
+              cls: "bad",
+              big: "Сломалось",
+              t: `«${x.item}» не выдержала заточки на +${x.target}`,
+            }
           : x.out === "down"
             ? {
                 cls: "save",
                 big: x.to ? `+${x.to}` : "+0",
                 t: "Не вышло — сфера сберегла вещь, заточка −1",
               }
-            : { cls: "save", big: `+${x.from}`, t: "Не вышло — вещь цела" };
+            : {
+                cls: "save",
+                big: `+${x.from}`,
+                t: "Не вышло — вещь цела",
+              };
     if (window.LGCity && (x.op === "enchant" || x.out)) {
       try {
         window.LGCity.forgeFx(x);
       } catch {}
     }
     if (mine && FG.el && FG.uid === x.uid) {
-      FG.res = { ...res, anim: !(reduceMQ && reduceMQ.matches) };
+      FG.res = {
+        ...res,
+        anim: !(reduceMQ && reduceMQ.matches),
+      };
       return;
     }
     toast(`Кузня: ${x.item}${x.from ? " +" + x.from : ""} — ${res.t}`, x.out === "broken");
   }
 
-  const REP0 = { ...GD.repair },
+  const REP0 = {
+      ...GD.repair,
+    },
     RARI = GD.RARITIES;
-  const REP = () => ({ ...REP0, ...((ME && ME.ench && ME.ench.rep) || {}) });
+  const REP = () => ({
+    ...REP0,
+    ...((ME && ME.ench && ME.ench.rep) || {}),
+  });
   function repPrice(it) {
     if (!it || it.dur == null) return 0;
     const R = REP(),
@@ -5603,32 +6661,103 @@
   }
   function repBind(el) {
     el.querySelectorAll("[data-repair]").forEach(
-      (b) => (b.onclick = () => act("/api/repair", { uid: b.dataset.repair }, "Кузнец починил", b)),
+      (b) =>
+        (b.onclick = () =>
+          act(
+            "/api/repair",
+            {
+              uid: b.dataset.repair,
+            },
+            "Кузнец починил",
+            b,
+          )),
     );
     el.querySelectorAll("[data-repall]").forEach(
-      (b) => (b.onclick = () => act("/api/repair", { all: true }, "Кузнец починил", b)),
+      (b) =>
+        (b.onclick = () =>
+          act(
+            "/api/repair",
+            {
+              all: true,
+            },
+            "Кузнец починил",
+            b,
+          )),
     );
   }
 
-  const heroLook = (h) => (h && h.wardrobe ? { ...h, look: h.wardrobe.cur || null } : h);
+  const heroLook = (h) =>
+    h && h.wardrobe
+      ? {
+          ...h,
+          look: h.wardrobe.cur || null,
+        }
+      : h;
   const LOOK_FIELDS = [
-    ["shape", "Форма", "shapes"],
-    ["color", "Цвет", "colors"],
-    ["color2", "Второй цвет", "colors"],
-    ["eyes", "Глаза", "eyes"],
-    ["mouth", "Рот", "mouths"],
-    ["blush", "Румянец", null],
-    ["hat", "Шапка", "hats"],
-    ["aura", "Аура", "auras"],
-    ["acc", "Аксессуары", "acc"],
-    ["accColor", "Цвет аксессуаров", "colors"],
-    ["capeColor", "Цвет плаща", "colors"],
+    [
+      "shape",
+      "Форма",
+      "shapes",
+    ],
+    [
+      "color",
+      "Цвет",
+      "colors",
+    ],
+    [
+      "color2",
+      "Второй цвет",
+      "colors",
+    ],
+    [
+      "eyes",
+      "Глаза",
+      "eyes",
+    ],
+    [
+      "mouth",
+      "Рот",
+      "mouths",
+    ],
+    [
+      "blush",
+      "Румянец",
+      null,
+    ],
+    [
+      "hat",
+      "Шапка",
+      "hats",
+    ],
+    [
+      "aura",
+      "Аура",
+      "auras",
+    ],
+    [
+      "acc",
+      "Аксессуары",
+      "acc",
+    ],
+    [
+      "accColor",
+      "Цвет аксессуаров",
+      "colors",
+    ],
+    [
+      "capeColor",
+      "Цвет плаща",
+      "colors",
+    ],
   ];
   const sameV = (a, b) =>
     String(a).replace(/^#/, "").toLowerCase() === String(b).replace(/^#/, "").toLowerCase();
 
   const ACC_MAX = 5,
-    ACC_CAPES = ["cape", "pioneer"];
+    ACC_CAPES = [
+      "cape",
+      "pioneer",
+    ];
   const accMaxOf = (h) =>
     Math.max(1, Math.min(8, +((h && h.wardrobe && h.wardrobe.am) || ACC_MAX)));
   const accFull = (n) =>
@@ -5670,29 +6799,62 @@
     const draw = (lk) => {
       try {
         return String(
-          d.jDoodle(seed, "happy", false, { alive: true, noAura: true, who }, lk),
+          d.jDoodle(
+            seed,
+            "happy",
+            false,
+            {
+              alive: true,
+              noAura: true,
+              who,
+            },
+            lk,
+          ),
         ).replace(/(id="|url\(#|href="#)([A-Za-z_-]+)\d+/g, "$1$2");
       } catch (e) {
         return "";
       }
     };
-    const base = { ...(cur || {}) };
-    const uses = (f, lk) => draw({ ...lk, [f]: "#010203" }) !== draw({ ...lk, [f]: "#fdfcfb" });
-    const noAccCol = { ...base };
+    const base = {
+      ...(cur || {}),
+    };
+    const uses = (f, lk) =>
+      draw({
+        ...lk,
+        [f]: "#010203",
+      }) !==
+      draw({
+        ...lk,
+        [f]: "#fdfcfb",
+      });
+    const noAccCol = {
+      ...base,
+    };
     delete noAccCol.accColor;
     const r = {
       color2: uses("color2", base),
       accColor: uses("accColor", base),
       capeColor: uses("capeColor", base),
-      c2hat: uses("color2", { ...noAccCol, acc: [] }),
-      c2acc: !base.accColor && uses("color2", { ...noAccCol, hat: "none" }),
+      c2hat: uses("color2", {
+        ...noAccCol,
+        acc: [],
+      }),
+      c2acc:
+        !base.accColor &&
+        uses("color2", {
+          ...noAccCol,
+          hat: "none",
+        }),
     };
     if (LOOK_PROBE.size > 50) LOOK_PROBE.clear();
     LOOK_PROBE.set(key, r);
     return r;
   }
   function lookHtml(h) {
-    const W0 = h.wardrobe || { cur: {}, own: {} },
+    const W0 = h.wardrobe || {
+        cur: {},
+        own: {},
+      },
       cur = W0.cur || {},
       own = W0.own || {};
     const off = h.busy;
@@ -5793,7 +6955,13 @@
     capePat: "bot",
   };
 
-  const LC_CORE = new Set(["hat", "eyes", "mouth", "shape", "color"]);
+  const LC_CORE = new Set([
+    "hat",
+    "eyes",
+    "mouth",
+    "shape",
+    "color",
+  ]);
 
   const LC = {
     draft: {},
@@ -5816,7 +6984,9 @@
     !!r && !r.ok && /слишком часто|rate_limited|too many/i.test(String(r.error || ""));
 
   function lcCur(h) {
-    const cur = { ...(((h && h.wardrobe) || {}).cur || {}) };
+    const cur = {
+      ...(((h && h.wardrobe) || {}).cur || {}),
+    };
     for (const [f, x] of Object.entries(LC.held)) {
       if (Date.now() > x.until) {
         delete LC.held[f];
@@ -5859,7 +7029,10 @@
   };
 
   function lcModel(h) {
-    const W0 = h.wardrobe || { cur: {}, own: {} },
+    const W0 = h.wardrobe || {
+        cur: {},
+        own: {},
+      },
       cur0 = W0.cur || {},
       own = W0.own || {};
     let DEF = null;
@@ -5916,7 +7089,13 @@
           isColor
             ? pmColors(h)
                 .filter(([hex]) => !list.some((v) => sameV(v, hex)))
-                .map(([hex, nm]) => ({ v: hex, send: hex, name: nm + " ★", sw: hex, pm: 1 }))
+                .map(([hex, nm]) => ({
+                  v: hex,
+                  send: hex,
+                  name: nm + " ★",
+                  sw: hex,
+                  pm: 1,
+                }))
             : [],
         );
       const cv = cur[f];
@@ -5942,8 +7121,20 @@
 
     const pats = pmPats(h);
     if (pats.length && Array.isArray(cur.acc) && cur.acc.includes("cape")) {
-      const opts = [{ v: null, send: null, name: "Без узора", nick: true }].concat(
-        pats.map(([id, nm]) => ({ v: id, send: id, name: nm + " ★", pm: 2 })),
+      const opts = [
+        {
+          v: null,
+          send: null,
+          name: "Без узора",
+          nick: true,
+        },
+      ].concat(
+        pats.map(([id, nm]) => ({
+          v: id,
+          send: id,
+          name: nm + " ★",
+          pm: 2,
+        })),
       );
       const i = cur.capePat
         ? Math.max(
@@ -5971,7 +7162,12 @@
       name: lookName("acc", v),
       on: accOn.some((x) => sameV(x, v)),
     }));
-    return { rows: out, rest, acc, accOn };
+    return {
+      rows: out,
+      rest,
+      acc,
+      accOn,
+    };
   }
   const lcSw = (sw) => (sw ? `<i class="sw" style="background:${esc(swatch(sw))}"></i>` : "");
   function lcRowHtml(r, off) {
@@ -6008,7 +7204,14 @@
           )}</div><p class="note lc-accmax"${on0.length >= amax ? "" : " hidden"}>${esc(accFull(amax))}</p></div>`
       : "";
     const rest = M.rest.concat(
-      M.acc.length ? [] : [{ lbl: "Аксессуары", curName: "Без аксессуаров" }],
+      M.acc.length
+        ? []
+        : [
+            {
+              lbl: "Аксессуары",
+              curName: "Без аксессуаров",
+            },
+          ],
     );
     const more = rest.length
       ? `<details class="lk-more lc-more"><summary>Ещё по нику - выбрать пока нечего (${rest.length})</summary><p class="lk-fxs">${rest.map((r) => `<span class="lk-fx">${r.isColor ? lcSw(r.curSw) : ""}<b>${esc(r.lbl)}</b> ${esc(r.curName)}</span>`).join("")}</p></details>`
@@ -6017,7 +7220,14 @@
       <div class="lc-in">
         ${off && !h.ghost ? `<p class="note busyn lc-busy">⚔ Идёт бой на стриме - облик менять нельзя. Сменить можно после боя.</p>` : ""}
         <div class="lc-top">${at("top")}</div>
-        <div class="fig lc-fig">${doodle(h.login, { ...h, look: lcLook(h) }, "happy")}</div>
+        <div class="fig lc-fig">${doodle(
+          h.login,
+          {
+            ...h,
+            look: lcLook(h),
+          },
+          "happy",
+        )}</div>
         <div class="lc-side">${at("side")}</div>
         <div class="plate lc-plate">${plate}</div>
         <div class="lc-bot">${at("bot")}${accRow}</div>
@@ -6070,7 +7280,10 @@
       return;
     }
     btn.disabled = true;
-    const r = await api("/api/lookSlot", { a, i });
+    const r = await api("/api/lookSlot", {
+      a,
+      i,
+    });
     if (!r || !r.ok) {
       btn.disabled = false;
       toast((r && r.error) || "Не получилось", true);
@@ -6090,7 +7303,14 @@
     const fig = document.createElement("div");
     fig.className = "fig lc-fig";
     fig.dataset.lk = key;
-    fig.innerHTML = doodle(h.login, { ...h, look: lcLook(h) }, "happy");
+    fig.innerHTML = doodle(
+      h.login,
+      {
+        ...h,
+        look: lcLook(h),
+      },
+      "happy",
+    );
     old.replaceWith(fig);
     calm(card);
     auraLive(fig, true);
@@ -6152,10 +7372,19 @@
       ? was == null
       : was != null && (f === "blush" ? String(was) === String(o.v) : sameV(was, o.v));
     if (back) delete LC.draft[f];
-    else LC.draft[f] = { send: o.send, look: o.v };
+    else
+      LC.draft[f] = {
+        send: o.send,
+        look: o.v,
+      };
     const row = card.querySelector(`.lc-row[data-lc="${CSS.escape(f)}"]`);
     if (row) {
-      const nr = { ...r, i, curName: o.name, curSw: o.sw };
+      const nr = {
+        ...r,
+        i,
+        curName: o.name,
+        curSw: o.sw,
+      };
       const tmp = document.createElement("div");
       tmp.innerHTML = lcRowHtml(nr, false);
       const nv = tmp.querySelector(".lc-v"),
@@ -6188,14 +7417,23 @@
       return;
     }
 
-    const capes = ["cape", "pioneer"],
+    const capes = [
+        "cape",
+        "pioneer",
+      ],
       other = capes.includes(v) ? capes.filter((x) => x !== v) : [];
     const next = has
       ? on.filter((x) => !sameV(x, v))
-      : [...on.filter((x) => !sameV(x, v) && !other.includes(x)), v];
+      : [
+          ...on.filter((x) => !sameV(x, v) && !other.includes(x)),
+          v,
+        ];
 
     const single = !has && !LC.draft.acc;
-    LC.draft.acc = { send: single ? v : next, look: next };
+    LC.draft.acc = {
+      send: single ? v : next,
+      look: next,
+    };
     lcSync(card, h);
     lcSoon();
   }
@@ -6223,7 +7461,11 @@
       LC.fly[f] = d;
 
       LC.seq = Math.max(LC.seq + 1, Date.now());
-      const r = await api("/api/wear", { field: f, value: d.send, seq: LC.seq });
+      const r = await api("/api/wear", {
+        field: f,
+        value: d.send,
+        seq: LC.seq,
+      });
       delete LC.fly[f];
 
       if (lcRate(r)) {
@@ -6244,7 +7486,11 @@
       }
       okN++;
 
-      if (!r.stale) LC.held[f] = { look: d.look, until: Date.now() + LC_HOLD };
+      if (!r.stale)
+        LC.held[f] = {
+          look: d.look,
+          until: Date.now() + LC_HOLD,
+        };
       if (r.hero) ME.hero = r.hero;
       if (LC.card && LC.card.isConnected && ME && ME.hero) lcSync(LC.card, ME.hero);
     }
@@ -6277,11 +7523,16 @@
       }, 6000);
   }
 
-  const LC_FIT = ["lc-f1", "lc-f2", "lc-f3", "lc-f4"];
+  const LC_FIT = [
+    "lc-f1",
+    "lc-f2",
+    "lc-f3",
+    "lc-f4",
+  ];
   const lcOver = (row) =>
-    [...row.querySelectorAll(".lc-m, .lc-n, .lc-v")].some(
-      (e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1,
-    );
+    [
+      ...row.querySelectorAll(".lc-m, .lc-n, .lc-v"),
+    ].some((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1);
   function lcFit(row) {
     if (!row || !row.isConnected || !row.clientWidth) return;
     row.classList.remove(...LC_FIT);
@@ -6346,7 +7597,10 @@
     const ae = document.activeElement;
     if (LC.focus && Date.now() - LC.focusAt < 15000 && (!ae || ae === document.body)) {
       const b = card.querySelector(LC.focus);
-      if (b && !b.disabled) b.focus({ preventScroll: true });
+      if (b && !b.disabled)
+        b.focus({
+          preventScroll: true,
+        });
     }
   }
 
@@ -6375,9 +7629,9 @@
     } catch (e) {}
     auraSoftV = false;
     try {
-      const g = document
-        .createElement("canvas")
-        .getContext("webgl", { failIfMajorPerformanceCaveat: false });
+      const g = document.createElement("canvas").getContext("webgl", {
+        failIfMajorPerformanceCaveat: false,
+      });
       if (!g) auraSoftV = true;
       else {
         const ext = g.getExtension("WEBGL_debug_renderer_info");
@@ -6490,18 +7744,30 @@
     const ppu =
       (sv.getBoundingClientRect().width / VBW || 2) *
       Math.min(3, Math.max(1, window.devicePixelRatio || 1));
-    const defs = [...sv.querySelectorAll(".jd-aura-b defs, .jd-aura-f defs")]
+    const defs = [
+      ...sv.querySelectorAll(".jd-aura-b defs, .jd-aura-f defs"),
+    ]
       .map((d) => d.outerHTML)
       .join("");
     const grps = [
-      [sv.querySelector(".jd-aura-b"), back],
-      [sv.querySelector(".jd-aura-f"), front],
+      [
+        sv.querySelector(".jd-aura-b"),
+        back,
+      ],
+      [
+        sv.querySelector(".jd-aura-f"),
+        front,
+      ],
     ];
     for (const [grp, layer] of grps) {
       if (!grp) continue;
-      for (const el of [...grp.children]) {
+      for (const el of [
+        ...grp.children,
+      ]) {
         if (el.tagName.toLowerCase() === "defs") continue;
-        const own = [...el.children].filter((a) => /^(animate|animateTransform)$/.test(a.tagName));
+        const own = [
+          ...el.children,
+        ].filter((a) => /^(animate|animateTransform)$/.test(a.tagName));
         let bb;
         try {
           bb = el.getBBox();
@@ -6574,7 +7840,10 @@
         }
 
         const kts = kt ? kt.split(";").map(Number) : null;
-        const pts = new Set([0, 1]);
+        const pts = new Set([
+          0,
+          1,
+        ]);
         (kts || (op || []).map((_, i, A) => i / (A.length - 1))).forEach((t) => pts.add(t));
         if (tr) tr.forEach((_, i, A) => pts.add(i / (A.length - 1)));
         const at = (A, t, times) => {
@@ -6595,10 +7864,14 @@
           const n = Math.round(dur / T);
           for (let i = 0; i <= n; i++) pts.add(i / n);
         }
-        const frames = [...pts]
+        const frames = [
+          ...pts,
+        ]
           .sort((a, b) => a - b)
           .map((t) => {
-            const k = { offset: t };
+            const k = {
+              offset: t,
+            };
             if (tr) {
               const [dx, dy = 0] = at(tr, t);
               k.transform = `translate(${((dx / w) * 100).toFixed(3)}%, ${((dy / h) * 100).toFixed(3)}%)`;
@@ -6611,15 +7884,27 @@
         if (name)
           Object.assign(
             img.style,
-            { animationName: name, animationDuration: dur + "s", animationDelay: delay + "s" },
-            soft ? { animationTimingFunction: "steps(1, end)" } : {},
+            {
+              animationName: name,
+              animationDuration: dur + "s",
+              animationDelay: delay + "s",
+            },
+            soft
+              ? {
+                  animationTimingFunction: "steps(1, end)",
+                }
+              : {},
           );
         else if (typeof img.animate === "function") {
           const an = img.animate(frames, {
             duration: dur * 1000,
             delay: delay * 1000,
             iterations: Infinity,
-            ...(soft ? { easing: `steps(${Math.round(dur / T)})` } : {}),
+            ...(soft
+              ? {
+                  easing: `steps(${Math.round(dur / T)})`,
+                }
+              : {}),
           });
           (fig._aura = fig._aura || []).push(an);
         }
@@ -6754,7 +8039,13 @@
   } catch {}
 
   function renderHello(el) {
-    const names = ["центурион", "лучница", "жрец", "маг", "новобранец"];
+    const names = [
+      "центурион",
+      "лучница",
+      "жрец",
+      "маг",
+      "новобранец",
+    ];
     el.innerHTML = `<div class="hello panel"><div class="hello-t"><h1 class="h1">Твой герой Легиона</h1><p class="lead">Войди через Twitch — увидишь своего героя, всё, что он добыл в Походе, и переоденешь его перед следующим стримом.</p><a class="btn twitch" href="${window.LG_LOGIN || "/auth/login"}">${ico("twitch")}<span>Войти через Twitch</span></a></div>
       <div class="crowd" aria-hidden="true">${names.map((n, i) => `<div class="cf">${doodle("гость·" + n, null, i % 2 ? "happy" : "stern")}</div>`).join("")}</div></div>`;
     calm(el);
@@ -6807,7 +8098,10 @@
       tot = Math.max(1, T.heroes);
     const roster = r.roster || [];
 
-    const RS = [...GD.classIds(), "recruit"],
+    const RS = [
+        ...GD.classIds(),
+        "recruit",
+      ],
       rN = (k) => (r.roles && r.roles[k] && r.roles[k].n) || 0;
     const rName = (k) => roleOf(k, (r.roles && r.roles[k] && r.roles[k].name) || GD.className(k));
     const byRole = {};
@@ -6829,7 +8123,15 @@
         v,
       );
     const fig = (v) =>
-      `<li class="rf${v.ghost ? " gh" : ""}" title="${esc(v.name)} · ур. ${v.level}"><div class="rd">${doodle(v.login, { look: v.look, gear: v.gear, ghost: v.ghost }, "stern")}</div><span class="rn">${esc(v.name)}${awb(v.aw)}</span><span class="rlv">${v.level}</span></li>`;
+      `<li class="rf${v.ghost ? " gh" : ""}" title="${esc(v.name)} · ур. ${v.level}"><div class="rd">${doodle(
+        v.login,
+        {
+          look: v.look,
+          gear: v.gear,
+          ghost: v.ghost,
+        },
+        "stern",
+      )}</div><span class="rn">${esc(v.name)}${awb(v.aw)}</span><span class="rlv">${v.level}</span></li>`;
     const mixH = L7
       ? `<div class="mix" role="img" aria-label="Состав: ${RS.map((k) => `${rName(k)} ${rN(k)}`).join(", ")}">${RS.filter(
           (k) => rN(k),
@@ -6873,7 +8175,16 @@
         ${rowH}</section>`
           : ""
       }
-      <p class="foot">Роль зависит от оружия в руках: меч — легионер, лук — лучник, посох — маг, кадило — жрец. Без оружия — новобранец. · обновлено ${r.at ? new Date(r.at).toLocaleString("ru-RU", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }) : "—"}</p>
+      <p class="foot">Роль зависит от оружия в руках: меч — легионер, лук — лучник, посох — маг, кадило — жрец. Без оружия — новобранец. · обновлено ${
+        r.at
+          ? new Date(r.at).toLocaleString("ru-RU", {
+              day: "numeric",
+              month: "long",
+              hour: "2-digit",
+              minute: "2-digit",
+            })
+          : "—"
+      }</p>
     </div>`;
 
     try {
@@ -6901,11 +8212,20 @@
         '<div class="panel"><p class="empty">Не удалось загрузить рейтинг. Обнови страницу чуть позже.</p></div>';
       return;
     }
-    const k = JSON.stringify([r.top, r.me, r.near, r.fr]);
+    const k = JSON.stringify([
+      r.top,
+      r.me,
+      r.near,
+      r.fr,
+    ]);
     if (k === socAt && el.querySelector(".soc")) return;
     socAt = k;
     const R0 = r.ranks || {},
-      rk = (id) => R0[id] || { name: "", icon: "" };
+      rk = (id) =>
+        R0[id] || {
+          name: "",
+          icon: "",
+        };
     const me = r.me,
       inTop = me && (r.top || []).some((x) => x.login === me.login);
 
@@ -6929,7 +8249,14 @@
       nb.length && me && me.place
         ? nbRows(nb)
         : me && !inTop && me.place
-          ? `<ol class="srl tail" start="${me.place}">${row({ ...me, name: me.name }, me.place - 1, true)}</ol>`
+          ? `<ol class="srl tail" start="${me.place}">${row(
+              {
+                ...me,
+                name: me.name,
+              },
+              me.place - 1,
+              true,
+            )}</ol>`
           : "";
     el.innerHTML = `<div class="soc">
       <header class="panel soc-h"><div><h1 class="h1">Соц. рейтинг</h1><p class="lead">Рейтинг меняется за дела на стриме. Чем он выше — тем выше звание.</p></div>
@@ -6941,52 +8268,208 @@
   }
 
   const JK = [
-    ["all", "Всё"],
-    ["fight", "Бой"],
-    ["boss", "Закхуэль"],
-    ["dice", "Кости"],
-    ["event", "Событие"],
-    ["trap", "Ловушка"],
-    ["shop", "Покупка"],
-    ["ench", "Заточка"],
-    ["auc", "Аукцион"],
-    ["look", "Облик"],
-    ["loot", "Вещь"],
-    ["find", "Находка"],
-    ["coins", "Монеты"],
-    ["hero", "Герой"],
-    ["award", "Награда"],
-    ["store", "Склад"],
-    ["ach", "Достижение"],
-    ["trade", "Обмен"],
-    ["bug", "Репорт"],
-    ["soc", "Соц. рейтинг"],
-    ["mail", "Почта"],
-    ["guild", "Гильдия"],
+    [
+      "all",
+      "Всё",
+    ],
+    [
+      "fight",
+      "Бой",
+    ],
+    [
+      "boss",
+      "Закхуэль",
+    ],
+    [
+      "dice",
+      "Кости",
+    ],
+    [
+      "event",
+      "Событие",
+    ],
+    [
+      "trap",
+      "Ловушка",
+    ],
+    [
+      "shop",
+      "Покупка",
+    ],
+    [
+      "ench",
+      "Заточка",
+    ],
+    [
+      "auc",
+      "Аукцион",
+    ],
+    [
+      "look",
+      "Облик",
+    ],
+    [
+      "loot",
+      "Вещь",
+    ],
+    [
+      "find",
+      "Находка",
+    ],
+    [
+      "coins",
+      "Монеты",
+    ],
+    [
+      "hero",
+      "Герой",
+    ],
+    [
+      "award",
+      "Награда",
+    ],
+    [
+      "store",
+      "Склад",
+    ],
+    [
+      "ach",
+      "Достижение",
+    ],
+    [
+      "trade",
+      "Обмен",
+    ],
+    [
+      "bug",
+      "Репорт",
+    ],
+    [
+      "soc",
+      "Соц. рейтинг",
+    ],
+    [
+      "mail",
+      "Почта",
+    ],
+    [
+      "guild",
+      "Гильдия",
+    ],
   ];
   const JKN = Object.fromEntries(JK);
 
   const JT = [
-    ["all", "Все", null],
-    ["fight", "Бой", ["fight", "boss", "trap", "hero"]],
-    ["shop", "Покупки", ["shop", "look", "ench", "auc", "store", "trade"]],
-    ["find", "Находки", ["loot", "find"]],
-    ["coins", "Монеты", ["coins", "dice", "event", "auc", "trade"]],
-    ["ach", "Достижения", ["ach"]],
-    ["guild", "Гильдия", ["guild"]],
+    [
+      "all",
+      "Все",
+      null,
+    ],
+    [
+      "fight",
+      "Бой",
+      [
+        "fight",
+        "boss",
+        "trap",
+        "hero",
+      ],
+    ],
+    [
+      "shop",
+      "Покупки",
+      [
+        "shop",
+        "look",
+        "ench",
+        "auc",
+        "store",
+        "trade",
+      ],
+    ],
+    [
+      "find",
+      "Находки",
+      [
+        "loot",
+        "find",
+      ],
+    ],
+    [
+      "coins",
+      "Монеты",
+      [
+        "coins",
+        "dice",
+        "event",
+        "auc",
+        "trade",
+      ],
+    ],
+    [
+      "ach",
+      "Достижения",
+      [
+        "ach",
+      ],
+    ],
+    [
+      "guild",
+      "Гильдия",
+      [
+        "guild",
+      ],
+    ],
   ];
-  const JTK = Object.fromEntries(JT.map(([k, , ks]) => [k, ks]));
-  const JR = { win: "Победа", lose: "Неудача", tie: "Ничья" };
+  const JTK = Object.fromEntries(
+    JT.map(([k, , ks]) => [
+      k,
+      ks,
+    ]),
+  );
+  const JR = {
+    win: "Победа",
+    lose: "Неудача",
+    tie: "Ничья",
+  };
   const JRK = {
-    dice: { win: "Выиграл", lose: "Проиграл", tie: "Ничья" },
-    fight: { win: "Победа", lose: "Поражение" },
-    boss: { win: "Победа", lose: "Поражение" },
-    trap: { win: "Справился", lose: "Пострадал" },
-    shop: { win: "Готово", lose: "Не вышло" },
-    hero: { win: "", lose: "" },
-    ach: { win: "Открыто" },
-    guild: { win: "Победа", lose: "Поражение", tie: "Ничья" },
-    store: { win: "", lose: "" },
+    dice: {
+      win: "Выиграл",
+      lose: "Проиграл",
+      tie: "Ничья",
+    },
+    fight: {
+      win: "Победа",
+      lose: "Поражение",
+    },
+    boss: {
+      win: "Победа",
+      lose: "Поражение",
+    },
+    trap: {
+      win: "Справился",
+      lose: "Пострадал",
+    },
+    shop: {
+      win: "Готово",
+      lose: "Не вышло",
+    },
+    hero: {
+      win: "",
+      lose: "",
+    },
+    ach: {
+      win: "Открыто",
+    },
+    guild: {
+      win: "Победа",
+      lose: "Поражение",
+      tie: "Ничья",
+    },
+    store: {
+      win: "",
+      lose: "",
+    },
   };
   let jf = "all",
     JL = null,
@@ -7026,7 +8509,10 @@
     renderHero();
     if (v === "log") {
       const t = $("#tab-hero");
-      if (t && t.getBoundingClientRect().top < 0) t.scrollIntoView({ block: "start" });
+      if (t && t.getBoundingClientRect().top < 0)
+        t.scrollIntoView({
+          block: "start",
+        });
     }
   }
   const logOn = () => view === "log" && $("#tab-hero").classList.contains("on") && !!$("#jrFull");
@@ -7135,7 +8621,10 @@
         ? hm(t)
         : d === "Вчера"
           ? "вчера"
-          : new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
+          : new Date(t).toLocaleDateString("ru-RU", {
+              day: "numeric",
+              month: "short",
+            });
     };
     const li = (e) => {
       const lbl = e.r ? ((JRK[e.k] || JR)[e.r] ?? JR[e.r]) : "",
@@ -7153,7 +8642,12 @@
   function logAdd(list) {
     if (!Array.isArray(list)) return;
     if (JA) {
-      const ids = new Map(JA.map((e, i) => [e.id, i]));
+      const ids = new Map(
+        JA.map((e, i) => [
+          e.id,
+          i,
+        ]),
+      );
       for (const e of list) {
         if (ids.has(e.id)) JA[ids.get(e.id)] = e;
         else JA.unshift(e);
@@ -7194,12 +8688,18 @@
         nameMapFor = st;
         const N = (D() && D().names) || {};
         for (const [id, ns] of Object.entries(JITEMS)) {
-          const all = [...ns];
+          const all = [
+            ...ns,
+          ];
           for (const k of Object.keys(N)) {
             const x = N[k] && N[k].items && N[k].items[id];
             if (x && x.name) all.push(x.name);
           }
-          const mine = nameOf({ id, baseName: ns[ns.length - 1], name: ns[0] });
+          const mine = nameOf({
+            id,
+            baseName: ns[ns.length - 1],
+            name: ns[0],
+          });
           for (const n of all) if (n && n !== mine && !nameMap.has(n)) nameMap.set(n, mine);
         }
       }
@@ -7220,9 +8720,16 @@
       ? "Сегодня"
       : diff === 1
         ? "Вчера"
-        : d.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+        : d.toLocaleDateString("ru-RU", {
+            day: "numeric",
+            month: "long",
+          });
   };
-  const hm = (t) => new Date(t).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+  const hm = (t) =>
+    new Date(t).toLocaleTimeString("ru-RU", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
   const coinsTxt = (c) =>
     c
       ? `<span class="jr-c ${c > 0 ? "up" : "dn"}">${c > 0 ? "+" : "−"}${money(Math.abs(c))}</span>`
@@ -7240,8 +8747,16 @@
     if (logOn()) renderLog();
     const r = await api("/api/jClaim", {
       id,
-      ...(o ? { o } : {}),
-      ...(pick ? { pick } : {}),
+      ...(o
+        ? {
+            o,
+          }
+        : {}),
+      ...(pick
+        ? {
+            pick,
+          }
+        : {}),
     }).catch(() => null);
     if (!r || !r.ok) {
       JCL_PEND.delete(id);
@@ -7278,12 +8793,19 @@
     const r = x.x || {},
       id = r.jid;
     JCL_PEND.delete(id);
-    for (const L of [JL, JA]) {
+    for (const L of [
+      JL,
+      JA,
+    ]) {
       const e = L && L.find((y) => y.id === id);
       if (!e) continue;
       if (r.t) e.t = r.t;
       if (r.cl) e.cl = r.cl;
-      else if (r.closed) e.cl = { ...(e.cl || {}), done: 1 };
+      else if (r.closed)
+        e.cl = {
+          ...(e.cl || {}),
+          done: 1,
+        };
     }
     if (logOn()) renderLog();
     miniPatch();
@@ -7308,12 +8830,28 @@
     const PW =
       jf === "fight"
         ? [
-            ["победа", "победы", "побед"],
-            ["поражение", "поражения", "поражений"],
+            [
+              "победа",
+              "победы",
+              "побед",
+            ],
+            [
+              "поражение",
+              "поражения",
+              "поражений",
+            ],
           ]
         : [
-            ["удача", "удачи", "удач"],
-            ["неудача", "неудачи", "неудач"],
+            [
+              "удача",
+              "удачи",
+              "удач",
+            ],
+            [
+              "неудача",
+              "неудачи",
+              "неудач",
+            ],
           ];
     const sum =
       jf === "all"
@@ -7348,12 +8886,19 @@
       coins: "Монет пока не было.",
     };
     const EMPTY = jq
-      ? { all: `По запросу «${esc(jq)}» ничего не нашлось. Поиск идёт по записям этого сезона.` }
+      ? {
+          all: `По запросу «${esc(jq)}» ничего не нашлось. Поиск идёт по записям этого сезона.`,
+        }
       : EMPTY0;
 
     const qa = document.activeElement,
       qFocus = !!(qa && qa.classList && qa.classList.contains("jr-qi") && el.contains(qa));
-    const qSel = qFocus ? [qa.selectionStart, qa.selectionEnd] : null;
+    const qSel = qFocus
+      ? [
+          qa.selectionStart,
+          qa.selectionEnd,
+        ]
+      : null;
     const cnt = all.length
       ? jq
         ? `найдено ${all.length}${jNext ? "+" : ""}`
@@ -7456,9 +9001,30 @@
     });
 
   const TABS = {
-    herogw: { css: ["herogw.css"], js: ["herogw.js"] },
-    war: { css: ["warcmd.css"], js: ["warcmd.js"] },
-    season: { css: ["season.css"], js: ["season.js"] },
+    herogw: {
+      css: [
+        "herogw.css",
+      ],
+      js: [
+        "herogw.js",
+      ],
+    },
+    war: {
+      css: [
+        "warcmd.css",
+      ],
+      js: [
+        "warcmd.js",
+      ],
+    },
+    season: {
+      css: [
+        "season.css",
+      ],
+      js: [
+        "season.js",
+      ],
+    },
     city: {
       css: [
         "city.css",
@@ -7495,46 +9061,165 @@
         },
         "city.js",
         "trade.js",
-        { src: "citymon.js", soft: true },
+        {
+          src: "citymon.js",
+          soft: true,
+        },
       ],
     },
     quest: {
-      css: ["quest.css"],
-      js: ["q/crowdcam.js", "q/battlecrowd.js", "q/shelf.js", "quest.js"],
+      css: [
+        "quest.css",
+      ],
+      js: [
+        "q/crowdcam.js",
+        "q/battlecrowd.js",
+        "q/shelf.js",
+        "quest.js",
+      ],
     },
     mine: {
-      css: ["mine.css"],
+      css: [
+        "mine.css",
+      ],
       js: [
         "craftworld.js",
         "mine-art.js",
         "mine.js",
-        { src: "itemgrid.js", unless: "LGItems", soft: true },
-        { src: "/lib/site-chat.js", unless: "LGChat", soft: true },
+        {
+          src: "itemgrid.js",
+          unless: "LGItems",
+          soft: true,
+        },
+        {
+          src: "/lib/site-chat.js",
+          unless: "LGChat",
+          soft: true,
+        },
       ],
     },
-    craft: { css: ["craft.css"], js: ["craft.js"] },
-    fish2: { css: ["fish2.css"], js: ["fish2.js"] },
-    guilds: { css: ["guilds.css"], js: [{ src: "emblems.js", unless: "LGEmblems" }, "guilds.js"] },
+    craft: {
+      css: [
+        "craft.css",
+      ],
+      js: [
+        "craft.js",
+      ],
+    },
+    fish2: {
+      css: [
+        "fish2.css",
+      ],
+      js: [
+        "fish2.js",
+      ],
+    },
+    guilds: {
+      css: [
+        "guilds.css",
+      ],
+      js: [
+        {
+          src: "emblems.js",
+          unless: "LGEmblems",
+        },
+        "guilds.js",
+      ],
+    },
     guilds2: {
-      css: ["guilds.css", "guilds2.css"],
-      js: [{ src: "emblems.js", unless: "LGEmblems" }, "guilds2.js"],
+      css: [
+        "guilds.css",
+        "guilds2.css",
+      ],
+      js: [
+        {
+          src: "emblems.js",
+          unless: "LGEmblems",
+        },
+        "guilds2.js",
+      ],
     },
     arena: {
-      css: ["arena-field.css", "arena.css", "arena2.css"],
-      js: ["arena-locs.js", "arena-field.js", "arena.js", "arena2.js"],
+      css: [
+        "arena-field.css",
+        "arena.css",
+        "arena2.css",
+      ],
+      js: [
+        "arena-locs.js",
+        "arena-field.js",
+        "arena.js",
+        "arena2.js",
+      ],
     },
-    gsiege: { css: ["gsiege.css"], js: ["gsiege.js"] },
+    gsiege: {
+      css: [
+        "gsiege.css",
+      ],
+      js: [
+        "gsiege.js",
+      ],
+    },
     guildhall: {
-      css: ["guildhall.css"],
-      js: [{ src: "emblems.js", unless: "LGEmblems" }, "guildhall.js"],
+      css: [
+        "guildhall.css",
+      ],
+      js: [
+        {
+          src: "emblems.js",
+          unless: "LGEmblems",
+        },
+        "guildhall.js",
+      ],
     },
-    dailies: { css: ["dailies.css"], js: ["dailies.js"] },
-    mail: { css: ["mail.css"], js: ["mail.js"] },
-    mail2: { css: ["guilds.css", "mail2.css"], js: ["mail2.js"] },
-    profile: { css: ["guilds.css", "profile.css"], js: ["profile.js"] },
-    tavern: { css: ["guilds.css", "tavern.css"], js: ["tavern.js"] },
+    dailies: {
+      css: [
+        "dailies.css",
+      ],
+      js: [
+        "dailies.js",
+      ],
+    },
+    mail: {
+      css: [
+        "mail.css",
+      ],
+      js: [
+        "mail.js",
+      ],
+    },
+    mail2: {
+      css: [
+        "guilds.css",
+        "mail2.css",
+      ],
+      js: [
+        "mail2.js",
+      ],
+    },
+    profile: {
+      css: [
+        "guilds.css",
+        "profile.css",
+      ],
+      js: [
+        "profile.js",
+      ],
+    },
+    tavern: {
+      css: [
+        "guilds.css",
+        "tavern.css",
+      ],
+      js: [
+        "tavern.js",
+      ],
+    },
     district: {
-      css: ["guilds.css", "district.css"],
+      css: [
+        "guilds.css",
+        "district.css",
+      ],
       js: [
         "tk-map.js",
         "tk-art.js",
@@ -7545,8 +9230,22 @@
         "district.js",
       ],
     },
-    world: { css: ["worldmap.css"], js: ["worldmap.js"] },
-    minimap: { css: ["minimap.css"], js: ["minimap.js"] },
+    world: {
+      css: [
+        "worldmap.css",
+      ],
+      js: [
+        "worldmap.js",
+      ],
+    },
+    minimap: {
+      css: [
+        "minimap.css",
+      ],
+      js: [
+        "minimap.js",
+      ],
+    },
   };
   const tabSrc = (n) =>
     (n[0] === "@" ? `${window.LG_BASE || ""}/${n.slice(1)}` : n[0] === "/" ? n : `/site/${n}`) +
@@ -7583,7 +9282,9 @@
     if (!src || PRE.has(src)) return;
     PRE.add(src);
     if (o.idle && !PF) {
-      fetch(src, { credentials: "same-origin" }).catch(() => PRE.delete(src));
+      fetch(src, {
+        credentials: "same-origin",
+      }).catch(() => PRE.delete(src));
       return;
     }
     const l = document.createElement("link");
@@ -7599,10 +9300,24 @@
   }
   const tabNames = (id) =>
     ((TABS[id] && TABS[id].js) || []).flatMap((j) =>
-      typeof j === "string" ? [j] : j.all ? j.all : j.unless && window[j.unless] ? [] : [j.src],
+      typeof j === "string"
+        ? [
+            j,
+          ]
+        : j.all
+          ? j.all
+          : j.unless && window[j.unless]
+            ? []
+            : [
+                j.src,
+              ],
     );
   function tabPre(id, idle) {
-    tabNames(id).forEach((n) => preJs(tabSrc(n), { idle }));
+    tabNames(id).forEach((n) =>
+      preJs(tabSrc(n), {
+        idle,
+      }),
+    );
   }
   function tabFiles(id) {
     tabCss(id);
@@ -7660,7 +9375,11 @@
             items: (h.items || []).slice().sort((a, b) => (a.no || 1e9) - (b.no || 1e9)),
             stack: (h.sg && h.sg.bs) || 20,
             bagCap: h.sg ? h.sg.cap : null,
-            ...(+h.ob > 0 ? { obCap: +h.ob } : {}),
+            ...(+h.ob > 0
+              ? {
+                  obCap: +h.ob,
+                }
+              : {}),
             pins: candyPins(h),
           }
         : null;
@@ -7677,17 +9396,46 @@
         mode: "equip",
         data: d,
         actions: {
-          equip: (uid) => (inv2Busy() ? null : act("/api/equip", { uid }, word("on", "Надето"))),
+          equip: (uid) =>
+            inv2Busy()
+              ? null
+              : act(
+                  "/api/equip",
+                  {
+                    uid,
+                  },
+                  word("on", "Надето"),
+                ),
           unequip: (slot) =>
-            inv2Busy() ? null : act("/api/unequip", { slot }, word("off", "Снято")),
+            inv2Busy()
+              ? null
+              : act(
+                  "/api/unequip",
+                  {
+                    slot,
+                  },
+                  word("off", "Снято"),
+                ),
           use: (uid) => {
             const it = ME.hero.items.find((x) => x.uid === uid);
-            return act("/api/use", { uid }, it && eatVerb(it) === "Выпить" ? "Выпито" : "Съедено");
+            return act(
+              "/api/use",
+              {
+                uid,
+              },
+              it && eatVerb(it) === "Выпить" ? "Выпито" : "Съедено",
+            );
           },
           reorder: (from, to) =>
             ordOk(ME && ME.hero) ? ordSave(ordMove(ME.hero, from, to), from) : null,
           discard: async (uids, it, n) => {
-            await act("/api/discard", { uids }, `Выброшено: ${it.name}${n > 1 ? ` ×${n}` : ""}`);
+            await act(
+              "/api/discard",
+              {
+                uids,
+              },
+              `Выброшено: ${it.name}${n > 1 ? ` ×${n}` : ""}`,
+            );
             const d2 = QX.invData();
             if (inv && d2) inv.update(d2);
           },
@@ -7700,7 +9448,16 @@
           label: word("bag", "Сумка"),
           dollEl,
           dragRoot: root,
-          filters: ["all", "weapon", "armor", "helmet", "shield", "trinket", "use", "other"],
+          filters: [
+            "all",
+            "weapon",
+            "armor",
+            "helmet",
+            "shield",
+            "trinket",
+            "use",
+            "other",
+          ],
           art: (it) => art(it),
           figure: (hh) => {
             const st = hh.stats || {},
@@ -7729,9 +9486,13 @@
               Object.values(TIPS).find((x) => x.uids && x.uids.includes(it.uid)) || {
                 ...it,
                 n: 1,
-                uids: [it.uid],
+                uids: [
+                  it.uid,
+                ],
               };
-            ctxMenu(e.clientX, e.clientY, t, ME.hero, { discard: trash });
+            ctxMenu(e.clientX, e.clientY, t, ME.hero, {
+              discard: trash,
+            });
           },
           say: (t) => toast(t, true),
         },
@@ -7779,7 +9540,13 @@
     goodTip: (el, it) =>
       cardTip(
         el,
-        { ...it, stats: it.stats || {}, wearable: SLOTS.includes(it.slot), on: false, uids: [] },
+        {
+          ...it,
+          stats: it.stats || {},
+          wearable: SLOTS.includes(it.slot),
+          on: false,
+          uids: [],
+        },
         (ME && ME.hero) || null,
       ),
     tipHide: () => tipHide(),
@@ -7787,15 +9554,29 @@
     cardTip: (el, it) => cardTip(el, it, (ME && ME.hero) || null),
 
     dungeon: () => questDungeon(),
-    vote: (vid, n) => api("/api/qvote", { vid, n }),
+    vote: (vid, n) =>
+      api("/api/qvote", {
+        vid,
+        n,
+      }),
     toast: (t, bad) => toast(t, bad),
 
     act: (p) => api("/api/qact", p),
-    say: (line) => api("/api/qsay", { line }),
+    say: (line) =>
+      api("/api/qsay", {
+        line,
+      }),
     lootFind: (q) => api("/api/qloot?q=" + encodeURIComponent(String(q || "").slice(0, 40))),
     eat: (uid, btn) => {
       const it = ME && ME.hero && (ME.hero.items || []).find((x) => x.uid === uid);
-      return act("/api/use", { uid }, it && eatVerb(it) === "Выпить" ? "Выпито" : "Съедено", btn);
+      return act(
+        "/api/use",
+        {
+          uid,
+        },
+        it && eatVerb(it) === "Выпить" ? "Выпито" : "Съедено",
+        btn,
+      );
     },
 
     openTown: (id) => {
@@ -7842,7 +9623,11 @@
   function questFormFill(d) {
     const b = d && d.b;
     if (!b || !b.fk) return;
-    if (Array.isArray(b.form)) questForm = { k: b.fk, f: b.form };
+    if (Array.isArray(b.form))
+      questForm = {
+        k: b.fk,
+        f: b.form,
+      };
     else b.form = questForm && questForm.k === b.fk ? questForm.f : [];
   }
   function questData(d, t) {
@@ -7886,7 +9671,10 @@
       al = questAlways();
     b.hidden = !(live || al);
     questBadge(b, al, live);
-    if (!questOk() && window.LGQuest) window.LGQuest.data({ on: false });
+    if (!questOk() && window.LGQuest)
+      window.LGQuest.data({
+        on: false,
+      });
 
     if (!live && !al && $("#tab-quest").classList.contains("on")) tab("hero");
     else if (!live && al && $("#tab-quest").classList.contains("on")) questIdle();
@@ -7917,7 +9705,11 @@
       : "Сейчас поход не идёт";
   }
 
-  const QJ_KINDS = ["fight", "boss", "trap"];
+  const QJ_KINDS = [
+    "fight",
+    "boss",
+    "trap",
+  ];
   function questIdleHtml() {
     let last = "";
     try {
@@ -7935,7 +9727,10 @@
             ? "сегодня"
             : diff === 1
               ? "вчера"
-              : d.toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+              : d.toLocaleDateString("ru-RU", {
+                  day: "numeric",
+                  month: "long",
+                });
         const lbl = e.r && typeof JRK !== "undefined" ? ((JRK[e.k] || JR)[e.r] ?? JR[e.r]) : "";
         last = `<div class="qi-last"><h3 class="h3">Последнее в журнале героя</h3><p><time datetime="${d.toISOString()}">${esc(when)}</time> ${esc(itemText(e.t))}${lbl ? ` <span class="jr-r ${esc(e.r)}">${esc(lbl)}</span>` : ""}</p></div>`;
       }
@@ -8046,7 +9841,12 @@
     rootApi: (p) => api(DEMO ? p : location.origin + p),
     now: () => now(),
     me: () =>
-      ME && ME.user ? { login: String(ME.user.login).toLowerCase(), name: ME.user.name } : null,
+      ME && ME.user
+        ? {
+            login: String(ME.user.login).toLowerCase(),
+            name: ME.user.name,
+          }
+        : null,
     channel: () => (CH ? CH.login.toLowerCase() : ""),
     login: () => window.LG_LOGIN || "/auth/login",
 
@@ -8057,7 +9857,10 @@
         if (!w || !w.id) return null;
         const T = C.towns ? C.towns() : null,
           t = T && Array.isArray(T.list) ? T.list.find((x) => x.id === w.id) : null;
-        return { id: String(w.id), name: t && t.name ? String(t.name) : "" };
+        return {
+          id: String(w.id),
+          name: t && t.name ? String(t.name) : "",
+        };
       } catch (e) {
         return null;
       }
@@ -8142,7 +9945,13 @@
     ML.off = oo;
     try {
       window.dispatchEvent(
-        new CustomEvent("lgmail", { detail: { unread: nn, wait: ww, off: oo } }),
+        new CustomEvent("lgmail", {
+          detail: {
+            unread: nn,
+            wait: ww,
+            off: oo,
+          },
+        }),
       );
     } catch (e) {}
   }
@@ -8161,7 +9970,12 @@
     base: () => window.LG_BASE || "",
     api: (p, body) => api((window.LG_BASE || "") + p, body),
     me: () =>
-      ME && ME.user ? { login: String(ME.user.login).toLowerCase(), name: ME.user.name } : null,
+      ME && ME.user
+        ? {
+            login: String(ME.user.login).toLowerCase(),
+            name: ME.user.name,
+          }
+        : null,
     channel: () => (CH ? CH.login.toLowerCase() : ""),
     toast: (t, bad) => toast(t, bad),
     esc: (s) => esc(s),
@@ -8238,7 +10052,10 @@
     if (k < 30) setTimeout(() => mlFirst(k + 1), 2000);
   })(0);
 
-  const PRF = { on: null, loading: null };
+  const PRF = {
+    on: null,
+    loading: null,
+  };
   function prfFiles() {
     if (window.LGProfileWin) return Promise.resolve();
     if (PRF.loading) return PRF.loading;
@@ -8252,7 +10069,12 @@
     base: () => window.LG_BASE || "",
     api: (p, body) => api((window.LG_BASE || "") + p, body),
     me: () =>
-      ME && ME.user ? { login: String(ME.user.login).toLowerCase(), name: ME.user.name } : null,
+      ME && ME.user
+        ? {
+            login: String(ME.user.login).toLowerCase(),
+            name: ME.user.name,
+          }
+        : null,
     hero: () => (ME && ME.hero) || null,
     toast: (t, bad) => toast(t, bad),
     esc: (s) => esc(s),
@@ -8310,7 +10132,14 @@
     const esc = (s) =>
       String(s == null ? "" : s).replace(
         /[&<>"']/g,
-        (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        (c) =>
+          ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+          })[c],
       );
     const apiGet = () => api("/api/dailies");
     const apiAct = (b) => api("/api/dailies/act", b);
@@ -8326,7 +10155,10 @@
         (a === 1 && b !== 11 ? "день" : a >= 2 && a <= 4 && (b < 12 || b > 14) ? "дня" : "дней")
       );
     };
-    const ITEM_RU = { enchant_sphere: "Сфера сохранения", enchant_star: "Счастливая звезда" };
+    const ITEM_RU = {
+      enchant_sphere: "Сфера сохранения",
+      enchant_star: "Счастливая звезда",
+    };
 
     const MSK = 3 * 3600e3,
       DAY_MS = 864e5;
@@ -8377,14 +10209,23 @@
       list: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 9l1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H17M14.5 15.5H17"/></svg>',
       down: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
     };
-    const ST_RU = ["ещё не дошли", "награда ждёт - нажми, чтобы забрать", "забрана"];
+    const ST_RU = [
+      "ещё не дошли",
+      "награда ждёт - нажми, чтобы забрать",
+      "забрана",
+    ];
 
     function cur() {
       const d = dl();
       if (!d || !d.d) return null;
       return live && live.key === dlKey
         ? live.v
-        : { n: +d.n || 0, of: +d.of || 0, mk: Array.isArray(d.mk) ? d.mk : [], s: +d.s || 0 };
+        : {
+            n: +d.n || 0,
+            of: +d.of || 0,
+            mk: Array.isArray(d.mk) ? d.mk : [],
+            s: +d.s || 0,
+          };
     }
 
     function markInfo(i) {
@@ -8397,7 +10238,13 @@
       const mk = v.mk
         .map((m, i) => {
           const st = +m[1] || 0,
-            cls = `dlm-m is-${["off", "ready", "got"][st] || "off"}`,
+            cls = `dlm-m is-${
+              [
+                "off",
+                "ready",
+                "got",
+              ][st] || "off"
+            }`,
             ico = st === 2 ? ICO.ok : m[2] ? ICO.i : ICO.c,
             info = markInfo(i);
           const lbl = `Награда ${m[0]}%${info ? ": " + info.replace(/<[^>]+>/g, "") : ""} - ${ST_RU[st]}`;
@@ -8467,7 +10314,9 @@
     function sendSeen() {
       if (seenSent || !dl() || !dl().d) return;
       seenSent = true;
-      apiAct({ op: "seen" }).then((r) => {
+      apiAct({
+        op: "seen",
+      }).then((r) => {
         if (r && r.ok && r.first)
           toast("Ежедневный вход засчитан" + (r.streak > 1 ? ` - серия ${days(r.streak)}` : ""));
         if (r && r.ok) take(r);
@@ -8482,7 +10331,11 @@
           v: {
             n: Math.min(+r.steps || 0, +r.need || 0),
             of: +r.need || 0,
-            mk: (r.marks || []).map((m) => [m.p, m.st, m.it ? 1 : 0]),
+            mk: (r.marks || []).map((m) => [
+              m.p,
+              m.st,
+              m.it ? 1 : 0,
+            ]),
             s: +r.streak || 0,
           },
         };
@@ -8518,13 +10371,23 @@
       if (busy) return;
       busy = true;
       if (b) b.disabled = true;
-      apiAct({ op: "claim", i }).then((r) => {
+      apiAct({
+        op: "claim",
+        i,
+      }).then((r) => {
         busy = false;
         if (r && r.ok) {
           const g = r.got || {},
             it = g.item;
           toast(
-            `Награда ${g.p}%: ${[g.c ? money(g.c).replace(/<[^>]+>/g, "") : "", it ? (ITEM_RU[it.id] || it.id) + (it.ok ? "" : " (не влезла в сумку)") : ""].filter(Boolean).join(" и ") || "получено"}`,
+            `Награда ${g.p}%: ${
+              [
+                g.c ? money(g.c).replace(/<[^>]+>/g, "") : "",
+                it ? (ITEM_RU[it.id] || it.id) + (it.ok ? "" : " (не влезла в сумку)") : "",
+              ]
+                .filter(Boolean)
+                .join(" и ") || "получено"
+            }`,
             !!(it && !it.ok),
           );
           take(r);
@@ -8583,7 +10446,14 @@
       window.LGDailies = {
         sync() {
           const d = dl(),
-            k = d ? JSON.stringify([d.n, d.of, d.mk, d.s]) : "";
+            k = d
+              ? JSON.stringify([
+                  d.n,
+                  d.of,
+                  d.mk,
+                  d.s,
+                ])
+              : "";
           if (k !== dlKey) {
             dlKey = k;
             live = null;
@@ -8637,7 +10507,12 @@
     until: 0,
   };
   const GLE_TTL = 5 * 60e3,
-    GLE_STEPS = [5e3, 10e3, 30e3, 60e3];
+    GLE_STEPS = [
+      5e3,
+      10e3,
+      30e3,
+      60e3,
+    ];
   const gleFail = () => {
     GLE.until =
       Date.now() +
@@ -8649,8 +10524,14 @@
   const gleWait = () => Math.max(0, GLE.until - Date.now());
   function gleGet(p) {
     if (gleWait() > 0)
-      return Promise.resolve({ ok: false, error: "канал сейчас не отвечает", wait: gleWait() });
-    return fetch((window.LG_BASE || "") + "/api/guilds" + p, { credentials: "same-origin" }).then(
+      return Promise.resolve({
+        ok: false,
+        error: "канал сейчас не отвечает",
+        wait: gleWait(),
+      });
+    return fetch((window.LG_BASE || "") + "/api/guilds" + p, {
+      credentials: "same-origin",
+    }).then(
       async (r) => {
         if (r.status === 429 || r.status >= 500) gleFail();
         else {
@@ -8659,14 +10540,25 @@
         }
         try {
           const x = await r.json();
-          return x && typeof x === "object" ? x : { ok: false, error: "нет ответа" };
+          return x && typeof x === "object"
+            ? x
+            : {
+                ok: false,
+                error: "нет ответа",
+              };
         } catch (e) {
-          return { ok: false, error: "нет ответа" };
+          return {
+            ok: false,
+            error: "нет ответа",
+          };
         }
       },
       () => {
         gleFail();
-        return { ok: false, error: "нет связи" };
+        return {
+          ok: false,
+          error: "нет связи",
+        };
       },
     );
   }
@@ -8703,7 +10595,9 @@
       return;
     }
     try {
-      window.LGGuilds.pick({ from: "level2" });
+      window.LGGuilds.pick({
+        from: "level2",
+      });
     } catch (e) {
       console.warn("[гильдии] подобрать гильдию", e);
     }
@@ -8762,7 +10656,13 @@
     if (n !== GLE.BADGE) {
       GLE.BADGE = n;
       try {
-        window.dispatchEvent(new CustomEvent("lgguilds", { detail: { n } }));
+        window.dispatchEvent(
+          new CustomEvent("lgguilds", {
+            detail: {
+              n,
+            },
+          }),
+        );
       } catch (e) {
         console.warn("[гильдии] счётчик", e);
       }
@@ -8797,7 +10697,14 @@
       esc = (t) =>
         String(t ?? "").replace(
           /[&<>"']/g,
-          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
         );
     const hm = x.at
       ? new Date(+x.at).toLocaleTimeString("ru-RU", {
@@ -8814,7 +10721,9 @@
       if (!b) return;
       if (b.dataset.ga === "go") {
         try {
-          window.LGGuilds.open({ view: "war" });
+          window.LGGuilds.open({
+            view: "war",
+          });
         } catch (er) {
           console.warn("[гильдии] в оборону", er);
         }
@@ -8838,7 +10747,13 @@
     if (JSON.stringify(a) === JSON.stringify(GLG)) return;
     GLG = a;
     try {
-      window.dispatchEvent(new CustomEvent("lggather", { detail: { list: a.slice() } }));
+      window.dispatchEvent(
+        new CustomEvent("lggather", {
+          detail: {
+            list: a.slice(),
+          },
+        }),
+      );
     } catch (e) {
       console.warn("[гильдии] сбор", e);
     }
@@ -8963,7 +10878,14 @@
       },
     };
 
-  const GHE = { IDX: null, idxAt: 0, idxP: null, off: !!window.LGGuildHall, tick: 0, win: null };
+  const GHE = {
+    IDX: null,
+    idxAt: 0,
+    idxP: null,
+    off: !!window.LGGuildHall,
+    tick: 0,
+    win: null,
+  };
   const GHE_TTL = 60e3,
     GHE_PUSH = 300e3;
   function gheIndex(force) {
@@ -8983,7 +10905,12 @@
         async (r) => {
           try {
             const x = await r.json();
-            return x && typeof x === "object" ? x : { ok: false, error: "нет ответа" };
+            return x && typeof x === "object"
+              ? x
+              : {
+                  ok: false,
+                  error: "нет ответа",
+                };
           } catch (e) {
             return {
               ok: false,
@@ -8991,7 +10918,10 @@
             };
           }
         },
-        () => ({ ok: false, error: "нет связи" }),
+        () => ({
+          ok: false,
+          error: "нет связи",
+        }),
       )
       .then((r) => {
         GHE.IDX = r;
@@ -9080,23 +11010,39 @@
       take() {
         GHE.off = true;
         clearInterval(GHE.tick);
-        return { IDX: GHE.IDX, idxAt: GHE.idxAt };
+        return {
+          IDX: GHE.IDX,
+          idxAt: GHE.idxAt,
+        };
       },
     };
 
-  const TVE = { IDX: null, idxAt: 0, idxP: null, off: !!window.LGTavern, win: null };
+  const TVE = {
+    IDX: null,
+    idxAt: 0,
+    idxP: null,
+    off: !!window.LGTavern,
+    win: null,
+  };
   const TVE_TTL = 60e3;
   function tveIndex(force) {
     const I = TVE.IDX,
       ttl = I && !I.ok && (I.closed || I.error === "войди через Twitch") ? 10 * TVE_TTL : TVE_TTL;
     if (!force && I && Date.now() - TVE.idxAt < ttl) return Promise.resolve(I);
     if (TVE.idxP) return TVE.idxP;
-    TVE.idxP = fetch((window.LG_BASE || "") + "/api/tavern", { credentials: "same-origin" })
+    TVE.idxP = fetch((window.LG_BASE || "") + "/api/tavern", {
+      credentials: "same-origin",
+    })
       .then(
         async (r) => {
           try {
             const x = await r.json();
-            return x && typeof x === "object" ? x : { ok: false, error: "нет ответа" };
+            return x && typeof x === "object"
+              ? x
+              : {
+                  ok: false,
+                  error: "нет ответа",
+                };
           } catch (e) {
             return {
               ok: false,
@@ -9104,7 +11050,10 @@
             };
           }
         },
-        () => ({ ok: false, error: "нет связи" }),
+        () => ({
+          ok: false,
+          error: "нет связи",
+        }),
       )
       .then((r) => {
         TVE.IDX = r;
@@ -9147,11 +11096,16 @@
 
       take() {
         TVE.off = true;
-        return { IDX: TVE.IDX, idxAt: TVE.idxAt };
+        return {
+          IDX: TVE.IDX,
+          idxAt: TVE.idxAt,
+        };
       },
     };
 
-  const DMW = { files: null };
+  const DMW = {
+    files: null,
+  };
   function dmwFiles() {
     if (window.LGDistrictWin) return Promise.resolve(window.LGDistrictWin);
     if (!DMW.files)
@@ -9231,7 +11185,13 @@
     api: (p, body) => api(p, body),
     toast: (t, bad) => toast(t, bad),
     now: () => now(),
-    me: () => (ME && ME.user ? { login: ME.user.login, name: ME.user.name } : null),
+    me: () =>
+      ME && ME.user
+        ? {
+            login: ME.user.login,
+            name: ME.user.name,
+          }
+        : null,
     channel: () => (CH ? CH.login.toLowerCase() : ""),
     live: () => !!(ES && esOk),
   };
@@ -9364,7 +11324,13 @@
     api: (p, body) => rootApi(p, body),
     toast: (t, bad) => toast(t, bad),
     now: () => now(),
-    me: () => (ME && ME.user ? { login: ME.user.login, name: ME.user.name } : null),
+    me: () =>
+      ME && ME.user
+        ? {
+            login: ME.user.login,
+            name: ME.user.name,
+          }
+        : null,
     channel: () => (CH ? CH.login.toLowerCase() : ""),
     login: () => window.LG_LOGIN || "/auth/login",
 
@@ -9405,7 +11371,12 @@
     arenaLoading = null;
   const arenaOk = () => !!(ME && ME.ar && ME.user) && !inJail();
 
-  const ARN = { d: null, at: 0, busy: false, ev: false };
+  const ARN = {
+    d: null,
+    at: 0,
+    busy: false,
+    ev: false,
+  };
   const arnOn = () => !!(ME && ME.arn) && arenaOk();
   const arnKey = () =>
     "lgArSeen:" +
@@ -9497,7 +11468,11 @@
     arnSave(s);
     arnDraw();
   }
-  window.LGArenaN = { view: arnView, week: arnWeek, on: () => !!ARN.d && arnOn() };
+  window.LGArenaN = {
+    view: arnView,
+    week: arnWeek,
+    on: () => !!ARN.d && arnOn(),
+  };
   function arnInit() {
     if (ARN.ev) return;
     ARN.ev = true;
@@ -9532,7 +11507,13 @@
   const AX = {
     api: (p, body) => api(p, body),
     toast: (t, bad) => toast(t, bad),
-    me: () => (ME && ME.user ? { login: ME.user.login, name: ME.user.name } : null),
+    me: () =>
+      ME && ME.user
+        ? {
+            login: ME.user.login,
+            name: ME.user.name,
+          }
+        : null,
     money: (n) => SU.money(n, n, () => part("coins")),
     on: () => $("#tab-arena").classList.contains("on"),
 
@@ -9648,7 +11629,12 @@
       kind = CQ_KIND[w.k] || "";
     return (
       "Отряд сейчас: " +
-      ([place, kind && !w.town ? kind : ""].filter(Boolean).join(" · ") || "в пути")
+      ([
+        place,
+        kind && !w.town ? kind : "",
+      ]
+        .filter(Boolean)
+        .join(" · ") || "в пути")
     );
   }
   function cityCard() {
@@ -9664,10 +11650,22 @@
         }
       : null;
     const figs = [
-      ["cq-otr-1", null],
-      ["cq-otr-2", null],
-      [me, v],
-      ["cq-otr-3", null],
+      [
+        "cq-otr-1",
+        null,
+      ],
+      [
+        "cq-otr-2",
+        null,
+      ],
+      [
+        me,
+        v,
+      ],
+      [
+        "cq-otr-3",
+        null,
+      ],
     ]
       .map(
         ([l, fv], i) =>
@@ -9762,20 +11760,32 @@
     if (!w) return null;
     CW.delete(p);
     return Date.now() - w.t < CW_MS
-      ? w.p.then((r) => (r && +r.now > 0 && w.at ? { ...r, now: +r.now + (Date.now() - w.at) } : r))
+      ? w.p.then((r) =>
+          r && +r.now > 0 && w.at
+            ? {
+                ...r,
+                now: +r.now + (Date.now() - w.at),
+              }
+            : r,
+        )
       : null;
   }
   function cityPre(idle) {
     const h = ME && ME.hero,
       V = window.LG_CITYV || {},
-      o = { idle };
+      o = {
+        idle,
+      };
     tabPre("city", idle);
     const jail = inJail(),
       far = !!h && !jail && !!(h.tw || (h.hm && h.hm.id && !h.hm.none));
     const vend = (k) => (V[k] ? "/site/vendor/" + V[k] : "");
     preJs(vend("pixi"), o);
     preJs(vend("pixiEval"), o);
-    preJs(vend("font"), { idle, as: "fetch" });
+    preJs(vend("font"), {
+      idle,
+      as: "fetch",
+    });
     if (far) preJs(`/site/towngen.js?v=${V.tg || ""}`, o);
     if (far && ME.tn) {
       preJs(`/site/tk-map.js?v=${V.km || ""}`, o);
@@ -9786,7 +11796,11 @@
       return;
     const ask = (p) => {
       if (CW.has(p)) return;
-      const w = { p: null, t: Date.now(), at: 0 };
+      const w = {
+        p: null,
+        t: Date.now(),
+        at: 0,
+      };
       w.p = Promise.resolve(api(p)).then((r) => {
         w.at = Date.now();
         return r;
@@ -9903,7 +11917,10 @@
   function mineFiles() {
     if (mineLoading) return mineLoading;
 
-    mineLoading = Promise.all([tabFiles("mine"), lazy("pick")])
+    mineLoading = Promise.all([
+      tabFiles("mine"),
+      lazy("pick"),
+    ])
       .then(([r]) => r)
       .catch((e) => {
         mineLoading = null;
@@ -9953,7 +11970,15 @@
       );
 
   function mineGw(el) {
-    const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+    const GST = [
+      "legion",
+      "cats",
+      "monkeys",
+      "veggies",
+      "42brothers",
+      "cherts",
+      "ugabugi",
+    ];
     let s = "";
     try {
       s = String(
@@ -9986,7 +12011,21 @@
     d.setAttribute("role", "dialog");
     d.setAttribute("aria-label", "Шахты наших городов");
     mineGw(d);
-    d.innerHTML = `<div class="mn-board panel mn-go"><h3 class="h3">Шахты наших городов</h3><p class="muted">Шахта есть в каждом городе ваших округов. Чем опаснее округ (★), тем богаче руда; у каждой природы - свой самоцвет.</p><ul>${list.map((m) => `<li><button type="button" class="btn ghost" data-go="${esc(m.id)}"><span aria-hidden="true">⛏</span><b>${esc(m.id === "home" ? (v3t ? "Шахта Города" : "Домашняя шахта") : m.nm)} ${"★".repeat(Math.max(1, Math.min(5, m.dg)))}</b><small>${esc([m.dist, BIO_RU[m.bi]].filter(Boolean).join(" · "))}${m.gem ? ` · самоцвет: ${esc(GEM_RU[m.gem] || m.gem)}` : ""}</small>${m.busy ? "<em>твой герой копает здесь</em>" : ""}</button></li>`).join("")}${crLi}</ul><button type="button" class="btn primary" data-x>Закрыть</button></div>`;
+    d.innerHTML = `<div class="mn-board panel mn-go"><h3 class="h3">Шахты наших городов</h3><p class="muted">Шахта есть в каждом городе ваших округов. Чем опаснее округ (★), тем богаче руда; у каждой природы - свой самоцвет.</p><ul>${list
+      .map(
+        (m) =>
+          `<li><button type="button" class="btn ghost" data-go="${esc(m.id)}"><span aria-hidden="true">⛏</span><b>${esc(m.id === "home" ? (v3t ? "Шахта Города" : "Домашняя шахта") : m.nm)} ${"★".repeat(Math.max(1, Math.min(5, m.dg)))}</b><small>${esc(
+            [
+              m.dist,
+              BIO_RU[m.bi],
+            ]
+              .filter(Boolean)
+              .join(" · "),
+          )}${m.gem ? ` · самоцвет: ${esc(GEM_RU[m.gem] || m.gem)}` : ""}</small>${m.busy ? "<em>твой герой копает здесь</em>" : ""}</button></li>`,
+      )
+      .join(
+        "",
+      )}${crLi}</ul><button type="button" class="btn primary" data-x>Закрыть</button></div>`;
 
     const shut = SU.layer(d);
     d.querySelector("[data-x]").onclick = shut;
@@ -10005,7 +12044,9 @@
         };
     }
     try {
-      d.querySelector("[data-go]").focus({ preventScroll: true });
+      d.querySelector("[data-go]").focus({
+        preventScroll: true,
+      });
     } catch {}
   }
 
@@ -10079,8 +12120,12 @@
           clearTimeout(t);
           res();
         };
-      l.addEventListener("load", done, { once: true });
-      l.addEventListener("error", done, { once: true });
+      l.addEventListener("load", done, {
+        once: true,
+      });
+      l.addEventListener("error", done, {
+        once: true,
+      });
     });
   }
   const fish2On = () =>
@@ -10152,7 +12197,10 @@
         f2PreDone = false;
       });
     };
-    if (typeof requestIdleCallback === "function") requestIdleCallback(go, { timeout: 4000 });
+    if (typeof requestIdleCallback === "function")
+      requestIdleCallback(go, {
+        timeout: 4000,
+      });
     else setTimeout(go, 1500);
   }
   function f2Leg() {
@@ -10163,7 +12211,11 @@
     f2LegAt = L.at;
     fish2Files()
       .then(() => {
-        if (window.LGFish2 && window.LGFish2.ann) window.LGFish2.ann({ n: L.who, kg: L.kg });
+        if (window.LGFish2 && window.LGFish2.ann)
+          window.LGFish2.ann({
+            n: L.who,
+            kg: L.kg,
+          });
       })
       .catch(() => null);
   }
@@ -10216,7 +12268,9 @@
         pinTip: (el, p) => candyTip(el, p.n),
 
         equip: async (uid) => {
-          const r = await api("/api/equip", { uid });
+          const r = await api("/api/equip", {
+            uid,
+          });
           if (r && r.ok && r.hero) {
             ME.hero = r.hero;
             last = "";
@@ -10225,7 +12279,9 @@
           return r;
         },
         unequip: async (slot) => {
-          const r = await api("/api/unequip", { slot });
+          const r = await api("/api/unequip", {
+            slot,
+          });
           if (r && r.ok && r.hero) {
             ME.hero = r.hero;
             last = "";
@@ -10291,7 +12347,11 @@
       }
       const k = r.channel,
         a = k.appeal,
-        ST = { new: "на рассмотрении", lifted: "бан снят", rejected: "отказано" };
+        ST = {
+          new: "на рассмотрении",
+          lifted: "бан снят",
+          rejected: "отказано",
+        };
       const info = a
         ? `<p>Твоё обжалование - <b>${esc(ST[a.st] || a.st)}</b></p><p class="q">${esc(a.text)}</p>${a.answer ? `<p><b>Ответ:</b> ${esc(a.answer)}</p>` : ""}`
         : "";
@@ -10310,7 +12370,10 @@
         max: r.max || 500,
         empty: "Напиши, почему бан стоит снять.",
         send: (text) =>
-          api("/api/appeal", { kind: "channel", text }).then((x) => {
+          api("/api/appeal", {
+            kind: "channel",
+            text,
+          }).then((x) => {
             if (x && x.ok) toast("Обжалование отправлено");
             return x;
           }),
@@ -10355,7 +12418,13 @@
     window.LGCity.open(el, CX);
   }
 
-  const BF = { el: null, up: 0, t: 0, min: false, loading: null };
+  const BF = {
+    el: null,
+    up: 0,
+    t: 0,
+    min: false,
+    loading: null,
+  };
   try {
     BF.min = localStorage.getItem("lgBugMin") === "1";
   } catch {}
@@ -10385,7 +12454,10 @@
     };
     const kick = () => bfSoon();
     window.addEventListener("resize", kick);
-    window.addEventListener("scroll", kick, { passive: true, capture: true });
+    window.addEventListener("scroll", kick, {
+      passive: true,
+      capture: true,
+    });
     if (window.visualViewport) window.visualViewport.addEventListener("resize", kick);
     document.addEventListener("focusin", kick);
     document.addEventListener("focusout", () => bfLater(60));
@@ -10409,7 +12481,11 @@
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ["class", "hidden", "open"],
+        attributeFilter: [
+          "class",
+          "hidden",
+          "open",
+        ],
       });
     } catch {}
   }
@@ -10439,7 +12515,10 @@
       bfSoon();
     }, ms);
   }
-  window.LGBugFab = { placed: () => bfN, pending: () => !!BF.t || bfW > 0 };
+  window.LGBugFab = {
+    placed: () => bfN,
+    pending: () => !!BF.t || bfW > 0,
+  };
   const BF_IA =
     'button, a[href], input, textarea, select, label, summary, [role="button"], [role="tab"], [role="slider"], [contenteditable]:not([contenteditable="false"]), [tabindex]:not([tabindex="-1"])';
 
@@ -10464,13 +12543,31 @@
   }
   function bfHit(x, y, w, h) {
     for (const [px, py] of [
-      [x + 3, y + 3],
-      [x + w - 3, y + 3],
-      [x + 3, y + h - 3],
-      [x + w - 3, y + h - 3],
-      [x + w / 2, y + h / 2],
+      [
+        x + 3,
+        y + 3,
+      ],
+      [
+        x + w - 3,
+        y + 3,
+      ],
+      [
+        x + 3,
+        y + h - 3,
+      ],
+      [
+        x + w - 3,
+        y + h - 3,
+      ],
+      [
+        x + w / 2,
+        y + h / 2,
+      ],
     ]) {
-      if (py < 0 || px < 0) return { top: 0 };
+      if (py < 0 || px < 0)
+        return {
+          top: 0,
+        };
       for (const e of document.elementsFromPoint(px, py)) {
         if (BF.el.contains(e)) continue;
         const b = bfBlock(e);
@@ -10547,7 +12644,9 @@
           rel: "stylesheet",
           href: "/site/bugreport.css" + (v.css ? "?v=" + v.css : ""),
         }),
-        add("script", { src: "/site/bugreport.js" + (v.js ? "?v=" + v.js : "") }),
+        add("script", {
+          src: "/site/bugreport.js" + (v.js ? "?v=" + v.js : ""),
+        }),
       ]).catch((e) => {
         BF.loading = null;
         throw e;
@@ -10596,13 +12695,22 @@
         const b = BF.el && BF.el.querySelector(".bugfab-b");
         if (b && BF.el.contains(document.activeElement) === false)
           try {
-            b.focus({ preventScroll: true });
+            b.focus({
+              preventScroll: true,
+            });
           } catch {}
       },
     };
   }
 
-  const ANT = { q: [], cur: null, el: null, anim: null, fade: null, offBg: null };
+  const ANT = {
+    q: [],
+    cur: null,
+    el: null,
+    anim: null,
+    fade: null,
+    offBg: null,
+  };
   const ANT_LS = "lgAnnRun",
     ANT_PX = 140,
     ANT_CALM = 5000;
@@ -10671,7 +12779,11 @@
           antMark(a.p);
           continue;
         }
-        ANT.q.push({ p: String(a.p), t: String(a.t), g: !!a.g });
+        ANT.q.push({
+          p: String(a.p),
+          t: String(a.t),
+          g: !!a.g,
+        });
       }
       antNext();
     }
@@ -10730,23 +12842,53 @@
       try {
         ANT.fade.cancel();
       } catch {}
-    ANT.fade = el.animate([{ opacity: 0 }, { opacity: 1 }], {
-      duration: 220,
-      easing: "ease-out",
-      fill: "both",
-    });
+    ANT.fade = el.animate(
+      [
+        {
+          opacity: 0,
+        },
+        {
+          opacity: 1,
+        },
+      ],
+      {
+        duration: 220,
+        easing: "ease-out",
+        fill: "both",
+      },
+    );
     if (calm) {
       t.style.transform = "";
-      ANT.anim = t.animate([{ opacity: 1 }, { opacity: 1 }], { duration: ANT_CALM });
+      ANT.anim = t.animate(
+        [
+          {
+            opacity: 1,
+          },
+          {
+            opacity: 1,
+          },
+        ],
+        {
+          duration: ANT_CALM,
+        },
+      );
     } else {
       const from = v.clientWidth,
         dist = from + t.scrollWidth;
       ANT.anim = t.animate(
         [
-          { transform: `translate3d(${from}px,0,0)` },
-          { transform: `translate3d(${-t.scrollWidth}px,0,0)` },
+          {
+            transform: `translate3d(${from}px,0,0)`,
+          },
+          {
+            transform: `translate3d(${-t.scrollWidth}px,0,0)`,
+          },
         ],
-        { duration: Math.round((dist / ANT_PX) * 1000), easing: "linear", fill: "both" },
+        {
+          duration: Math.round((dist / ANT_PX) * 1000),
+          easing: "linear",
+          fill: "both",
+        },
       );
     }
     const a = ANT.anim;
@@ -10790,17 +12932,32 @@
       done();
       return;
     }
-    ANT.fade = el.animate([{ opacity: 1 }, { opacity: 0 }], {
-      duration: 260,
-      easing: "ease-in",
-      fill: "both",
-    });
+    ANT.fade = el.animate(
+      [
+        {
+          opacity: 1,
+        },
+        {
+          opacity: 0,
+        },
+      ],
+      {
+        duration: 260,
+        easing: "ease-in",
+        fill: "both",
+      },
+    );
     ANT.fade.onfinish = done;
   }
   window.LGAnnTick = {
     held: antHeld,
     event: annEvent,
-    now: () => (ANT.cur ? { ...ANT.cur } : null),
+    now: () =>
+      ANT.cur
+        ? {
+            ...ANT.cur,
+          }
+        : null,
     queue: () => ANT.q.map((x) => x.p),
   };
 
@@ -10832,15 +12989,21 @@
       if (!T) return;
       if (on && !nhEdgeOn) {
         nhEdgeOn = true;
-        T.addEventListener("scroll", nhEdgeUpd, { passive: true });
-        window.addEventListener("resize", nhEdgeUpd, { passive: true });
+        T.addEventListener("scroll", nhEdgeUpd, {
+          passive: true,
+        });
+        window.addEventListener("resize", nhEdgeUpd, {
+          passive: true,
+        });
         if (window.MutationObserver) {
           nhMo = new MutationObserver(nhEdgeUpd);
           nhMo.observe(T, {
             subtree: true,
             childList: true,
             attributes: true,
-            attributeFilter: ["hidden"],
+            attributeFilter: [
+              "hidden",
+            ],
           });
         }
       }
@@ -10872,9 +13035,9 @@
       const nb = window.LGBoot && window.LGBoot.take ? window.LGBoot.take("/api/news/head") : null;
       (
         nb ||
-        fetch((window.LG_BASE || "") + "/api/news/head", { credentials: "same-origin" }).then(
-          (r) => (r.ok ? r.json() : null),
-        )
+        fetch((window.LG_BASE || "") + "/api/news/head", {
+          credentials: "same-origin",
+        }).then((r) => (r.ok ? r.json() : null))
       )
         .then((h) => {
           if (!h || !h.ok || !h.last) return;
@@ -10884,11 +13047,16 @@
         })
         .catch(() => null);
     };
-    window.LGNewsHead = { dot: nhDot };
+    window.LGNewsHead = {
+      dot: nhDot,
+    };
     if (!window.LG_DOCK && !window.LG_DEMO) {
       const nhGo = () => setTimeout(nhCheck, 1500);
       if (document.readyState === "complete") nhGo();
-      else window.addEventListener("load", nhGo, { once: true });
+      else
+        window.addEventListener("load", nhGo, {
+          once: true,
+        });
     }
   }
 
@@ -10917,7 +13085,14 @@
     "fullscreen",
     "fullscreen-exit",
   ]);
-  const GU_STY = new Set(["cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"]);
+  const GU_STY = new Set([
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ]);
 
   const guSty = () => {
     try {
@@ -10946,7 +13121,16 @@
       if (im.getAttribute("src") !== u) im.setAttribute("src", u);
     });
   }
-  const GU = { on: false, el: null, bar: null, pop: null, popKind: "", win: "", tick: 0, ist: "" };
+  const GU = {
+    on: false,
+    el: null,
+    bar: null,
+    pop: null,
+    popKind: "",
+    win: "",
+    tick: 0,
+    ist: "",
+  };
   const guOn = () => !DOCK && !!(ME && ME.user && ME.hero && ME.hero.gu && ME.hero.cy) && !inJail();
   const guCityOn = () => GU.on && $("#tab-city").classList.contains("on");
 
@@ -10976,7 +13160,9 @@
     return b;
   }
 
-  const GU_FRAME = { hero: 1 };
+  const GU_FRAME = {
+    hero: 1,
+  };
   function guDim(on) {
     let d = GU.dim;
     if (!d && on) {
@@ -11030,14 +13216,21 @@
     if (o && o.bag)
       setTimeout(() => {
         const g = el.querySelector(".bag");
-        if (g) g.scrollIntoView({ block: "start" });
+        if (g)
+          g.scrollIntoView({
+            block: "start",
+          });
       }, 0);
 
     setTimeout(() => {
-      const x = [b.querySelector(".gu-wx"), b.querySelector(".gu-wc")].find(
-        (e) => e && e.getClientRects().length,
-      );
-      if (x && GU.win === id) x.focus({ preventScroll: true });
+      const x = [
+        b.querySelector(".gu-wx"),
+        b.querySelector(".gu-wc"),
+      ].find((e) => e && e.getClientRects().length);
+      if (x && GU.win === id)
+        x.focus({
+          preventScroll: true,
+        });
     }, 0);
     bfSoon();
     guChat();
@@ -11068,7 +13261,10 @@
       const b = GU.el.querySelector(
         `[data-gu="${id === "hero" ? "hero" : id === "season" || id === "legion" ? "rating" : "map"}"]`,
       );
-      if (b) b.focus({ preventScroll: true });
+      if (b)
+        b.focus({
+          preventScroll: true,
+        });
     }
     bfSoon();
     guChat();
@@ -11168,8 +13364,16 @@
 
   function guCoinsHtml(money, size = 18) {
     const n = Math.max(0, Math.floor(+money || 0)),
-      p = { g: Math.floor(n / 10000), s: Math.floor(n / 100) % 100, b: n % 100 };
-    const ks = ["g", "s", "b"].filter((k) => p[k] > 0);
+      p = {
+        g: Math.floor(n / 10000),
+        s: Math.floor(n / 100) % 100,
+        b: n % 100,
+      };
+    const ks = [
+      "g",
+      "s",
+      "b",
+    ].filter((k) => p[k] > 0);
     if (!ks.length) ks.push("b");
     const C = guCoinPart(),
       key = (C ? "c" : "e") + ks.map((k) => k + p[k]).join("");
@@ -11178,7 +13382,15 @@
       html: ks
         .map(
           (k) =>
-            `<span class="gu-c gu-c-${k}" title="${C && C[k] ? C[k].name : { g: "золото", s: "серебро", b: "медь" }[k]}">${C && C.svg ? C.svg(k, size) : guIco("coin")}<b>${p[k]}</b></span>`,
+            `<span class="gu-c gu-c-${k}" title="${
+              C && C[k]
+                ? C[k].name
+                : {
+                    g: "золото",
+                    s: "серебро",
+                    b: "медь",
+                  }[k]
+            }">${C && C.svg ? C.svg(k, size) : guIco("coin")}<b>${p[k]}</b></span>`,
         )
         .join(""),
     };
@@ -11303,7 +13515,9 @@
       qb.classList.remove("dl-ready");
       delete d.querySelector(".gu-ql").dataset.dl;
       const done = qd.filter((x) => x.done || x.cl).length,
-        ord = [...qd].sort((a, b) => !!(a.done || a.cl) - !!(b.done || b.cl));
+        ord = [
+          ...qd,
+        ].sort((a, b) => !!(a.done || a.cl) - !!(b.done || b.cl));
       guText(".gu-qh b", `${done}/${qd.length}`);
 
       const html = ord
@@ -11422,7 +13636,15 @@
       .filter((a) => a && a.id && a.t && !shut.has(String(a.id)) && !(T && T.held(a)))
       .slice(0, 2);
     const on = !!list.length && guAnnCity();
-    const key = on ? JSON.stringify(list.map((a) => [a.id, a.t, !!a.g])) : "";
+    const key = on
+      ? JSON.stringify(
+          list.map((a) => [
+            a.id,
+            a.t,
+            !!a.g,
+          ]),
+        )
+      : "";
     if (box.dataset.k !== key) {
       box.dataset.k = key;
       box.textContent = "";
@@ -11545,17 +13767,28 @@
       ME.user
     ) {
       window.LGProfile.open(ME.user.login).then((ok) => {
-        if (!ok) guWin("hero", { gear: true });
+        if (!ok)
+          guWin("hero", {
+            gear: true,
+          });
       });
       return;
     }
-    if (k === "hero-gear") return guWin("hero", { gear: true });
-    if (k === "bag") return guWin("hero", { bag: true });
+    if (k === "hero-gear")
+      return guWin("hero", {
+        gear: true,
+      });
+    if (k === "bag")
+      return guWin("hero", {
+        bag: true,
+      });
     if (k === "arena") return arenaOk() ? guWin("arena") : toast("Арена пока закрыта");
     if (k === "guild") {
       if (window.LGGuilds && typeof window.LGGuilds.open === "function") {
         try {
-          window.LGGuilds.open({ big: true });
+          window.LGGuilds.open({
+            big: true,
+          });
         } catch (er) {
           console.warn("[игра] гильдия", er);
         }
@@ -11567,7 +13800,10 @@
     if (k === "gather") {
       if (window.LGGuilds && typeof window.LGGuilds.open === "function") {
         try {
-          window.LGGuilds.open({ big: true, view: "gather" });
+          window.LGGuilds.open({
+            big: true,
+            view: "gather",
+          });
         } catch (er) {
           console.warn("[игра] сбор", er);
         }
@@ -11593,8 +13829,13 @@
       const C = window.LGCity;
       if (!C || !C.showSet) return;
       if (k === "e-all" || k === "e-fr" || k === "e-gl" || k === "e-none")
-        C.showSet({ mode: k.slice(2) });
-      else if (k.startsWith("e-cap")) C.showSet({ cap: +k.slice(5) || 0 });
+        C.showSet({
+          mode: k.slice(2),
+        });
+      else if (k.startsWith("e-cap"))
+        C.showSet({
+          cap: +k.slice(5) || 0,
+        });
       guPop("eye", null, true);
       guTick();
       return;
@@ -11614,7 +13855,9 @@
       const MM = guMM();
       if (MM) {
         try {
-          MM.open({ tab: "rating" });
+          MM.open({
+            tab: "rating",
+          });
           return;
         } catch (er) {
           console.warn("[игра] рейтинг", er);
@@ -11642,7 +13885,9 @@
     const MM = guMM();
     if (MM) {
       try {
-        MM.open({ tab: "map" });
+        MM.open({
+          tab: "map",
+        });
         return;
       } catch (er) {
         console.warn("[игра] мини-карта", er);
@@ -11680,7 +13925,11 @@
       ? `<button type="button" role="menuitemradio" aria-checked="${!!on}" data-gu="${k}"><i class="gu-rd" aria-hidden="true"></i>${t}</button>`
       : "";
   function guEye() {
-    const sh = guShow() || { mode: "all", cap: 0, fr: false };
+    const sh = guShow() || {
+      mode: "all",
+      cap: 0,
+      fr: false,
+    };
 
     const seg = (k, t, on, show = true, lab = "") =>
       show
@@ -11693,7 +13942,13 @@
       seg("e-gl", "Гильдию", sh.mode === "gl", !!sh.gl, "Только гильдию") +
       seg("e-none", "Никого", sh.mode === "none") +
       '</div><p class="gu-pt gu-ptc" title="Меньше игроков - легче для слабого ПК и телефона">Сколько максимум</p><div class="gu-cap-r" role="group" aria-label="Сколько игроков показывать максимум">' +
-      [0, 50, 25, 10, 5]
+      [
+        0,
+        50,
+        25,
+        10,
+        5,
+      ]
         .map((n) =>
           seg(
             `e-cap${n}`,
@@ -11766,7 +14021,10 @@
         (foc && GU.pop.querySelector(`[data-gu="${foc}"]`)) ||
         GU.pop.querySelector('[aria-checked="true"]') ||
         GU.pop.querySelector("button");
-      if (f && (btn || keep)) f.focus({ preventScroll: true });
+      if (f && (btn || keep))
+        f.focus({
+          preventScroll: true,
+        });
       return;
     }
     eb.setAttribute("aria-expanded", "false");
@@ -11793,7 +14051,10 @@
     GU.popKind = kind;
     if (mb) mb.setAttribute("aria-expanded", String(kind === "menu"));
     const f = GU.pop.querySelector("button");
-    if (f && btn) f.focus({ preventScroll: true });
+    if (f && btn)
+      f.focus({
+        preventScroll: true,
+      });
   }
   document.addEventListener(
     "pointerdown",
@@ -11843,9 +14104,9 @@
         return;
       }
       if (R.requestFullscreen) {
-        R.requestFullscreen({ navigationUI: "hide" }).catch(() =>
-          toast("На весь экран - недоступно"),
-        );
+        R.requestFullscreen({
+          navigationUI: "hide",
+        }).catch(() => toast("На весь экран - недоступно"));
         return;
       }
     } catch (e) {}
@@ -11896,7 +14157,9 @@
             () => {
               if (!window.LGCity) cityPre(true);
             },
-            { timeout: 5000 },
+            {
+              timeout: 5000,
+            },
           );
       }
     }
@@ -11931,11 +14194,22 @@
       pushV.clear();
       if (pushHello++)
         for (const w of window.LGSnapW)
-          window.dispatchEvent(new CustomEvent("lg-snap", { detail: { n: w, re: 1 } }));
+          window.dispatchEvent(
+            new CustomEvent("lg-snap", {
+              detail: {
+                n: w,
+                re: 1,
+              },
+            }),
+          );
       return;
     }
     if (!pushSeq(d)) return;
-    window.dispatchEvent(new CustomEvent("lg-snap", { detail: d }));
+    window.dispatchEvent(
+      new CustomEvent("lg-snap", {
+        detail: d,
+      }),
+    );
   }
 
   window.LGPushOn = (w) => !!(esOk && window.LGSnapPush && window.LGSnapW && window.LGSnapW.has(w));
@@ -12053,7 +14327,12 @@
       pzEl.remove();
       pzEl = null;
       document.documentElement.classList.remove("lg-pz-on");
-      for (const t of ["keydown", "keypress", "keyup"]) window.removeEventListener(t, pzKey, true);
+      for (const t of [
+        "keydown",
+        "keypress",
+        "keyup",
+      ])
+        window.removeEventListener(t, pzKey, true);
       for (const t of PZ_EV) window.removeEventListener(t, pzStop, true);
       return;
     }
@@ -12066,15 +14345,26 @@
     pzEl.tabIndex = -1;
     pzEl.innerHTML =
       '<div class="lg-pz-w"><div class="lg-pz-ico" aria-hidden="true"></div><p class="lg-pz-t" id="lg-pz-t">Пауза игры, рестарт серверов</p><p class="lg-pz-n">Ничего не теряется, игра продолжится сама</p><p class="lg-pz-c">Чаты работают - можно писать</p></div>';
-    for (const t of PZ_EV) window.addEventListener(t, pzStop, { capture: true, passive: false });
+    for (const t of PZ_EV)
+      window.addEventListener(t, pzStop, {
+        capture: true,
+        passive: false,
+      });
     document.body.appendChild(pzEl);
     document.documentElement.classList.add("lg-pz-on");
-    for (const t of ["keydown", "keypress", "keyup"]) window.addEventListener(t, pzKey, true);
+    for (const t of [
+      "keydown",
+      "keypress",
+      "keyup",
+    ])
+      window.addEventListener(t, pzKey, true);
     try {
       if (!pzChat(document.activeElement)) {
         if (document.activeElement && document.activeElement !== document.body)
           document.activeElement.blur();
-        pzEl.focus({ preventScroll: true });
+        pzEl.focus({
+          preventScroll: true,
+        });
       }
     } catch (e) {
       console.warn("[сайт] фокус на паузе", e);
@@ -12150,7 +14440,11 @@
   function pauseEvent(d) {
     if (!d) return;
     pauseWarn(d.on ? 0 : d.warnAt);
-    if (d.on) maintShow({ text: "Пауза игры, рестарт серверов", pause: true });
+    if (d.on)
+      maintShow({
+        text: "Пауза игры, рестарт серверов",
+        pause: true,
+      });
     else {
       verSeen(d.ver);
       if (pzEl && !reloadT) maintShow(null);
@@ -12183,7 +14477,11 @@
           creating: r.creating,
           results: r.results,
           synced: r.synced || (ME && ME.synced),
-          ...(r.fq ? { fq: r.fq } : {}),
+          ...(r.fq
+            ? {
+                fq: r.fq,
+              }
+            : {}),
         };
     const k = JSON.stringify([
       next.user,
@@ -12388,7 +14686,10 @@
 
   const LIVE_POLL_AFTER = 3;
   const LIVE_SLOW_MS = 20000;
-  const liveBack = SU.backoff({ steps: SU.LIVE_STEPS, jitter: 0.5 });
+  const liveBack = SU.backoff({
+    steps: SU.LIVE_STEPS,
+    jitter: 0.5,
+  });
   const liveCan = () => !!window.LGLiveLink && (!!window.EventSource || !!window.WebSocket);
   const pollOk = () =>
     !DEMO &&
@@ -12502,7 +14803,12 @@
         } catch (er) {
           console.error("[сайт] событие «gc»", er);
         }
-        if (d) window.dispatchEvent(new CustomEvent("lg-gchat", { detail: d }));
+        if (d)
+          window.dispatchEvent(
+            new CustomEvent("lg-gchat", {
+              detail: d,
+            }),
+          );
       });
 
       window.addEventListener("lg-gchat", (e) => {
@@ -12617,7 +14923,13 @@
     });
     ES.addEventListener("open", () => {
       if (DOCK) return;
-      window.dispatchEvent(new CustomEvent("lg-gchat", { detail: { k: "re" } }));
+      window.dispatchEvent(
+        new CustomEvent("lg-gchat", {
+          detail: {
+            k: "re",
+          },
+        }),
+      );
       if (window.LGChatOne && window.LGChatOne.resync) window.LGChatOne.resync();
       if (window.LGDm && window.LGDm.resync) window.LGDm.resync();
     });
@@ -12820,7 +15132,13 @@
   }
   tab(t0 === "legion" || t0 === "news" ? t0 : "hero");
 
-  const firstBack = [1000, 2000, 5000, 10000, 30000];
+  const firstBack = [
+    1000,
+    2000,
+    5000,
+    10000,
+    30000,
+  ];
   const first = (n = 0) =>
     load().then((x) => {
       if (!x && !ME && !DEMO) {
@@ -12834,7 +15152,15 @@
     });
   first();
 
-  const meBack = SU.backoff({ steps: [30000, 60000, 180000], jitter: 0.5, up: true });
+  const meBack = SU.backoff({
+    steps: [
+      30000,
+      60000,
+      180000,
+    ],
+    jitter: 0.5,
+    up: true,
+  });
   let meAt = Date.now() + 30000;
   setInterval(() => {
     if (document.visibilityState !== "visible" || busy || DEMO || esOk || SU.hold.left()) return;

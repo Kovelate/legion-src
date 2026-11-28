@@ -11,79 +11,248 @@
     END_DX = -1470;
   const FAIR_Y1 = 1062;
 
-  const AREA = { x0: 40, x1: W - 40, y0: 800, y1: 1900 };
+  const AREA = {
+    x0: 40,
+    x1: W - 40,
+    y0: 800,
+    y1: 1900,
+  };
   const WALL_L = 104;
   const LOW = {
     top: 1040,
-    edge: [1066, 1124],
-    stairs: [
-      [540, 720],
-      [QW + 1020, QW + 1200],
-      [QW + 2620, QW + 2800],
-      [W - 560, W - 380],
+    edge: [
+      1066,
+      1124,
     ],
-    canal: [1500, 1594],
+    stairs: [
+      [
+        540,
+        720,
+      ],
+      [
+        QW + 1020,
+        QW + 1200,
+      ],
+      [
+        QW + 2620,
+        QW + 2800,
+      ],
+      [
+        W - 560,
+        W - 380,
+      ],
+    ],
+    canal: [
+      1500,
+      1594,
+    ],
     bridges: [
-      [1180, 1380],
-      [QW + 560, QW + 760],
-      [QW + 2160, QW + 2360],
-      [QW + 3420, QW + 3620],
+      [
+        1180,
+        1380,
+      ],
+      [
+        QW + 560,
+        QW + 760,
+      ],
+      [
+        QW + 2160,
+        QW + 2360,
+      ],
+      [
+        QW + 3420,
+        QW + 3620,
+      ],
     ],
     benches: [
-      [1600, 1290],
-      [QW + 300, 1310],
-      [QW + 1500, 1300],
-      [QW + 3000, 1290],
-      [QW + 3700, 1310],
-      [900, 1790],
-      [QW + 1200, 1800],
-      [QW + 2700, 1790],
+      [
+        1600,
+        1290,
+      ],
+      [
+        QW + 300,
+        1310,
+      ],
+      [
+        QW + 1500,
+        1300,
+      ],
+      [
+        QW + 3000,
+        1290,
+      ],
+      [
+        QW + 3700,
+        1310,
+      ],
+      [
+        900,
+        1790,
+      ],
+      [
+        QW + 1200,
+        1800,
+      ],
+      [
+        QW + 2700,
+        1790,
+      ],
     ],
     beds: [
-      [980, 1300],
-      [QW + 900, 1290],
-      [QW + 2400, 1300],
-      [QW + 3300, 1780],
-      [400, 1780],
-      [QW + 1900, 1790],
+      [
+        980,
+        1300,
+      ],
+      [
+        QW + 900,
+        1290,
+      ],
+      [
+        QW + 2400,
+        1300,
+      ],
+      [
+        QW + 3300,
+        1780,
+      ],
+      [
+        400,
+        1780,
+      ],
+      [
+        QW + 1900,
+        1790,
+      ],
     ],
 
     decor: [
-      [1500, 1165],
-      [2300, 1160],
-      [2420, 1172],
-      [3500, 1162],
-      [4200, 1168],
-      [4330, 1160],
-      [5200, 1166],
-      [620, 1690],
-      [2100, 1700],
-      [3200, 1690],
-      [4600, 1695],
-      [5300, 1700],
-      [220, 1860],
-      [1450, 1870],
-      [2500, 1865],
-      [3900, 1860],
-      [4950, 1870],
+      [
+        1500,
+        1165,
+      ],
+      [
+        2300,
+        1160,
+      ],
+      [
+        2420,
+        1172,
+      ],
+      [
+        3500,
+        1162,
+      ],
+      [
+        4200,
+        1168,
+      ],
+      [
+        4330,
+        1160,
+      ],
+      [
+        5200,
+        1166,
+      ],
+      [
+        620,
+        1690,
+      ],
+      [
+        2100,
+        1700,
+      ],
+      [
+        3200,
+        1690,
+      ],
+      [
+        4600,
+        1695,
+      ],
+      [
+        5300,
+        1700,
+      ],
+      [
+        220,
+        1860,
+      ],
+      [
+        1450,
+        1870,
+      ],
+      [
+        2500,
+        1865,
+      ],
+      [
+        3900,
+        1860,
+      ],
+      [
+        4950,
+        1870,
+      ],
     ],
-    statue: [QW + 1850, 1330],
+    statue: [
+      QW + 1850,
+      1330,
+    ],
 
-    storage: { x0: 80, x1: 500, base: 1340 },
-    mine: { x0: 1150, x1: 1470, base: 1336 },
+    storage: {
+      x0: 80,
+      x1: 500,
+      base: 1340,
+    },
+    mine: {
+      x0: 1150,
+      x1: 1470,
+      base: 1336,
+    },
     mineBed: [
-      [980, 1300],
-      [880, 1300],
+      [
+        980,
+        1300,
+      ],
+      [
+        880,
+        1300,
+      ],
     ],
     lamps: [
-      [1140, 1460],
-      [1420, 1460],
-      [QW + 520, 1460],
-      [QW + 800, 1460],
-      [QW + 2120, 1460],
-      [QW + 2400, 1460],
-      [QW + 3380, 1460],
-      [QW + 3660, 1460],
+      [
+        1140,
+        1460,
+      ],
+      [
+        1420,
+        1460,
+      ],
+      [
+        QW + 520,
+        1460,
+      ],
+      [
+        QW + 800,
+        1460,
+      ],
+      [
+        QW + 2120,
+        1460,
+      ],
+      [
+        QW + 2400,
+        1460,
+      ],
+      [
+        QW + 3380,
+        1460,
+      ],
+      [
+        QW + 3660,
+        1460,
+      ],
     ],
 
     jail: {
@@ -96,26 +265,70 @@
       ct: 1664,
       back: 1652,
       fy: 1866,
-      door: [1985, 2055],
+      door: [
+        1985,
+        2055,
+      ],
       seats: [
-        [1890, 1776],
-        [1980, 1776],
-        [2070, 1776],
-        [2160, 1776],
-        [1935, 1832],
-        [2025, 1832],
-        [2115, 1832],
-        [2195, 1832],
+        [
+          1890,
+          1776,
+        ],
+        [
+          1980,
+          1776,
+        ],
+        [
+          2070,
+          1776,
+        ],
+        [
+          2160,
+          1776,
+        ],
+        [
+          1935,
+          1832,
+        ],
+        [
+          2025,
+          1832,
+        ],
+        [
+          2115,
+          1832,
+        ],
+        [
+          2195,
+          1832,
+        ],
       ],
 
-      walk: [1870, 1760, 2200, 1844],
+      walk: [
+        1870,
+        1760,
+        2200,
+        1844,
+      ],
       move: {
         benches: [],
         decor: [
-          [2100, 1700],
-          [2640, 1700],
-          [1450, 1870],
-          [1400, 1870],
+          [
+            2100,
+            1700,
+          ],
+          [
+            2640,
+            1700,
+          ],
+          [
+            1450,
+            1870,
+          ],
+          [
+            1400,
+            1870,
+          ],
         ],
       },
     },
@@ -126,7 +339,10 @@
       list.map(([x, y]) => {
         for (let i = 0; i < pairs.length; i += 2)
           if (pairs[i][0] === x && pairs[i][1] === y) return pairs[i + 1].slice();
-        return [x, y];
+        return [
+          x,
+          y,
+        ];
       });
     return {
       ...LOW,
@@ -139,61 +355,249 @@
     const out = [];
     let x = 0;
     for (const [a, b] of holes) {
-      if (a > x) out.push({ b: [x, y0, a, y1] });
+      if (a > x)
+        out.push({
+          b: [
+            x,
+            y0,
+            a,
+            y1,
+          ],
+        });
       x = b;
     }
-    if (x < W) out.push({ b: [x, y0, W, y1] });
+    if (x < W)
+      out.push({
+        b: [
+          x,
+          y0,
+          W,
+          y1,
+        ],
+      });
     return out;
   };
   const lowerObst = (L) => [
     ...gaps(L.stairs, L.edge[0], L.edge[1]),
-    ...gaps(L.bridges, L.canal[0], L.canal[1]).map((o) => ({ ...o, water: true })),
-    ...L.benches.map(([x, y]) => ({ b: [x - 80, y - 26, x + 80, y + 6] })),
-    ...L.beds.map(([x, y]) => ({ e: [x, y, 96, 30] })),
-    ...L.lamps.map(([x, y]) => ({ e: [x, y, 12, 7] })),
-    ...L.decor.map(([x, y]) => ({ e: [x, y, 40, 16] })),
-    { e: [L.statue[0], L.statue[1], 110, 36] },
-    { b: [L.storage.x0, L.edge[1], L.storage.x1, L.storage.base] },
+    ...gaps(L.bridges, L.canal[0], L.canal[1]).map((o) => ({
+      ...o,
+      water: true,
+    })),
+    ...L.benches.map(([x, y]) => ({
+      b: [
+        x - 80,
+        y - 26,
+        x + 80,
+        y + 6,
+      ],
+    })),
+    ...L.beds.map(([x, y]) => ({
+      e: [
+        x,
+        y,
+        96,
+        30,
+      ],
+    })),
+    ...L.lamps.map(([x, y]) => ({
+      e: [
+        x,
+        y,
+        12,
+        7,
+      ],
+    })),
+    ...L.decor.map(([x, y]) => ({
+      e: [
+        x,
+        y,
+        40,
+        16,
+      ],
+    })),
+    {
+      e: [
+        L.statue[0],
+        L.statue[1],
+        110,
+        36,
+      ],
+    },
+    {
+      b: [
+        L.storage.x0,
+        L.edge[1],
+        L.storage.x1,
+        L.storage.base,
+      ],
+    },
   ];
   const LOWER_OBST = lowerObst(LOW);
 
   const JAIL_OBST = [
-    { b: [LOW.jail.x0, LOW.jail.back, LOW.jail.x1, LOW.jail.base] },
-    { b: [LOW.jail.c0 - 6, LOW.jail.back, LOW.jail.c1 + 6, LOW.jail.fy + 4] },
+    {
+      b: [
+        LOW.jail.x0,
+        LOW.jail.back,
+        LOW.jail.x1,
+        LOW.jail.base,
+      ],
+    },
+    {
+      b: [
+        LOW.jail.c0 - 6,
+        LOW.jail.back,
+        LOW.jail.c1 + 6,
+        LOW.jail.fy + 4,
+      ],
+    },
   ];
 
   const jailWalk = (x, y) => {
     const [x0, y0, x1, y1] = LOW.jail.walk;
-    return [Math.max(x0, Math.min(x1, +x || 0)), Math.max(y0, Math.min(y1, +y || 0))];
+    return [
+      Math.max(x0, Math.min(x1, +x || 0)),
+      Math.max(y0, Math.min(y1, +y || 0)),
+    ];
   };
 
   const FAIR_OBST = [
-    { e: [990, 955, 120, 34] },
-    { e: [1270, 1058, 24, 12] },
-    { e: [1960, 998, 56, 14] },
-    { r: [0, 305, 872] },
-    { r: [628, 740, 836] },
-    { r: [1585, 1722, 864] },
-    { r: [2004 + ROWS_DX, 3401 + ROWS_DX, 932] },
-    { r: [3462 + END_DX, FAIR_W + END_DX, 884], cart: true },
+    {
+      e: [
+        990,
+        955,
+        120,
+        34,
+      ],
+    },
+    {
+      e: [
+        1270,
+        1058,
+        24,
+        12,
+      ],
+    },
+    {
+      e: [
+        1960,
+        998,
+        56,
+        14,
+      ],
+    },
+    {
+      r: [
+        0,
+        305,
+        872,
+      ],
+    },
+    {
+      r: [
+        628,
+        740,
+        836,
+      ],
+    },
+    {
+      r: [
+        1585,
+        1722,
+        864,
+      ],
+    },
+    {
+      r: [
+        2004 + ROWS_DX,
+        3401 + ROWS_DX,
+        932,
+      ],
+    },
+    {
+      r: [
+        3462 + END_DX,
+        FAIR_W + END_DX,
+        884,
+      ],
+      cart: true,
+    },
   ];
-  const MAGIC_OBST = { r: [3436 + END_DX, 3694 + END_DX, 806] };
+  const MAGIC_OBST = {
+    r: [
+      3436 + END_DX,
+      3694 + END_DX,
+      806,
+    ],
+  };
 
   const QUARTER_OBST = [
-    { e: [880, 934, 124, 46], water: true },
-    { e: [1236, 846, 30, 12] },
-    { e: [1392, 836, 12, 7] },
-    { e: [1648, 836, 12, 7] },
-    { e: [440, 1000, 14, 8] },
+    {
+      e: [
+        880,
+        934,
+        124,
+        46,
+      ],
+      water: true,
+    },
+    {
+      e: [
+        1236,
+        846,
+        30,
+        12,
+      ],
+    },
+    {
+      e: [
+        1392,
+        836,
+        12,
+        7,
+      ],
+    },
+    {
+      e: [
+        1648,
+        836,
+        12,
+        7,
+      ],
+    },
+    {
+      e: [
+        440,
+        1000,
+        14,
+        8,
+      ],
+    },
 
-    { r: [0, WALL_L, 1124] },
+    {
+      r: [
+        0,
+        WALL_L,
+        1124,
+      ],
+    },
   ];
 
   const HARD_OBST = [
     ...QUARTER_OBST.filter((o) => o.r || o.water),
     ...gaps(LOW.stairs, LOW.edge[0], LOW.edge[1]),
-    ...gaps(LOW.bridges, LOW.canal[0], LOW.canal[1]).map((o) => ({ ...o, water: true })),
-    { b: [LOW.storage.x0, LOW.edge[1], LOW.storage.x1, LOW.storage.base] },
+    ...gaps(LOW.bridges, LOW.canal[0], LOW.canal[1]).map((o) => ({
+      ...o,
+      water: true,
+    })),
+    {
+      b: [
+        LOW.storage.x0,
+        LOW.edge[1],
+        LOW.storage.x1,
+        LOW.storage.base,
+      ],
+    },
   ];
 
   const BUILDINGS = [
@@ -203,8 +607,16 @@
       sub: "оборона города",
       icon: "🏰",
       soon: true,
-      hit: [70, 420, 300, 800],
-      door: { x: 245, y: 812 },
+      hit: [
+        70,
+        420,
+        300,
+        800,
+      ],
+      door: {
+        x: 245,
+        y: 812,
+      },
     },
     {
       id: "auction",
@@ -212,24 +624,48 @@
       sub: "торговля между игроками",
       icon: "⚖",
       soon: true,
-      hit: [470, 830, 380, 800],
-      door: { x: 650, y: 812 },
+      hit: [
+        470,
+        830,
+        380,
+        800,
+      ],
+      door: {
+        x: 650,
+        y: 812,
+      },
     },
     {
       id: "trainer",
       title: "Тренер",
       sub: "дерево навыков",
       icon: "🎯",
-      hit: [960, 1300, 360, 800],
-      door: { x: 1110, y: 815 },
+      hit: [
+        960,
+        1300,
+        360,
+        800,
+      ],
+      door: {
+        x: 1110,
+        y: 815,
+      },
     },
     {
       id: "board",
       title: "Доска объявлений",
       sub: "новости игры",
       icon: "📜",
-      hit: [1360, 1680, 470, 840],
-      door: { x: 1520, y: 860 },
+      hit: [
+        1360,
+        1680,
+        470,
+        840,
+      ],
+      door: {
+        x: 1520,
+        y: 860,
+      },
     },
 
     {
@@ -238,8 +674,16 @@
       sub: "промысел города",
       icon: "⛏",
       mine: true,
-      hit: [1150, 1470, 1050, 1336],
-      door: { x: 1310, y: 1366 },
+      hit: [
+        1150,
+        1470,
+        1050,
+        1336,
+      ],
+      door: {
+        x: 1310,
+        y: 1366,
+      },
     },
 
     {
@@ -248,8 +692,16 @@
       sub: "лучшие копатели",
       icon: "📋",
       mine: true,
-      hit: [1062, 1148, 1150, 1330],
-      door: { x: 1104, y: 1366 },
+      hit: [
+        1062,
+        1148,
+        1150,
+        1330,
+      ],
+      door: {
+        x: 1104,
+        y: 1366,
+      },
     },
     {
       id: "storage",
@@ -257,8 +709,16 @@
       sub: "хранение вещей",
       icon: "📦",
       soon: true,
-      hit: [80, 500, 1050, 1340],
-      door: { x: 290, y: 1368 },
+      hit: [
+        80,
+        500,
+        1050,
+        1340,
+      ],
+      door: {
+        x: 290,
+        y: 1368,
+      },
     },
 
     {
@@ -267,9 +727,20 @@
       sub: "заключённые канала",
       icon: "⛓",
       jail: true,
-      hit: [LOW.jail.x0, LOW.jail.c1, LOW.jail.ct - 56, LOW.jail.fy],
-      door: { x: (LOW.jail.x0 + LOW.jail.x1) / 2, y: LOW.jail.base + 34 },
-      tag: [(LOW.jail.x0 + LOW.jail.x1) / 2, LOW.jail.top - 60],
+      hit: [
+        LOW.jail.x0,
+        LOW.jail.c1,
+        LOW.jail.ct - 56,
+        LOW.jail.fy,
+      ],
+      door: {
+        x: (LOW.jail.x0 + LOW.jail.x1) / 2,
+        y: LOW.jail.base + 34,
+      },
+      tag: [
+        (LOW.jail.x0 + LOW.jail.x1) / 2,
+        LOW.jail.top - 60,
+      ],
     },
 
     {
@@ -278,9 +749,20 @@
       sub: "наковальня у Кузни",
       icon: "🔨",
       fair: true,
-      hit: [QW + 20, QW + 300, 600, 880],
-      door: { x: QW + 250, y: 900 },
-      tag: [QW + 130, 552],
+      hit: [
+        QW + 20,
+        QW + 300,
+        600,
+        880,
+      ],
+      door: {
+        x: QW + 250,
+        y: 900,
+      },
+      tag: [
+        QW + 130,
+        552,
+      ],
     },
     {
       id: "forge",
@@ -288,8 +770,16 @@
       sub: "лавка кузнеца",
       icon: "⚒",
       fair: true,
-      hit: [QW + 300, QW + 660, 230, 800],
-      door: { x: QW + 582, y: 880 },
+      hit: [
+        QW + 300,
+        QW + 660,
+        230,
+        800,
+      ],
+      door: {
+        x: QW + 582,
+        y: 880,
+      },
     },
     {
       id: "gate",
@@ -297,8 +787,16 @@
       sub: "в поход — только на стриме",
       icon: "🚩",
       fair: true,
-      hit: [QW + 760, QW + 1160, 150, 730],
-      door: { x: QW + 960, y: 820 },
+      hit: [
+        QW + 760,
+        QW + 1160,
+        150,
+        730,
+      ],
+      door: {
+        x: QW + 960,
+        y: 820,
+      },
     },
     {
       id: "tent",
@@ -306,8 +804,16 @@
       sub: "облик",
       icon: "🎩",
       fair: true,
-      hit: [QW + 1240, QW + 1760, 220, 800],
-      door: { x: QW + 1530, y: 880 },
+      hit: [
+        QW + 1240,
+        QW + 1760,
+        220,
+        800,
+      ],
+      door: {
+        x: QW + 1530,
+        y: 880,
+      },
     },
     {
       id: "shop",
@@ -315,8 +821,16 @@
       sub: "еда, зелья, материалы",
       icon: "🧺",
       fair: true,
-      hit: [QW + 2000 + ROWS_DX, QW + 3420 + ROWS_DX, 300, 932],
-      door: { x: QW + 2705 + ROWS_DX, y: 960 },
+      hit: [
+        QW + 2000 + ROWS_DX,
+        QW + 3420 + ROWS_DX,
+        300,
+        932,
+      ],
+      door: {
+        x: QW + 2705 + ROWS_DX,
+        y: 960,
+      },
     },
 
     {
@@ -326,17 +840,58 @@
       icon: "🔮",
       fair: true,
       magic: true,
-      hit: [QW + 3436 + END_DX, QW + 3694 + END_DX, 150, 800],
-      door: { x: QW + 3565 + END_DX, y: 900 },
+      hit: [
+        QW + 3436 + END_DX,
+        QW + 3694 + END_DX,
+        150,
+        800,
+      ],
+      door: {
+        x: QW + 3565 + END_DX,
+        y: 900,
+      },
     },
   ];
 
   const HOT = [
-    { b: "anvil", what: "Наковальня", ol: "anv", r: [QW + 70, QW + 215, 728, 818] },
-    { b: "anvil", what: "Табличка", ol: "sign", r: [QW + 34, QW + 226, 566, 666] },
-    { b: "anvil", what: "Кузнец", ol: "smith", r: [QW + 165, QW + 290, 638, 836] },
+    {
+      b: "anvil",
+      what: "Наковальня",
+      ol: "anv",
+      r: [
+        QW + 70,
+        QW + 215,
+        728,
+        818,
+      ],
+    },
+    {
+      b: "anvil",
+      what: "Табличка",
+      ol: "sign",
+      r: [
+        QW + 34,
+        QW + 226,
+        566,
+        666,
+      ],
+    },
+    {
+      b: "anvil",
+      what: "Кузнец",
+      ol: "smith",
+      r: [
+        QW + 165,
+        QW + 290,
+        638,
+        836,
+      ],
+    },
   ];
-  const SCALE = { min: 0.46, range: 0.3 };
+  const SCALE = {
+    min: 0.46,
+    range: 0.3,
+  };
   const scaleAt = (y) =>
     SCALE.min + Math.max(0, Math.min(1, (y - AREA.y0) / (FAIR_Y1 - AREA.y0))) * SCALE.range;
   const SPEED = 288;
@@ -345,9 +900,23 @@
     return (list || [])
       .map((o) =>
         o.e
-          ? { e: [o.e[0] + dx, o.e[1], o.e[2], o.e[3]], water: !!o.water }
+          ? {
+              e: [
+                o.e[0] + dx,
+                o.e[1],
+                o.e[2],
+                o.e[3],
+              ],
+              water: !!o.water,
+            }
           : o.r
-            ? { r: [o.r[0] + dx, o.r[1] + dx, o.r[2]] }
+            ? {
+                r: [
+                  o.r[0] + dx,
+                  o.r[1] + dx,
+                  o.r[2],
+                ],
+              }
             : null,
       )
       .filter(Boolean);
@@ -364,7 +933,14 @@
       LO = mn
         ? LB.map((x) =>
             x.e && x.e[0] === bedA[0] && x.e[1] === bedA[1]
-              ? { e: [bedB[0], bedB[1], x.e[2], x.e[3]] }
+              ? {
+                  e: [
+                    bedB[0],
+                    bedB[1],
+                    x.e[2],
+                    x.e[3],
+                  ],
+                }
               : x,
           )
         : LB;
@@ -372,8 +948,26 @@
       ...QUARTER_OBST,
       ...LO,
       ...(jl ? JAIL_OBST : []),
-      ...(mn ? [{ b: [LOW.mine.x0, LOW.edge[1], LOW.mine.x1, LOW.mine.base] }] : []),
-      ...shift(mg ? FO.filter((x) => !x.cart).concat([o.magicObst || MAGIC_OBST]) : FO, QW),
+      ...(mn
+        ? [
+            {
+              b: [
+                LOW.mine.x0,
+                LOW.edge[1],
+                LOW.mine.x1,
+                LOW.mine.base,
+              ],
+            },
+          ]
+        : []),
+      ...shift(
+        mg
+          ? FO.filter((x) => !x.cart).concat([
+              o.magicObst || MAGIC_OBST,
+            ])
+          : FO,
+        QW,
+      ),
     ];
     const BLD = BUILDINGS.filter((b) => (!b.magic || mg) && (!b.mine || mn) && (!b.jail || jl));
 
@@ -381,7 +975,20 @@
     if (o && o.hwB) BLD.push(...o.hwB);
 
     const hot = mn
-      ? [...HOT, { b: "mineboard", what: "", ol: "mineboard", r: [1060, 1150, 1148, 1268] }]
+      ? [
+          ...HOT,
+          {
+            b: "mineboard",
+            what: "",
+            ol: "mineboard",
+            r: [
+              1060,
+              1150,
+              1148,
+              1268,
+            ],
+          },
+        ]
       : HOT;
     return makeFrom({
       W,
@@ -391,7 +998,10 @@
       OBST: OB,
       BUILDINGS: BLD,
       HOT: hot,
-      home: [QW + 960, AREA.y0 + 120],
+      home: [
+        QW + 960,
+        AREA.y0 + 120,
+      ],
     });
   }
 
@@ -402,11 +1012,19 @@
       AREA = T.AREA,
       OB = T.OBST,
       BLD = T.BUILDINGS,
-      home = T.home || [W / 2, AREA.y0 + 120];
+      home = T.home || [
+        W / 2,
+        AREA.y0 + 120,
+      ];
 
     const HOT = [
       ...(T.HOT || []),
-      ...BLD.filter((b) => b && b.hw).map((b) => ({ b: b.id, what: "", ol: b.id, r: b.hit })),
+      ...BLD.filter((b) => b && b.hw).map((b) => ({
+        b: b.id,
+        what: "",
+        ol: b.id,
+        r: b.hit,
+      })),
     ];
     const PAD = 10,
       C = 16;
@@ -415,10 +1033,19 @@
       bins = [];
     for (const o of OB) {
       const [a, b] = o.e
-        ? [o.e[0] - o.e[2], o.e[0] + o.e[2]]
+        ? [
+            o.e[0] - o.e[2],
+            o.e[0] + o.e[2],
+          ]
         : o.b
-          ? [o.b[0], o.b[2]]
-          : [o.r[0], o.r[1]];
+          ? [
+              o.b[0],
+              o.b[2],
+            ]
+          : [
+              o.r[0],
+              o.r[1],
+            ];
       for (let i = Math.max(0, Math.floor((a - 40) / BIN)); i <= Math.floor((b + 40) / BIN); i++)
         (bins[i] = bins[i] || []).push(o);
     }
@@ -461,7 +1088,11 @@
       {
         const rx = Math.round(x),
           ry = Math.round(y);
-        if (free(rx, ry)) return [rx, ry];
+        if (free(rx, ry))
+          return [
+            rx,
+            ry,
+          ];
       }
       const [c0, r0] = cell(x, y);
       for (let d = 1; d < 60; d++) {
@@ -473,21 +1104,39 @@
             const dd = (cx(c) - x) ** 2 + (cy(r) - y) ** 2;
             if (dd < bd) {
               bd = dd;
-              best = [cx(c), cy(r)];
+              best = [
+                cx(c),
+                cy(r),
+              ];
             }
           }
         if (best) return best.map(Math.round);
       }
-      return [Math.round(home[0]), Math.round(home[1])];
+      return [
+        Math.round(home[0]),
+        Math.round(home[1]),
+      ];
     }
 
     function okCell(x, y) {
       const [c0, r0] = cell(x, y);
-      if (ok(c0, r0)) return [c0, r0];
+      if (ok(c0, r0))
+        return [
+          c0,
+          r0,
+        ];
       for (let d = 1; d < 8; d++)
         for (let r = r0 - d; r <= r0 + d; r++)
-          for (let c = c0 - d; c <= c0 + d; c++) if (ok(c, r)) return [c, r];
-      return [c0, r0];
+          for (let c = c0 - d; c <= c0 + d; c++)
+            if (ok(c, r))
+              return [
+                c,
+                r,
+              ];
+      return [
+        c0,
+        r0,
+      ];
     }
 
     function clear(a, b) {
@@ -505,7 +1154,18 @@
       const k = i * 8 + (dr + 1) * 3 + (dc + 1) - ((dr + 1) * 3 + (dc + 1) > 4 ? 1 : 0);
       let v = EDGE[k];
       if (!v) {
-        v = clear([cx(c), cy(r)], [cx(c + dc), cy(r + dr)]) ? 1 : 2;
+        v = clear(
+          [
+            cx(c),
+            cy(r),
+          ],
+          [
+            cx(c + dc),
+            cy(r + dr),
+          ],
+        )
+          ? 1
+          : 2;
         EDGE[k] = v;
       }
       return v === 1;
@@ -522,7 +1182,11 @@
     function path(a, b) {
       a = nearest(a[0], a[1]);
       b = nearest(b[0], b[1]);
-      if (clear(a, b)) return [a, b];
+      if (clear(a, b))
+        return [
+          a,
+          b,
+        ];
       const [sc, sr] = okCell(a[0], a[1]),
         [tc, tr] = okCell(b[0], b[1]);
       if (++st >= 0xffffffff) {
@@ -543,8 +1207,14 @@
         while (k > 0) {
           const p = (k - 1) >> 1;
           if (hv[p] <= hv[k]) break;
-          [heap[p], heap[k]] = [heap[k], heap[p]];
-          [hv[p], hv[k]] = [hv[k], hv[p]];
+          [heap[p], heap[k]] = [
+            heap[k],
+            heap[p],
+          ];
+          [hv[p], hv[k]] = [
+            hv[k],
+            hv[p],
+          ];
           k = p;
         }
       };
@@ -563,8 +1233,14 @@
             if (l < heap.length && hv[l] < hv[m]) m = l;
             if (r < heap.length && hv[r] < hv[m]) m = r;
             if (m === k) break;
-            [heap[m], heap[k]] = [heap[k], heap[m]];
-            [hv[m], hv[k]] = [hv[k], hv[m]];
+            [heap[m], heap[k]] = [
+              heap[k],
+              heap[m],
+            ];
+            [hv[m], hv[k]] = [
+              hv[k],
+              hv[m],
+            ];
             k = m;
           }
         }
@@ -605,16 +1281,27 @@
             }
           }
       }
-      if (!found) return [a];
+      if (!found)
+        return [
+          a,
+        ];
       const cells = [];
       for (let i = t; i !== -1 && i !== s; i = from[i])
-        cells.push([cx(i % cols), cy((i / cols) | 0)]);
+        cells.push([
+          cx(i % cols),
+          cy((i / cols) | 0),
+        ]);
       cells.reverse();
 
-      const pts = [a, ...cells];
+      const pts = [
+        a,
+        ...cells,
+      ];
       if (!cells.length || clear(cells[cells.length - 1], b)) pts.push(b);
 
-      const out = [pts[0]];
+      const out = [
+        pts[0],
+      ];
       for (let i = 0; i < pts.length - 1; ) {
         let lo = i + 1,
           step = 1,
@@ -641,14 +1328,29 @@
       }
 
       if (out.length > 2 && !clear(out[0], out[1])) out.shift();
-      return out.map((p) => [Math.round(p[0]), Math.round(p[1])]);
+      return out.map((p) => [
+        Math.round(p[0]),
+        Math.round(p[1]),
+      ]);
     }
 
     const hoverAt = (x, y) => {
       const h = HOT.find((o) => x >= o.r[0] && x <= o.r[1] && y >= o.r[2] && y <= o.r[3]);
-      if (h) return { id: h.b, what: h.what, ol: h.ol, r: h.r };
+      if (h)
+        return {
+          id: h.b,
+          what: h.what,
+          ol: h.ol,
+          r: h.r,
+        };
       const b = buildingAt(x, y);
-      return b && (y < AREA.y0 || !free(x, y)) ? { id: b.id, what: "", r: b.hit } : null;
+      return b && (y < AREA.y0 || !free(x, y))
+        ? {
+            id: b.id,
+            what: "",
+            r: b.hit,
+          }
+        : null;
     };
     const buildingAt = (x, y) =>
       BLD.find((b) => x >= b.hit[0] && x <= b.hit[1] && y >= b.hit[2] && y <= b.hit[3]) || null;
@@ -666,7 +1368,12 @@
       buildingAt,
       hoverAt,
       hitOb,
-      grid: { C, cols, rows, G },
+      grid: {
+        C,
+        cols,
+        rows,
+        G,
+      },
     };
   }
 
@@ -681,7 +1388,10 @@
       OBST: HARD_OBST,
       BUILDINGS: [],
       HOT: [],
-      home: [QW + 960, AREA.y0 + 120],
+      home: [
+        QW + 960,
+        AREA.y0 + 120,
+      ],
     }));
 
   const pathLen = (p) => {
@@ -702,7 +1412,14 @@
       y = st.y,
       lag = p ? +st.lag || 0 : 0,
       dx = 0;
-    if (!p || !(dt > 0)) return { x, y, path: p, lag, dx };
+    if (!p || !(dt > 0))
+      return {
+        x,
+        y,
+        path: p,
+        lag,
+        dx,
+      };
     const add = Math.max(-speed * SLOW * dt, Math.min(speed * CATCH * dt, lag));
     let left = speed * dt + add,
       i = 0;
@@ -726,7 +1443,13 @@
       }
     }
     const path = i >= p.length ? null : i ? p.slice(i) : p;
-    return { x, y, path, lag: path ? lag : 0, dx };
+    return {
+      x,
+      y,
+      path,
+      lag: path ? lag : 0,
+      dx,
+    };
   }
 
   function along(p, s) {
@@ -746,9 +1469,25 @@
         nx = x + (tx - x) * k,
         ny = y + (ty - y) * k,
         rest = p.slice(i);
-      return { x: nx, y: ny, rest, restLen: pathLen([[nx, ny], ...rest]) };
+      return {
+        x: nx,
+        y: ny,
+        rest,
+        restLen: pathLen([
+          [
+            nx,
+            ny,
+          ],
+          ...rest,
+        ]),
+      };
     }
-    return { x, y, rest: null, restLen: 0 };
+    return {
+      x,
+      y,
+      rest: null,
+      restLen: 0,
+    };
   }
 
   function follow(map, local, from, to, ago, o) {
@@ -758,18 +1497,41 @@
     const our = map.path(local, to);
     const real = along(near ? our : map.path(from, to), s);
     if ((o && o.fresh) || Math.hypot(local[0] - real.x, local[1] - real.y) > speed * FAR_S) {
-      return { x: real.x, y: real.y, path: real.rest, lag: 0, fade: true };
+      return {
+        x: real.x,
+        y: real.y,
+        path: real.rest,
+        lag: 0,
+        fade: true,
+      };
     }
 
     const keep = map.free(local[0], local[1]) && map.clear(local, our[0]);
     const x = keep ? local[0] : our[0][0],
       y = keep ? local[1] : our[0][1],
       path = our.length > 1 ? our.slice(1) : null;
-    const lag = path ? pathLen([[x, y], ...path]) - real.restLen : 0;
-    return { x, y, path, lag, fade: false };
+    const lag = path
+      ? pathLen([
+          [
+            x,
+            y,
+          ],
+          ...path,
+        ]) - real.restLen
+      : 0;
+    return {
+      x,
+      y,
+      path,
+      lag,
+      fade: false,
+    };
   }
 
-  const TSAR_SIZE = [400, 200];
+  const TSAR_SIZE = [
+    400,
+    200,
+  ];
   const hitsBox = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
 
   function tsarSpot(o) {
@@ -837,8 +1599,14 @@
         S[(r + 1) * W1 + c + 1] =
           bad[r * cols + c] + S[r * W1 + c + 1] + S[(r + 1) * W1 + c] - S[r * W1 + c];
     const [w0, h0] = o.size || TSAR_SIZE,
-      [kmin, kmax] = o.k || [0.8, 1.4],
-      pf = o.prefer || [(bx0 + bx1) / 2, (by0 + by1) / 2];
+      [kmin, kmax] = o.k || [
+        0.8,
+        1.4,
+      ],
+      pf = o.prefer || [
+        (bx0 + bx1) / 2,
+        (by0 + by1) / 2,
+      ];
     for (let k = kmax; k >= kmin - 1e-9; k = Math.round((k - 0.05) * 100) / 100) {
       const cw = Math.ceil((w0 * k) / C),
         ch = Math.ceil((h0 * k) / C);
@@ -852,13 +1620,22 @@
           const d = Math.hypot(bx0 + (c + cw / 2) * C - pf[0], by0 + (r + ch / 2) * C - pf[1]);
           if (d < bd) {
             bd = d;
-            best = [c, r];
+            best = [
+              c,
+              r,
+            ];
           }
         }
       if (best) {
         const x0 = bx0 + best[0] * C,
           y0 = by0 + best[1] * C;
-        return { x0, y0, x1: x0 + cw * C, y1: y0 + ch * C, k };
+        return {
+          x0,
+          y0,
+          x1: x0 + cw * C,
+          y1: y0 + ch * C,
+          k,
+        };
       }
     }
     return null;
@@ -866,7 +1643,12 @@
 
   function tsarCheck(rect, o, step = 8) {
     const out = [],
-      R = [rect.x0, rect.y0, rect.x1, rect.y1],
+      R = [
+        rect.x0,
+        rect.y0,
+        rect.x1,
+        rect.y1,
+      ],
       [bx0, by0, bx1, by1] = o.bounds;
     if (R[0] < bx0 || R[1] < by0 || R[2] > bx1 || R[3] > by1) out.push("за краем: " + R.join(","));
     if (
@@ -905,16 +1687,38 @@
       ]),
       ...(s.props || [])
         .filter((p) => p.y < ground)
-        .map((p) => [p.x - pad, p.y - pad, p.x + p.w + pad, p.y + p.h + pad, "предмет"]),
+        .map((p) => [
+          p.x - pad,
+          p.y - pad,
+          p.x + p.w + pad,
+          p.y + p.h + pad,
+          "предмет",
+        ]),
     ];
     return {
-      bounds: [0, top + 8, s.W, ground - 40],
+      bounds: [
+        0,
+        top + 8,
+        s.W,
+        ground - 40,
+      ],
       ok: (x, y) => y >= top + 8 && y <= ground - 40,
       blocks,
       size: TSAR_SIZE,
-      k: [0.8, 1.2],
-      prefer: [s.home + 520, top + 140],
-      first: [s.home - vw / 2 + 20, top, s.home + vw / 2 - 20, ground],
+      k: [
+        0.8,
+        1.2,
+      ],
+      prefer: [
+        s.home + 520,
+        top + 140,
+      ],
+      first: [
+        s.home - vw / 2 + 20,
+        top,
+        s.home + vw / 2 - 20,
+        ground,
+      ],
     };
   }
   return {

@@ -7,7 +7,10 @@
   const SPEED = 325;
   const SCALE = 0.62;
   const RAIL = 18;
-  const SCREEN = [1920, 1080];
+  const SCREEN = [
+    1920,
+    1080,
+  ];
   const f1 = (v) => Math.round(v * 10) / 10;
 
   function rng(seed) {
@@ -39,10 +42,22 @@
       const a = rim[i - 1],
         b = rim[i];
       out.push([
-        [a[0], a[1] - 4],
-        [b[0], b[1] - 4],
-        [b[0], b[1] + h],
-        [a[0], a[1] + h],
+        [
+          a[0],
+          a[1] - 4,
+        ],
+        [
+          b[0],
+          b[1] - 4,
+        ],
+        [
+          b[0],
+          b[1] + h,
+        ],
+        [
+          a[0],
+          a[1] + h,
+        ],
       ]);
     }
     return out;
@@ -63,7 +78,9 @@
       rocks = L.rocks || [];
     const onRock = (x0, y0, x1, y1) =>
       rocks.some((t) => {
-        const b = boxOf({ p: t.poly });
+        const b = boxOf({
+          p: t.poly,
+        });
         if (t.peaks) {
           const H = (t.peaks.h || 260) * 1.05,
             w = (b[2] - b[0]) / Math.max(1, t.peaks.n || 3);
@@ -77,10 +94,22 @@
         }
         return (
           [
-            [x0, y1],
-            [x1, y1],
-            [(x0 + x1) / 2, y1],
-            [(x0 + x1) / 2, (y0 + y1) / 2],
+            [
+              x0,
+              y1,
+            ],
+            [
+              x1,
+              y1,
+            ],
+            [
+              (x0 + x1) / 2,
+              y1,
+            ],
+            [
+              (x0 + x1) / 2,
+              (y0 + y1) / 2,
+            ],
           ].some(([x, y]) => inPoly(t.poly, x, y)) ||
           (t.rim &&
             x1 > t.rim[0][0] - 20 &&
@@ -109,14 +138,38 @@
         const hz = R.side === "N" || R.side === "S";
         pts = hz
           ? [
-              [R.a, R.at],
-              [R.b, R.at],
+              [
+                R.a,
+                R.at,
+              ],
+              [
+                R.b,
+                R.at,
+              ],
             ]
           : [
-              [R.at, R.a],
-              [R.at, R.b],
+              [
+                R.at,
+                R.a,
+              ],
+              [
+                R.at,
+                R.b,
+              ],
             ];
-        gaps = gaps.map(([a, b]) => (hz ? [(a + b) / 2, R.at, b - a] : [R.at, (a + b) / 2, b - a]));
+        gaps = gaps.map(([a, b]) =>
+          hz
+            ? [
+                (a + b) / 2,
+                R.at,
+                b - a,
+              ]
+            : [
+                R.at,
+                (a + b) / 2,
+                b - a,
+              ],
+        );
       }
       const inGap = (x, y) => gaps.some(([gx, gy, w]) => Math.hypot(x - gx, y - gy) < w / 2);
       let prevOn = false;
@@ -125,7 +178,13 @@
           !onRock(x - 26, y - h - 60, x + 26, y + 14) &&
           !out.some((q) => q.t === "p" && Math.hypot(q.x - x, q.y - y) < 30)
         )
-          out.push({ t: "p", x: Math.round(x), y: Math.round(y), h, k });
+          out.push({
+            t: "p",
+            x: Math.round(x),
+            y: Math.round(y),
+            h,
+            k,
+          });
       };
       for (let i = 0; i + 1 < pts.length; i++) {
         const [ax, ay] = pts[i],
@@ -205,7 +264,12 @@
     o.r
       ? o.r
       : o.e
-        ? [o.e[0] - o.e[2], o.e[1] - o.e[3], o.e[0] + o.e[2], o.e[1] + o.e[3]]
+        ? [
+            o.e[0] - o.e[2],
+            o.e[1] - o.e[3],
+            o.e[0] + o.e[2],
+            o.e[1] + o.e[3],
+          ]
         : o.p.reduce(
             (b, [x, y]) => [
               Math.min(b[0], x),
@@ -213,19 +277,32 @@
               Math.max(b[2], x),
               Math.max(b[3], y),
             ],
-            [Infinity, Infinity, -Infinity, -Infinity],
+            [
+              Infinity,
+              Infinity,
+              -Infinity,
+              -Infinity,
+            ],
           );
 
   function curvePts(pts, step = 12) {
     if (pts.length < 3) return pts;
-    const out = [pts[0]];
+    const out = [
+      pts[0],
+    ];
     for (let i = 0; i < pts.length - 1; i++) {
       const p0 = pts[Math.max(0, i - 1)],
         p1 = pts[i],
         p2 = pts[i + 1],
         p3 = pts[Math.min(pts.length - 1, i + 2)];
-      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6],
-        c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+      const c1 = [
+          p1[0] + (p2[0] - p0[0]) / 6,
+          p1[1] + (p2[1] - p0[1]) / 6,
+        ],
+        c2 = [
+          p2[0] - (p3[0] - p1[0]) / 6,
+          p2[1] - (p3[1] - p1[1]) / 6,
+        ];
       const n = Math.max(2, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / step));
       for (let k = 1; k <= n; k++) {
         const t = k / n,
@@ -521,7 +598,11 @@
         const rx = Math.round(x),
           ry = Math.round(y),
           l = lvFree(rx, ry);
-        if (l && (!lvWant || compat(l, lvWant))) return [rx, ry];
+        if (l && (!lvWant || compat(l, lvWant)))
+          return [
+            rx,
+            ry,
+          ];
       }
       const c0 = Math.floor(x / C),
         r0 = Math.floor(y / C);
@@ -535,24 +616,65 @@
             const dd = (cx(c) - x) ** 2 + (cy(r) - y) ** 2;
             if (dd < bd) {
               bd = dd;
-              best = [cx(c), cy(r)];
+              best = [
+                cx(c),
+                cy(r),
+              ];
             }
           }
         if (best) return best;
       }
-      return [home.x, home.y];
+      return [
+        home.x,
+        home.y,
+      ];
     }
     function okCell(x, y) {
       const c0 = Math.max(0, Math.min(cols - 1, Math.floor(x / C))),
         r0 = Math.max(0, Math.min(rows - 1, Math.floor(y / C)));
       const l0 = lvFree(x, y);
-      if (okc(c0, r0) && clear([x, y], [cx(c0), cy(r0)])) return [c0, r0];
+      if (
+        okc(c0, r0) &&
+        clear(
+          [
+            x,
+            y,
+          ],
+          [
+            cx(c0),
+            cy(r0),
+          ],
+        )
+      )
+        return [
+          c0,
+          r0,
+        ];
       for (let d = 1; d < 6; d++)
         for (let r = r0 - d; r <= r0 + d; r++)
           for (let c = c0 - d; c <= c0 + d; c++)
-            if (okc(c, r) && (!l0 || compat(l0, G[r * cols + c])) && clear([x, y], [cx(c), cy(r)]))
-              return [c, r];
-      return [c0, r0];
+            if (
+              okc(c, r) &&
+              (!l0 || compat(l0, G[r * cols + c])) &&
+              clear(
+                [
+                  x,
+                  y,
+                ],
+                [
+                  cx(c),
+                  cy(r),
+                ],
+              )
+            )
+              return [
+                c,
+                r,
+              ];
+      return [
+        c0,
+        r0,
+      ];
     }
     const N = cols * rows,
       gS = new Float32Array(N),
@@ -567,7 +689,18 @@
       const k = i * 8 + ((dr + 1) * 3 + (dc + 1)) - ((dr + 1) * 3 + (dc + 1) > 4 ? 1 : 0);
       let v = EDGE[k];
       if (!v) {
-        v = clear([cx(c), cy(r)], [cx(c + dc), cy(r + dr)]) ? 1 : 2;
+        v = clear(
+          [
+            cx(c),
+            cy(r),
+          ],
+          [
+            cx(c + dc),
+            cy(r + dr),
+          ],
+        )
+          ? 1
+          : 2;
         EDGE[k] = v;
       }
       return v === 1;
@@ -577,7 +710,11 @@
       const maxN = (po && po.max) || Infinity;
       a = nearest(a[0], a[1]);
       b = nearest(b[0], b[1]);
-      if (clear(a, b)) return [a, b];
+      if (clear(a, b))
+        return [
+          a,
+          b,
+        ];
       const [sc, sr] = okCell(a[0], a[1]),
         [tc, tr] = okCell(b[0], b[1]);
       if (++st >= 0xffffffff) {
@@ -597,8 +734,14 @@
         while (k > 0) {
           const p = (k - 1) >> 1;
           if (hv[p] <= hv[k]) break;
-          [heap[p], heap[k]] = [heap[k], heap[p]];
-          [hv[p], hv[k]] = [hv[k], hv[p]];
+          [heap[p], heap[k]] = [
+            heap[k],
+            heap[p],
+          ];
+          [hv[p], hv[k]] = [
+            hv[k],
+            hv[p],
+          ];
           k = p;
         }
       };
@@ -617,8 +760,14 @@
             if (l < heap.length && hv[l] < hv[m]) m = l;
             if (r < heap.length && hv[r] < hv[m]) m = r;
             if (m === k) break;
-            [heap[m], heap[k]] = [heap[k], heap[m]];
-            [hv[m], hv[k]] = [hv[k], hv[m]];
+            [heap[m], heap[k]] = [
+              heap[k],
+              heap[m],
+            ];
+            [hv[m], hv[k]] = [
+              hv[k],
+              hv[m],
+            ];
             k = m;
           }
         }
@@ -662,14 +811,25 @@
             }
           }
       }
-      if (!found) return [a];
+      if (!found)
+        return [
+          a,
+        ];
       const cells = [];
       for (let i = t; i !== -1 && i !== s; i = from[i])
-        cells.push([cx(i % cols), cy((i / cols) | 0)]);
+        cells.push([
+          cx(i % cols),
+          cy((i / cols) | 0),
+        ]);
       cells.reverse();
-      const pts = [a, ...cells];
+      const pts = [
+        a,
+        ...cells,
+      ];
       if (!cells.length || clear(cells[cells.length - 1], b)) pts.push(b);
-      const out = [pts[0]];
+      const out = [
+        pts[0],
+      ];
       for (let i = 0; i < pts.length - 1; ) {
         let lo = i + 1,
           step = 1,
@@ -692,7 +852,10 @@
         out.push(pts[lo]);
         i = lo;
       }
-      return out.map((p) => [Math.round(p[0]), Math.round(p[1])]);
+      return out.map((p) => [
+        Math.round(p[0]),
+        Math.round(p[1]),
+      ]);
     }
 
     const BS = (spec.buildings || []).slice().sort((p, q) => q.vis[3] - p.vis[3]);
@@ -725,19 +888,50 @@
       hitOb,
       BUILDINGS: spec.buildings || [],
       home,
-      spawn: spec.spawn || [home.x, home.y - 80],
+      spawn: spec.spawn || [
+        home.x,
+        home.y - 80,
+      ],
     };
   }
 
-  const SHARE = [0.46, 0.6, 0.74, 0.87, 1],
-    HSHARE = [0.62, 0.72, 0.82, 0.91, 1],
-    FIXED = { gate: 1, mine: 1, guild: 1 };
+  const SHARE = [
+      0.46,
+      0.6,
+      0.74,
+      0.87,
+      1,
+    ],
+    HSHARE = [
+      0.62,
+      0.72,
+      0.82,
+      0.91,
+      1,
+    ],
+    FIXED = {
+      gate: 1,
+      mine: 1,
+      guild: 1,
+    };
   const lvClamp = (lv) => Math.max(1, Math.min(5, Math.round(+lv || 1)));
   function plotOf(b, lv) {
     lv = lvClamp(lv);
-    if (FIXED[b.id] || b.fixed) return { vis: b.vis, foot: b.foot };
-    if (b.plots && b.plots[lv - 1]) return { vis: b.plots[lv - 1].vis, foot: b.plots[lv - 1].foot };
-    if (lv === 5) return { vis: b.vis, foot: b.foot };
+    if (FIXED[b.id] || b.fixed)
+      return {
+        vis: b.vis,
+        foot: b.foot,
+      };
+    if (b.plots && b.plots[lv - 1])
+      return {
+        vis: b.plots[lv - 1].vis,
+        foot: b.plots[lv - 1].foot,
+      };
+    if (lv === 5)
+      return {
+        vis: b.vis,
+        foot: b.foot,
+      };
     const [x0, y0, x1, B] = b.vis,
       f = b.foot,
       w = Math.round((x1 - x0) * SHARE[lv - 1]),
@@ -747,13 +941,25 @@
     const li = Math.max(0, f[0] - x0),
       ri = Math.max(0, x1 - f[2]);
     return {
-      vis: [nx0, B - h, nx1, B],
-      foot: [nx0 + li, Math.round(f[3] - (f[3] - f[1]) * HSHARE[lv - 1]), nx1 - ri, f[3]],
+      vis: [
+        nx0,
+        B - h,
+        nx1,
+        B,
+      ],
+      foot: [
+        nx0 + li,
+        Math.round(f[3] - (f[3] - f[1]) * HSHARE[lv - 1]),
+        nx1 - ri,
+        f[3],
+      ],
     };
   }
 
   function mapLevels(levels, building, now) {
-    const out = { ...(levels || {}) },
+    const out = {
+        ...(levels || {}),
+      },
       t = now == null ? Date.now() : now;
     for (const [id, v] of Object.entries(building || {}))
       if (v && +v.until > t && +v.to > 0) out[id] = Math.max(+out[id] || 1, +v.to);
@@ -766,7 +972,14 @@
     return L.buildings.map((b) => {
       const lv = lvOf(b.id),
         P = plotOf(b, lv);
-      return { ...b, vis: P.vis, foot: P.foot, lvl: lv, vis5: b.vis, foot5: b.foot };
+      return {
+        ...b,
+        vis: P.vis,
+        foot: P.foot,
+        lvl: lv,
+        vis5: b.vis,
+        foot5: b.foot,
+      };
     });
   }
   const levelKey = (T, levels) => {
@@ -778,7 +991,10 @@
 
   function layoutOf(T) {
     if (T.__tk) return T.__tk;
-    const [sw, sh] = T.size || [2, 2],
+    const [sw, sh] = T.size || [
+        2,
+        2,
+      ],
       W = T.W || SCREEN[0] * sw,
       H = T.H || SCREEN[1] * sh;
     const tiers = (T.tiers || []).map((t) => ({
@@ -806,19 +1022,44 @@
       streets: T.streets || [],
       paths: T.paths || [],
     };
-    Object.defineProperty(T, "__tk", { value: L, enumerable: false });
+    Object.defineProperty(T, "__tk", {
+      value: L,
+      enumerable: false,
+    });
     return L;
   }
   function townObstacles(T, o) {
     const L = layoutOf(T),
       O = [],
       BL = levelled(T, o && o.levels);
-    const r = (x0, y0, x1, y1, tag) => O.push({ r: [x0, y0, x1, y1], tag });
-    const e = (cx, cy, rx, ry, tag) => O.push({ e: [cx, cy, rx, ry], tag });
+    const r = (x0, y0, x1, y1, tag) =>
+      O.push({
+        r: [
+          x0,
+          y0,
+          x1,
+          y1,
+        ],
+        tag,
+      });
+    const e = (cx, cy, rx, ry, tag) =>
+      O.push({
+        e: [
+          cx,
+          cy,
+          rx,
+          ry,
+        ],
+        tag,
+      });
     for (const b of BL) {
       if (b.id === "mine" && !b.flat) continue;
       if (b.ob && b.lvl === 5) {
-        for (const q of b.ob) O.push({ ...q, tag: "building:" + b.id });
+        for (const q of b.ob)
+          O.push({
+            ...q,
+            tag: "building:" + b.id,
+          });
         continue;
       }
       if (b.pass) {
@@ -831,7 +1072,11 @@
     for (const h of L.houses) r(h.foot[0], h.foot[1], h.foot[2], h.foot[3], "house:" + h.id);
     for (const y of L.yards || []) r(y.r[0], y.r[1], y.r[2], y.r[3], "yard:" + (y.id || ""));
     for (const it of L.items) itemOb(it, r, e);
-    for (const w of L.water) O.push({ p: w.poly, tag: "water" });
+    for (const w of L.water)
+      O.push({
+        p: w.poly,
+        tag: "water",
+      });
 
     for (const q of ringPieces(L)) {
       if (q.t === "h") r(q.x0, q.y - 34, q.x1, q.y + 10, "wall");
@@ -855,12 +1100,27 @@
       } else r(Wl.x0, Wl.y0, Wl.x1, Wl.y1 + 40, "wall");
     }
     for (const t of L.tiers) {
-      for (const f of t.faces) O.push({ p: f, tag: "cliff" });
-      for (const s of t.sides || []) O.push({ p: s, tag: "cliff" });
+      for (const f of t.faces)
+        O.push({
+          p: f,
+          tag: "cliff",
+        });
+      for (const s of t.sides || [])
+        O.push({
+          p: s,
+          tag: "cliff",
+        });
     }
     for (const t of L.rocks) {
-      O.push({ p: t.poly, tag: "rock" });
-      for (const f of t.faces) O.push({ p: f, tag: "rock" });
+      O.push({
+        p: t.poly,
+        tag: "rock",
+      });
+      for (const f of t.faces)
+        O.push({
+          p: f,
+          tag: "rock",
+        });
     }
     for (const q of (o && o.extra) || []) O.push(q);
     return O;
@@ -869,15 +1129,36 @@
   function town(T, o) {
     const L = layoutOf(T),
       pad = (o && o.pad) != null ? o.pad : PAD;
-    const over = L.bridges.map((b) => ({ lv: b.lv || 1, rects: b.rects }));
+    const over = L.bridges.map((b) => ({
+      lv: b.lv || 1,
+      rects: b.rects,
+    }));
     if (L.gate && L.gate.pass) {
       const g = L.gate.pass,
         y0 = L.wall && !L.wall.side ? L.wall.y0 - 44 : g[1];
-      over.push({ lv: L.gate.lv || 1, lift: true, rects: [[g[0] + pad, y0, g[2] - pad, g[3]]] });
+      over.push({
+        lv: L.gate.lv || 1,
+        lift: true,
+        rects: [
+          [
+            g[0] + pad,
+            y0,
+            g[2] - pad,
+            g[3],
+          ],
+        ],
+      });
     }
     const home = L.gate
       ? L.gate.door
-      : (L.buildings[0] || { door: { x: L.W / 2, y: L.H / 2 } }).door;
+      : (
+          L.buildings[0] || {
+            door: {
+              x: L.W / 2,
+              y: L.H / 2,
+            },
+          }
+        ).door;
     return make({
       W: L.W,
       H: L.H,
@@ -885,14 +1166,23 @@
       OB: townObstacles(T, o),
       bounds: L.town,
       tiers: [
-        ...L.rocks.map((t) => ({ lv: 0, poly: t.poly })),
-        ...L.tiers.map((t) => ({ lv: t.lv, poly: t.poly })),
+        ...L.rocks.map((t) => ({
+          lv: 0,
+          poly: t.poly,
+        })),
+        ...L.tiers.map((t) => ({
+          lv: t.lv,
+          poly: t.poly,
+        })),
       ],
       stairs: L.stairs,
       over,
       buildings: levelled(T, o && o.levels),
       home,
-      spawn: L.spawn || [home.x, home.y - 80],
+      spawn: L.spawn || [
+        home.x,
+        home.y - 80,
+      ],
     });
   }
 
@@ -901,11 +1191,17 @@
   function townAt(T, levels) {
     const L = layoutOf(T),
       k = levelKey(T, levels);
-    if (!L.__maps) Object.defineProperty(L, "__maps", { value: new Map(), enumerable: false });
+    if (!L.__maps)
+      Object.defineProperty(L, "__maps", {
+        value: new Map(),
+        enumerable: false,
+      });
     let M = L.__maps.get(k);
     if (!M) {
       if (L.__maps.size >= MAPS_MAX) L.__maps.delete(L.__maps.keys().next().value);
-      M = town(T, { levels });
+      M = town(T, {
+        levels,
+      });
       L.__maps.set(k, M);
     }
     return M;
@@ -941,7 +1237,12 @@
         left = 0;
       }
     }
-    return { x, y, path: p && p.length ? p : null, dx };
+    return {
+      x,
+      y,
+      path: p && p.length ? p : null,
+      dx,
+    };
   }
 
   function stepOk(M, a, b, max, search = 6000) {
@@ -949,7 +1250,9 @@
     if (!M.free(a[0], a[1])) return true;
     if (M.clear(a, b)) return true;
     if (Math.hypot(b[0] - a[0], b[1] - a[1]) > max) return false;
-    const p = M.path(a, b, { max: search }),
+    const p = M.path(a, b, {
+        max: search,
+      }),
       e = p[p.length - 1];
     if (!e || Math.hypot(e[0] - b[0], e[1] - b[1]) > 3) return false;
     return pathLen(p) <= max;
@@ -960,7 +1263,9 @@
     const L = layoutOf(T);
     let bottom = FOREST_B.get(L);
     if (bottom == null) {
-      const TB = boxOf({ p: L.town }),
+      const TB = boxOf({
+          p: L.town,
+        }),
         WL = L.wall && L.wall.k === "palisade" ? L.wall : null;
       bottom = WL ? Math.max(TB[3], WL.y1) : TB[3];
       FOREST_B.set(L, bottom);
@@ -975,7 +1280,9 @@
 
     for (const t of L.rocks)
       if (t.peaks) {
-        const b = boxOf({ p: t.poly }),
+        const b = boxOf({
+            p: t.poly,
+          }),
           H = (t.peaks.h || 260) * 1.05,
           w = (b[2] - b[0]) / Math.max(1, t.peaks.n || 3),
           yb = t.rim ? Math.max(...t.rim.map((q) => q[1])) + (t.face || 140) + 10 : b[3];
@@ -984,10 +1291,25 @@
     for (const q of ringPieces(L)) {
       const b =
         q.t === "h"
-          ? [q.x0 - 70, q.y - q.h - 60, q.x1 + 70, q.y + 150]
+          ? [
+              q.x0 - 70,
+              q.y - q.h - 60,
+              q.x1 + 70,
+              q.y + 150,
+            ]
           : q.t === "v"
-            ? [q.x - 170, q.ya - 60, q.x + 170, q.yb + 200]
-            : [q.x - 110, q.y - q.h - 60, q.x + 110, q.y + 150];
+            ? [
+                q.x - 170,
+                q.ya - 60,
+                q.x + 170,
+                q.yb + 200,
+              ]
+            : [
+                q.x - 110,
+                q.y - q.h - 60,
+                q.x + 110,
+                q.y + 150,
+              ];
       if (x > b[0] && x < b[2] && y > b[1] && y < b[3]) return false;
     }
     for (const rd of L.paths || [])
@@ -1019,7 +1341,9 @@
     const L = layoutOf(T);
     for (const t of L.rocks)
       if (t.peaks) {
-        const b = boxOf({ p: t.poly }),
+        const b = boxOf({
+            p: t.poly,
+          }),
           H = (t.peaks.h || 260) * 1.05,
           w = (b[2] - b[0]) / Math.max(1, t.peaks.n || 3),
           top = t.rim ? Math.min(...t.rim.map((q) => q[1])) : b[3];
@@ -1052,8 +1376,16 @@
         ]);
       }
       if (g.poly) {
-        const b = boxOf({ p: g.poly });
-        blocks.push([b[0] - P, b[1] - 140, b[2] + P, b[3] + P, "поляна у Ворот"]);
+        const b = boxOf({
+          p: g.poly,
+        });
+        blocks.push([
+          b[0] - P,
+          b[1] - 140,
+          b[2] + P,
+          b[3] + P,
+          "поляна у Ворот",
+        ]);
       }
       if (g.sign)
         blocks.push([
@@ -1066,18 +1398,46 @@
     }
     for (const b of L.buildings.concat(L.houses))
       if (b.vis)
-        blocks.push([b.vis[0] - P, b.vis[1] - 80, b.vis[2] + P, b.vis[3] + P, "здание " + b.id]);
+        blocks.push([
+          b.vis[0] - P,
+          b.vis[1] - 80,
+          b.vis[2] + P,
+          b.vis[3] + P,
+          "здание " + b.id,
+        ]);
     if (L.wall)
-      blocks.push([L.wall.x0 - P, L.wall.y0 - 240, L.wall.x1 + P, L.wall.y1 + P, "стена"]);
-    const TB = boxOf({ p: L.town });
+      blocks.push([
+        L.wall.x0 - P,
+        L.wall.y0 - 240,
+        L.wall.x1 + P,
+        L.wall.y1 + P,
+        "стена",
+      ]);
+    const TB = boxOf({
+      p: L.town,
+    });
     return {
-      bounds: [0, 0, L.W, L.H],
+      bounds: [
+        0,
+        0,
+        L.W,
+        L.H,
+      ],
       ok: (x, y) => forestAt(T, x, y) || peaksAt(T, x, y),
       blocks,
-      size: [400, 200],
-      k: [0.8, 1.4],
+      size: [
+        400,
+        200,
+      ],
+      k: [
+        0.8,
+        1.4,
+      ],
       margin: 48,
-      prefer: T.tsarNear || [(TB[0] + TB[2]) / 2, Math.max(120, TB[1] / 2)],
+      prefer: T.tsarNear || [
+        (TB[0] + TB[2]) / 2,
+        Math.max(120, TB[1] / 2),
+      ],
     };
   }
 

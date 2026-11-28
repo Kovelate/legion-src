@@ -8,12 +8,36 @@
       SH;
 
     const TENT = [
-      ["shape", "Форма", "shapes"],
-      ["color", "Цвет", "colors"],
-      ["eyes", "Глаза", "eyes"],
-      ["mouth", "Рот", "mouths"],
-      ["hat", "Шапка", "hats"],
-      ["acc", "Аксессуар", "acc"],
+      [
+        "shape",
+        "Форма",
+        "shapes",
+      ],
+      [
+        "color",
+        "Цвет",
+        "colors",
+      ],
+      [
+        "eyes",
+        "Глаза",
+        "eyes",
+      ],
+      [
+        "mouth",
+        "Рот",
+        "mouths",
+      ],
+      [
+        "hat",
+        "Шапка",
+        "hats",
+      ],
+      [
+        "acc",
+        "Аксессуар",
+        "acc",
+      ],
     ];
     let TRY = {},
       TF = "hat";
@@ -28,7 +52,10 @@
       return tentBody0(h);
     }
     function tentBody0(h) {
-      const W0 = h.wardrobe || { cur: {}, own: {} },
+      const W0 = h.wardrobe || {
+          cur: {},
+          own: {},
+        },
         cur = W0.cur || {},
         own = W0.own || {};
       const C = (D() && D().CATALOG) || {};
@@ -53,7 +80,21 @@
             : `<p class="note cy-buy">Купить — за монеты, в кабинке «${esc((TENT.find((x) => x[0] === f) || [])[1] || "")}» на сцене Шатра: образец «${esc(pick[1])}».</p>`
         : '<p class="note">Выбери образец — примерим на твоём герое.</p>';
 
-      const fig = `<div class="cy-tryfig" aria-hidden="true">${still(C.X.doodle(C.X.login(), { ...h, look: { ...cur, ...TRY }, gear: {} }, "happy", "peace"))}</div>`;
+      const fig = `<div class="cy-tryfig" aria-hidden="true">${still(
+        C.X.doodle(
+          C.X.login(),
+          {
+            ...h,
+            look: {
+              ...cur,
+              ...TRY,
+            },
+            gear: {},
+          },
+          "happy",
+          "peace",
+        ),
+      )}</div>`;
       return `<div class="cy-tent">
       <div class="cy-trytop">${fig}${Object.keys(TRY).length ? '<button type="button" class="btn ghost sm" data-untry>Снять примерку</button>' : '<p class="note">Примерка — прямо на твоём герое в Шатре.</p>'}</div>
       <div class="cy-try">
@@ -87,7 +128,10 @@
         (b) =>
           (b.onclick = () => {
             const v = b.dataset.try;
-            if (TF === "acc") TRY.acc = [v];
+            if (TF === "acc")
+              TRY.acc = [
+                v,
+              ];
             else TRY[TF] = v;
             rerenderUi("tent");
           }),
@@ -104,7 +148,15 @@
           const f = w.dataset.wear,
             v = w.dataset.v;
           delete TRY[f];
-          C.X.act("/api/wear", { field: f, value: v }, "Надето", w);
+          C.X.act(
+            "/api/wear",
+            {
+              field: f,
+              value: v,
+            },
+            "Надето",
+            w,
+          );
         };
     }
 
@@ -121,7 +173,12 @@
     function tentHots(inn, st, pos) {
       const smps = [];
       for (const b of (st && st.booths) || [])
-        for (const smp of b.samples || []) if (pos[smp.pos]) smps.push([b, smp]);
+        for (const smp of b.samples || [])
+          if (pos[smp.pos])
+            smps.push([
+              b,
+              smp,
+            ]);
       if (!smps.length) return;
       const box = document.createElement("div");
       box.className = "cy-hots";
@@ -147,7 +204,10 @@
           : `<p class="cy-icp">${C.X.money(+b.price || 0)} <small>кабинка «${esc(b.title || "")}», образец №${smp.n}</small></p><p class="cy-ichint">${touchy() ? "Нажми ещё раз" : "Двойной клик"} — купить</p>`);
       const tryOn = (b, smp) => {
         const f = b.key;
-        if (f === "acc") TRY.acc = [smp.id];
+        if (f === "acc")
+          TRY.acc = [
+            smp.id,
+          ];
         else if (f === "blush") TRY.blush = !!(smp.look && smp.look.blush);
         else TRY[f] = smp.id;
         const fg = C.S.room.querySelector(".cy-fig2.me"),
@@ -156,7 +216,14 @@
           fg.innerHTML = still(
             C.X.doodle(
               C.X.login(),
-              { ...h, look: { ...((h.wardrobe && h.wardrobe.cur) || {}), ...TRY }, gear: {} },
+              {
+                ...h,
+                look: {
+                  ...((h.wardrobe && h.wardrobe.cur) || {}),
+                  ...TRY,
+                },
+                gear: {},
+              },
               "happy",
               "peace",
             ),
@@ -165,7 +232,15 @@
       const ask = (b, smp, el) => {
         if (owned(b, smp)) {
           delete TRY[b.key];
-          C.X.act("/api/wear", { field: b.key, value: valOf(b, smp) }, "Надето", null);
+          C.X.act(
+            "/api/wear",
+            {
+              field: b.key,
+              value: valOf(b, smp),
+            },
+            "Надето",
+            null,
+          );
           cardDrop();
           return;
         }
@@ -203,7 +278,10 @@
             ask(b, smp, el);
             return;
           }
-          SH.GSEL = { b: "tent", id: smp.pos };
+          SH.GSEL = {
+            b: "tent",
+            id: smp.pos,
+          };
           box.querySelectorAll(".on").forEach((x) => x.classList.remove("on"));
           el.classList.add("on");
           tryOn(b, smp);

@@ -11,7 +11,11 @@ window.LGArena = (() => {
     necromancer: "Некромант",
     priest: "Жрец",
   };
-  const LINE = ["Впереди", "Середина", "Сзади"];
+  const LINE = [
+    "Впереди",
+    "Середина",
+    "Сзади",
+  ];
   let X = null,
     root = null,
     S = null,
@@ -34,7 +38,10 @@ window.LGArena = (() => {
   const rounds = (n) => `${n} ${SU.plural(n, "раунд", "раунда", "раундов")}`;
   const errText = (r) => (r && r.error) || "Не вышло - попробуй ещё раз";
   const prize = (coins, xp) =>
-    [coins > 0 ? "+" + X.money(coins) : "", xp > 0 ? `+${xp} опыта` : ""]
+    [
+      coins > 0 ? "+" + X.money(coins) : "",
+      xp > 0 ? `+${xp} опыта` : "",
+    ]
       .filter(Boolean)
       .join(", ");
   const hm = (ms) => {
@@ -46,13 +53,17 @@ window.LGArena = (() => {
 
   let onFocus = null;
 
-  const swDrag = { skip: false };
+  const swDrag = {
+    skip: false,
+  };
   function panelDrag() {
     const box = root && root.querySelector(".ar-sw");
     if (!box) return;
     const m = S.v && S.v.duel && S.v.duel.me;
     if (!m || !m.squad) return;
-    const heroes = [...box.querySelectorAll(".ar-sw-h[data-hero]")];
+    const heroes = [
+      ...box.querySelectorAll(".ar-sw-h[data-hero]"),
+    ];
     let st = null;
     const slotAt = (x, y) => {
       if (st && st.g) st.g.style.visibility = "hidden";
@@ -110,7 +121,13 @@ window.LGArena = (() => {
       b.addEventListener("pointerdown", (e) => {
         if (e.pointerType !== "mouse" || e.button !== 0 || box.getAttribute("aria-busy") === "true")
           return;
-        st = { b, i: +b.dataset.slot, x: e.clientX, y: e.clientY, on: false };
+        st = {
+          b,
+          i: +b.dataset.slot,
+          x: e.clientX,
+          y: e.clientY,
+          on: false,
+        };
         const mv = (ev) => {
           if (!st) return;
           if (!st.on) {
@@ -134,7 +151,14 @@ window.LGArena = (() => {
         (e) => {
           if (e.touches.length !== 1 || box.getAttribute("aria-busy") === "true") return;
           const t0 = e.touches[0];
-          st = { b, i: +b.dataset.slot, x: t0.clientX, y: t0.clientY, on: false, touch: true };
+          st = {
+            b,
+            i: +b.dataset.slot,
+            x: t0.clientX,
+            y: t0.clientY,
+            on: false,
+            touch: true,
+          };
           const s1 = st;
           s1.tt = setTimeout(() => {
             if (st === s1 && !s1.on) {
@@ -143,7 +167,9 @@ window.LGArena = (() => {
             }
           }, 400);
         },
-        { passive: true },
+        {
+          passive: true,
+        },
       );
       b.addEventListener(
         "touchmove",
@@ -160,7 +186,9 @@ window.LGArena = (() => {
           e.preventDefault();
           move(t0.clientX, t0.clientY);
         },
-        { passive: false },
+        {
+          passive: false,
+        },
       );
       b.addEventListener("touchend", (e) => {
         if (!st || !st.touch) return;
@@ -179,22 +207,55 @@ window.LGArena = (() => {
       m = d && d.me;
     if (!m || !m.squad) return;
     const cur = swSlots(m).map((h) => (h ? h.login : null));
-    [cur[a], cur[b]] = [cur[b], cur[a]];
+    [cur[a], cur[b]] = [
+      cur[b],
+      cur[a],
+    ];
     const full = !!m.squad.full;
 
     m.forms = m.forms || {};
     if (full) {
-      m.forms.def = { slots: cur.slice(), auto: false };
-      m.forms.atk = { slots: cur.slice(), auto: false };
+      m.forms.def = {
+        slots: cur.slice(),
+        auto: false,
+      };
+      m.forms.atk = {
+        slots: cur.slice(),
+        auto: false,
+      };
     } else m.forms.pre = cur.slice();
     render();
     const bx = root.querySelector(".ar-sw");
     if (bx) bx.setAttribute("aria-busy", "true");
     let ok;
     if (full) {
-      const r1 = await post({ op: "form", kind: "def", slots: cur }, null);
-      ok = r1 && (await post({ op: "form", kind: "atk", slots: cur }, null));
-    } else ok = await post({ op: "form", kind: "pre", slots: cur }, null);
+      const r1 = await post(
+        {
+          op: "form",
+          kind: "def",
+          slots: cur,
+        },
+        null,
+      );
+      ok =
+        r1 &&
+        (await post(
+          {
+            op: "form",
+            kind: "atk",
+            slots: cur,
+          },
+          null,
+        ));
+    } else
+      ok = await post(
+        {
+          op: "form",
+          kind: "pre",
+          slots: cur,
+        },
+        null,
+      );
     const bx2 = root && root.querySelector(".ar-sw");
     if (bx2) bx2.removeAttribute("aria-busy");
     if (!ok) {
@@ -222,7 +283,13 @@ window.LGArena = (() => {
       yes: "Покинуть",
       danger: true,
     }).then((ok) => {
-      if (ok) void act({ op: "sqleave" }, btn && btn.isConnected ? btn : null);
+      if (ok)
+        void act(
+          {
+            op: "sqleave",
+          },
+          btn && btn.isConnected ? btn : null,
+        );
     });
   }
 
@@ -301,18 +368,34 @@ window.LGArena = (() => {
           )
           .join("; "),
       );
-    if (body.op === "invite" && S.fr) S.fr.sent = { ...(S.fr.sent || {}), [body.login]: true };
+    if (body.op === "invite" && S.fr)
+      S.fr.sent = {
+        ...(S.fr.sent || {}),
+        [body.login]: true,
+      };
     await load();
     if (modal && modal.kind === "inv") openInvite(null);
     if (body.op === "invite" && S.fr && S.fr.open) void loadFriends();
   }
   async function openFight(id) {
     S.screen = "fight";
-    S.fight = { id, busy: true };
+    S.fight = {
+      id,
+      busy: true,
+    };
     render();
     const r = await X.api("/api/arena/fight?id=" + encodeURIComponent(id));
     if (!S || !S.fight || S.fight.id !== id) return;
-    S.fight = r && r.ok ? { id, f: r.fight } : { id, err: errText(r) };
+    S.fight =
+      r && r.ok
+        ? {
+            id,
+            f: r.fight,
+          }
+        : {
+            id,
+            err: errText(r),
+          };
     render();
   }
   function toMain() {
@@ -336,11 +419,20 @@ window.LGArena = (() => {
   }
 
   async function revenge(id, btn) {
-    const r = await post({ op: "revenge", id: String(id) }, btn);
+    const r = await post(
+      {
+        op: "revenge",
+        id: String(id),
+      },
+      btn,
+    );
     if (!r) return;
     modalClose();
     S.screen = "fight";
-    S.fight = { id: r.id, f: r.fight };
+    S.fight = {
+      id: r.id,
+      f: r.fight,
+    };
     render();
     void load();
   }
@@ -398,7 +490,12 @@ window.LGArena = (() => {
     const r = await X.api("/api/arena/friends");
     if (!S || !S.fr) return;
     S.fr.busy = false;
-    S.fr.r = r && r.ok ? r : { err: errText(r) };
+    S.fr.r =
+      r && r.ok
+        ? r
+        : {
+            err: errText(r),
+          };
     renderFriends();
   }
   function friendsHtml() {
@@ -431,11 +528,26 @@ window.LGArena = (() => {
     if (!box) return;
     box.innerHTML = friendsHtml();
     box.querySelectorAll("[data-frinv]").forEach((b) => {
-      b.onclick = () => act({ op: "invite", login: b.dataset.frinv }, b);
+      b.onclick = () =>
+        act(
+          {
+            op: "invite",
+            login: b.dataset.frinv,
+          },
+          b,
+        );
     });
   }
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     let s = "legion";
     try {
@@ -553,7 +665,15 @@ window.LGArena = (() => {
         <button type="button" class="arb-btn red ar-go" data-atk="${esc(o.login)}"${m.canAttack ? "" : ` disabled aria-describedby="arh-${esc(o.login)}"`}>${ic("swords")}<span>Атака</span></button></div>
       ${hint ? `<p class="ar-hint" id="arh-${esc(o.login)}">${esc(hint)}</p>` : ""}</li>`;
     const ghost = (i) =>
-      `<li class="arb-panel arb-card ar-off ar-off-ghost" aria-hidden="true"><div class="arb-ch ar-oh"><b class="ar-n">Соперник ${i}</b><span class="arb-chip sm"><span class="ar-or">-</span></span></div><div class="arb-scene">${bg}${miniWedge([null, null, null, null, null])}</div></li>`;
+      `<li class="arb-panel arb-card ar-off ar-off-ghost" aria-hidden="true"><div class="arb-ch ar-oh"><b class="ar-n">Соперник ${i}</b><span class="arb-chip sm"><span class="ar-or">-</span></span></div><div class="arb-scene">${bg}${miniWedge(
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+        ],
+      )}</div></li>`;
     const list = d.offers || [];
     const wait = m.refreshIn > 0 ? Date.now() + m.refreshIn : 0;
     return `<section class="arb-opp ar-offers" aria-label="Соперники">
@@ -564,7 +684,13 @@ window.LGArena = (() => {
       ${
         list.length
           ? `<ul class="arb-cards ar-offs">${list.map(card).join("")}</ul>`
-          : `<ul class="arb-cards ar-offs ar-offs-empty">${[1, 2, 3].map(ghost).join("")}</ul>
+          : `<ul class="arb-cards ar-offs ar-offs-empty">${[
+              1,
+              2,
+              3,
+            ]
+              .map(ghost)
+              .join("")}</ul>
         <p class="arb-plate ar-pr ar-empty">Собранных отрядов на канале пока нет - соперники появятся, когда игроки соберут отряды из 5. Зови друзей собирать свои.</p>`
       }
       ${callsHtml(d)}
@@ -645,7 +771,13 @@ window.LGArena = (() => {
     }
     if (btn.getAttribute("aria-busy") === "true") return;
     btn.setAttribute("aria-busy", "true");
-    const r = await post({ op: "chest", wins: k }, null);
+    const r = await post(
+      {
+        op: "chest",
+        wins: k,
+      },
+      null,
+    );
     btn.removeAttribute("aria-busy");
     if (!r) {
       void load();
@@ -740,7 +872,12 @@ window.LGArena = (() => {
   function weekHtml(d) {
     const W = d && d.week;
     if (!W) return `<h3 class="arb-pt">${ic("cup", 22)}Рейтинг недели</h3>`;
-    const by = Object.fromEntries((W.list || []).map((r) => [r.place, r]));
+    const by = Object.fromEntries(
+      (W.list || []).map((r) => [
+        r.place,
+        r,
+      ]),
+    );
     const row = (P) => {
       const r = by[P.place];
       return `<li class="arb-rk${r && r.me ? " me" : ""}"><span class="arb-medal g${P.place}">${P.place}</span><span class="arb-rn"><b class="ar-n">${r ? esc(r.name) : "место свободно"}</b>
@@ -776,7 +913,12 @@ window.LGArena = (() => {
       .join("")}</span>`;
   }
   function weekWinHtml(W) {
-    const P = Object.fromEntries((W.prizes || []).map((p) => [p.place, p]));
+    const P = Object.fromEntries(
+      (W.prizes || []).map((p) => [
+        p.place,
+        p,
+      ]),
+    );
     const row = (r) => {
       const pz = r.place && P[r.place];
       return `<li class="arb-wr${r.me ? " me" : ""}"><span class="arb-wp">${r.place ? `<span class="arb-medal${r.place <= 3 ? ` g${r.place}` : ""}">${r.place}</span>` : '<span class="arb-medal">-</span>'}</span>
@@ -792,7 +934,11 @@ window.LGArena = (() => {
       W.last && W.last.top && W.last.top.length
         ? `<p class="arb-mute ar-pr">Прошлая неделя: ${W.last.top.map((t) => `${t.place}. ${esc(t.name || t.title || "")}`).join(", ")}</p>`
         : "";
-    const free = [1, 2, 3]
+    const free = [
+      1,
+      2,
+      3,
+    ]
       .filter((p) => !list.some((r) => r.place === p))
       .map(
         (p) =>
@@ -818,15 +964,41 @@ window.LGArena = (() => {
     const W = (r && r.ok && r.week) || (S.v && S.v.duel && S.v.duel.week);
     modalSet(W ? weekWinHtml(W) : `${mHead("Рейтинг недели")}${SU.note(errText(r))}`);
     const me = w.querySelector(".arb-wr.me");
-    if (me && me.scrollIntoView) me.scrollIntoView({ block: "nearest" });
+    if (me && me.scrollIntoView)
+      me.scrollIntoView({
+        block: "nearest",
+      });
     clkTick();
   }
 
-  const SW_ORDER = [3, 4, 1, 2, 0];
+  const SW_ORDER = [
+    3,
+    4,
+    1,
+    2,
+    0,
+  ];
   function swSlots(m) {
     const sq = m.squad;
-    if (!sq) return [m.self ? { ...m.self, me: true } : null, null, null, null, null];
-    const by = Object.fromEntries(sq.members.map((h) => [h.login, h]));
+    if (!sq)
+      return [
+        m.self
+          ? {
+              ...m.self,
+              me: true,
+            }
+          : null,
+        null,
+        null,
+        null,
+        null,
+      ];
+    const by = Object.fromEntries(
+      sq.members.map((h) => [
+        h.login,
+        h,
+      ]),
+    );
     const fd = m.forms && m.forms.def;
     if (sq.full && fd && Array.isArray(fd.slots) && fd.slots.every((l) => by[l]))
       return fd.slots.map((l) => by[l]);
@@ -841,7 +1013,14 @@ window.LGArena = (() => {
     )
       return pre.map((l) => (l ? by[l] : null));
     const lead = by[sq.lead] || sq.members[0];
-    return [lead, ...sq.members.filter((h) => h !== lead), null, null, null, null].slice(0, 5);
+    return [
+      lead,
+      ...sq.members.filter((h) => h !== lead),
+      null,
+      null,
+      null,
+      null,
+    ].slice(0, 5);
   }
   function defHtml(d) {
     const m = d && d.me;
@@ -887,8 +1066,14 @@ window.LGArena = (() => {
   }
 
   function logList(d, v) {
-    const q = ((v && v.mine) || []).map((f) => ({ ...f, queue: true }));
-    return [...((d && d.mine) || []), ...q].sort((a, b) => b.at - a.at);
+    const q = ((v && v.mine) || []).map((f) => ({
+      ...f,
+      queue: true,
+    }));
+    return [
+      ...((d && d.mine) || []),
+      ...q,
+    ].sort((a, b) => b.at - a.at);
   }
 
   const rvBtn = (f) =>
@@ -997,8 +1182,24 @@ window.LGArena = (() => {
       save.onclick = async () => {
         if (save.getAttribute("aria-busy") === "true") return;
         save.setAttribute("aria-busy", "true");
-        const a = await post({ op: "form", kind: "def", slots }, null);
-        const b = a ? await post({ op: "form", kind: "atk", slots }, null) : null;
+        const a = await post(
+          {
+            op: "form",
+            kind: "def",
+            slots,
+          },
+          null,
+        );
+        const b = a
+          ? await post(
+              {
+                op: "form",
+                kind: "atk",
+                slots,
+              },
+              null,
+            )
+          : null;
         save.removeAttribute("aria-busy");
         if (!a || !b) return;
         save.disabled = true;
@@ -1017,10 +1218,19 @@ window.LGArena = (() => {
       box.querySelectorAll("[data-kick]").forEach((b) => {
         b.onclick = () => {
           modalClose();
-          void act({ op: "kick", login: b.dataset.kick }, null);
+          void act(
+            {
+              op: "kick",
+              login: b.dataset.kick,
+            },
+            null,
+          );
         };
       });
-      if (btn && box.scrollIntoView) box.scrollIntoView({ block: "nearest" });
+      if (btn && box.scrollIntoView)
+        box.scrollIntoView({
+          block: "nearest",
+        });
     };
     w.querySelectorAll("[data-pick]").forEach((b) => {
       b.onclick = () => void showHero(b.dataset.pick, b);
@@ -1097,7 +1307,17 @@ window.LGArena = (() => {
     const room = Math.max(0, (b.max || 3) - (b.squads || 0));
     return `<section class="arb-panel ar-bots" aria-label="Тестовые боты"><h3 class="arb-pt">${ic("bot", 22)}Тестовые боты <span class="arb-n">только админу</span></h3>
       <p class="arb-mute ar-pr">Ботов: ${b.n || 0}, отрядов ботов: ${b.squads || 0} из ${b.max || 3}. Сила - как у твоего героя. Бой с ботами - тестовый: рейтинг и бои за сутки не меняются, игроки ботов не видят.</p>
-      <div class="ar-btns"><label class="sr-only" for="arBotN">Отрядов-соперников</label><select id="arBotN" class="ar-botn">${[0, 1, 2, 3].map((n) => `<option value="${n}"${n === Math.min(2, room) ? " selected" : ""}${n > room ? " disabled" : ""}>${n ? `+${n} ${SU.plural(n, "отряд", "отряда", "отрядов")}` : "только свой отряд"}</option>`).join("")}</select>
+      <div class="ar-btns"><label class="sr-only" for="arBotN">Отрядов-соперников</label><select id="arBotN" class="ar-botn">${[
+        0,
+        1,
+        2,
+        3,
+      ]
+        .map(
+          (n) =>
+            `<option value="${n}"${n === Math.min(2, room) ? " selected" : ""}${n > room ? " disabled" : ""}>${n ? `+${n} ${SU.plural(n, "отряд", "отряда", "отрядов")}` : "только свой отряд"}</option>`,
+        )
+        .join("")}</select>
         <button type="button" class="arb-btn sm" data-ar="botsadd">Добавить ботов</button>
         <button type="button" class="arb-btn cream sm" data-ar="botsclear"${b.n ? "" : " disabled"}>Убрать ботов</button></div></section>`;
   }
@@ -1118,9 +1338,18 @@ window.LGArena = (() => {
   }
 
   const INV_TABS = [
-    ["nick", "По нику"],
-    ["fr", "Друзья"],
-    ["find", "Поиск"],
+    [
+      "nick",
+      "По нику",
+    ],
+    [
+      "fr",
+      "Друзья",
+    ],
+    [
+      "find",
+      "Поиск",
+    ],
   ];
   function inviteHtml() {
     const d = S.v && S.v.duel,
@@ -1153,7 +1382,11 @@ window.LGArena = (() => {
   }
   function finderHtml(d) {
     const m = d.me,
-      f = d.finder || { lf: [], open: [], mine: {} },
+      f = d.finder || {
+        lf: [],
+        open: [],
+        mine: {},
+      },
       mi = f.mine || {},
       sq = m.squad,
       full = !!(sq && sq.full);
@@ -1209,16 +1442,31 @@ window.LGArena = (() => {
       f.onsubmit = (e) => {
         e.preventDefault();
         const v = f.login.value.trim();
-        if (v) void act({ op: "invite", login: v }, f.querySelector("button"));
+        if (v)
+          void act(
+            {
+              op: "invite",
+              login: v,
+            },
+            f.querySelector("button"),
+          );
       };
     });
     w.querySelectorAll('[data-ar="call"]').forEach((b) => {
-      b.onclick = () => void act({ op: "call" }, b);
+      b.onclick = () =>
+        void act(
+          {
+            op: "call",
+          },
+          b,
+        );
     });
     w.querySelectorAll('[data-ar="sqleave"]').forEach((b) => {
       b.onclick = () => askLeave(null);
     });
-    const tabsEl = [...w.querySelectorAll("[data-invtab]")];
+    const tabsEl = [
+      ...w.querySelectorAll("[data-invtab]"),
+    ];
     tabsEl.forEach((b, i) => {
       b.onclick = () => {
         S.invTab = b.dataset.invtab;
@@ -1234,17 +1482,41 @@ window.LGArena = (() => {
       };
     });
     w.querySelectorAll("[data-fsw]").forEach((c) => {
-      c.onchange = () => void act({ op: c.dataset.fsw, on: c.checked }, c);
+      c.onchange = () =>
+        void act(
+          {
+            op: c.dataset.fsw,
+            on: c.checked,
+          },
+          c,
+        );
     });
     w.querySelectorAll("[data-pull]").forEach((b) => {
-      b.onclick = () => void act({ op: "pull", login: b.dataset.pull }, b);
+      b.onclick = () =>
+        void act(
+          {
+            op: "pull",
+            login: b.dataset.pull,
+          },
+          b,
+        );
     });
     w.querySelectorAll("[data-sqjoin]").forEach((b) => {
-      b.onclick = () => void act({ op: "sqjoin", sq: b.dataset.sqjoin }, b);
+      b.onclick = () =>
+        void act(
+          {
+            op: "sqjoin",
+            sq: b.dataset.sqjoin,
+          },
+          b,
+        );
     });
     if (S.invTab === "fr") {
       if (!(S.fr && S.fr.open)) {
-        S.fr = { open: true, sent: {} };
+        S.fr = {
+          open: true,
+          sent: {},
+        };
         void loadFriends();
       } else renderFriends();
     }
@@ -1271,7 +1543,11 @@ window.LGArena = (() => {
       if (e.target === w || (e.target.closest && e.target.closest('[data-ar="mx"]'))) modalClose();
     });
     document.addEventListener("keydown", key);
-    modal = { w, back, key };
+    modal = {
+      w,
+      back,
+      key,
+    };
     const x = w.querySelector('[data-ar="mx"]');
     (x || w.querySelector(".ar-dlg")).focus();
     return w;
@@ -1299,11 +1575,26 @@ window.LGArena = (() => {
     `<header class="ar-dh"><div class="ar-dt">${title}${sub ? `<span class="arb-mute">${sub}</span>` : ""}</div><button type="button" class="arb-btn cream sm ar-dx" data-ar="mx" aria-label="Закрыть">Закрыть</button></header>`;
 
   const GSLOTS = [
-    ["helmet", "Шлем"],
-    ["weapon", "Оружие"],
-    ["armor", "Доспех"],
-    ["shield", "Вторая рука"],
-    ["trinket", "Амулет"],
+    [
+      "helmet",
+      "Шлем",
+    ],
+    [
+      "weapon",
+      "Оружие",
+    ],
+    [
+      "armor",
+      "Доспех",
+    ],
+    [
+      "shield",
+      "Вторая рука",
+    ],
+    [
+      "trinket",
+      "Амулет",
+    ],
   ];
   const RAR = {
     common: "обычное",
@@ -1347,11 +1638,18 @@ window.LGArena = (() => {
       const br = T.branches
         .map((B) => {
           const pts = B.nodes.reduce((a, n) => a + (+rk[n.id] || 0), 0);
-          const ns = [...B.nodes]
+          const ns = [
+            ...B.nodes,
+          ]
             .sort((a, b) => (a.req || 0) - (b.req || 0))
             .map((n) => {
               const r = +rk[n.id] || 0;
-              return `<li class="ar-skn${r ? " has" : ""}${r >= n.max ? " max" : ""}" title="${esc(n.name)}: ранг ${r} из ${n.max}"><span class="ar-skn-n">${esc(n.name)}</span><span class="ar-skn-r" aria-label="ранг ${r} из ${n.max}">${Array.from({ length: n.max }, (_, i) => `<i${i < r ? ' class="f"' : ""}></i>`).join("")}</span></li>`;
+              return `<li class="ar-skn${r ? " has" : ""}${r >= n.max ? " max" : ""}" title="${esc(n.name)}: ранг ${r} из ${n.max}"><span class="ar-skn-n">${esc(n.name)}</span><span class="ar-skn-r" aria-label="ранг ${r} из ${n.max}">${Array.from(
+                {
+                  length: n.max,
+                },
+                (_, i) => `<i${i < r ? ' class="f"' : ""}></i>`,
+              ).join("")}</span></li>`;
             })
             .join("");
           return `<section class="ar-skb${pts ? " on" : ""}" aria-label="Ветка ${esc(B.name)}"><h5 class="ar-skbh">${B.icon ? `<span aria-hidden="true">${esc(B.icon)}</span>` : ""}${esc(B.name)}<b>${pts}</b></h5><ul>${ns}</ul></section>`;
@@ -1381,7 +1679,13 @@ window.LGArena = (() => {
     d.querySelectorAll("[data-kick]").forEach((b) => {
       b.onclick = () => {
         modalClose();
-        void act({ op: "kick", login: b.dataset.kick }, null);
+        void act(
+          {
+            op: "kick",
+            login: b.dataset.kick,
+          },
+          null,
+        );
       };
     });
   }
@@ -1410,11 +1714,26 @@ window.LGArena = (() => {
     if (!modal || modal.w !== w) return;
     modalSet(r && r.ok ? topHtml(r) : `${mHead("Топ арены")}${SU.note(errText(r))}`);
     const me = w.querySelector("tr.me");
-    if (me && me.scrollIntoView) me.scrollIntoView({ block: "nearest" });
+    if (me && me.scrollIntoView)
+      me.scrollIntoView({
+        block: "nearest",
+      });
   }
 
-  const MW_ORDER = [3, 4, 1, 2, 0],
-    MW_COLS = [3, 1, 0, 2, 4];
+  const MW_ORDER = [
+      3,
+      4,
+      1,
+      2,
+      0,
+    ],
+    MW_COLS = [
+      3,
+      1,
+      0,
+      2,
+      4,
+    ];
 
   const nameBr = (n) =>
     esc(n)
@@ -1424,7 +1743,9 @@ window.LGArena = (() => {
   let mwRo = null;
   function fitBand(b) {
     const w = b.clientWidth,
-      ns = [...b.querySelectorAll(".ar-mw-n")];
+      ns = [
+        ...b.querySelectorAll(".ar-mw-n"),
+      ];
     if (!w || !ns.length || +b.dataset.fw === w) return;
     b.dataset.fw = String(w);
     const phone = window.matchMedia && window.matchMedia("(max-width: 600px)").matches,
@@ -1464,7 +1785,11 @@ window.LGArena = (() => {
       mwRo.disconnect();
       mwRo = null;
     }
-    const bands = root ? [...root.querySelectorAll(".ar-mw-lbs")] : [];
+    const bands = root
+      ? [
+          ...root.querySelectorAll(".ar-mw-lbs"),
+        ]
+      : [];
     if (!bands.length) return;
     bands.forEach(fitBand);
     if (window.ResizeObserver) {
@@ -1534,7 +1859,10 @@ window.LGArena = (() => {
       skin: true,
       bg: L ? L.bg(loc, "stage") : "",
       onChange: (s) => {
-        S.slots = { kind, list: s };
+        S.slots = {
+          kind,
+          list: s,
+        };
       },
     });
     root.querySelector('[data-ar="back"]').onclick = () => {
@@ -1542,18 +1870,38 @@ window.LGArena = (() => {
       toMain();
     };
     root.querySelector('[data-ar="auto"]').onclick = () => {
-      const kr = { melee: 0, ranged: 1, magic: 2, heal: 3 };
+      const kr = {
+        melee: 0,
+        ranged: 1,
+        magic: 2,
+        heal: 3,
+      };
       const list = m.squad.members
-        .map((h, i) => ({ l: h.login, r: kr[F().KIND[h.role]] ?? 0, lv: h.level, i }))
+        .map((h, i) => ({
+          l: h.login,
+          r: kr[F().KIND[h.role]] ?? 0,
+          lv: h.level,
+          i,
+        }))
         .sort((a, b) => a.r - b.r || b.lv - a.lv || a.i - b.i)
         .map((x) => x.l);
-      S.slots = { kind, list };
+      S.slots = {
+        kind,
+        list,
+      };
       wedgeApi.set(list);
     };
     const save = root.querySelector('[data-ar="save"]');
     if (save)
       save.onclick = async () => {
-        const r = await post({ op: "form", kind: "def", slots: wedgeApi.slots() }, save);
+        const r = await post(
+          {
+            op: "form",
+            kind: "def",
+            slots: wedgeApi.slots(),
+          },
+          save,
+        );
         if (!r) return;
         X.toast("Оборона сохранена - на тебя нападут против этого состава");
         S.slots = null;
@@ -1562,11 +1910,21 @@ window.LGArena = (() => {
     const go = root.querySelector('[data-ar="go"]');
     if (go)
       go.onclick = async () => {
-        const r = await post({ op: "attack", target: o.login, slots: wedgeApi.slots() }, go);
+        const r = await post(
+          {
+            op: "attack",
+            target: o.login,
+            slots: wedgeApi.slots(),
+          },
+          go,
+        );
         if (!r) return;
         S.slots = null;
         S.screen = "fight";
-        S.fight = { id: r.id, f: r.fight };
+        S.fight = {
+          id: r.id,
+          f: r.fight,
+        };
         render();
         void load();
       };
@@ -1598,16 +1956,33 @@ window.LGArena = (() => {
         : `Командный бой №${f.id}`;
     root.innerHTML = `<div class="ar ar2 ar-fightv">${back}<header class="ar-head"><h2 class="ar-h">${head}</h2><p class="muted">${dt(f.at)} · повтор по записи боя</p></header><div class="ar-play"></div></div>`;
     root.querySelector('[data-ar="back"]').onclick = toMain;
-    const labels = f.kind === "queue" ? { atk: "Первая команда", def: "Вторая команда" } : null;
+    const labels =
+      f.kind === "queue"
+        ? {
+            atk: "Первая команда",
+            def: "Вторая команда",
+          }
+        : null;
     player = F().play(root.querySelector(".ar-play"), f, {
       onClose: toMain,
-      ...(labels ? { labels } : {}),
+      ...(labels
+        ? {
+            labels,
+          }
+        : {}),
     });
     top();
 
     if (window.innerHeight < 900) {
       const a = root.querySelector(".af-top");
-      if (a && a.scrollIntoView) setTimeout(() => a.scrollIntoView({ block: "start" }), 0);
+      if (a && a.scrollIntoView)
+        setTimeout(
+          () =>
+            a.scrollIntoView({
+              block: "start",
+            }),
+          0,
+        );
     }
   }
 
@@ -1624,7 +1999,11 @@ window.LGArena = (() => {
         : `предел раундов - больше здоровья осталось у ${f.winner === "a" ? "первой" : "второй"}`;
     const team = (side) => {
       const hs = f.sides.filter((h) => h.side === side);
-      const lines = [0, 1, 2]
+      const lines = [
+        0,
+        1,
+        2,
+      ]
         .map(
           (li) =>
             `<div class="ar-line"><span class="ar-ln">${LINE[li]}</span><ul>${hs
@@ -1653,17 +2032,35 @@ window.LGArena = (() => {
   function bind() {
     const q = (s) => root.querySelectorAll(s);
     q('[data-ar="refresh"]').forEach((b) => {
-      b.onclick = () => act({ op: "refresh" }, b);
+      b.onclick = () =>
+        act(
+          {
+            op: "refresh",
+          },
+          b,
+        );
     });
 
     q('[data-ar="botsadd"]').forEach((b) => {
       b.onclick = () => {
         const sel = root.querySelector(".ar-botn");
-        void bots({ op: "add", n: sel ? +sel.value || 0 : 2 }, b);
+        void bots(
+          {
+            op: "add",
+            n: sel ? +sel.value || 0 : 2,
+          },
+          b,
+        );
       };
     });
     q('[data-ar="botsclear"]').forEach((b) => {
-      b.onclick = () => void bots({ op: "clear" }, b);
+      b.onclick = () =>
+        void bots(
+          {
+            op: "clear",
+          },
+          b,
+        );
     });
     q('[data-ar="def"]').forEach((b) => {
       b.onclick = () => {
@@ -1681,13 +2078,34 @@ window.LGArena = (() => {
       };
     });
     q("[data-acc]").forEach((b) => {
-      b.onclick = () => act({ op: "accept", sq: b.dataset.acc }, b);
+      b.onclick = () =>
+        act(
+          {
+            op: "accept",
+            sq: b.dataset.acc,
+          },
+          b,
+        );
     });
     q("[data-dec]").forEach((b) => {
-      b.onclick = () => act({ op: "decline", sq: b.dataset.dec }, b);
+      b.onclick = () =>
+        act(
+          {
+            op: "decline",
+            sq: b.dataset.dec,
+          },
+          b,
+        );
     });
     q("[data-ask]").forEach((b) => {
-      b.onclick = () => act({ op: "ask", sq: b.dataset.ask }, b);
+      b.onclick = () =>
+        act(
+          {
+            op: "ask",
+            sq: b.dataset.ask,
+          },
+          b,
+        );
     });
     q("[data-fight]").forEach((b) => {
       b.onclick = () => openFight(b.dataset.fight);
@@ -1755,7 +2173,14 @@ window.LGArena = (() => {
           text: `Один бой арены за ${moneyTxt(p)}. Следующая докупка сегодня - вдвое дороже, в 00:00 по Москве цены сбросятся.`,
           yes: `Купить за ${moneyTxt(p)}`,
         }).then((ok) => {
-          if (ok) void act({ op: "buy", price: p }, b);
+          if (ok)
+            void act(
+              {
+                op: "buy",
+                price: p,
+              },
+              b,
+            );
         });
       };
     });

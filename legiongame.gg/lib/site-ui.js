@@ -8,7 +8,11 @@
   const { esc, plural, pluralN, timeAgo } = UI;
 
   const MUNIT = (n) => (n >= 10000 ? "g" : n >= 100 ? "s" : "b");
-  const FB = { g: "зол.", s: "сер.", b: "мед." };
+  const FB = {
+    g: "зол.",
+    s: "сер.",
+    b: "мед.",
+  };
   function moneyParts(n, ref, coins) {
     n = Math.max(0, Math.floor(+n || 0));
     const g = Math.floor(n / 10000),
@@ -20,12 +24,29 @@
       return f ? plural(v, f[0], f[1], f[2]) : FB[k];
     };
     const out = [
-      ["g", g],
-      ["s", s],
-      ["b", b],
+      [
+        "g",
+        g,
+      ],
+      [
+        "s",
+        s,
+      ],
+      [
+        "b",
+        b,
+      ],
     ].filter(([, v]) => v > 0);
-    if (!out.length) out.push([MUNIT(Math.max(0, Math.floor(+ref || 0))), 0]);
-    return out.map(([k, v]) => [k, v, w(k, v)]);
+    if (!out.length)
+      out.push([
+        MUNIT(Math.max(0, Math.floor(+ref || 0))),
+        0,
+      ]);
+    return out.map(([k, v]) => [
+      k,
+      v,
+      w(k, v),
+    ]);
   }
   const money = (n, ref, coins) =>
     `<span class="m">${moneyParts(n, ref, coins)
@@ -51,7 +72,13 @@
     if (typeof document === "undefined") return;
     const el = o.el || document.getElementById("toast");
     if (!el) return;
-    UI.toast(text, { el, cls: "toast", err: !!bad, ms: o.ms || 2800, key: o.key });
+    UI.toast(text, {
+      el,
+      cls: "toast",
+      err: !!bad,
+      ms: o.ms || 2800,
+      key: o.key,
+    });
   }
 
   const ARM = typeof WeakMap === "function" ? new WeakMap() : null;
@@ -70,7 +97,13 @@
       restore(btn, st);
     }
     const ms = o.ms || 4000,
-      s = { until: now + ms, was: btn.innerHTML, cls: o.cls || "", mark: o.mark || "", t: 0 };
+      s = {
+        until: now + ms,
+        was: btn.innerHTML,
+        cls: o.cls || "",
+        mark: o.mark || "",
+        t: 0,
+      };
     if (o.html != null) btn.innerHTML = o.html;
     else if (o.text != null) btn.textContent = o.text;
     if (s.cls) btn.classList.add(s.cls);
@@ -114,7 +147,12 @@
       }
     }
     return (
-      mqCache[q] || { matches: false, media: q, addEventListener() {}, removeEventListener() {} }
+      mqCache[q] || {
+        matches: false,
+        media: q,
+        addEventListener() {},
+        removeEventListener() {},
+      }
     );
   }
   const is = (q) => !!media(q).matches;
@@ -151,7 +189,9 @@
         return;
       if (!had && is("touch")) return;
       try {
-        inp.focus({ preventScroll: true });
+        inp.focus({
+          preventScroll: true,
+        });
       } catch (e) {}
     };
   }
@@ -189,7 +229,11 @@
         return;
       }
 
-      const top = [...LAYERS].reverse().find((x) => x.isConnected);
+      const top = [
+        ...LAYERS,
+      ]
+        .reverse()
+        .find((x) => x.isConnected);
       if (top !== el) return;
       e.preventDefault();
       shut();
@@ -222,7 +266,11 @@
     el.querySelector("[data-x]").onclick = shut;
     if (ta) {
       ta.addEventListener("input", () => {
-        el.querySelector(".lg-ask-n span").textContent = String([...ta.value].length);
+        el.querySelector(".lg-ask-n span").textContent = String(
+          [
+            ...ta.value,
+          ].length,
+        );
       });
       setTimeout(() => ta.focus(), 0);
     }
@@ -250,7 +298,12 @@
     return shut;
   }
 
-  const REASONS = ["спам", "оскорбления", "флуд", "реклама"];
+  const REASONS = [
+    "спам",
+    "оскорбления",
+    "флуд",
+    "реклама",
+  ];
 
   const DLG_CSS = `.lg-dlg{position:fixed;inset:0;z-index:2147483500;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(6,6,12,.62);animation:lg-dlg-f .14s ease-out}
 .lg-dlg-w{box-sizing:border-box;width:min(440px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;margin:0;padding:20px 20px 16px;border-radius:var(--pop-r,14px);background:var(--surface,#1d1828);color:var(--ink,#f3eefc);border:1px solid var(--line,rgba(255,255,255,.16));box-shadow:0 24px 60px rgba(0,0,0,.5);font:500 15px/1.45 var(--tx,system-ui,sans-serif);animation:lg-dlg-in .16s cubic-bezier(.2,.8,.2,1)}
@@ -271,7 +324,10 @@
 @media (prefers-reduced-motion:reduce){.lg-dlg,.lg-dlg-w{animation:none}}`;
   let dlgN = 0;
   function dialog(kind, o) {
-    if (typeof o === "string") o = { text: o };
+    if (typeof o === "string")
+      o = {
+        text: o,
+      };
     o = o || {};
     const none = kind === "input" ? null : kind === "tell" ? undefined : false;
     return new Promise((resolve) => {
@@ -312,13 +368,20 @@
         window.removeEventListener("keydown", key, true);
         el.remove();
         try {
-          if (back && back.isConnected && back.focus) back.focus({ preventScroll: true });
+          if (back && back.isConnected && back.focus)
+            back.focus({
+              preventScroll: true,
+            });
         } catch (e) {}
         resolve(
           !ok
             ? none
             : kind === "input"
-              ? [...String(inp.value).trim()].slice(0, o.max || 200).join("")
+              ? [
+                  ...String(inp.value).trim(),
+                ]
+                  .slice(0, o.max || 200)
+                  .join("")
               : kind === "tell"
                 ? undefined
                 : true,
@@ -333,9 +396,9 @@
           return;
         }
         if (e.key === "Tab") {
-          const all = [...el.querySelectorAll("button, input, textarea")].filter(
-            (x) => !x.disabled,
-          );
+          const all = [
+            ...el.querySelectorAll("button, input, textarea"),
+          ].filter((x) => !x.disabled);
           const i = all.indexOf(document.activeElement);
           if (i < 0 || (e.shiftKey ? i === 0 : i === all.length - 1)) {
             e.preventDefault();
@@ -359,7 +422,9 @@
       const first =
         inp || el.querySelector(kind === "tell" ? '[data-dlg="yes"]' : '[data-dlg="no"]');
       try {
-        first.focus({ preventScroll: true });
+        first.focus({
+          preventScroll: true,
+        });
         if (inp && inp.select) inp.select();
       } catch (e) {}
     });
@@ -380,7 +445,18 @@
         "font:600 14px/1.2 system-ui,sans-serif;border-radius:9px;border:1px solid rgba(255,255,255,.18);cursor:pointer;min-height:36px;padding:0 12px";
       el.innerHTML = `<form class="lg-why-w" style="width:min(360px,100%);box-sizing:border-box;background:#1d1828;color:#f3eefc;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 14px 12px;box-shadow:0 12px 40px rgba(0,0,0,.5);font:14px/1.35 system-ui,sans-serif">
         <h2 style="margin:0 0 2px;font:800 17px/1.2 system-ui,sans-serif">${esc(o.title || "Причина мута")}</h2>
-        ${o.who || o.what ? `<p style="margin:0 0 10px;color:#b9b0cc;font-size:13px">${esc([o.who, o.what].filter(Boolean).join(" · "))}</p>` : ""}
+        ${
+          o.who || o.what
+            ? `<p style="margin:0 0 10px;color:#b9b0cc;font-size:13px">${esc(
+                [
+                  o.who,
+                  o.what,
+                ]
+                  .filter(Boolean)
+                  .join(" · "),
+              )}</p>`
+            : ""
+        }
         <input type="text" maxlength="200" enterkeyhint="done" autocomplete="off" placeholder="Причина (можно пусто)" aria-label="Причина" style="width:100%;box-sizing:border-box;min-height:40px;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:#120f1a;color:inherit;padding:0 10px;font:15px system-ui,sans-serif">
         <div class="lg-why-q" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px">${REASONS.map((r) => `<button type="button" data-q="${esc(r)}" style="${B};min-height:32px;background:#2b2440;color:#e9e2f7;font-weight:500">${esc(r)}</button>`).join("")}</div>
         <p class="lg-why-n" style="margin:2px 0 10px;color:#8f86a3;font-size:12px;text-align:right"><span>0</span> / 200</p>
@@ -404,7 +480,11 @@
       const inp = el.querySelector("input"),
         n = el.querySelector(".lg-why-n span");
       const count = () => {
-        n.textContent = String([...inp.value].length);
+        n.textContent = String(
+          [
+            ...inp.value,
+          ].length,
+        );
       };
       inp.addEventListener("input", count);
       inp.addEventListener("keydown", (e) => {
@@ -426,7 +506,13 @@
       el.querySelector("[data-x]").onclick = () => fin(null);
       el.querySelector("form").addEventListener("submit", (e) => {
         e.preventDefault();
-        fin([...inp.value.replace(/\s+/g, " ").trim()].slice(0, 200).join(""));
+        fin(
+          [
+            ...inp.value.replace(/\s+/g, " ").trim(),
+          ]
+            .slice(0, 200)
+            .join(""),
+        );
       });
       setTimeout(() => {
         try {
@@ -565,7 +651,9 @@
       bgHold();
       bgSweep();
     }
-    for (const f of [...bgFns]) {
+    for (const f of [
+      ...bgFns,
+    ]) {
       try {
         f(s, was);
       } catch (e) {
@@ -691,13 +779,34 @@
   }
 
   const STYLES = [
-    ["legion", "Легион"],
-    ["cats", "Котики"],
-    ["monkeys", "Обезьяны"],
-    ["veggies", "Овощи"],
-    ["42brothers", "42 Братухи"],
-    ["cherts", "Чертики"],
-    ["ugabugi", "Уга-Буги"],
+    [
+      "legion",
+      "Легион",
+    ],
+    [
+      "cats",
+      "Котики",
+    ],
+    [
+      "monkeys",
+      "Обезьяны",
+    ],
+    [
+      "veggies",
+      "Овощи",
+    ],
+    [
+      "42brothers",
+      "42 Братухи",
+    ],
+    [
+      "cherts",
+      "Чертики",
+    ],
+    [
+      "ugabugi",
+      "Уга-Буги",
+    ],
   ];
   const SKINS = {
     forge: "Арсенал",
@@ -853,8 +962,19 @@
   };
   const styleText = (style, part, k) => ((STYLE_TEXT[style] || {})[part] || {})[k];
 
-  const LIVE_STEPS = [1000, 2000, 5000, 10000, 30000];
-  const POLL_STEPS = [10000, 15000, 30000, 60000];
+  const LIVE_STEPS = [
+    1000,
+    2000,
+    5000,
+    10000,
+    30000,
+  ];
+  const POLL_STEPS = [
+    10000,
+    15000,
+    30000,
+    60000,
+  ];
   function backoff(o) {
     o = o || {};
     const steps = Array.isArray(o.steps) && o.steps.length ? o.steps : LIVE_STEPS,
@@ -943,7 +1063,11 @@
   function withCode(r) {
     const c = closedCode(r);
     if (!c) return r;
-    for (const k of ["error", "text"]) if (human(r[k]) && r[k].indexOf("(код ") < 0) r[k] += c;
+    for (const k of [
+      "error",
+      "text",
+    ])
+      if (human(r[k]) && r[k].indexOf("(код ") < 0) r[k] += c;
     return r;
   }
 

@@ -4,7 +4,14 @@
   const esc = (s) =>
     String(s == null ? "" : s).replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
   const ls = {
     get(k) {
@@ -36,7 +43,15 @@
   };
   const chUrl = (l) => `/c/${encodeURIComponent(l)}/`;
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     let s = "";
     try {
@@ -284,7 +299,9 @@
     });
     M.box.addEventListener("keydown", (e) => {
       if (e.key !== "Tab") return;
-      const f = [...M.box.querySelectorAll("button:not([disabled])")];
+      const f = [
+        ...M.box.querySelectorAll("button:not([disabled])"),
+      ];
       if (!f.length) return;
       const i = f.indexOf(document.activeElement);
       if (e.shiftKey && i <= 0) {
@@ -381,7 +398,9 @@
     });
     M.box.addEventListener("keydown", (e) => {
       if (e.key !== "Tab") return;
-      const f = [...M.box.querySelectorAll("button:not([disabled])")];
+      const f = [
+        ...M.box.querySelectorAll("button:not([disabled])"),
+      ];
       if (!f.length) return;
       const i = f.indexOf(document.activeElement);
       if (e.shiftKey && i <= 0) {
@@ -443,7 +462,10 @@
           else {
             const m = me();
             if (m) {
-              m.own = { login: l, name: l };
+              m.own = {
+                login: l,
+                name: l,
+              };
               if (!r.twitch) m.chBot = true;
             }
             swRender();
@@ -512,7 +534,10 @@
         <input type="search" id="sfQ" placeholder="Найти стримера по нику" autocomplete="off" spellcheck="false" maxlength="25" enterkeyhint="search"></label>
       <div class="sf-res" id="sfRes" aria-live="polite"></div><div class="sf-my" id="sfMy"></div>`;
     document.body.appendChild(el);
-    Object.assign(F, { el, from: btn });
+    Object.assign(F, {
+      el,
+      from: btn,
+    });
     btn.setAttribute("aria-expanded", "true");
     const inp = $("#sfQ", el);
     inp.value = F.q;
@@ -539,7 +564,9 @@
     listLoad();
     setTimeout(() => {
       try {
-        inp.focus({ preventScroll: true });
+        inp.focus({
+          preventScroll: true,
+        });
       } catch {}
     }, 0);
   }
@@ -607,9 +634,18 @@
       F.ctl = ctl;
       fetch(
         (window.LG_BASE || "") + "/api/find?q=" + encodeURIComponent(q),
-        ctl ? { signal: ctl.signal } : {},
+        ctl
+          ? {
+              signal: ctl.signal,
+            }
+          : {},
       )
-        .then((r) => r.json().then((d) => ({ st: r.status, d })))
+        .then((r) =>
+          r.json().then((d) => ({
+            st: r.status,
+            d,
+          })),
+        )
         .then(({ st, d }) => {
           if (F.ctl !== ctl) return;
           F.busy = false;
@@ -646,7 +682,16 @@
     });
   }
   function listAct(act, ch, extra) {
-    return H.api("/api/mylist", Object.assign({ act, ch }, extra || {})).then((r) => {
+    return H.api(
+      "/api/mylist",
+      Object.assign(
+        {
+          act,
+          ch,
+        },
+        extra || {},
+      ),
+    ).then((r) => {
       if (r && r.ok) {
         F.list = r.list || [];
         findRender();
@@ -735,8 +780,13 @@
         i = pins.indexOf(mv.dataset.ch),
         j = i + Number(mv.dataset.mv);
       if (i < 0 || j < 0 || j >= pins.length) return;
-      [pins[i], pins[j]] = [pins[j], pins[i]];
-      listAct("order", mv.dataset.ch, { order: pins }).then(() => {
+      [pins[i], pins[j]] = [
+        pins[j],
+        pins[i],
+      ];
+      listAct("order", mv.dataset.ch, {
+        order: pins,
+      }).then(() => {
         const b =
           F.el && F.el.querySelector(`[data-mv="${mv.dataset.mv}"][data-ch="${mv.dataset.ch}"]`);
         if (b && !b.disabled) b.focus();
@@ -754,7 +804,10 @@
       const go = () => {
         location.href = a.href;
       };
-      H.api("/api/mylist", { act: "open", ch: a.dataset.open }).then(go, go);
+      H.api("/api/mylist", {
+        act: "open",
+        ch: a.dataset.open,
+      }).then(go, go);
     }
   }
   document.addEventListener("click", (e) => {
@@ -771,7 +824,10 @@
       c = curLogin();
     if (!m || !m.user || !m.find || !c || ss.get("lgOpen:" + c) || pickMode()) return;
     ss.set("lgOpen:" + c, "1");
-    H.api("/api/mylist", { act: "open", ch: c });
+    H.api("/api/mylist", {
+      act: "open",
+      ch: c,
+    });
   }
 
   function cssHex(v, at) {
@@ -783,7 +839,16 @@
     p.remove();
     const m = /rgba?\((\d+),\s*(\d+),\s*(\d+)/.exec(c || "");
     if (!m) return "";
-    return "#" + [m[1], m[2], m[3]].map((x) => (+x).toString(16).padStart(2, "0")).join("");
+    return (
+      "#" +
+      [
+        m[1],
+        m[2],
+        m[3],
+      ]
+        .map((x) => (+x).toString(16).padStart(2, "0"))
+        .join("")
+    );
   }
   function copyText(text, okMsg) {
     const done = () => H.toast(okMsg || "Скопировано");
@@ -814,7 +879,9 @@
     f.className = "wz-pick";
     f.title = "Выбор стиля";
     f.setAttribute("loading", "lazy");
-    const q = new URLSearchParams({ sel: sel || "" });
+    const q = new URLSearchParams({
+      sel: sel || "",
+    });
 
     const fg = cssHex(at ? "var(--gw-ink)" : "var(--ink)", at),
       ac = cssHex(at ? "var(--gw-sel)" : "var(--accent)", at);
@@ -857,7 +924,11 @@
       }
     };
     document.addEventListener("keydown", key);
-    return { back, box, close };
+    return {
+      back,
+      box,
+      close,
+    };
   }
 
   function stylePick(o) {
@@ -923,7 +994,13 @@
     const r = el.getBoundingClientRect(),
       cx = r.left + r.width / 2,
       cy = r.top + r.height / 2;
-    if (!onX({ x: r.left, w: r.width })) return false;
+    if (
+      !onX({
+        x: r.left,
+        w: r.width,
+      })
+    )
+      return false;
     if (cy < 0 || cy > window.innerHeight) return true;
     const top = document.elementFromPoint(cx, cy);
     return !!top && (top === el || el.contains(top) || top.contains(el));
@@ -931,7 +1008,9 @@
 
   const here = (s) => {
     if (s.spot || s.free || s.tab || !s.sel) return true;
-    const els = [...document.querySelectorAll(s.sel)].filter(vis);
+    const els = [
+      ...document.querySelectorAll(s.sel),
+    ].filter(vis);
     return els.some((e) => !!e.closest(".tabs") || seenEl(e));
   };
   const tabB = (id) => document.querySelector(`.tabs button[data-tab="${id}"]`);
@@ -1180,7 +1259,11 @@
       }
       fetch(
         (window.LG_BASE || "") + "/api/find?q=" + encodeURIComponent(q),
-        ctl ? { signal: ctl.signal } : {},
+        ctl
+          ? {
+              signal: ctl.signal,
+            }
+          : {},
       )
         .then((r) => r.json().then((d) => done(d, r.status)))
         .catch((e) => {
@@ -1223,7 +1306,11 @@
       location.href = chUrl(l);
     };
     const m = me();
-    if (m && m.find) H.api("/api/mylist", { act: "open", ch: l }).then(go, go);
+    if (m && m.find)
+      H.api("/api/mylist", {
+        act: "open",
+        ch: l,
+      }).then(go, go);
     else go();
   }
   function pickMaybe() {
@@ -1231,7 +1318,9 @@
     const m = me();
     if (m.maintenance) return;
     PK.shown = true;
-    tuStart("p", [PICK]);
+    tuStart("p", [
+      PICK,
+    ]);
     H.api("/api/pick").then((r) => {
       if (r && r.ok) {
         PK.data = r;
@@ -1289,7 +1378,16 @@
   let TU = null;
   function tuStart(kind, list, o) {
     if (TU) tuClose();
-    TU = { kind, list: list.filter(here), o: o || {}, i: 0, dir: 1, tok: 0, el: null, hit: null };
+    TU = {
+      kind,
+      list: list.filter(here),
+      o: o || {},
+      i: 0,
+      dir: 1,
+      tok: 0,
+      el: null,
+      hit: null,
+    };
     tuGo(0, 1);
   }
   const tuLive = () => (TU ? TU.list.filter((s) => !s.when || s.when()) : []);
@@ -1330,7 +1428,10 @@
       }
       if (hit && hit.el) {
         try {
-          hit.el.scrollIntoView({ block: "center", inline: "center" });
+          hit.el.scrollIntoView({
+            block: "center",
+            inline: "center",
+          });
         } catch (e) {
           void e;
         }
@@ -1356,9 +1457,16 @@
     if (s.wait && !s.wait()) return null;
     if (s.spot) {
       const r = window.LGCity && window.LGCity.spot ? window.LGCity.spot(s.spot) : null;
-      return r ? { r, el: null } : null;
+      return r
+        ? {
+            r,
+            el: null,
+          }
+        : null;
     }
-    const els = [...document.querySelectorAll(s.sel)].filter(vis);
+    const els = [
+      ...document.querySelectorAll(s.sel),
+    ].filter(vis);
     if (!els.length) return null;
     const rs = els.map((e) => e.getBoundingClientRect());
     const x = Math.min(...rs.map((r) => r.left)),
@@ -1403,7 +1511,9 @@
     if (s.pick) pickBind();
     tuPlace();
     try {
-      TU.el.querySelector(s.pick ? "#cpQ" : "[data-tnext]").focus({ preventScroll: true });
+      TU.el.querySelector(s.pick ? "#cpQ" : "[data-tnext]").focus({
+        preventScroll: true,
+      });
     } catch (e) {
       void e;
     }
@@ -1565,7 +1675,16 @@
       tutT = 0;
       const no = tutBlock();
       tutSt = no ? "skip:" + no : "shown";
-      if (!no) tuStart("p", PSTEPS, ss.get("lgPicked") === "1" ? { off: 1 } : {});
+      if (!no)
+        tuStart(
+          "p",
+          PSTEPS,
+          ss.get("lgPicked") === "1"
+            ? {
+                off: 1,
+              }
+            : {},
+        );
     }, 900);
   }
 
@@ -1592,7 +1711,9 @@
     });
   };
   window.addEventListener("resize", tuRe);
-  window.addEventListener("scroll", tuRe, { passive: true });
+  window.addEventListener("scroll", tuRe, {
+    passive: true,
+  });
   document.addEventListener("keydown", (e) => {
     if (TU && e.key === "Escape") {
       e.preventDefault();

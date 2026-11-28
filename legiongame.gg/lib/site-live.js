@@ -4,10 +4,16 @@
   else root.LGLiveLink = api;
 })(typeof self !== "undefined" ? self : this, (root) => {
   const T = {
-    first: [1000, 6000],
+    first: [
+      1000,
+      6000,
+    ],
     base: 1000,
     max: 30000,
-    busy: [20000, 60000],
+    busy: [
+      20000,
+      60000,
+    ],
     wsTries: 4,
     noWsMs: 600000,
     sseErrs: 3,
@@ -33,7 +39,9 @@
         const a = H.get(n);
         if (a) a.push(fn);
         else {
-          H.set(n, [fn]);
+          H.set(n, [
+            fn,
+          ]);
           if (es && n !== "open" && n !== "busy" && n !== "hi") sseOn(es, n);
         }
       },
@@ -79,39 +87,84 @@
     const waits = new Map();
     let rid = 0;
     function msub(body) {
-      const b = { ch: body.ch || {}, mode: body.mode || {} };
-      if (!L.sid) return Promise.resolve({ ok: false, error: "no_live" });
+      const b = {
+        ch: body.ch || {},
+        mode: body.mode || {},
+      };
+      if (!L.sid)
+        return Promise.resolve({
+          ok: false,
+          error: "no_live",
+        });
       if (L.kind === "ws" && ws) {
         const s = ws,
           id = "m" + ++rid;
         return new Promise((resolve) => {
           const t = setT(() => {
-            if (waits.delete(id)) resolve({ ok: false, error: "timeout" });
+            if (waits.delete(id))
+              resolve({
+                ok: false,
+                error: "timeout",
+              });
           }, 15000);
           waits.set(id, (r) => {
             clrT(t);
             resolve(r);
           });
           try {
-            s.send(JSON.stringify(Object.assign({ op: "msub", rid: id }, b)));
+            s.send(
+              JSON.stringify(
+                Object.assign(
+                  {
+                    op: "msub",
+                    rid: id,
+                  },
+                  b,
+                ),
+              ),
+            );
           } catch (e) {
             waits.delete(id);
             clrT(t);
-            resolve({ ok: false, error: "closed" });
+            resolve({
+              ok: false,
+              error: "closed",
+            });
           }
         });
       }
       const F = o.fetch || root.fetch;
-      if (!F) return Promise.resolve({ ok: false, error: "no_fetch" });
+      if (!F)
+        return Promise.resolve({
+          ok: false,
+          error: "no_fetch",
+        });
       const url = o.msub ? o.msub() : String(o.sse()).replace(/\/api\/live.*$/, "/api/msg/sub");
       return F(url, {
         method: "POST",
         credentials: "same-origin",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.assign({ sid: L.sid }, b)),
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(
+          Object.assign(
+            {
+              sid: L.sid,
+            },
+            b,
+          ),
+        ),
       })
-        .then((r) => r.json().catch(() => ({ ok: false, error: "bad_json" })))
-        .catch(() => ({ ok: false, error: "network" }));
+        .then((r) =>
+          r.json().catch(() => ({
+            ok: false,
+            error: "bad_json",
+          })),
+        )
+        .catch(() => ({
+          ok: false,
+          error: "network",
+        }));
     }
     function sidIn(v) {
       if (typeof v === "string" && v) L.sid = v;
@@ -119,7 +172,10 @@
     const emit = (n, data) => {
       for (const fn of H.get(n) || []) {
         try {
-          fn({ type: n, data });
+          fn({
+            type: n,
+            data,
+          });
         } catch (e) {
           log("обработчик «" + n + "»", e);
         }
@@ -163,7 +219,10 @@
       if (L.ok) return;
       L.ok = true;
       try {
-        if (L.onopen) L.onopen({ type: "open" });
+        if (L.onopen)
+          L.onopen({
+            type: "open",
+          });
       } catch (e) {
         log("onopen", e);
       }
@@ -172,7 +231,11 @@
     function drop() {
       gen++;
       L.sid = "";
-      for (const f of waits.values()) f({ ok: false, error: "closed" });
+      for (const f of waits.values())
+        f({
+          ok: false,
+          error: "closed",
+        });
       waits.clear();
       meBase = null;
       meV = null;
@@ -220,7 +283,11 @@
         L.ok = false;
         downAt = now();
         try {
-          if (L.onerror) L.onerror({ type: "error", why });
+          if (L.onerror)
+            L.onerror({
+              type: "error",
+              why,
+            });
         } catch (e) {
           log("onerror", e);
         }
@@ -281,7 +348,17 @@
           if (n === "mep") {
             return mepIn(data, () => {
               try {
-                s.send(JSON.stringify({ op: "live", ch: w.ch, ...(w.sm ? { sm: 1 } : {}) }));
+                s.send(
+                  JSON.stringify({
+                    op: "live",
+                    ch: w.ch,
+                    ...(w.sm
+                      ? {
+                          sm: 1,
+                        }
+                      : {}),
+                  }),
+                );
               } catch (er) {}
             });
           }
@@ -298,7 +375,17 @@
         if (m.op === "hello") {
           if (!m.user) return auth();
           try {
-            s.send(JSON.stringify({ op: "live", ch: w.ch, ...(w.sm ? { sm: 1 } : {}) }));
+            s.send(
+              JSON.stringify({
+                op: "live",
+                ch: w.ch,
+                ...(w.sm
+                  ? {
+                      sm: 1,
+                    }
+                  : {}),
+              }),
+            );
           } catch (er) {}
           return;
         }
@@ -318,8 +405,16 @@
           delete r.rid;
           return f(
             m.op === "msubok"
-              ? Object.assign({ ok: true }, r)
-              : { ok: false, error: String(m.code || "error") },
+              ? Object.assign(
+                  {
+                    ok: true,
+                  },
+                  r,
+                )
+              : {
+                  ok: false,
+                  error: String(m.code || "error"),
+                },
           );
         }
         if (m.op === "liveerr") {
@@ -412,7 +507,11 @@
           L.ok = false;
           downAt = now();
           try {
-            if (L.onerror) L.onerror({ type: "error", why: "sse" });
+            if (L.onerror)
+              L.onerror({
+                type: "error",
+                why: "sse",
+              });
           } catch (e) {
             log("onerror", e);
           }
@@ -456,6 +555,11 @@
     return out;
   }
 
-  const API = { open, T, meApply, last: null };
+  const API = {
+    open,
+    T,
+    meApply,
+    last: null,
+  };
   return API;
 });

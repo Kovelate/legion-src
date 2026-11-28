@@ -15,41 +15,134 @@
   const VER = 4;
   const Y0 = 800,
     BASE = 795;
-  const SIZES = { village: 4400, settle: 5400 },
+  const SIZES = {
+      village: 4400,
+      settle: 5400,
+    },
     CAPITAL_PLUS = 1400;
-  const HEIGHTS = { village: 1500, settle: 1600, capital: 1700 };
+  const HEIGHTS = {
+    village: 1500,
+    settle: 1600,
+    capital: 1700,
+  };
   const H = 1080;
   const MINGAP = 72,
     ART_PAD = 30;
 
   const META = {
-    gate: { title: "Ворота", sub: "в поход — только на стриме", icon: "🚩" },
-    hall: { title: "Ратуша", sub: "оборона города", icon: "🏰", soon: true },
-    auction: { title: "Аукцион", sub: "торговля между игроками", icon: "⚖", soon: true },
-    trainer: { title: "Тренер", sub: "дерево навыков", icon: "🎯" },
-    board: { title: "Доска объявлений", sub: "новости игры", icon: "📜" },
-    storage: { title: "Склад", sub: "хранение вещей", icon: "📦", soon: true },
-    anvil: { title: "Заточка", sub: "наковальня у Кузни", icon: "🔨" },
-    forge: { title: "Кузня", sub: "лавка кузнеца", icon: "⚒" },
-    tent: { title: "Шатёр", sub: "облик", icon: "🎩" },
-    shop: { title: "Лавка", sub: "еда, зелья, материалы", icon: "🧺" },
-    magic: { title: "Лавка чародея", sub: "посохи, мантии, амулеты", icon: "🔮", magic: true },
+    gate: {
+      title: "Ворота",
+      sub: "в поход — только на стриме",
+      icon: "🚩",
+    },
+    hall: {
+      title: "Ратуша",
+      sub: "оборона города",
+      icon: "🏰",
+      soon: true,
+    },
+    auction: {
+      title: "Аукцион",
+      sub: "торговля между игроками",
+      icon: "⚖",
+      soon: true,
+    },
+    trainer: {
+      title: "Тренер",
+      sub: "дерево навыков",
+      icon: "🎯",
+    },
+    board: {
+      title: "Доска объявлений",
+      sub: "новости игры",
+      icon: "📜",
+    },
+    storage: {
+      title: "Склад",
+      sub: "хранение вещей",
+      icon: "📦",
+      soon: true,
+    },
+    anvil: {
+      title: "Заточка",
+      sub: "наковальня у Кузни",
+      icon: "🔨",
+    },
+    forge: {
+      title: "Кузня",
+      sub: "лавка кузнеца",
+      icon: "⚒",
+    },
+    tent: {
+      title: "Шатёр",
+      sub: "облик",
+      icon: "🎩",
+    },
+    shop: {
+      title: "Лавка",
+      sub: "еда, зелья, материалы",
+      icon: "🧺",
+    },
+    magic: {
+      title: "Лавка чародея",
+      sub: "посохи, мантии, амулеты",
+      icon: "🔮",
+      magic: true,
+    },
   };
 
-  const MINE = { title: "Шахта", sub: "промысел: руда", icon: "⛏", soon: true };
+  const MINE = {
+    title: "Шахта",
+    sub: "промысел: руда",
+    icon: "⛏",
+    soon: true,
+  };
 
   const LOTW = {
-    mine: [300, 340],
-    gate: [260, 300],
-    hall: [300, 360],
-    auction: [0, 340],
-    trainer: [280, 320],
-    board: [250, 290],
-    storage: [280, 320],
-    forge: [560, 640],
-    tent: [320, 380],
-    shop: [300, 370],
-    magic: [230, 260],
+    mine: [
+      300,
+      340,
+    ],
+    gate: [
+      260,
+      300,
+    ],
+    hall: [
+      300,
+      360,
+    ],
+    auction: [
+      0,
+      340,
+    ],
+    trainer: [
+      280,
+      320,
+    ],
+    board: [
+      250,
+      290,
+    ],
+    storage: [
+      280,
+      320,
+    ],
+    forge: [
+      560,
+      640,
+    ],
+    tent: [
+      320,
+      380,
+    ],
+    shop: [
+      300,
+      370,
+    ],
+    magic: [
+      230,
+      260,
+    ],
   };
 
   const LV_MIN = 1,
@@ -70,63 +163,276 @@
 
   const GEO = {
     gate: {
-      fr: [0.72, 0.86, 1, 1, 1],
-      wall: [190, 240, 290, 320, 340],
-      up: [60, 90, 100, 150, 190],
+      fr: [
+        0.72,
+        0.86,
+        1,
+        1,
+        1,
+      ],
+      wall: [
+        190,
+        240,
+        290,
+        320,
+        340,
+      ],
+      up: [
+        60,
+        90,
+        100,
+        150,
+        190,
+      ],
     },
     hall: {
-      fr: [0.72, 0.82, 0.92, 1, 1],
-      wall: [110, 150, 190, 220, 240],
-      up: [130, 190, 250, 280, 310],
+      fr: [
+        0.72,
+        0.82,
+        0.92,
+        1,
+        1,
+      ],
+      wall: [
+        110,
+        150,
+        190,
+        220,
+        240,
+      ],
+      up: [
+        130,
+        190,
+        250,
+        280,
+        310,
+      ],
     },
     pal: {
-      fr: [0.62, 0.74, 0.86, 0.96, 1],
-      wall: [170, 210, 250, 280, 300],
-      up: [150, 200, 240, 270, 290],
+      fr: [
+        0.62,
+        0.74,
+        0.86,
+        0.96,
+        1,
+      ],
+      wall: [
+        170,
+        210,
+        250,
+        280,
+        300,
+      ],
+      up: [
+        150,
+        200,
+        240,
+        270,
+        290,
+      ],
     },
     auction: {
-      fr: [0.7, 0.8, 0.9, 1, 1],
-      wall: [110, 150, 190, 215, 235],
-      up: [80, 100, 130, 180, 220],
+      fr: [
+        0.7,
+        0.8,
+        0.9,
+        1,
+        1,
+      ],
+      wall: [
+        110,
+        150,
+        190,
+        215,
+        235,
+      ],
+      up: [
+        80,
+        100,
+        130,
+        180,
+        220,
+      ],
     },
     trainer: {
-      fr: [0.7, 0.8, 0.9, 1, 1],
-      wall: [100, 140, 180, 205, 225],
-      up: [80, 100, 130, 180, 215],
+      fr: [
+        0.7,
+        0.8,
+        0.9,
+        1,
+        1,
+      ],
+      wall: [
+        100,
+        140,
+        180,
+        205,
+        225,
+      ],
+      up: [
+        80,
+        100,
+        130,
+        180,
+        215,
+      ],
     },
     board: {
-      fr: [0.6, 0.78, 0.9, 1, 1],
-      wall: [140, 170, 195, 215, 235],
-      up: [60, 76, 95, 130, 170],
+      fr: [
+        0.6,
+        0.78,
+        0.9,
+        1,
+        1,
+      ],
+      wall: [
+        140,
+        170,
+        195,
+        215,
+        235,
+      ],
+      up: [
+        60,
+        76,
+        95,
+        130,
+        170,
+      ],
     },
     storage: {
-      fr: [0.7, 0.8, 0.9, 1, 1],
-      wall: [100, 140, 170, 200, 220],
-      up: [80, 100, 120, 170, 205],
+      fr: [
+        0.7,
+        0.8,
+        0.9,
+        1,
+        1,
+      ],
+      wall: [
+        100,
+        140,
+        170,
+        200,
+        220,
+      ],
+      up: [
+        80,
+        100,
+        120,
+        170,
+        205,
+      ],
     },
-    anvil: { top: [606, 596, 576, 552, 530] },
+    anvil: {
+      top: [
+        606,
+        596,
+        576,
+        552,
+        530,
+      ],
+    },
     forge: {
-      fr: [0.7, 0.8, 0.9, 1, 1],
-      wall: [110, 150, 185, 215, 235],
-      up: [120, 150, 175, 205, 235],
+      fr: [
+        0.7,
+        0.8,
+        0.9,
+        1,
+        1,
+      ],
+      wall: [
+        110,
+        150,
+        185,
+        215,
+        235,
+      ],
+      up: [
+        120,
+        150,
+        175,
+        205,
+        235,
+      ],
     },
     tent: {
-      fr: [0.62, 0.76, 0.88, 1, 1],
-      wall: [120, 160, 200, 225, 240],
-      up: [110, 150, 200, 230, 260],
+      fr: [
+        0.62,
+        0.76,
+        0.88,
+        1,
+        1,
+      ],
+      wall: [
+        120,
+        160,
+        200,
+        225,
+        240,
+      ],
+      up: [
+        110,
+        150,
+        200,
+        230,
+        260,
+      ],
     },
     shop: {
-      fr: [0.7, 0.8, 0.9, 1, 1],
-      wall: [100, 140, 180, 205, 225],
-      up: [70, 90, 110, 160, 200],
+      fr: [
+        0.7,
+        0.8,
+        0.9,
+        1,
+        1,
+      ],
+      wall: [
+        100,
+        140,
+        180,
+        205,
+        225,
+      ],
+      up: [
+        70,
+        90,
+        110,
+        160,
+        200,
+      ],
     },
     magic: {
-      fr: [0.5, 0.56, 0.62, 0.86, 1],
-      wall: [170, 220, 280, 320, 350],
-      up: [110, 140, 170, 190, 215],
+      fr: [
+        0.5,
+        0.56,
+        0.62,
+        0.86,
+        1,
+      ],
+      wall: [
+        170,
+        220,
+        280,
+        320,
+        350,
+      ],
+      up: [
+        110,
+        140,
+        170,
+        190,
+        215,
+      ],
     },
   };
-  const STILTS = { hall: 1, auction: 1, trainer: 1, storage: 1, forge: 1, shop: 1 };
+  const STILTS = {
+    hall: 1,
+    auction: 1,
+    trainer: 1,
+    storage: 1,
+    forge: 1,
+    shop: 1,
+  };
   const lvClamp = (v, d) => {
     const n = Math.round(+v);
     return Number.isFinite(n) && v !== null && v !== "" ? Math.max(LV_MIN, Math.min(LV_MAX, n)) : d;
@@ -149,7 +455,15 @@
       g = GEO[pal ? "pal" : id],
       i = lv - 1;
     if (id === "anvil")
-      return { x0: lot.x0, x1: lot.fx0, B: BASE, wall: 0, up: 0, top: g.top[i], lv };
+      return {
+        x0: lot.x0,
+        x1: lot.fx0,
+        B: BASE,
+        wall: 0,
+        up: 0,
+        top: g.top[i],
+        lv,
+      };
     const sc = lot.s || 1,
       st = STILTS[id] && !pal && L.biome === "swamp" ? Math.round(54 * (lot.B ? sc : 1)) : 0,
       B = (lot.B || BASE) - st;
@@ -166,15 +480,33 @@
       x0 = Math.round(cx - w / 2);
       x1 = Math.round(cx + w / 2);
     }
-    return { x0, x1, B, wall, up, top: B - wall - up, lv, ...(lot.B ? { G: lot.B } : {}) };
+    return {
+      x0,
+      x1,
+      B,
+      wall,
+      up,
+      top: B - wall - up,
+      lv,
+      ...(lot.B
+        ? {
+            G: lot.B,
+          }
+        : {}),
+    };
   }
 
   function relevel(L, levels) {
     const N = {
       ...L,
-      lv: levelsOf(L, { ...L.lv, ...(levels || {}) }),
+      lv: levelsOf(L, {
+        ...L.lv,
+        ...(levels || {}),
+      }),
       fr: {},
-      BUILDINGS: L.BUILDINGS.map((b) => ({ ...b })),
+      BUILDINGS: L.BUILDINGS.map((b) => ({
+        ...b,
+      })),
     };
     applyLevels(N);
     return N;
@@ -204,8 +536,18 @@
       b.lv = f.lv;
       b.hit =
         b.id === "anvil"
-          ? [b.hit[0], b.hit[1], f.top, b.hit[3]]
-          : [f.x0, f.x1, Math.max(150, f.top - 6), f.G ? f.G + 6 : 800];
+          ? [
+              b.hit[0],
+              b.hit[1],
+              f.top,
+              b.hit[3],
+            ]
+          : [
+              f.x0,
+              f.x1,
+              Math.max(150, f.top - 6),
+              f.G ? f.G + 6 : 800,
+            ];
     }
   }
 
@@ -215,7 +557,10 @@
       for (const k of LV_IDS) {
         const v = b[k];
         if (v && Number.isFinite(+v.until) && +v.until > 0)
-          out[k] = { to: lvClamp(v.to, LV_MAX), until: Math.round(+v.until) };
+          out[k] = {
+            to: lvClamp(v.to, LV_MAX),
+            until: Math.round(+v.until),
+          };
       }
     return out;
   }
@@ -248,7 +593,12 @@
     blight: 0.6,
     ruin: 0.5,
   };
-  const SPECIAL = { blacktower: 1, worldtree: 1, pyramids: 1, bones: 1 };
+  const SPECIAL = {
+    blacktower: 1,
+    worldtree: 1,
+    pyramids: 1,
+    bones: 1,
+  };
 
   const MARK = {
     meadow: "fountain",
@@ -263,7 +613,13 @@
     blight: "obelisk",
     ruin: "ruinstatue",
   };
-  const BROOK = { meadow: 0.55, forest: 0.6, taiga: 0.55, swamp: 1, coast: 0.5 };
+  const BROOK = {
+    meadow: 0.55,
+    forest: 0.6,
+    taiga: 0.55,
+    swamp: 1,
+    coast: 0.5,
+  };
 
   const hash = WL.hash,
     rng = WL.rng;
@@ -326,65 +682,233 @@
         Math.max(BASE - frame(L, lot, "forge", LV_MAX).top, BASE - GEO.anvil.top[LV_MAX - 1]) + 30
       );
     if (GEO[k]) return BASE - frame(L, lot, k, LV_MAX).top + 30;
-    return { house: 400, grove: 300, brook: 120, mine: 270 }[k] || 0;
+    return (
+      {
+        house: 400,
+        grove: 300,
+        brook: 120,
+        mine: 270,
+      }[k] || 0
+    );
   }
 
   const FOOT = {
-    barrel: [24, 10],
-    crate: [32, 10],
-    pot: [20, 8],
-    bush: [40, 14],
+    barrel: [
+      24,
+      10,
+    ],
+    crate: [
+      32,
+      10,
+    ],
+    pot: [
+      20,
+      8,
+    ],
+    bush: [
+      40,
+      14,
+    ],
     flowers: null,
-    tree: [26, 12],
-    haystack: [56, 18],
-    fence: [70, 8],
-    flowerbed: [70, 20],
-    cart: [56, 14],
-    mushroom: [16, 6],
-    stump: [24, 10],
-    pine: [24, 10],
-    woodpile: [52, 14],
-    rock: [40, 14],
-    drift: [56, 14],
-    snowman: [26, 10],
-    lantern: [12, 7],
-    nets: [44, 8],
+    tree: [
+      26,
+      12,
+    ],
+    haystack: [
+      56,
+      18,
+    ],
+    fence: [
+      70,
+      8,
+    ],
+    flowerbed: [
+      70,
+      20,
+    ],
+    cart: [
+      56,
+      14,
+    ],
+    mushroom: [
+      16,
+      6,
+    ],
+    stump: [
+      24,
+      10,
+    ],
+    pine: [
+      24,
+      10,
+    ],
+    woodpile: [
+      52,
+      14,
+    ],
+    rock: [
+      40,
+      14,
+    ],
+    drift: [
+      56,
+      14,
+    ],
+    snowman: [
+      26,
+      10,
+    ],
+    lantern: [
+      12,
+      7,
+    ],
+    nets: [
+      44,
+      8,
+    ],
     reeds: null,
-    pool: [90, 26],
-    deadtree: [20, 9],
-    brazier: [22, 9],
+    pool: [
+      90,
+      26,
+    ],
+    deadtree: [
+      20,
+      9,
+    ],
+    brazier: [
+      22,
+      9,
+    ],
     bones: null,
-    cactus: [18, 8],
-    palm: [22, 10],
-    pond: [110, 28],
-    camelpost: [12, 7],
-    boat: [70, 14],
-    rubble: [44, 12],
-    brokencol: [28, 12],
-    dummy: [20, 9],
-    well: [62, 22],
-    lamp: [12, 7],
+    cactus: [
+      18,
+      8,
+    ],
+    palm: [
+      22,
+      10,
+    ],
+    pond: [
+      110,
+      28,
+    ],
+    camelpost: [
+      12,
+      7,
+    ],
+    boat: [
+      70,
+      14,
+    ],
+    rubble: [
+      44,
+      12,
+    ],
+    brokencol: [
+      28,
+      12,
+    ],
+    dummy: [
+      20,
+      9,
+    ],
+    well: [
+      62,
+      22,
+    ],
+    lamp: [
+      12,
+      7,
+    ],
 
-    fountain: [132, 38],
-    oak: [56, 20],
-    totem: [30, 12],
-    icestatue: [58, 20],
-    stonestatue: [58, 20],
-    swamptotem: [30, 12],
-    lavabowl: [76, 24],
-    oasis: [150, 40],
-    anchor: [48, 16],
-    obelisk: [40, 15],
-    ruinstatue: [66, 22],
-    statue: [66, 22],
-    bench: [50, 10],
-    stall: [66, 16],
-    planter: [34, 12],
-    hedge: [66, 14],
+    fountain: [
+      132,
+      38,
+    ],
+    oak: [
+      56,
+      20,
+    ],
+    totem: [
+      30,
+      12,
+    ],
+    icestatue: [
+      58,
+      20,
+    ],
+    stonestatue: [
+      58,
+      20,
+    ],
+    swamptotem: [
+      30,
+      12,
+    ],
+    lavabowl: [
+      76,
+      24,
+    ],
+    oasis: [
+      150,
+      40,
+    ],
+    anchor: [
+      48,
+      16,
+    ],
+    obelisk: [
+      40,
+      15,
+    ],
+    ruinstatue: [
+      66,
+      22,
+    ],
+    statue: [
+      66,
+      22,
+    ],
+    bench: [
+      50,
+      10,
+    ],
+    stall: [
+      66,
+      16,
+    ],
+    planter: [
+      34,
+      12,
+    ],
+    hedge: [
+      66,
+      14,
+    ],
   };
-  const WATERK = { pool: 1, pond: 1, fountain: 1, oasis: 1 };
-  const TREE = { tree: 1, pine: 1, palm: 1, deadtree: 1, oak: 1 },
-    NEAR = { bench: 1, well: 1, stall: 1, lamp: 1, planter: 1, dummy: 1, statue: 1, fountain: 1 };
+  const WATERK = {
+    pool: 1,
+    pond: 1,
+    fountain: 1,
+    oasis: 1,
+  };
+  const TREE = {
+      tree: 1,
+      pine: 1,
+      palm: 1,
+      deadtree: 1,
+      oak: 1,
+    },
+    NEAR = {
+      bench: 1,
+      well: 1,
+      stall: 1,
+      lamp: 1,
+      planter: 1,
+      dummy: 1,
+      statue: 1,
+      fountain: 1,
+    };
 
   const TALL = {
     tree: 230,
@@ -442,7 +966,12 @@
       special,
       W,
       H: HH,
-      AREA: { x0: 40, x1: W - 40, y0: Y0, y1: Y1 },
+      AREA: {
+        x0: 40,
+        x1: W - 40,
+        y0: Y0,
+        y1: Y1,
+      },
       lots: [],
       props: [],
       water: [],
@@ -466,15 +995,30 @@
     };
     const nat = NATURE[biome] * (V ? 1.3 : 0.8);
 
-    const order = ["hall", "trainer", "board", "storage", "forge", "tent", "shop", "magic"];
+    const order = [
+      "hall",
+      "trainer",
+      "board",
+      "storage",
+      "forge",
+      "tent",
+      "shop",
+      "magic",
+    ];
     if (!V) order.push("auction");
     for (let i = order.length - 1; i > 0; i--) {
       const j = Math.floor(R() * (i + 1));
-      [order[i], order[j]] = [order[j], order[i]];
+      [order[i], order[j]] = [
+        order[j],
+        order[i],
+      ];
     }
     order.splice(order.indexOf("hall"), 1);
     order.splice(Math.floor(order.length / 2) - (R() < 0.5 ? 1 : 0), 0, "hall");
-    const seq = ["gate", ...order];
+    const seq = [
+      "gate",
+      ...order,
+    ];
     if (BROOK[biome] && R() < BROOK[biome])
       seq.splice(
         R() < 0.5 ? 2 + Math.floor(R() * 2) : seq.length - 1 - Math.floor(R() * 2),
@@ -522,16 +1066,33 @@
     const line = (y0, amp) => {
       const P = [];
       for (let x = 40; x < W - 40; x += 400 + R() * 140)
-        P.push([r1(x), r1(y0 + (R() - 0.5) * amp)]);
-      P.push([W - 40, r1(y0 + (R() - 0.5) * amp)]);
-      P[0] = [40, P[0][1]];
+        P.push([
+          r1(x),
+          r1(y0 + (R() - 0.5) * amp),
+        ]);
+      P.push([
+        W - 40,
+        r1(y0 + (R() - 0.5) * amp),
+      ]);
+      P[0] = [
+        40,
+        P[0][1],
+      ];
       return P;
     };
     L.road = line(905 + (R() - 0.5) * 12, 26);
     L.boul = line(HH - 180 + (R() - 0.5) * 10, 22);
     L.roads.push(
-      { k: "main", w: L.pathW.road, pts: L.road },
-      { k: "boul", w: L.pathW.boul, pts: L.boul },
+      {
+        k: "main",
+        w: L.pathW.road,
+        pts: L.road,
+      },
+      {
+        k: "boul",
+        w: L.pathW.boul,
+        pts: L.boul,
+      },
     );
     const mainMax = Math.max(...L.road.map((p) => p[1])),
       boulMin = Math.min(...L.boul.map((p) => p[1]));
@@ -546,11 +1107,23 @@
         title: bid === "hall" && capital ? "Дворец лорда" : m.title,
         sub: bid === "hall" && capital ? "ратуша столицы" : m.sub,
         icon: m.icon,
-        ...(m.soon ? { soon: true } : {}),
-        ...(m.magic ? { magic: true } : {}),
+        ...(m.soon
+          ? {
+              soon: true,
+            }
+          : {}),
+        ...(m.magic
+          ? {
+              magic: true,
+            }
+          : {}),
         hit,
         door,
-        ...(L.build[bid] ? { build: L.build[bid] } : {}),
+        ...(L.build[bid]
+          ? {
+              build: L.build[bid],
+            }
+          : {}),
         ...(extra || {}),
       });
     };
@@ -558,50 +1131,172 @@
       const { k, x0, x1 } = lot,
         cx = r1((x0 + x1) / 2);
       if (k === "gate") {
-        B("gate", [x0, x1, 260, 800], { x: cx, y: 830 });
-        L.spawn = [cx + 120, r1(roadY(L, cx + 120))];
+        B(
+          "gate",
+          [
+            x0,
+            x1,
+            260,
+            800,
+          ],
+          {
+            x: cx,
+            y: 830,
+          },
+        );
+        L.spawn = [
+          cx + 120,
+          r1(roadY(L, cx + 120)),
+        ];
         continue;
       }
       if (k === "forge") {
         const ax = lot.anvil,
           fx0 = lot.fx0;
-        L.anvil = { x: ax, base: 810 };
+        L.anvil = {
+          x: ax,
+          base: 810,
+        };
         B(
           "anvil",
-          [ax - 130, ax + 150, 600, 880],
-          { x: ax + 100, y: r1(Math.max(890, roadY(L, ax + 100))) },
-          { tag: [ax - 20, 552] },
+          [
+            ax - 130,
+            ax + 150,
+            600,
+            880,
+          ],
+          {
+            x: ax + 100,
+            y: r1(Math.max(890, roadY(L, ax + 100))),
+          },
+          {
+            tag: [
+              ax - 20,
+              552,
+            ],
+          },
         );
-        B("forge", [fx0, x1, 300, 800], { x: r1((fx0 + x1) / 2), y: 822 });
+        B(
+          "forge",
+          [
+            fx0,
+            x1,
+            300,
+            800,
+          ],
+          {
+            x: r1((fx0 + x1) / 2),
+            y: 822,
+          },
+        );
         L.HOT.push(
-          { b: "anvil", what: "Наковальня", ol: "anv", r: [ax - 80, ax + 65, 728, 818] },
-          { b: "anvil", what: "Табличка", ol: "sign", r: [ax - 116, ax + 76, 566, 666] },
-          { b: "anvil", what: "Кузнец", ol: "smith", r: [ax + 15, ax + 140, 638, 836] },
+          {
+            b: "anvil",
+            what: "Наковальня",
+            ol: "anv",
+            r: [
+              ax - 80,
+              ax + 65,
+              728,
+              818,
+            ],
+          },
+          {
+            b: "anvil",
+            what: "Табличка",
+            ol: "sign",
+            r: [
+              ax - 116,
+              ax + 76,
+              566,
+              666,
+            ],
+          },
+          {
+            b: "anvil",
+            what: "Кузнец",
+            ol: "smith",
+            r: [
+              ax + 15,
+              ax + 140,
+              638,
+              836,
+            ],
+          },
         );
-        L.OBST.push({ r: [ax - 120, ax + 150, 852] });
+        L.OBST.push({
+          r: [
+            ax - 120,
+            ax + 150,
+            852,
+          ],
+        });
         continue;
       }
       if (META[k]) {
         const top = k === "magic" ? 160 : k === "hall" && capital ? 200 : 300;
-        B(k, [x0, x1, top, 800], { x: cx, y: 822 });
+        B(
+          k,
+          [
+            x0,
+            x1,
+            top,
+            800,
+          ],
+          {
+            x: cx,
+            y: 822,
+          },
+        );
       }
       if (k === "mine") {
-        B("mine", [x0, x1, 554, 800], { x: cx, y: 826 });
+        B(
+          "mine",
+          [
+            x0,
+            x1,
+            554,
+            800,
+          ],
+          {
+            x: cx,
+            y: 826,
+          },
+        );
         L.HOT.push({
           b: "mine",
           what: "Вход в шахту",
           ol: "mine",
-          r: [cx - 70, cx + 70, 660, 800],
+          r: [
+            cx - 70,
+            cx + 70,
+            660,
+            800,
+          ],
         });
-        L.mine = { x: cx, x0, x1, door: { x: cx, y: 826 } };
+        L.mine = {
+          x: cx,
+          x0,
+          x1,
+          door: {
+            x: cx,
+            y: 826,
+          },
+        };
       }
     }
     applyLevels(L);
     for (const b of L.BUILDINGS)
       if (b.id !== "anvil")
         L.spurs.push([
-          [b.door.x, 806],
-          [b.door.x, r1(roadY(L, b.door.x))],
+          [
+            b.door.x,
+            806,
+          ],
+          [
+            b.door.x,
+            r1(roadY(L, b.door.x)),
+          ],
         ]);
 
     const occ = [];
@@ -610,26 +1305,71 @@
     if (brook) {
       const sx = r1((brook.x0 + brook.x1) / 2),
         hw = 42;
-      L.river = { x: sx, w: hw * 2, y0: 700, y1: HH };
-      L.water.push({ k: "brook", x: sx, w: hw * 2, b0: 700, b1: HH });
+      L.river = {
+        x: sx,
+        w: hw * 2,
+        y0: 700,
+        y1: HH,
+      };
+      L.water.push({
+        k: "brook",
+        x: sx,
+        w: hw * 2,
+        b0: 700,
+        b1: HH,
+      });
       const cuts = [];
       for (const [k, r] of [
-        ["main", L.pathW.road],
-        ["boul", L.pathW.boul],
+        [
+          "main",
+          L.pathW.road,
+        ],
+        [
+          "boul",
+          L.pathW.boul,
+        ],
       ]) {
         const y = roadY(L, sx, k),
           b0 = r1(y - r - 26),
           b1 = r1(y + r + 26);
-        L.bridges.push({ x0: sx - 64, x1: sx + 64, y0: b0, y1: b1, on: k });
-        cuts.push([b0, b1]);
+        L.bridges.push({
+          x0: sx - 64,
+          x1: sx + 64,
+          y0: b0,
+          y1: b1,
+          on: k,
+        });
+        cuts.push([
+          b0,
+          b1,
+        ]);
       }
       let y = 780;
       for (const [a, b] of cuts) {
-        L.OBST.push({ b: [sx - hw, y, sx + hw, a], water: true });
+        L.OBST.push({
+          b: [
+            sx - hw,
+            y,
+            sx + hw,
+            a,
+          ],
+          water: true,
+        });
         y = b;
       }
-      L.OBST.push({ b: [sx - hw, y, sx + hw, HH], water: true });
-      occ.push([sx - hw - 110, sx + hw + 110]);
+      L.OBST.push({
+        b: [
+          sx - hw,
+          y,
+          sx + hw,
+          HH,
+        ],
+        water: true,
+      });
+      occ.push([
+        sx - hw - 110,
+        sx + hw + 110,
+      ]);
     }
 
     const ry = Math.max(150, r1((gapBot - gapTop) / 2 + 22)),
@@ -640,7 +1380,14 @@
     };
     const spot = (want, rx, m) => {
       for (let d = 0; d < W; d += 20)
-        for (const s of d ? [-1, 1] : [1]) {
+        for (const s of d
+          ? [
+              -1,
+              1,
+            ]
+          : [
+              1,
+            ]) {
           const x = want + s * d;
           if (x - rx < 140 || x + rx > W - 140) continue;
           if (freeX(x - rx - m, x + rx + m)) return x;
@@ -650,9 +1397,20 @@
     const plaza = (k, want, rx, shape, mark) => {
       const x = spot(want, rx, 70);
       if (x == null) return null;
-      const p = { k, x: r1(x), y: py, rx, ry, shape, mark };
+      const p = {
+        k,
+        x: r1(x),
+        y: py,
+        rx,
+        ry,
+        shape,
+        mark,
+      };
       L.plazas.push(p);
-      occ.push([x - rx - 40, x + rx + 40]);
+      occ.push([
+        x - rx - 40,
+        x + rx + 40,
+      ]);
       return p;
     };
     const centralRx = V ? 400 : capital ? 600 : 500;
@@ -669,7 +1427,20 @@
             : "fountain"
         : MARK[biome],
     );
-    if (V) plaza("green", door(pick(["shop", "tent", "trainer"])), 300, "ell", "well");
+    if (V)
+      plaza(
+        "green",
+        door(
+          pick([
+            "shop",
+            "tent",
+            "trainer",
+          ]),
+        ),
+        300,
+        "ell",
+        "well",
+      );
     else {
       plaza(
         "market",
@@ -678,7 +1449,20 @@
         "rect",
         null,
       );
-      if (capital) plaza("garden", door(pick(["magic", "tent", "board"])), 360, "rect", "statue");
+      if (capital)
+        plaza(
+          "garden",
+          door(
+            pick([
+              "magic",
+              "tent",
+              "board",
+            ]),
+          ),
+          360,
+          "rect",
+          "statue",
+        );
     }
     L.plazas.sort((a, b) => a.x - b.x);
 
@@ -687,10 +1471,18 @@
       const s = occ.slice().sort((a, b) => a[0] - b[0]);
       let x = 60;
       for (const [a, b] of s) {
-        if (a > x) spans.push([x, a]);
+        if (a > x)
+          spans.push([
+            x,
+            a,
+          ]);
         x = Math.max(x, b);
       }
-      if (x < W - 60) spans.push([x, W - 60]);
+      if (x < W - 60)
+        spans.push([
+          x,
+          W - 60,
+        ]);
     }
     const cw = L.pathW.cross;
     for (const [a, b] of spans) {
@@ -704,12 +1496,24 @@
           k: "cross",
           w: cw,
           pts: [
-            [x, y0],
-            [mx, r1((y0 + y1) / 2)],
-            [x, y1],
+            [
+              x,
+              y0,
+            ],
+            [
+              mx,
+              r1((y0 + y1) / 2),
+            ],
+            [
+              x,
+              y1,
+            ],
           ],
         });
-        occ.push([Math.min(x, mx) - cw - 50, Math.max(x, mx) + cw + 50]);
+        occ.push([
+          Math.min(x, mx) - cw - 50,
+          Math.max(x, mx) + cw + 50,
+        ]);
       }
     }
 
@@ -718,10 +1522,18 @@
         free = [];
       let x = 90;
       for (const [a, b] of s) {
-        if (a > x) free.push([x, a]);
+        if (a > x)
+          free.push([
+            x,
+            a,
+          ]);
         x = Math.max(x, b);
       }
-      if (x < W - 90) free.push([x, W - 90]);
+      if (x < W - 90)
+        free.push([
+          x,
+          W - 90,
+        ]);
       const base = r1(gapBot - 14);
       for (const [a, b] of free) {
         let cx = a + 20 + R() * 60;
@@ -729,9 +1541,21 @@
           const w = r1(V ? 190 + R() * 50 : 210 + R() * 60);
           if (cx + w > b - 20) break;
           if (R() < (V ? 0.55 : 0.75)) {
-            const c = { x0: r1(cx), x1: r1(cx + w), base, v: r1(R() * 1000) };
+            const c = {
+              x0: r1(cx),
+              x1: r1(cx + w),
+              base,
+              v: r1(R() * 1000),
+            };
             L.cottages.push(c);
-            L.OBST.push({ b: [c.x0 + 6, base - 52, c.x1 - 6, base] });
+            L.OBST.push({
+              b: [
+                c.x0 + 6,
+                base - 52,
+                c.x1 - 6,
+                base,
+              ],
+            });
           }
           cx += w + 70 + R() * 140;
         }
@@ -740,40 +1564,174 @@
 
     const KIT = {
       meadow: {
-        up: ["barrel", "crate", "pot", "bush", "flowers"],
-        low: ["tree", "tree", "haystack", "flowerbed", "bush", "cart", "flowers", "haystack"],
+        up: [
+          "barrel",
+          "crate",
+          "pot",
+          "bush",
+          "flowers",
+        ],
+        low: [
+          "tree",
+          "tree",
+          "haystack",
+          "flowerbed",
+          "bush",
+          "cart",
+          "flowers",
+          "haystack",
+        ],
       },
       forest: {
-        up: ["barrel", "crate", "mushroom", "bush", "stump"],
-        low: ["tree", "tree", "tree", "stump", "bush", "mushroom", "woodpile"],
+        up: [
+          "barrel",
+          "crate",
+          "mushroom",
+          "bush",
+          "stump",
+        ],
+        low: [
+          "tree",
+          "tree",
+          "tree",
+          "stump",
+          "bush",
+          "mushroom",
+          "woodpile",
+        ],
       },
       taiga: {
-        up: ["barrel", "crate", "woodpile", "bush"],
-        low: ["pine", "pine", "woodpile", "rock", "drift", "bush"],
+        up: [
+          "barrel",
+          "crate",
+          "woodpile",
+          "bush",
+        ],
+        low: [
+          "pine",
+          "pine",
+          "woodpile",
+          "rock",
+          "drift",
+          "bush",
+        ],
       },
       ice: {
-        up: ["barrel", "crate", "drift", "woodpile"],
-        low: ["pine", "drift", "drift", "snowman", "rock", "woodpile"],
+        up: [
+          "barrel",
+          "crate",
+          "drift",
+          "woodpile",
+        ],
+        low: [
+          "pine",
+          "drift",
+          "drift",
+          "snowman",
+          "rock",
+          "woodpile",
+        ],
       },
-      mount: { up: ["barrel", "crate", "rock"], low: ["rock", "rock", "pine", "cart", "woodpile"] },
+      mount: {
+        up: [
+          "barrel",
+          "crate",
+          "rock",
+        ],
+        low: [
+          "rock",
+          "rock",
+          "pine",
+          "cart",
+          "woodpile",
+        ],
+      },
       swamp: {
-        up: ["barrel", "lantern", "nets", "reeds"],
-        low: ["reeds", "deadtree", "lantern", "nets", "pool", "pool"],
+        up: [
+          "barrel",
+          "lantern",
+          "nets",
+          "reeds",
+        ],
+        low: [
+          "reeds",
+          "deadtree",
+          "lantern",
+          "nets",
+          "pool",
+          "pool",
+        ],
       },
       ash: {
-        up: ["brazier", "crate", "rock"],
-        low: ["rock", "deadtree", "brazier", "rock", "bones"],
+        up: [
+          "brazier",
+          "crate",
+          "rock",
+        ],
+        low: [
+          "rock",
+          "deadtree",
+          "brazier",
+          "rock",
+          "bones",
+        ],
       },
       desert: {
-        up: ["pot", "pot", "crate", "cactus"],
-        low: ["palm", "cactus", "pot", "rock", "pond", "camelpost"],
+        up: [
+          "pot",
+          "pot",
+          "crate",
+          "cactus",
+        ],
+        low: [
+          "palm",
+          "cactus",
+          "pot",
+          "rock",
+          "pond",
+          "camelpost",
+        ],
       },
-      coast: { up: ["barrel", "crate", "nets"], low: ["palm", "nets", "rock", "boat"] },
+      coast: {
+        up: [
+          "barrel",
+          "crate",
+          "nets",
+        ],
+        low: [
+          "palm",
+          "nets",
+          "rock",
+          "boat",
+        ],
+      },
       blight: {
-        up: ["rubble", "crate", "rock"],
-        low: ["deadtree", "rubble", "rock", "brokencol", "bones"],
+        up: [
+          "rubble",
+          "crate",
+          "rock",
+        ],
+        low: [
+          "deadtree",
+          "rubble",
+          "rock",
+          "brokencol",
+          "bones",
+        ],
       },
-      ruin: { up: ["rubble", "crate", "rock"], low: ["deadtree", "rubble", "rock", "brokencol"] },
+      ruin: {
+        up: [
+          "rubble",
+          "crate",
+          "rock",
+        ],
+        low: [
+          "deadtree",
+          "rubble",
+          "rock",
+          "brokencol",
+        ],
+      },
     }[biome];
     const treeK = {
       meadow: "tree",
@@ -789,7 +1747,14 @@
       ruin: "deadtree",
     }[biome];
     const doors = L.BUILDINGS.map((b) => b.door).concat(
-      L.spawn ? [{ x: L.spawn[0], y: L.spawn[1] + 40 }] : [],
+      L.spawn
+        ? [
+            {
+              x: L.spawn[0],
+              y: L.spawn[1] + 40,
+            },
+          ]
+        : [],
     );
     const clashes = (k, x, y, s, onPlaza) => {
       const f = FOOT[k],
@@ -797,7 +1762,20 @@
         ry = (f ? f[1] : 10) * s;
       if (x - rx < 60 || x + rx > W - 60 || y > HH - 6) return true;
       if (y > 1062 && TALL[k] && y - TALL[k] * s < 806) return true;
-      if (!footOff(L, [x, y, rx, ry], 18, onPlaza)) return true;
+      if (
+        !footOff(
+          L,
+          [
+            x,
+            y,
+            rx,
+            ry,
+          ],
+          18,
+          onPlaza,
+        )
+      )
+        return true;
       if (!onPlaza)
         for (const p of L.plazas)
           if (inPlaza(p, x, y, 40 + rx) || (TREE[k] && inPlaza(p, x, y - 90 * s, 70))) return true;
@@ -817,7 +1795,10 @@
             return true;
       for (const d of doors) if (Math.hypot(x - d.x, (y - d.y) * 1.6) < rx + 90) return true;
       for (const p of L.props) {
-        const g = FOOT[p.k] || [30, 10],
+        const g = FOOT[p.k] || [
+            30,
+            10,
+          ],
           ps = p.s || 1;
         if (Math.abs(x - p.x) < rx + g[0] * ps + 24 && Math.abs(y - p.y) < ry + g[1] * ps + 30)
           return true;
@@ -838,9 +1819,27 @@
       s = +(s || 1).toFixed(2);
       if (clashes(k, x, y, s, onPlaza)) return false;
       const f = FOOT[k],
-        p = { k, x, y, s, v: r1(R() * 1000) };
+        p = {
+          k,
+          x,
+          y,
+          s,
+          v: r1(R() * 1000),
+        };
       if (f)
-        p.ob = { e: [x, y, r1(f[0] * s), r1(f[1] * s)], ...(WATERK[k] ? { water: true } : {}) };
+        p.ob = {
+          e: [
+            x,
+            y,
+            r1(f[0] * s),
+            r1(f[1] * s),
+          ],
+          ...(WATERK[k]
+            ? {
+                water: true,
+              }
+            : {}),
+        };
       L.props.push(p);
       return true;
     };
@@ -848,28 +1847,52 @@
     for (const p of L.plazas) {
       const ms = p.k === "central" ? (V ? 0.9 : capital ? 1.2 : 1.05) : 1;
       if (p.mark) place(p.mark, p.x, p.y + 6, ms, true);
-      const at = (a, r) => [p.x + Math.cos(a) * p.rx * r, p.y + Math.sin(a) * p.ry * r];
+      const at = (a, r) => [
+        p.x + Math.cos(a) * p.rx * r,
+        p.y + Math.sin(a) * p.ry * r,
+      ];
       if (p.k === "market") {
         const n = Math.max(2, Math.min(4, Math.floor((p.rx * 2 - 120) / 210)));
         for (let i = 0; i < n; i++)
           place("stall", p.x + (i - (n - 1) / 2) * 210, p.y + (i % 2 ? 26 : -10), 1, true);
       }
       if (p.k === "garden")
-        for (const a of [-0.6, 0.6, Math.PI - 0.6, Math.PI + 0.6]) {
+        for (const a of [
+          -0.6,
+          0.6,
+          Math.PI - 0.6,
+          Math.PI + 0.6,
+        ]) {
           const [x, y] = at(a, 0.62);
           place("hedge", x, y, 0.9, true);
         }
-      for (const a of [0, Math.PI]) {
+      for (const a of [
+        0,
+        Math.PI,
+      ]) {
         const [x, y] = at(a, p.k === "market" ? 0.86 : 0.6);
         place("bench", x, y, 1, true);
       }
       if (SET || p.k === "central")
-        for (const a of p.k === "central" ? [-2.4, -0.74, 0.74, 2.4] : [-2.4, -0.74]) {
+        for (const a of p.k === "central"
+          ? [
+              -2.4,
+              -0.74,
+              0.74,
+              2.4,
+            ]
+          : [
+              -2.4,
+              -0.74,
+            ]) {
           const [x, y] = at(a, 0.9);
           place("lamp", x, y, 1, true);
         }
       if (p.k === "central" && !V)
-        for (const a of [Math.PI / 2 - 0.9, Math.PI / 2 + 0.9]) {
+        for (const a of [
+          Math.PI / 2 - 0.9,
+          Math.PI / 2 + 0.9,
+        ]) {
           const [x, y] = at(a, 0.62);
           place("planter", x, y, 1, true);
         }
@@ -878,7 +1901,13 @@
     {
       const tb = L.BUILDINGS.find((b) => b.id === "trainer");
       if (tb)
-        for (const dx of [110, -110, 150, -150]) if (place("dummy", tb.door.x + dx, 846, 1)) break;
+        for (const dx of [
+          110,
+          -110,
+          150,
+          -150,
+        ])
+          if (place("dummy", tb.door.x + dx, 846, 1)) break;
     }
 
     if (SET) {
@@ -909,8 +1938,27 @@
         n++;
     }
     L.props.sort((a, b) => a.y - b.y || a.x - b.x);
-    if (!L.spawn) L.spawn = [200, r1(roadY(L, 200))];
-    const base = L.OBST.concat([{ r: [0, 60, HH] }, { r: [W - 60, W, HH] }]);
+    if (!L.spawn)
+      L.spawn = [
+        200,
+        r1(roadY(L, 200)),
+      ];
+    const base = L.OBST.concat([
+      {
+        r: [
+          0,
+          60,
+          HH,
+        ],
+      },
+      {
+        r: [
+          W - 60,
+          W,
+          HH,
+        ],
+      },
+    ]);
     const rebuild = () => {
       L.OBST = base.concat(L.props.filter((p) => p.ob).map((p) => p.ob));
     };
@@ -941,7 +1989,11 @@
   }
 
   function pockets(L, m0) {
-    const m = m0 || map(L, { magic: true }),
+    const m =
+        m0 ||
+        map(L, {
+          magic: true,
+        }),
       { C, cols, rows, G } = m.grid;
     const seen = new Uint8Array(cols * rows),
       q = [];
@@ -956,10 +2008,22 @@
         c = i % cols,
         r = (i / cols) | 0;
       for (const [dc, dr] of [
-        [1, 0],
-        [-1, 0],
-        [0, 1],
-        [0, -1],
+        [
+          1,
+          0,
+        ],
+        [
+          -1,
+          0,
+        ],
+        [
+          0,
+          1,
+        ],
+        [
+          0,
+          -1,
+        ],
       ]) {
         const nc = c + dc,
           nr = r + dr;
@@ -973,7 +2037,11 @@
     }
     const lost = [];
     for (let i = 0; i < G.length; i++)
-      if (G[i] && !seen[i]) lost.push([(i % cols) * C + C / 2, Y0 + ((i / cols) | 0) * C + C / 2]);
+      if (G[i] && !seen[i])
+        lost.push([
+          (i % cols) * C + C / 2,
+          Y0 + ((i / cols) | 0) * C + C / 2,
+        ]);
     return lost;
   }
 
@@ -1007,7 +2075,13 @@
         x1 = f.x1 + ART_PAD;
         top = f.top - 30;
       }
-      out.push({ k: lot.k, x0, x1, top, top5 });
+      out.push({
+        k: lot.k,
+        x0,
+        x1,
+        top,
+        top5,
+      });
     }
     return out;
   }
@@ -1015,10 +2089,14 @@
   function check(L) {
     if (L.hand) return checkHand(L);
     const err = [],
-      m = map(L, { magic: true }),
+      m = map(L, {
+        magic: true,
+      }),
       need = Object.keys(META)
         .filter((k) => k !== "auction" || L.size !== "village")
-        .concat(["mine"]);
+        .concat([
+          "mine",
+        ]);
     for (const k of need) if (!L.BUILDINGS.some((b) => b.id === k)) err.push("нет здания " + k);
     if (L.size === "village" && L.BUILDINGS.some((b) => b.id === "auction"))
       err.push("аукцион в деревне");
@@ -1027,12 +2105,22 @@
       const d = m.nearest(b.door.x, b.door.y);
       if (Math.hypot(d[0] - b.door.x, d[1] - b.door.y) > 40)
         err.push(`дверь ${b.id}: там нельзя стоять`);
-      const p = m.path(s, [b.door.x, b.door.y]),
+      const p = m.path(s, [
+          b.door.x,
+          b.door.y,
+        ]),
         e = p[p.length - 1];
       if (Math.hypot(e[0] - d[0], e[1] - d[1]) > 24) err.push(`дверь ${b.id}: не дойти от входа`);
     }
     for (const p of L.props) {
-      const f = p.ob ? p.ob.e : [p.x, p.y, 20, 8];
+      const f = p.ob
+        ? p.ob.e
+        : [
+            p.x,
+            p.y,
+            20,
+            8,
+          ];
       if (!footOff(L, f, 4, true)) err.push(`${p.k} на улице (${p.x}, ${p.y})`);
     }
     for (const lt of L.lots)
@@ -1050,7 +2138,15 @@
       if (f.x0 < lot.x0 || f.x1 > lot.x1) err.push(`рамка ${b.id} шире участка`);
       if (b.id !== "anvil" && (b.door.x - 24 < f.x0 || b.door.x + 24 > f.x1))
         err.push(`дверь ${b.id} вне рамки`);
-      if (f.top < 150 || [f.x0, f.x1, f.top, f.B].some((v) => !Number.isFinite(v)))
+      if (
+        f.top < 150 ||
+        [
+          f.x0,
+          f.x1,
+          f.top,
+          f.B,
+        ].some((v) => !Number.isFinite(v))
+      )
         err.push(`рамка ${b.id}: верх ${f.top}`);
       if (b.hit[2] > f.top + 10 || b.hit[3] < 790) err.push(`место клика ${b.id} не по рамке`);
     }
@@ -1109,7 +2205,14 @@
       for (const p of L.plazas)
         if (over(p.x - p.rx, p.x + p.rx)) err.push(`ручей задевает площадь ${p.k}`);
       for (const p of L.props) {
-        const e = p.ob ? p.ob.e : [p.x, p.y, 20, 8];
+        const e = p.ob
+          ? p.ob.e
+          : [
+              p.x,
+              p.y,
+              20,
+              8,
+            ];
         if (over(e[0] - e[2], e[0] + e[2])) err.push(`ручей задевает ${p.k}`);
       }
       for (const r of L.roads)
@@ -1160,7 +2263,11 @@
   ];
 
   const prepFiles = (id) =>
-    HAND.includes(String(id)) && !VG(String(id)) ? [`/site/villages/${String(id)}.js`] : [];
+    HAND.includes(String(id)) && !VG(String(id))
+      ? [
+          `/site/villages/${String(id)}.js`,
+        ]
+      : [];
 
   function prep(id, load) {
     return Promise.all(
@@ -1171,7 +2278,10 @@
       ),
     );
   }
-  const HAND_SPEC = { W: 4400, H: 1500 };
+  const HAND_SPEC = {
+    W: 4400,
+    H: 1500,
+  };
 
   const depthK = (B) => (B <= 820 ? 1 : +(1 + 0.42 * Math.min(1, (B - 800) / 262)).toFixed(2));
   function buildHand(t, hv) {
@@ -1187,7 +2297,10 @@
       depthK,
       biome,
     };
-    const S = { ...HAND_SPEC, ...hv.layout(helpers) };
+    const S = {
+      ...HAND_SPEC,
+      ...hv.layout(helpers),
+    };
     const W = S.W,
       HH = S.H,
       Y1 = HH - 34;
@@ -1209,7 +2322,12 @@
       special,
       W,
       H: HH,
-      AREA: { x0: 40, x1: W - 40, y0: Y0, y1: Y1 },
+      AREA: {
+        x0: 40,
+        x1: W - 40,
+        y0: Y0,
+        y1: Y1,
+      },
       lots: [],
       props: [],
       water: [],
@@ -1225,7 +2343,12 @@
       spurs: [],
       flares: [],
       river: null,
-      pathW: { road: 46, boul: 40, cross: 32, spur: 28 },
+      pathW: {
+        road: 46,
+        boul: 40,
+        cross: 32,
+        spur: 28,
+      },
       hx: S.extra || {},
       story: hv.story || "",
     };
@@ -1236,25 +2359,55 @@
         title: m.title,
         sub: m.sub,
         icon: m.icon,
-        ...(m.soon ? { soon: true } : {}),
-        ...(m.magic ? { magic: true } : {}),
+        ...(m.soon
+          ? {
+              soon: true,
+            }
+          : {}),
+        ...(m.magic
+          ? {
+              magic: true,
+            }
+          : {}),
         hit,
         door,
-        ...(L.build[bid] ? { build: L.build[bid] } : {}),
+        ...(L.build[bid]
+          ? {
+              build: L.build[bid],
+            }
+          : {}),
         ...(extra || {}),
       });
     };
 
     for (const r of S.roads || [])
-      L.roads.push({ k: r.k || "lane", w: r.w || 36, pts: r.pts.map((p) => [r1(p[0]), r1(p[1])]) });
+      L.roads.push({
+        k: r.k || "lane",
+        w: r.w || 36,
+        pts: r.pts.map((p) => [
+          r1(p[0]),
+          r1(p[1]),
+        ]),
+      });
     const main = L.roads.find((r) => r.k === "main") || L.roads[0];
     L.road = main
       ? main.pts
       : [
-          [40, 905],
-          [W - 40, 905],
+          [
+            40,
+            905,
+          ],
+          [
+            W - 40,
+            905,
+          ],
         ];
-    L.boul = (L.roads.find((r) => r.k === "boul") || main || { pts: L.road }).pts;
+    L.boul = (
+      L.roads.find((r) => r.k === "boul") ||
+      main || {
+        pts: L.road,
+      }
+    ).pts;
     for (const p of S.plazas || [])
       L.plazas.push({
         k: p.k,
@@ -1264,14 +2417,34 @@
         ry: p.ry,
         shape: p.shape || "ell",
         mark: p.mark || null,
-        ...(p.ms ? { ms: p.ms } : {}),
-        ...(p.paved === false ? { green: true } : {}),
+        ...(p.ms
+          ? {
+              ms: p.ms,
+            }
+          : {}),
+        ...(p.paved === false
+          ? {
+              green: true,
+            }
+          : {}),
       });
     for (const w of S.water || []) {
       L.water.push(w);
-      L.OBST.push({ ...(w.e ? { e: w.e } : { b: w.b }), water: true });
+      L.OBST.push({
+        ...(w.e
+          ? {
+              e: w.e,
+            }
+          : {
+              b: w.b,
+            }),
+        water: true,
+      });
     }
-    for (const b of S.bridges || []) L.bridges.push({ ...b });
+    for (const b of S.bridges || [])
+      L.bridges.push({
+        ...b,
+      });
 
     const ORDER = [
       "gate",
@@ -1295,9 +2468,22 @@
           x1: r1(d.x1),
           base: Bb,
           v: r1(R() * 1000),
-          ...(Bb > 800 ? { B: Bb, s: d.s || depthK(Bb) } : {}),
-          ...(d.flip ? { flip: true } : {}),
-          ...(d.art ? { art: d.art } : {}),
+          ...(Bb > 800
+            ? {
+                B: Bb,
+                s: d.s || depthK(Bb),
+              }
+            : {}),
+          ...(d.flip
+            ? {
+                flip: true,
+              }
+            : {}),
+          ...(d.art
+            ? {
+                art: d.art,
+              }
+            : {}),
         };
       const cx = r1(d.door != null ? d.door : (lot.x0 + lot.x1) / 2);
       if (k === "forge") {
@@ -1307,44 +2493,163 @@
       L.lots.push(lot);
       const dy = Bb > 800 ? Bb + 26 : k === "gate" ? 830 : k === "mine" ? 826 : 822;
       if (k === "gate") {
-        B("gate", [lot.x0, lot.x1, 260, 800], { x: cx, y: dy });
+        B(
+          "gate",
+          [
+            lot.x0,
+            lot.x1,
+            260,
+            800,
+          ],
+          {
+            x: cx,
+            y: dy,
+          },
+        );
         continue;
       }
       if (k === "forge") {
         const ax = lot.anvil,
           fx0 = lot.fx0;
-        L.anvil = { x: ax, base: 810 };
+        L.anvil = {
+          x: ax,
+          base: 810,
+        };
         B(
           "anvil",
-          [ax - 130, ax + 150, 600, 880],
-          { x: ax + 100, y: d.anvilDoorY || 890 },
-          { tag: [ax - 20, 552] },
+          [
+            ax - 130,
+            ax + 150,
+            600,
+            880,
+          ],
+          {
+            x: ax + 100,
+            y: d.anvilDoorY || 890,
+          },
+          {
+            tag: [
+              ax - 20,
+              552,
+            ],
+          },
         );
-        B("forge", [fx0, lot.x1, 300, 800], {
-          x: r1(d.door != null ? d.door : (fx0 + lot.x1) / 2),
-          y: 822,
-        });
+        B(
+          "forge",
+          [
+            fx0,
+            lot.x1,
+            300,
+            800,
+          ],
+          {
+            x: r1(d.door != null ? d.door : (fx0 + lot.x1) / 2),
+            y: 822,
+          },
+        );
         L.HOT.push(
-          { b: "anvil", what: "Наковальня", ol: "anv", r: [ax - 80, ax + 65, 728, 818] },
-          { b: "anvil", what: "Табличка", ol: "sign", r: [ax - 116, ax + 76, 566, 666] },
-          { b: "anvil", what: "Кузнец", ol: "smith", r: [ax + 15, ax + 140, 638, 836] },
+          {
+            b: "anvil",
+            what: "Наковальня",
+            ol: "anv",
+            r: [
+              ax - 80,
+              ax + 65,
+              728,
+              818,
+            ],
+          },
+          {
+            b: "anvil",
+            what: "Табличка",
+            ol: "sign",
+            r: [
+              ax - 116,
+              ax + 76,
+              566,
+              666,
+            ],
+          },
+          {
+            b: "anvil",
+            what: "Кузнец",
+            ol: "smith",
+            r: [
+              ax + 15,
+              ax + 140,
+              638,
+              836,
+            ],
+          },
         );
-        L.OBST.push({ r: [ax - 120, ax + 150, 852] });
+        L.OBST.push({
+          r: [
+            ax - 120,
+            ax + 150,
+            852,
+          ],
+        });
         continue;
       }
       if (k === "mine") {
-        B("mine", [lot.x0, lot.x1, 554, 800], { x: cx, y: dy });
+        B(
+          "mine",
+          [
+            lot.x0,
+            lot.x1,
+            554,
+            800,
+          ],
+          {
+            x: cx,
+            y: dy,
+          },
+        );
         L.HOT.push({
           b: "mine",
           what: "Вход в шахту",
           ol: "mine",
-          r: [cx - 70, cx + 70, 660, 800],
+          r: [
+            cx - 70,
+            cx + 70,
+            660,
+            800,
+          ],
         });
-        L.mine = { x: cx, x0: lot.x0, x1: lot.x1, door: { x: cx, y: dy } };
+        L.mine = {
+          x: cx,
+          x0: lot.x0,
+          x1: lot.x1,
+          door: {
+            x: cx,
+            y: dy,
+          },
+        };
         continue;
       }
-      B(k, [lot.x0, lot.x1, 300, Bb > 800 ? Bb + 6 : 800], { x: cx, y: dy });
-      if (Bb > 800) L.OBST.push({ b: [lot.x0 + 6, r1(Bb - 58 * lot.s), lot.x1 - 6, Bb], bld: k });
+      B(
+        k,
+        [
+          lot.x0,
+          lot.x1,
+          300,
+          Bb > 800 ? Bb + 6 : 800,
+        ],
+        {
+          x: cx,
+          y: dy,
+        },
+      );
+      if (Bb > 800)
+        L.OBST.push({
+          b: [
+            lot.x0 + 6,
+            r1(Bb - 58 * lot.s),
+            lot.x1 - 6,
+            Bb,
+          ],
+          bld: k,
+        });
     }
     applyLevels(L);
 
@@ -1365,7 +2670,11 @@
         if (y == null) continue;
         const e = y - dir * r.w;
         if ((e - y0) * dir > -4 && (!best || Math.abs(e - y0) < Math.abs(best.e - y0)))
-          best = { y, e, w: r.w };
+          best = {
+            y,
+            e,
+            w: r.w,
+          };
       }
       return best;
     };
@@ -1376,21 +2685,40 @@
         y0 = b.door.y > 840 ? b.door.y - 18 : 806;
       if (d.spur === false) continue;
       if (Array.isArray(d.spur)) {
-        L.spurs.push(d.spur.map((p) => [r1(p[0]), r1(p[1])]));
+        L.spurs.push(
+          d.spur.map((p) => [
+            r1(p[0]),
+            r1(p[1]),
+          ]),
+        );
         continue;
       }
       const dir = d.spur === "up" ? -1 : 1,
         t2 = spurTo(x, y0, dir);
       if (!t2) continue;
       L.spurs.push([
-        [x, y0],
-        [x, r1(t2.y)],
+        [
+          x,
+          y0,
+        ],
+        [
+          x,
+          r1(t2.y),
+        ],
       ]);
-      L.flares.push({ x, ye: r1(t2.y - dir * t2.w + dir * 2), w: L.pathW.spur, dir: -dir });
+      L.flares.push({
+        x,
+        ye: r1(t2.y - dir * t2.w + dir * 2),
+        w: L.pathW.spur,
+        dir: -dir,
+      });
     }
 
     for (const r of L.roads)
-      for (const P of [r.pts[0], r.pts[r.pts.length - 1]])
+      for (const P of [
+        r.pts[0],
+        r.pts[r.pts.length - 1],
+      ])
         for (const q of L.roads) {
           if (q === r) continue;
           const y = yOn(q, P[0]);
@@ -1398,7 +2726,12 @@
           const other = P === r.pts[0] ? r.pts[1] : r.pts[r.pts.length - 2];
           if (Math.abs(other[1] - P[1]) < Math.abs(other[0] - P[0])) continue;
           const dir = other[1] > P[1] ? 1 : -1;
-          L.flares.push({ x: P[0], ye: r1(y + dir * q.w - dir * 2), w: r.w, dir });
+          L.flares.push({
+            x: P[0],
+            ye: r1(y + dir * q.w - dir * 2),
+            w: r.w,
+            dir,
+          });
         }
 
     for (const c of S.houses || []) {
@@ -1407,11 +2740,26 @@
         x1: r1(c.x1),
         base: r1(c.base),
         v: c.v != null ? c.v : r1(R() * 1000),
-        ...(c.s ? { s: c.s } : {}),
-        ...(c.kind ? { kind: c.kind } : {}),
+        ...(c.s
+          ? {
+              s: c.s,
+            }
+          : {}),
+        ...(c.kind
+          ? {
+              kind: c.kind,
+            }
+          : {}),
       };
       L.cottages.push(h);
-      L.OBST.push({ b: [h.x0 + 6, h.base - 52, h.x1 - 6, h.base] });
+      L.OBST.push({
+        b: [
+          h.x0 + 6,
+          h.base - 52,
+          h.x1 - 6,
+          h.base,
+        ],
+      });
     }
     if (!L.spawn) {
       const g = L.BUILDINGS.find((b) => b.id === "gate");
@@ -1422,10 +2770,18 @@
               g.door.x + 120,
               r1(spurTo(g.door.x + 120, 806, 1) ? spurTo(g.door.x + 120, 806, 1).y : 900),
             ]
-          : [200, 900]);
+          : [
+              200,
+              900,
+            ]);
     }
 
-    const doors = L.BUILDINGS.map((b) => b.door).concat([{ x: L.spawn[0], y: L.spawn[1] + 40 }]);
+    const doors = L.BUILDINGS.map((b) => b.door).concat([
+      {
+        x: L.spawn[0],
+        y: L.spawn[1] + 40,
+      },
+    ]);
 
     const KD = S.kinds || {},
       footOf = (k) => FOOT[k] || (KD[k] && KD[k].foot) || null,
@@ -1433,13 +2789,29 @@
       isTree = (k) => TREE[k] || (KD[k] && KD[k].tree);
     const add = (k, x, y, s, extra) => {
       const f = footOf(k) || (extra && extra.foot),
-        p = { k, x: r1(x), y: r1(y), s: +(s || 1).toFixed(2), v: r1(R() * 1000), ...(extra || {}) };
+        p = {
+          k,
+          x: r1(x),
+          y: r1(y),
+          s: +(s || 1).toFixed(2),
+          v: r1(R() * 1000),
+          ...(extra || {}),
+        };
       delete p.foot;
       if (!TALL[k] && tallOf(k)) p.tall = tallOf(k);
       if (f)
         p.ob = {
-          e: [p.x, p.y, r1(f[0] * p.s), r1(f[1] * p.s)],
-          ...(WATERK[k] || (KD[k] && KD[k].water) || (extra && extra.water) ? { water: true } : {}),
+          e: [
+            p.x,
+            p.y,
+            r1(f[0] * p.s),
+            r1(f[1] * p.s),
+          ],
+          ...(WATERK[k] || (KD[k] && KD[k].water) || (extra && extra.water)
+            ? {
+                water: true,
+              }
+            : {}),
         };
       L.props.push(p);
       return p;
@@ -1452,12 +2824,32 @@
         ry = (f ? f[1] : 10) * s;
       if (x - rx < 60 || x + rx > W - 60 || y > Y1 - 4 || y < 812) return true;
       if (y > 1062 && tallOf(k) && y - tallOf(k) * s < 806) return true;
-      if (!footOff(L, [x, y, rx, ry], 18)) return true;
+      if (
+        !footOff(
+          L,
+          [
+            x,
+            y,
+            rx,
+            ry,
+          ],
+          18,
+        )
+      )
+        return true;
       for (const p of L.plazas)
         if (inPlaza(p, x, y, 40 + rx) || (isTree(k) && inPlaza(p, x, y - 90 * s, 70))) return true;
       for (const d of doors) if (Math.hypot(x - d.x, (y - d.y) * 1.6) < rx + 90) return true;
       for (const p of L.props) {
-        const g = p.ob ? [p.ob.e[2] / (p.s || 1), p.ob.e[3] / (p.s || 1)] : [30, 10],
+        const g = p.ob
+            ? [
+                p.ob.e[2] / (p.s || 1),
+                p.ob.e[3] / (p.s || 1),
+              ]
+            : [
+                30,
+                10,
+              ],
           ps = p.s || 1;
         if (Math.abs(x - p.x) < rx + g[0] * ps + 24 && Math.abs(y - p.y) < ry + g[1] * ps + 30)
           return true;
@@ -1517,22 +2909,51 @@
       return false;
     };
     for (const F of S.fill || []) {
-      const ks = Array.isArray(F.k) ? F.k : [F.k],
-        [x0, y0, x1, y1] = F.box || [80, 830, W - 80, Y1 - 6],
-        [sa, sb] = F.s || [0.85, 1.15];
+      const ks = Array.isArray(F.k)
+          ? F.k
+          : [
+              F.k,
+            ],
+        [x0, y0, x1, y1] = F.box || [
+          80,
+          830,
+          W - 80,
+          Y1 - 6,
+        ],
+        [sa, sb] = F.s || [
+          0.85,
+          1.15,
+        ];
       for (let i = 0, n = 0; i < F.n * 12 && n < F.n; i++) {
         const k = ks[Math.floor(R() * ks.length)],
           x = x0 + R() * (x1 - x0),
           y = y0 + R() * (y1 - y0),
           sc = +(sa + R() * (sb - sa)).toFixed(2);
         if (!busy(k, x, y, sc)) {
-          add(k, x, y, sc, { f: 1 });
+          add(k, x, y, sc, {
+            f: 1,
+          });
           n++;
         }
       }
     }
     L.props.sort((a, b) => a.y - b.y || a.x - b.x);
-    const base = L.OBST.concat([{ r: [0, 60, HH] }, { r: [W - 60, W, HH] }]);
+    const base = L.OBST.concat([
+      {
+        r: [
+          0,
+          60,
+          HH,
+        ],
+      },
+      {
+        r: [
+          W - 60,
+          W,
+          HH,
+        ],
+      },
+    ]);
     const rebuild = () => {
       L.OBST = base.concat(L.props.filter((p) => p.ob).map((p) => p.ob));
     };
@@ -1563,10 +2984,14 @@
 
   function checkHand(L) {
     const err = [],
-      m = map(L, { magic: true }),
+      m = map(L, {
+        magic: true,
+      }),
       need = Object.keys(META)
         .filter((k) => k !== "auction")
-        .concat(["mine"]);
+        .concat([
+          "mine",
+        ]);
     for (const k of need) if (!L.BUILDINGS.some((b) => b.id === k)) err.push("нет здания " + k);
     if (L.BUILDINGS.some((b) => b.id === "auction")) err.push("аукцион в деревне");
     const s = m.nearest(L.spawn[0], L.spawn[1]);
@@ -1575,18 +3000,32 @@
       const d = m.nearest(b.door.x, b.door.y);
       if (Math.hypot(d[0] - b.door.x, d[1] - b.door.y) > 40)
         err.push(`дверь ${b.id}: там нельзя стоять`);
-      const p = m.path(s, [b.door.x, b.door.y]),
+      const p = m.path(s, [
+          b.door.x,
+          b.door.y,
+        ]),
         e = p[p.length - 1];
       if (Math.hypot(e[0] - d[0], e[1] - d[1]) > 24) err.push(`дверь ${b.id}: не дойти от входа`);
       if (b.door.x < 60 || b.door.x > L.W - 60 || b.door.y < L.AREA.y0 || b.door.y > L.AREA.y1)
         err.push(`дверь ${b.id} за краем`);
     }
-    for (const id of ["gate", "forge", "mine"]) {
+    for (const id of [
+      "gate",
+      "forge",
+      "mine",
+    ]) {
       const lot = L.lots.find((x) => x.k === id);
       if (lot && lot.B) err.push(`${id} - только в заднем ряду`);
     }
     for (const p of L.props) {
-      const f = p.ob ? p.ob.e : [p.x, p.y, 20, 8];
+      const f = p.ob
+        ? p.ob.e
+        : [
+            p.x,
+            p.y,
+            20,
+            8,
+          ];
       if (!footOff(L, f, 4, true)) err.push(`${p.k} на улице (${p.x}, ${p.y})`);
     }
     for (const lt of L.lots)
@@ -1603,14 +3042,27 @@
       if (f.x0 < lot.x0 || f.x1 > lot.x1) err.push(`рамка ${b.id} шире участка`);
       if (b.id !== "anvil" && (b.door.x - 24 < f.x0 || b.door.x + 24 > f.x1))
         err.push(`дверь ${b.id} вне рамки`);
-      if (f.top < 150 || [f.x0, f.x1, f.top, f.B].some((v) => !Number.isFinite(v)))
+      if (
+        f.top < 150 ||
+        [
+          f.x0,
+          f.x1,
+          f.top,
+          f.B,
+        ].some((v) => !Number.isFinite(v))
+      )
         err.push(`рамка ${b.id}: верх ${f.top}`);
       if (b.hit[2] > f.top + 10 || b.hit[3] < 790) err.push(`место клика ${b.id} не по рамке`);
     }
 
     const box5 = (lot) => {
       const k = lot.k;
-      if (k === "mine") return { x0: lot.x0 - ART_PAD, x1: lot.x1 + ART_PAD, top: 530 };
+      if (k === "mine")
+        return {
+          x0: lot.x0 - ART_PAD,
+          x1: lot.x1 + ART_PAD,
+          top: 530,
+        };
       if (k === "forge") {
         const g = frame(L, lot, "forge", LV_MAX);
         return {
@@ -1620,10 +3072,18 @@
         };
       }
       const g = frame(L, lot, k, LV_MAX);
-      return { x0: lot.x0 - ART_PAD, x1: lot.x1 + ART_PAD, top: g.top - 30 };
+      return {
+        x0: lot.x0 - ART_PAD,
+        x1: lot.x1 + ART_PAD,
+        top: g.top - 30,
+      };
     };
     const rowOf = (lot) => (lot.B ? lot.B : BASE);
-    const A = L.lots.map((lot) => ({ lot, ...box5(lot), B: rowOf(lot) }));
+    const A = L.lots.map((lot) => ({
+      lot,
+      ...box5(lot),
+      B: rowOf(lot),
+    }));
     for (let i = 0; i < A.length; i++)
       for (let j = i + 1; j < A.length; j++) {
         const a = A[i],
@@ -1695,7 +3155,17 @@
   function goodsOk(id, rarity, lv) {
     lv = Math.max(1, Math.min(LV_MAX, Math.round(+lv) || 1));
     if ((rarity === "epic" || rarity === "legendary") && lv < 5) return false;
-    return hash("goods:" + id) % 100 < [0, 60, 70, 80, 90, 100][lv];
+    return (
+      hash("goods:" + id) % 100 <
+      [
+        0,
+        60,
+        70,
+        80,
+        90,
+        100,
+      ][lv]
+    );
   }
   return {
     goodsOk,

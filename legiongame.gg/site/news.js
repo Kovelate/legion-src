@@ -14,12 +14,22 @@
           )
           .join("")
       : "";
-  const TAGS = { update: "Обновление", balance: "Баланс", event: "Событие", fix: "Исправления" };
+  const TAGS = {
+    update: "Обновление",
+    balance: "Баланс",
+    event: "Событие",
+    fix: "Исправления",
+  };
 
   const tagsOf = (x) =>
-    (Array.isArray(x.tags) ? x.tags : x.tag ? [x.tag] : []).filter(
-      (k, i, a) => TAGS[k] && a.indexOf(k) === i,
-    );
+    (Array.isArray(x.tags)
+      ? x.tags
+      : x.tag
+        ? [
+            x.tag,
+          ]
+        : []
+    ).filter((k, i, a) => TAGS[k] && a.indexOf(k) === i);
   const tagsHtml = (x) =>
     tagsOf(x)
       .map((k) => `<span class="nw-tag" data-tag="${esc(k)}">${TAGS[k]}</span>`)
@@ -54,7 +64,9 @@
   const get = (p) =>
     (DEMO && DEMO.api
       ? Promise.resolve(DEMO.api(p))
-      : fetch(p, { credentials: "same-origin" }).then((r) => (r.ok ? r.json() : null))
+      : fetch(p, {
+          credentials: "same-origin",
+        }).then((r) => (r.ok ? r.json() : null))
     ).catch(() => null);
 
   const st = {
@@ -80,7 +92,11 @@
     if (window.LGNewsHead) window.LGNewsHead.dot(on);
   };
 
-  const DAY = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+  const DAY = new Intl.DateTimeFormat("ru-RU", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
   const dayOf = (t) => {
     try {
       const d = new Date(t),
@@ -105,7 +121,11 @@
 
   function coverOf(html) {
     const m = /<figure class="nw-fig">[\s\S]*?<\/figure>/.exec(html);
-    if (!m) return { cover: "", body: html };
+    if (!m)
+      return {
+        cover: "",
+        body: html,
+      };
     return {
       cover: m[0].replace('<figure class="nw-fig">', '<figure class="nw-fig nw-cover">'),
       body: (html.slice(0, m.index) + html.slice(m.index + m[0].length)).replace(/^\s+/, ""),
@@ -135,7 +155,9 @@
     fetch(p, {
       method: "POST",
       credentials: "same-origin",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify(body),
     })
       .then(async (r) => {
@@ -144,9 +166,15 @@
           ? window.LGSiteUi && window.LGSiteUi.withCode
             ? window.LGSiteUi.withCode(j)
             : j
-          : { ok: false, text: "Ошибка сервера (" + r.status + ")" };
+          : {
+              ok: false,
+              text: "Ошибка сервера (" + r.status + ")",
+            };
       })
-      .catch(() => ({ ok: false, text: "Нет связи — проверь интернет и повтори" }));
+      .catch(() => ({
+        ok: false,
+        text: "Нет связи — проверь интернет и повтори",
+      }));
   const HEART =
     '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 2.5c0 5.8-7.5 10.4-7.5 10.4z"/></svg>';
   const BUBBLE =
@@ -162,7 +190,12 @@
     try {
       const d = new Date(t);
       return (
-        dayOf(t) + ", " + d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" })
+        dayOf(t) +
+        ", " +
+        d.toLocaleTimeString("ru-RU", {
+          hour: "2-digit",
+          minute: "2-digit",
+        })
       );
     } catch {
       return "";
@@ -199,7 +232,13 @@
   const thOf = (c, cid) => {
     let t = c.th.get(cid);
     if (!t) {
-      t = { open: false, list: null, more: null, loading: false, err: "" };
+      t = {
+        open: false,
+        list: null,
+        more: null,
+        loading: false,
+        err: "",
+      };
       c.th.set(cid, t);
     }
     return t;
@@ -325,8 +364,14 @@
     const sw =
       c.list.length > 1 || c.more
         ? `<div class="nw-csort" role="group" aria-label="Порядок комментариев">${[
-            ["top", "Популярные"],
-            ["new", "Сначала новые"],
+            [
+              "top",
+              "Популярные",
+            ],
+            [
+              "new",
+              "Сначала новые",
+            ],
           ]
             .map(
               ([k, t]) =>
@@ -382,7 +427,10 @@
       const had = new Set(c.list.map((m) => m.id)),
         add = (r.list || []).filter((m) => !had.has(m.id));
       first = add[0];
-      c.list = [...c.list, ...add];
+      c.list = [
+        ...c.list,
+        ...add,
+      ];
     } else c.list = r.list || [];
     c.more = r.more || null;
     c.total = r.total;
@@ -423,7 +471,13 @@
       paintSoc(id);
       return;
     }
-    t.list = next && t.list ? [...t.list, ...(r.list || [])] : r.list || [];
+    t.list =
+      next && t.list
+        ? [
+            ...t.list,
+            ...(r.list || []),
+          ]
+        : r.list || [];
     t.more = r.more || null;
     const top = (c.list || []).find((m) => m.id === cid);
     if (top) top.r = r.total;
@@ -436,10 +490,18 @@
   }
   const findC = (c, cid) => {
     for (const m of c.list || []) {
-      if (m.id === cid) return { m, top: m };
+      if (m.id === cid)
+        return {
+          m,
+          top: m,
+        };
       const t = c.th.get(m.id);
       const r = t && t.list && t.list.find((q) => q.id === cid);
-      if (r) return { m: r, top: m };
+      if (r)
+        return {
+          m: r,
+          top: m,
+        };
     }
     return null;
   };
@@ -458,7 +520,10 @@
     c.rsending = true;
     c.rmsg = "";
     paintSoc(id);
-    const r = await post2(`/api/news/${encodeURIComponent(id)}/comments`, { text, reply: to.cid });
+    const r = await post2(`/api/news/${encodeURIComponent(id)}/comments`, {
+      text,
+      reply: to.cid,
+    });
     c.rsending = false;
     if (r && r.ok) {
       const nc = r.comment,
@@ -520,7 +585,10 @@
     m.ml = on;
     m.l = Math.max(0, (+m.l || 0) + (on ? 1 : -1));
     paintSoc(id, sel);
-    const r = await post2("/api/news/comments/like", { id: cid, on });
+    const r = await post2("/api/news/comments/like", {
+      id: cid,
+      on,
+    });
     clBusy.delete(cid);
     if (r && r.ok) {
       m.ml = r.liked;
@@ -538,11 +606,16 @@
     if (!R || !R.n) return "";
     const by = new Map();
     for (const q of R.list) {
-      const g = by.get(q.post) || { title: q.title, n: 0 };
+      const g = by.get(q.post) || {
+        title: q.title,
+        n: 0,
+      };
       g.n++;
       by.set(q.post, g);
     }
-    const posts = [...by]
+    const posts = [
+      ...by,
+    ]
       .map(([pid, g]) =>
         postOf(pid)
           ? `<button type="button" class="nw-link" data-rgo="${esc(pid)}">«${esc(g.title)}»${by.size > 1 ? ` (${g.n})` : ""}</button>`
@@ -566,7 +639,9 @@
     if (!R) return;
     st.replies = null;
     paintNote();
-    post2("/api/news/replies/seen", { upto: R.last });
+    post2("/api/news/replies/seen", {
+      upto: R.last,
+    });
   }
 
   async function goReplies(pid) {
@@ -592,7 +667,10 @@
       const b = tgt.closest(".nw-ci")
         ? tgt.closest(".nw-ci").querySelector("[data-rtog]")
         : a.querySelector("[data-cmt]");
-      if (b) b.focus({ preventScroll: true });
+      if (b)
+        b.focus({
+          preventScroll: true,
+        });
     }
   }
   async function like(id) {
@@ -611,7 +689,10 @@
     on ? st.liked.add(id) : st.liked.delete(id);
     x.likes = Math.max(0, (+x.likes || 0) + (on ? 1 : -1));
     paintSoc(id, "[data-like]");
-    const r = await post2("/api/news/like", { id, on });
+    const r = await post2("/api/news/like", {
+      id,
+      on,
+    });
     st.likeBusy.delete(id);
     if (r && r.ok) {
       x.likes = r.likes;
@@ -637,7 +718,9 @@
     c.sending = true;
     c.msg = "";
     paintSoc(id);
-    const r = await post2(`/api/news/${encodeURIComponent(id)}/comments`, { text });
+    const r = await post2(`/api/news/${encodeURIComponent(id)}/comments`, {
+      text,
+    });
     c.sending = false;
     if (r && r.ok) {
       c.draft = "";
@@ -656,10 +739,16 @@
     paintSoc(id, "[data-cta]");
   }
   function toastN(t, bad) {
-    window.LGSiteUi.toast(t, bad, { ms: 4000 });
+    window.LGSiteUi.toast(t, bad, {
+      ms: 4000,
+    });
   }
 
-  const arm = (b, ask) => window.LGSiteUi.confirmTwice(b, { text: ask, mark: "armed" });
+  const arm = (b, ask) =>
+    window.LGSiteUi.confirmTwice(b, {
+      text: ask,
+      mark: "armed",
+    });
 
   function zoom(a) {
     const im = a.querySelector("img");
@@ -742,7 +831,11 @@
         if (!f) return;
         const isRep = f.m !== f.top;
         if (!c.rep || c.rep.cid !== cid) {
-          c.rep = { cid, to: isRep ? f.m.login : null, name: f.m.name || f.m.login };
+          c.rep = {
+            cid,
+            to: isRep ? f.m.login : null,
+            name: f.m.name || f.m.login,
+          };
           c.rmsg = "";
           c.rmsgBad = false;
         }
@@ -754,7 +847,9 @@
         paintSoc(id, back ? `[data-cid="${CSS.escape(back)}"] [data-creply]` : null);
       } else if (t.matches("[data-cdel]")) {
         if (!arm(t, "Точно удалить?")) return;
-        const r = await post2("/api/news/comments/delete", { id: cid });
+        const r = await post2("/api/news/comments/delete", {
+          id: cid,
+        });
         if (!r || !r.ok) {
           toastN((r && r.text) || "Не удалилось", true);
           return;
@@ -767,7 +862,14 @@
           if (f.top.del && !f.top.r) c.list = c.list.filter((m) => m !== f.top);
         } else if (r.kept && f) {
           c.list = c.list.map((m) =>
-            m.id === cid ? { id: m.id, at: m.at, del: true, r: m.r } : m,
+            m.id === cid
+              ? {
+                  id: m.id,
+                  at: m.at,
+                  del: true,
+                  r: m.r,
+                }
+              : m,
           );
         } else c.list = (c.list || []).filter((m) => m.id !== cid);
         if (c.rep && c.rep.cid === cid) c.rep = null;
@@ -914,7 +1016,9 @@
       (es) => {
         if (es.some((e) => e.isIntersecting)) more();
       },
-      { rootMargin: "200px" },
+      {
+        rootMargin: "200px",
+      },
     );
     io.observe(b);
   }
@@ -970,7 +1074,11 @@
     const was = st.me && st.me.login;
     st.me =
       m && m.user
-        ? { login: String(m.user.login || "").toLowerCase(), name: m.user.name, admin: !!m.admin }
+        ? {
+            login: String(m.user.login || "").toLowerCase(),
+            name: m.user.name,
+            admin: !!m.admin,
+          }
         : null;
     if ((st.me && st.me.login) !== was) {
       st.liked = new Set();

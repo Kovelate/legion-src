@@ -22,79 +22,262 @@
 
   const CATALOG = {
     shapes: [
-      ["bean", "Фасолина"],
-      ["box", "Кубик"],
-      ["ball", "Шар"],
-      ["tall", "Высокий"],
-      ["ghost", "Призрак"],
-      ["cone", "Конус"],
-      ["egg", "Яйцо"],
+      [
+        "bean",
+        "Фасолина",
+      ],
+      [
+        "box",
+        "Кубик",
+      ],
+      [
+        "ball",
+        "Шар",
+      ],
+      [
+        "tall",
+        "Высокий",
+      ],
+      [
+        "ghost",
+        "Призрак",
+      ],
+      [
+        "cone",
+        "Конус",
+      ],
+      [
+        "egg",
+        "Яйцо",
+      ],
     ],
     eyes: [
-      ["dots", "Точки"],
-      ["big", "Большие"],
-      ["happy", "Довольные"],
-      ["cyclops", "Циклоп"],
-      ["stars", "Звёзды"],
+      [
+        "dots",
+        "Точки",
+      ],
+      [
+        "big",
+        "Большие",
+      ],
+      [
+        "happy",
+        "Довольные",
+      ],
+      [
+        "cyclops",
+        "Циклоп",
+      ],
+      [
+        "stars",
+        "Звёзды",
+      ],
     ],
     mouths: [
-      ["open", "Открытый рот"],
-      ["grin", "Улыбка до ушей"],
-      ["tongue", "Язык"],
+      [
+        "open",
+        "Открытый рот",
+      ],
+      [
+        "grin",
+        "Улыбка до ушей",
+      ],
+      [
+        "tongue",
+        "Язык",
+      ],
     ],
     hats: [
-      ["none", "Без шапки"],
-      ["tuft", "Хохолок"],
-      ["cap", "Кепка"],
-      ["bow", "Бантик"],
-      ["horns", "Рожки"],
-      ["crown", "Корона"],
-      ["tophat", "Цилиндр"],
-      ["party", "Колпак"],
-      ["wizard", "Шляпа мага"],
-      ["antenna", "Антенна"],
-      ["antenna2", "Две антенны"],
-      ["cat", "Кошачьи ушки"],
-      ["bunny", "Заячьи уши"],
-      ["halo", "Нимб"],
-      ["sprout", "Росток"],
-      ["bandana", "Бандана"],
-      ["legion", "Шлем легионера"],
-      ["laurel", "Лавровый венок"],
-      ["beret", "Берет"],
-      ["headphones", "Наушники"],
-      ["cowboy", "Ковбойская шляпа"],
-      ["chef", "Колпак повара"],
+      [
+        "none",
+        "Без шапки",
+      ],
+      [
+        "tuft",
+        "Хохолок",
+      ],
+      [
+        "cap",
+        "Кепка",
+      ],
+      [
+        "bow",
+        "Бантик",
+      ],
+      [
+        "horns",
+        "Рожки",
+      ],
+      [
+        "crown",
+        "Корона",
+      ],
+      [
+        "tophat",
+        "Цилиндр",
+      ],
+      [
+        "party",
+        "Колпак",
+      ],
+      [
+        "wizard",
+        "Шляпа мага",
+      ],
+      [
+        "antenna",
+        "Антенна",
+      ],
+      [
+        "antenna2",
+        "Две антенны",
+      ],
+      [
+        "cat",
+        "Кошачьи ушки",
+      ],
+      [
+        "bunny",
+        "Заячьи уши",
+      ],
+      [
+        "halo",
+        "Нимб",
+      ],
+      [
+        "sprout",
+        "Росток",
+      ],
+      [
+        "bandana",
+        "Бандана",
+      ],
+      [
+        "legion",
+        "Шлем легионера",
+      ],
+      [
+        "laurel",
+        "Лавровый венок",
+      ],
+      [
+        "beret",
+        "Берет",
+      ],
+      [
+        "headphones",
+        "Наушники",
+      ],
+      [
+        "cowboy",
+        "Ковбойская шляпа",
+      ],
+      [
+        "chef",
+        "Колпак повара",
+      ],
     ],
     acc: [
-      ["bowtie", "Бабочка"],
-      ["tie", "Галстук"],
-      ["scarf", "Шарф"],
-      ["glasses", "Очки"],
-      ["shades", "Тёмные очки"],
-      ["monocle", "Монокль"],
-      ["mustache", "Усы"],
-      ["cape", "Плащ"],
-      ["pioneer", "Плащ первопроходца"],
+      [
+        "bowtie",
+        "Бабочка",
+      ],
+      [
+        "tie",
+        "Галстук",
+      ],
+      [
+        "scarf",
+        "Шарф",
+      ],
+      [
+        "glasses",
+        "Очки",
+      ],
+      [
+        "shades",
+        "Тёмные очки",
+      ],
+      [
+        "monocle",
+        "Монокль",
+      ],
+      [
+        "mustache",
+        "Усы",
+      ],
+      [
+        "cape",
+        "Плащ",
+      ],
+      [
+        "pioneer",
+        "Плащ первопроходца",
+      ],
     ],
     auras: [
-      ["gold", "Золотая аура"],
-      ["sparks", "Искры"],
-      ["halo", "Нимб"],
-      ["shadow", "Тёмное пламя"],
-      ["frost", "Морозное сияние"],
+      [
+        "gold",
+        "Золотая аура",
+      ],
+      [
+        "sparks",
+        "Искры",
+      ],
+      [
+        "halo",
+        "Нимб",
+      ],
+      [
+        "shadow",
+        "Тёмное пламя",
+      ],
+      [
+        "frost",
+        "Морозное сияние",
+      ],
     ],
     colors: [
-      ["#ff9fb2", "Розовый"],
-      ["#ffb27a", "Персик"],
-      ["#ffe27a", "Лимон"],
-      ["#9fe39a", "Мята"],
-      ["#7fd6e6", "Бирюза"],
-      ["#8fb6ff", "Небо"],
-      ["#b9a2ff", "Лаванда"],
-      ["#e6e6ee", "Облако"],
-      ["#ffc94d", "Золото"],
-      ["#5a5470", "Графит"],
+      [
+        "#ff9fb2",
+        "Розовый",
+      ],
+      [
+        "#ffb27a",
+        "Персик",
+      ],
+      [
+        "#ffe27a",
+        "Лимон",
+      ],
+      [
+        "#9fe39a",
+        "Мята",
+      ],
+      [
+        "#7fd6e6",
+        "Бирюза",
+      ],
+      [
+        "#8fb6ff",
+        "Небо",
+      ],
+      [
+        "#b9a2ff",
+        "Лаванда",
+      ],
+      [
+        "#e6e6ee",
+        "Облако",
+      ],
+      [
+        "#ffc94d",
+        "Золото",
+      ],
+      [
+        "#5a5470",
+        "Графит",
+      ],
     ],
 
     weapons: [
@@ -116,8 +299,18 @@
       "grimoire",
       "holymace",
     ],
-    shields: ["scutum", "round", "buckler", "barrel"],
-    offhands: ["oknife", "oparry", "okris", "ofang"],
+    shields: [
+      "scutum",
+      "round",
+      "buckler",
+      "barrel",
+    ],
+    offhands: [
+      "oknife",
+      "oparry",
+      "okris",
+      "ofang",
+    ],
     armors: [
       "lorica",
       "robe",
@@ -131,40 +324,109 @@
       "hwgrave",
       "hwmidnight",
     ],
-    rarities: ["common", "uncommon", "rare", "epic", "legendary"],
+    rarities: [
+      "common",
+      "uncommon",
+      "rare",
+      "epic",
+      "legendary",
+    ],
   };
 
   const HW_LOOKS = {
     hats: [
-      ["pumpkin", "Тыква-фонарь"],
-      ["witch", "Ведьмина шляпа"],
-      ["batears", "Уши нетопыря"],
-      ["skull", "Шлем-череп"],
-      ["reaper", "Капюшон жнеца"],
-      ["scarehat", "Шляпа пугала"],
+      [
+        "pumpkin",
+        "Тыква-фонарь",
+      ],
+      [
+        "witch",
+        "Ведьмина шляпа",
+      ],
+      [
+        "batears",
+        "Уши нетопыря",
+      ],
+      [
+        "skull",
+        "Шлем-череп",
+      ],
+      [
+        "reaper",
+        "Капюшон жнеца",
+      ],
+      [
+        "scarehat",
+        "Шляпа пугала",
+      ],
     ],
     acc: [
-      ["fangs", "Вампирские клыки"],
-      ["vampcape", "Плащ вампира"],
-      ["candybag", "Ведёрко-тыква"],
-      ["bolts", "Болты в шее"],
-      ["cobweb", "Паутина на плече"],
+      [
+        "fangs",
+        "Вампирские клыки",
+      ],
+      [
+        "vampcape",
+        "Плащ вампира",
+      ],
+      [
+        "candybag",
+        "Ведёрко-тыква",
+      ],
+      [
+        "bolts",
+        "Болты в шее",
+      ],
+      [
+        "cobweb",
+        "Паутина на плече",
+      ],
     ],
     eyes: [
-      ["jack", "Глаза Джека"],
-      ["void", "Пустые глазницы"],
+      [
+        "jack",
+        "Глаза Джека",
+      ],
+      [
+        "void",
+        "Пустые глазницы",
+      ],
     ],
     auras: [
-      ["wisps", "Блуждающие огоньки"],
-      ["bats", "Стая нетопырей"],
-      ["jackglow", "Тыквенный ореол"],
-      ["haunt", "Проклятый туман"],
-      ["leaves", "Осенний листопад"],
+      [
+        "wisps",
+        "Блуждающие огоньки",
+      ],
+      [
+        "bats",
+        "Стая нетопырей",
+      ],
+      [
+        "jackglow",
+        "Тыквенный ореол",
+      ],
+      [
+        "haunt",
+        "Проклятый туман",
+      ],
+      [
+        "leaves",
+        "Осенний листопад",
+      ],
     ],
     colors: [
-      ["#ff8a1f", "Тыквенный"],
-      ["#9fffd0", "Призрачный"],
-      ["#7b3fe4", "Ведьмин"],
+      [
+        "#ff8a1f",
+        "Тыквенный",
+      ],
+      [
+        "#9fffd0",
+        "Призрачный",
+      ],
+      [
+        "#7b3fe4",
+        "Ведьмин",
+      ],
     ],
   };
   for (const [k, list] of Object.entries(HW_LOOKS)) CATALOG[k] = CATALOG[k].concat(list);
@@ -175,11 +437,23 @@
     HW_EYE = HW_ID("eyes"),
     HW_AURA = HW_ID("auras");
 
-  const EARLESS_HATS = new Set(["batears", "reaper", "scarehat"]);
+  const EARLESS_HATS = new Set([
+    "batears",
+    "reaper",
+    "scarehat",
+  ]);
 
   const f1h = (v) => Math.round(v * 10) / 10;
   const hwTok = (st) =>
-    Object.assign({ line: "#f5f2ff", ink: "#15122e", sw: 4, face: "#15122e" }, (st && st.hw) || {});
+    Object.assign(
+      {
+        line: "#f5f2ff",
+        ink: "#15122e",
+        sw: 4,
+        face: "#15122e",
+      },
+      (st && st.hw) || {},
+    );
   function hwHats(k, T) {
     const b = k.b,
       t = b.square ? b.top - 5 : b.top,
@@ -210,7 +484,13 @@
       pkGd = f1h(pkH * 0.2);
     const pkTri = (x, sd, w, y0, y1) =>
       `M${f1h(x - w)} ${f1h(y0)} L${f1h(x + sd * w * 0.24)} ${f1h(y1)} L${f1h(x + w)} ${f1h(y0)}Z`;
-    const pkEx = [-1, 1].map((sd) => [f1h(cx + sd * pkR * 0.27), sd]);
+    const pkEx = [
+      -1,
+      1,
+    ].map((sd) => [
+      f1h(cx + sd * pkR * 0.27),
+      sd,
+    ]);
 
     const pkCut =
       pkEx.map(([x, sd]) => pkTri(x, sd, pkE / 2, pkEy + pkE * 0.42, pkEy - pkE * 0.48)).join("") +
@@ -219,7 +499,10 @@
     const pkCore = pkEx
       .map(([x, sd]) => pkTri(x, sd, pkE * 0.24, pkEy + pkE * 0.36, pkEy - pkE * 0.06))
       .join("");
-    const pkTx = [-0.36, 0.3].map((u) => [
+    const pkTx = [
+        -0.36,
+        0.3,
+      ].map((u) => [
         f1h(cx + u * pkGw - 2),
         f1h(pkGy + pkGd * 0.275 * (1 - u * u)),
       ]),
@@ -324,19 +607,32 @@
       `<path d="${scBrim}" fill="#e2c264" ${O}/><path d="M${f1h(cx - scW + 6)} ${scY + 3} Q${cx} ${f1h(scY - 3)} ${f1h(cx + scW - 6)} ${scY + 3}" fill="none" stroke="#b8913a" stroke-width="1.6" stroke-dasharray="3 3" opacity=".8"/>` +
       `<path d="M${f1h(cx - scW * 0.75)} ${scY + 4} l3 -2 M${f1h(cx + scW * 0.55)} ${scY + 4} l3 -2 M${f1h(cx - 10)} ${scY + 1} l4 -1" stroke="#b8913a" stroke-width="1.4" stroke-linecap="round"/>` +
       `<rect x="${f1h(pX - 5)}" y="${f1h(pY - 4.5)}" width="10" height="9" rx="1" transform="rotate(-8 ${pX} ${pY})" fill="#7a5a9e" ${I}/><path d="M${f1h(pX - 3)} ${f1h(pY - 2.5)} l6 5 M${f1h(pX + 3)} ${f1h(pY - 2.5)} l-6 5" stroke="#efe6d2" stroke-width="1.4" stroke-linecap="round"/></g>`;
-    return { pumpkin, witch, batears, skull, reaper, scarehat };
+    return {
+      pumpkin,
+      witch,
+      batears,
+      skull,
+      reaper,
+      scarehat,
+    };
   }
   function hwEyes(kind, k, T) {
     const { ex, ey } = k;
     if (kind === "jack")
-      return [60 - ex, 60 + ex]
+      return [
+        60 - ex,
+        60 + ex,
+      ]
         .map(
           (x) =>
             `<path d="M${x - 6} ${ey + 4} L${x} ${ey - 6} L${x + 6} ${ey + 4} Z" fill="#ffb347" stroke="${T.face}" stroke-width="2.2" stroke-linejoin="round"/><path d="M${x - 2} ${ey + 2} L${x} ${ey - 2} L${x + 2} ${ey + 2} Z" fill="#fff4c8"/>`,
         )
         .join("");
     if (kind === "void")
-      return [60 - ex, 60 + ex]
+      return [
+        60 - ex,
+        60 + ex,
+      ]
         .map(
           (x) =>
             `<ellipse cx="${x}" cy="${ey}" rx="6" ry="7.4" fill="#0b0816"/><circle cx="${x + 1.5}" cy="${ey + 1}" r="1.5" fill="#9fffd0"/>`,
@@ -349,7 +645,10 @@
       O = `stroke="${T.line}" stroke-width="${Math.max(2.4, T.sw * 0.8)}" stroke-linejoin="round" stroke-linecap="round"`,
       I = `stroke="${T.ink}" stroke-width="1.8" stroke-linejoin="round"`;
     const my = k.my,
-      sx = k.sx || { l: b.L + 6, r: b.R - 6 },
+      sx = k.sx || {
+        l: b.L + 6,
+        r: b.R - 6,
+      },
       ay = b.armY;
 
     if (id === "fangs")
@@ -366,7 +665,10 @@
         bl = inn ? sx.l + 3 : b.L - 3,
         br = inn ? sx.r - 3 : b.R + 3;
       return {
-        neck: [bl, br]
+        neck: [
+          bl,
+          br,
+        ]
           .map(
             (x, i) =>
               `<rect x="${x - (i ? 0 : 7)}" y="${ay - 8}" width="7" height="8" rx="1.5" fill="#9aa3ad" ${I}/><circle cx="${x + (i ? 8 : -9)}" cy="${ay - 4}" r="3.4" fill="#c8ccd3" ${I}/>`,
@@ -382,7 +684,11 @@
         const ang = ((-10 + a * 25) * Math.PI) / 180;
         w += `M${x0} ${y0} L${f1h(x0 + Math.cos(ang) * 26)} ${f1h(y0 + Math.sin(ang) * 26)} `;
       }
-      for (const rr of [9, 17, 24]) {
+      for (const rr of [
+        9,
+        17,
+        24,
+      ]) {
         let d = "";
         for (let a = 0; a < 5; a++) {
           const ang = ((-10 + a * 25) * Math.PI) / 180;
@@ -446,7 +752,11 @@
         ay = ry - 16;
       return {
         back: "",
-        front: [0, 1, 2]
+        front: [
+          0,
+          1,
+          2,
+        ]
           .map((i) => fly(loop(ax, ay, cx, cy, i / 3, false), 4.2, d0.toFixed(2), w))
           .join(""),
       };
@@ -458,7 +768,11 @@
         y0 = b.top - 8;
       return {
         back: "",
-        front: [0, 1, 2]
+        front: [
+          0,
+          1,
+          2,
+        ]
           .map((i) =>
             fly(
               loop(ax, 9 + i * 2, cx, y0 - i * 3, i / 3, i === 1),
@@ -492,18 +806,29 @@
           beg = ((i * 0.9 + d0) % dur).toFixed(2);
         s += `<g opacity="0"><animateTransform attributeName="transform" type="translate" values="${f1h(x)} 170;${f1h(x + (i % 2 ? 8 : -8))} ${f1h(b.top + 10)}" dur="${dur}s" begin="-${beg}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.7;0" dur="${dur}s" begin="-${beg}s" repeatCount="indefinite"/><ellipse rx="14" ry="8" fill="#8a4dff" opacity=".55"/><ellipse rx="7" ry="4" fill="#c9a8ff" opacity=".7"/></g>`;
       }
-      return { back: s, front: "" };
+      return {
+        back: s,
+        front: "",
+      };
     }
     if (kind === "leaves") {
       let s = "";
-      const cols = ["#ff8a1f", "#d8bc3e", "#c4520e", "#a8452a"];
+      const cols = [
+        "#ff8a1f",
+        "#d8bc3e",
+        "#c4520e",
+        "#a8452a",
+      ];
       for (let i = 0; i < 6; i++) {
         const x = b.L - 14 + ((i * 23 + seed) % (b.R - b.L + 28)),
           dur = 2.6 + (i % 3) * 0.6,
           beg = ((i * 0.7 + d0) % dur).toFixed(2);
         s += `<g opacity="0"><animateTransform attributeName="transform" type="translate" values="${x} ${f1h(b.top - 20)};${x + (i % 2 ? 14 : -14)} 166" dur="${dur}s" begin="-${beg}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="${dur}s" begin="-${beg}s" repeatCount="indefinite"/><path d="M0 -5 Q5 0 0 5 Q-5 0 0 -5 Z M0 -5 V5" fill="${cols[i % 4]}" stroke="#2a1a12" stroke-width=".8"><animateTransform attributeName="transform" type="rotate" values="0;180;360" dur="${(dur / 2).toFixed(1)}s" repeatCount="indefinite"/></path></g>`;
       }
-      return { back: "", front: s };
+      return {
+        back: "",
+        front: s,
+      };
     }
     return null;
   }
@@ -525,7 +850,15 @@
   function addNames(id, data) {
     if (id && data && typeof data === "object") NAMES[id] = data;
   }
-  const LOOK_KEYS = ["shapes", "eyes", "mouths", "hats", "acc", "auras", "colors"];
+  const LOOK_KEYS = [
+    "shapes",
+    "eyes",
+    "mouths",
+    "hats",
+    "acc",
+    "auras",
+    "colors",
+  ];
 
   function catalogNow() {
     const L = NAMES[ACTIVE] && NAMES[ACTIVE].looks;
@@ -660,7 +993,16 @@
       } catch {}
     });
   }
-  const lookOf = (seed, who) => entry(LOOKS, seed, who != null ? { who } : null) || null;
+  const lookOf = (seed, who) =>
+    entry(
+      LOOKS,
+      seed,
+      who != null
+        ? {
+            who,
+          }
+        : null,
+    ) || null;
   function setGhosts(map) {
     GHOSTS = isMap(map);
     listeners.forEach((fn) => {
@@ -674,7 +1016,9 @@
   }
 
   let TITLES = {};
-  const TITLE_COLORS = { pioneer: "#bfe3ff" };
+  const TITLE_COLORS = {
+    pioneer: "#bfe3ff",
+  };
   function setTitles(map) {
     TITLES = isMap(map);
   }
@@ -695,17 +1039,37 @@
     ember: "#ff7a2f",
     star: "#b9a2ff",
   };
-  const FRAME_LIVE = { ember: 1, star: 1 };
+  const FRAME_LIVE = {
+    ember: 1,
+    star: 1,
+  };
   function setFrames(map) {
     FRAMES = isMap(map);
   }
   const frameOf = (who) => {
     const k = keyOf(who),
       f = k && Object.hasOwn(FRAMES, k) ? FRAMES[k] : null;
-    return f && FRAME_COLORS[f] ? { id: f, c: FRAME_COLORS[f], live: !!FRAME_LIVE[f] } : null;
+    return f && FRAME_COLORS[f]
+      ? {
+          id: f,
+          c: FRAME_COLORS[f],
+          live: !!FRAME_LIVE[f],
+        }
+      : null;
   };
   const ghostT = (t) => !!t && (t === true || t > Date.now());
-  const isGhost = (seed, who) => ghostT(entry(GHOSTS, seed, who != null ? { who } : null));
+  const isGhost = (seed, who) =>
+    ghostT(
+      entry(
+        GHOSTS,
+        seed,
+        who != null
+          ? {
+              who,
+            }
+          : null,
+      ),
+    );
 
   let jUid = 0;
   const uid = (prefix) => prefix + ++jUid;
@@ -719,7 +1083,16 @@
     const mouth = sad ? null : jpick(r, st.mouthPool);
     const blush = !sad && r() < st.blushChance;
     const hat = r() < st.hatNoneChance ? "none" : jpick(r, st.hatPool);
-    return { fill, c2, shape, b, eyes, mouth, blush, hat };
+    return {
+      fill,
+      c2,
+      shape,
+      b,
+      eyes,
+      mouth,
+      blush,
+      hat,
+    };
   }
 
   const EXTRA_NAMES = {
@@ -837,17 +1210,41 @@
     };
 
     const fill = typeof st.autoColor === "function" ? st.autoColor(P.fill, P.b) : P.fill;
-    const col = (v) => ({ v, name: nm("colors", v) });
+    const col = (v) => ({
+      v,
+      name: nm("colors", v),
+    });
     return {
-      shape: { v: P.shape, name: nm("shapes", P.shape) },
+      shape: {
+        v: P.shape,
+        name: nm("shapes", P.shape),
+      },
       color: col(fill),
       color2: col(P.c2),
-      eyes: { v: P.eyes, name: nm("eyes", P.eyes) },
-      mouth: { v: P.mouth, name: nm("mouths", P.mouth) },
-      blush: { v: P.blush, name: P.blush ? "Есть" : "Нет" },
-      hat: { v: P.hat, name: nm("hats", P.hat) },
-      aura: { v: null, name: "Без ауры" },
-      acc: { v: null, name: "Без аксессуаров" },
+      eyes: {
+        v: P.eyes,
+        name: nm("eyes", P.eyes),
+      },
+      mouth: {
+        v: P.mouth,
+        name: nm("mouths", P.mouth),
+      },
+      blush: {
+        v: P.blush,
+        name: P.blush ? "Есть" : "Нет",
+      },
+      hat: {
+        v: P.hat,
+        name: nm("hats", P.hat),
+      },
+      aura: {
+        v: null,
+        name: "Без ауры",
+      },
+      acc: {
+        v: null,
+        name: "Без аксессуаров",
+      },
       accColor: col(P.c2),
       capeColor: col(st.capeColor || "#c0182b"),
     };
@@ -903,7 +1300,11 @@
             : "lorica";
       g.a = k;
       g.ar = rar(a);
-      g.am = ["heavy", "light", "cloth"].includes(a.gear)
+      g.am = [
+        "heavy",
+        "light",
+        "cloth",
+      ].includes(a.gear)
         ? a.gear
         : k === "robe"
           ? "cloth"
@@ -978,11 +1379,17 @@
       let inner = "",
         top = "";
       if (hwA) {
-        const c = hwWorn(g, k, y0, { line, ink });
+        const c = hwWorn(g, k, y0, {
+          line,
+          ink,
+        });
         inner = c.inner;
         top = c.top;
       } else if (CLASS_ARMOR.has(g.a)) {
-        const c = classWorn(g, k, y0, { line, ink });
+        const c = classWorn(g, k, y0, {
+          line,
+          ink,
+        });
         inner = c.inner;
         top = c.top;
       } else if (g.a === "robe") {
@@ -1052,8 +1459,19 @@
     return out;
   }
 
-  const CLASS_ARMOR = new Set(["leather", "shroud", "plate"]);
-  const CLASS_HAT = new Set(["rhood", "rmask", "nhood", "ncrown", "phelm", "pwing"]);
+  const CLASS_ARMOR = new Set([
+    "leather",
+    "shroud",
+    "plate",
+  ]);
+  const CLASS_HAT = new Set([
+    "rhood",
+    "rmask",
+    "nhood",
+    "ncrown",
+    "phelm",
+    "pwing",
+  ]);
   const CLASS_CHARM = new Set([
     "lockpick",
     "vial",
@@ -1064,21 +1482,62 @@
     "ladanka",
     "sun",
     "dawn",
-    ...["amag", "aphys", "arogue"],
+    ...[
+      "amag",
+      "aphys",
+      "arogue",
+    ],
   ]);
 
-  const AMU_CHARM = new Set(["amag", "aphys", "arogue"]);
-  const RANK = { common: 0, uncommon: 1, rare: 2, epic: 3, legendary: 4 };
+  const AMU_CHARM = new Set([
+    "amag",
+    "aphys",
+    "arogue",
+  ]);
+  const RANK = {
+    common: 0,
+    uncommon: 1,
+    rare: 2,
+    epic: 3,
+    legendary: 4,
+  };
   const rk = (r) => RANK[r] || 0;
-  const LEATHER = ["#7a5436", "#5a3f2c", "#3a2c26", "#2a2230", "#221a26"];
-  const SHROUD = ["#5f5a68", "#33403a", "#2a2a44", "#2b1a40", "#1e1024"];
-  const PLATE = ["#c4cad3", "#dde3eb", "#eaeef4", "#f4f6fa", "#fff8ea"];
+  const LEATHER = [
+    "#7a5436",
+    "#5a3f2c",
+    "#3a2c26",
+    "#2a2230",
+    "#221a26",
+  ];
+  const SHROUD = [
+    "#5f5a68",
+    "#33403a",
+    "#2a2a44",
+    "#2b1a40",
+    "#1e1024",
+  ];
+  const PLATE = [
+    "#c4cad3",
+    "#dde3eb",
+    "#eaeef4",
+    "#f4f6fa",
+    "#fff8ea",
+  ];
   const BONE = "#ebe2c9",
     GOLD = "#e8b923",
-    GLOW = ["#7dff9a", "#7dff9a", "#7dff9a", "#7dff9a", "#d38bff"];
+    GLOW = [
+      "#7dff9a",
+      "#7dff9a",
+      "#7dff9a",
+      "#7dff9a",
+      "#d38bff",
+    ];
   const wearTok = (st) => {
     const W = (st && st.wear) || {};
-    return { line: W.line || "#f5f2ff", ink: W.ink || "#15122e" };
+    return {
+      line: W.line || "#f5f2ff",
+      ink: W.ink || "#15122e",
+    };
   };
 
   const sunMark = (x, y, r, col, ink) => {
@@ -1103,7 +1562,10 @@
       rc = W_RAR[g.ar] || null,
       ink = W.ink,
       line = W.line,
-      sx = k.sx || { l: L + 6, r: R - 6 };
+      sx = k.sx || {
+        l: L + 6,
+        r: R - 6,
+      };
     let inner = "",
       top = "";
     if (g.a === "leather") {
@@ -1116,7 +1578,10 @@
         `<rect x="0" y="${y0}" width="120" height="${y1 - y0}" fill="${lt}"/><path d="M0 ${y0}H120" stroke="${dk}" stroke-width="5"/>` +
         `<path d="M0 ${y0 + 14}H120M0 ${yb + 9}H120" stroke="#b08a5e" stroke-width="1.4" stroke-dasharray="3 3" opacity=".75"/>` +
         `<path d="M${L + 4} ${y0 + 2}L${R - 6} ${y1 - 4}" stroke="${dk}" stroke-width="7"/>` +
-        [0.25, 0.5]
+        [
+          0.25,
+          0.5,
+        ]
           .map((f) => {
             const x = f1h(L + 4 + (R - L - 10) * f),
               y = f1h(y0 + 2 + (y1 - y0 - 6) * f);
@@ -1161,10 +1626,22 @@
         `<path d="${hem}" fill="${n >= 3 ? "#120a16" : BONE}" opacity="${n >= 3 ? 0.9 : 0.75}"/>` +
         (n >= 3
           ? [
-              [L + 8, y0 + 40],
-              [R - 9, y0 + 30],
-              [L + 14, 140],
-              [R - 15, 150],
+              [
+                L + 8,
+                y0 + 40,
+              ],
+              [
+                R - 9,
+                y0 + 30,
+              ],
+              [
+                L + 14,
+                140,
+              ],
+              [
+                R - 15,
+                150,
+              ],
             ]
               .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.9" fill="${gl}"/>`)
               .join("")
@@ -1201,7 +1678,10 @@
           : "");
       top = pad(sx.l + 3, 1) + pad(sx.r - 3, 1);
     }
-    return { inner, top };
+    return {
+      inner,
+      top,
+    };
   }
 
   function classArmorIcon(kind, rar, W) {
@@ -1318,7 +1798,10 @@
       R = k.R,
       ink = W.ink,
       line = W.line,
-      sx = k.sx || { l: L + 6, r: R - 6 };
+      sx = k.sx || {
+        l: L + 6,
+        r: R - 6,
+      };
     let inner = "",
       top = "";
     if (g.a === "hwbarrow") {
@@ -1363,12 +1846,30 @@
         tr = "#8a7344";
       let drips = "";
       for (const [x, h] of [
-        [L + 8, 7],
-        [L + 18, 4],
-        [R - 18, 6],
-        [R - 8, 4],
-        [44, 3],
-        [76, 5],
+        [
+          L + 8,
+          7,
+        ],
+        [
+          L + 18,
+          4,
+        ],
+        [
+          R - 18,
+          6,
+        ],
+        [
+          R - 8,
+          4,
+        ],
+        [
+          44,
+          3,
+        ],
+        [
+          76,
+          5,
+        ],
       ])
         drips += `M${x} ${y0 + 3}v${h}`;
       inner =
@@ -1377,7 +1878,10 @@
         `<path d="M${L} ${y0}Q60 ${y0 + 12} ${R} ${y0}" fill="none" stroke="${HWA.wax}" stroke-width="5"/><path d="${drips}" stroke="${HWA.wax}" stroke-width="3" stroke-linecap="round"/>` +
         bellMark(60, y0 + 20, 1, ink) +
         `<path d="M${L} ${y0 + 42}Q60 ${y0 + 48} ${R} ${y0 + 42}" fill="none" stroke="#b08a5e" stroke-width="3" stroke-dasharray="4 2"/>` +
-        [L + 10, R - 13]
+        [
+          L + 10,
+          R - 13,
+        ]
           .map(
             (x) =>
               `<rect x="${x}" y="${y0 + 50}" width="4" height="9" rx="1" fill="${HWA.wax}" stroke="${ink}" stroke-width="1"/><ellipse cx="${x + 2}" cy="${y0 + 47.5}" rx="1.6" ry="2.6" fill="${HWA.pump}"/>`,
@@ -1411,8 +1915,14 @@
         ghostMark(60, y0 + 22, 8, ink) +
         `<path d="${hem}" fill="#e8efe9" opacity=".7"/>`;
       top = [
-        [sx.l + 2, b.armY],
-        [sx.r - 2, b.armY - 2],
+        [
+          sx.l + 2,
+          b.armY,
+        ],
+        [
+          sx.r - 2,
+          b.armY - 2,
+        ],
       ]
         .map(
           ([x, y]) =>
@@ -1436,7 +1946,10 @@
         crescent(x, b.armY - 3, 3, HWA.moon, ink);
       top = pad(sx.l + 3, 1) + pad(sx.r - 3, 1);
     }
-    return { inner, top };
+    return {
+      inner,
+      top,
+    };
   }
 
   function hwArmorIcon(kind, rar, W) {
@@ -1483,7 +1996,10 @@
         `<path d="M-20 -100 Q0 -88 20 -100" fill="none" stroke="${HWA.wax}" stroke-width="5"/><path d="M-14 -96 v8 M-6 -92 v5 M8 -92 v7 M15 -96 v5" stroke="${HWA.wax}" stroke-width="3" stroke-linecap="round"/>` +
         bellMark(0, -72, 1.35, ink) +
         `<path d="M-30 -46 Q0 -38 30 -46" fill="none" stroke="#b08a5e" stroke-width="3" stroke-dasharray="5 3"/>` +
-        [-26, 22]
+        [
+          -26,
+          22,
+        ]
           .map(
             (x) =>
               `<rect x="${x}" y="-26" width="5" height="12" rx="1" fill="${HWA.wax}" stroke="${ink}" stroke-width="1.2"/><ellipse cx="${x + 2.5}" cy="-30" rx="2" ry="3.4" fill="${HWA.pump}"/>`,
@@ -1541,13 +2057,25 @@
     const rim = (col) =>
       `<path d="M${f1h(cx - hw + 1)} ${ey + 9} Q${f1h(cx - hw - 1)} ${t - 1} ${cx} ${t - 3} Q${f1h(cx + hw + 1)} ${t - 1} ${f1h(cx + hw - 1)} ${ey + 9}" fill="none" stroke="${col}" stroke-width="2"/>`;
     if (id === "rhood" || id === "rmask") {
-      const hc = ["#5a4e44", "#3e3530", "#2e2a2c", "#241f2c", "#1d1824"][n];
+      const hc = [
+        "#5a4e44",
+        "#3e3530",
+        "#2e2a2c",
+        "#241f2c",
+        "#1d1824",
+      ][n];
       let s =
         hood(hc, 22) +
         `<path d="M${cx + 2} ${t - 22} q12 -3 16 7" fill="none" stroke="${hc}" stroke-width="6" stroke-linecap="round"/>` +
         rim(rc || "#8a7460");
       if (id === "rmask") {
-        const mc = ["#6a2a2a", "#7a2a2a", "#1c1a22", "#d8d2c6", "#2a1f38"][n];
+        const mc = [
+          "#6a2a2a",
+          "#7a2a2a",
+          "#1c1a22",
+          "#d8d2c6",
+          "#2a1f38",
+        ][n];
         s +=
           `<path d="M${f1h(cx - hw - 3)} ${ey + 8} Q${cx} ${ey + 4} ${f1h(cx + hw + 3)} ${ey + 8} L${f1h(cx + hw)} ${ey + 22} Q${cx} ${ey + 30} ${f1h(cx - hw)} ${ey + 22} Z" fill="${mc}" ${O(2.6)}/>` +
           (n >= 4
@@ -1560,12 +2088,24 @@
       return `<g class="jd-class-hat">${s}</g>`;
     }
     if (id === "nhood") {
-      const hc = ["#3b3644", "#2a2633", "#221c33", "#1d1230", "#140a1c"][n];
+      const hc = [
+        "#3b3644",
+        "#2a2633",
+        "#221c33",
+        "#1d1230",
+        "#140a1c",
+      ][n];
       return `<g class="jd-class-hat">${hood(hc, 34).replace(`${cx + 2} ${t - 34}`, `${cx} ${t - 34}`)}${rim(rc || BONE)}${n >= 1 ? skullMark(cx, t - 12, 5.2, T.ink, n >= 3 ? GLOW[n] : null) : ""}</g>`;
     }
     if (id === "ncrown") {
       let sp = "";
-      for (const i of [-2, -1, 0, 1, 2]) {
+      for (const i of [
+        -2,
+        -1,
+        0,
+        1,
+        2,
+      ]) {
         const x = cx + i * hw * 0.42,
           h = (i === 0 ? 8 : Math.abs(i) === 1 ? 15 : 11) + n * 1.5;
         sp += `<path d="M${f1h(x - 4)} ${t + 2} L${f1h(x)} ${f1h(t - h)} L${f1h(x + 4)} ${t + 2} Z" fill="${BONE}" ${I(1.6)}/>`;
@@ -1710,11 +2250,31 @@
   }
 
   function classHatsFor(b) {
-    const T = Object.assign(hwTok(S), { sw: 4 }),
+    const T = Object.assign(hwTok(S), {
+        sw: 4,
+      }),
       out = {};
-    for (const id of [...CLASS_HAT, "miner"]) {
-      out[id] = classHat(id, { b }, T, "common");
-      for (const r of CATALOG.rarities) out[id + "@" + r] = classHat(id, { b }, T, r);
+    for (const id of [
+      ...CLASS_HAT,
+      "miner",
+    ]) {
+      out[id] = classHat(
+        id,
+        {
+          b,
+        },
+        T,
+        "common",
+      );
+      for (const r of CATALOG.rarities)
+        out[id + "@" + r] = classHat(
+          id,
+          {
+            b,
+          },
+          T,
+          r,
+        );
     }
     return out;
   }
@@ -1723,7 +2283,12 @@
     extra = extra || {};
 
     const who = whoOf(seed, extra),
-      me = who !== null ? { who } : null;
+      me =
+        who !== null
+          ? {
+              who,
+            }
+          : null;
     seed = Number(seed) >>> 0;
     const ghost = !extra.alive && (extra.ghost || ghostT(entry(GHOSTS, seed, me)));
     const lk = look !== undefined ? look : entry(LOOKS, seed, me) || null;
@@ -1743,7 +2308,19 @@
     const gearAll = extra.gear || entry(GEAR, seed, me) || {};
 
     const k = Object.assign(
-      { b, fill, c2, mood, sad, battle, chill, seed, extra, uid, look: lk || null },
+      {
+        b,
+        fill,
+        c2,
+        mood,
+        sad,
+        battle,
+        chill,
+        seed,
+        extra,
+        uid,
+        look: lk || null,
+      },
       st.frame(b),
     );
 
@@ -1760,7 +2337,10 @@
       const glow = (rar, col) => {
         if (!st.rarityGlow[rar]) return "";
         const id = uid("jlR");
-        return { id, def: st.gearGlow(id, col || st.rarityGlow[rar]) };
+        return {
+          id,
+          def: st.gearGlow(id, col || st.rarityGlow[rar]),
+        };
       };
       let defs = "";
 
@@ -1853,7 +2433,10 @@
           ? lk.hat
           : P.hat;
     if (EARLESS_HATS.has(hatId) && hat)
-      k.b = Object.assign({}, b, { d: b.dNoEar || b.d, noEars: true });
+      k.b = Object.assign({}, b, {
+        d: b.dNoEar || b.d,
+        noEars: true,
+      });
     const robe = uniform ? st.uniform(k) : "";
     let worn = "",
       amulet = "";
@@ -1923,7 +2506,10 @@
     const head = extra.wig ? wig : extra.crown ? crown : hat;
 
     if (ghost) {
-      const g = st.ghost(k, { arms, head });
+      const g = st.ghost(k, {
+        arms,
+        head,
+      });
       return `<svg class="jl-doodle jd-ghost" viewBox="0 0 120 170" style="${g.style}">${g.inner}</svg>`;
     }
 
@@ -1934,10 +2520,16 @@
               const s0 = st.aura(lk.aura, k);
               return s0 && (s0.back || s0.front)
                 ? s0
-                : hwAura(lk.aura, k) || { back: "", front: "" };
+                : hwAura(lk.aura, k) || {
+                    back: "",
+                    front: "",
+                  };
             })()
           : st.aura(lk.aura, k)
-        : { back: "", front: "" };
+        : {
+            back: "",
+            front: "",
+          };
 
     if (au.back) au.back = `<g class="jd-aura-b">${au.back}</g>`;
     if (au.front) au.front = `<g class="jd-aura-f">${au.front}</g>`;
@@ -1967,10 +2559,22 @@
     if (id === "dots")
       return `<g class="jd-cpat" fill="rgba(255,255,255,.6)">${side((x, s) =>
         [
-          [0, 122],
-          [s * 2.5, 134],
-          [-s * 2, 146],
-          [s * 1.5, 158],
+          [
+            0,
+            122,
+          ],
+          [
+            s * 2.5,
+            134,
+          ],
+          [
+            -s * 2,
+            146,
+          ],
+          [
+            s * 1.5,
+            158,
+          ],
         ]
           .map(([dx, y]) => `<circle cx="${x + dx}" cy="${y}" r="2.4"/>`)
           .join(""),
@@ -1989,7 +2593,11 @@
     try {
       if (st.acc && typeof st.acc.pioneer === "function") {
         const r = st.acc.pioneer(k);
-        if (r && typeof r.back === "string") return { back: r.back, front: r.front || "" };
+        if (r && typeof r.back === "string")
+          return {
+            back: r.back,
+            front: r.front || "",
+          };
       }
     } catch (e) {}
     const P = Object.assign(
@@ -2043,7 +2651,10 @@
           : starClasp(x, y, 5.5, P.ink, P.clasp2);
 
     const cy = P.claspAt === "collar" && Number.isFinite(k.my) ? Math.max(t + 5, k.my + 12) : t + 5;
-    return { back, front: clasp(L + 7, cy) + clasp(R - 7, cy) };
+    return {
+      back,
+      front: clasp(L + 7, cy) + clasp(R - 7, cy),
+    };
   }
 
   const starClasp = (x, y, r, ink, fill) =>
@@ -2114,7 +2725,9 @@
         jhash(seed),
         mood || "happy",
         false,
-        Object.assign({}, extra || {}, { ghost: true }),
+        Object.assign({}, extra || {}, {
+          ghost: true,
+        }),
         look,
       );
     } catch (e) {
@@ -2223,9 +2836,20 @@
     jHats: (b, c1, c2) => {
       let H;
       try {
-        H = S.hats({ b, fill: c1, c2 });
+        H = S.hats({
+          b,
+          fill: c1,
+          c2,
+        });
       } catch (e) {
-        H = STYLES.legion && STYLES.legion !== S ? STYLES.legion.hats({ b, fill: c1, c2 }) : {};
+        H =
+          STYLES.legion && STYLES.legion !== S
+            ? STYLES.legion.hats({
+                b,
+                fill: c1,
+                c2,
+              })
+            : {};
       }
       try {
         const C = classHatsFor(b);
@@ -2236,10 +2860,27 @@
     weaponArt: (kind, rar) => gearArt(S, "weapon", kind, rar),
     armorArt,
     charmArt,
-    CLASS_LOOKS: { armors: [...CLASS_ARMOR], hats: [...CLASS_HAT], charms: [...CLASS_CHARM] },
-    HW_ARMORS: [...HW_ARMOR],
+    CLASS_LOOKS: {
+      armors: [
+        ...CLASS_ARMOR,
+      ],
+      hats: [
+        ...CLASS_HAT,
+      ],
+      charms: [
+        ...CLASS_CHARM,
+      ],
+    },
+    HW_ARMORS: [
+      ...HW_ARMOR,
+    ],
     shieldArt: (kind, rar) => gearArt(S, "shield", kind, rar),
-    auraArt: (kind, b, seed) => S.aura(kind, { b, seed, uid }),
+    auraArt: (kind, b, seed) =>
+      S.aura(kind, {
+        b,
+        seed,
+        uid,
+      }),
 
     addStyle,
     use,
@@ -2431,7 +3072,10 @@ try {
       const S = `stroke="${LINE}" stroke-width="4" stroke-linejoin="round"`;
       let leaves = "";
       for (let i = 0; i < 6; i++)
-        for (const sd of [-1, 1]) {
+        for (const sd of [
+          -1,
+          1,
+        ]) {
           const a = ((200 + i * 14) * Math.PI) / 180,
             x = cx + sd * Math.cos(a) * -(hw + 5),
             y = t + 10 + Math.sin(a) * 12 - i * 1.5;
@@ -2486,7 +3130,14 @@ try {
         case "club":
           return `<path d="M-4 12 C-5 -10 -10 -30 -7 -44 C-3 -55 8 -53 9 -42 C10 -28 4 -10 4 12 Z" fill="${wood}" ${WS}/><circle cx="-2" cy="-36" r="1.8" fill="${dw}"/><circle cx="4" cy="-24" r="1.6" fill="${dw}"/>`;
         case "mace":
-          return `${grip(12, -34)}${[0, 60, 120, 180, 240, 300]
+          return `${grip(12, -34)}${[
+            0,
+            60,
+            120,
+            180,
+            240,
+            300,
+          ]
             .map((a) => {
               const r2 = (a * Math.PI) / 180,
                 x = Math.sin(r2) * 12,
@@ -2587,7 +3238,12 @@ try {
         case "glove": {
           const g = RARITY[rar] || "#ffc94d";
           return (
-            [-7, -2.5, 2, 6.5]
+            [
+              -7,
+              -2.5,
+              2,
+              6.5,
+            ]
               .map(
                 (x, i) =>
                   `<rect x="${x - 2}" y="${-15 + (i === 0 || i === 3 ? 3 : 0)}" width="4.2" height="13" rx="2.1" fill="#6a3fa0" ${WS}/>`,
@@ -2642,17 +3298,36 @@ try {
     }
 
     const AURA = {
-      gold: ["#ffd76a", "#ffb83d"],
-      sparks: ["#fff6c8", "#ffd76a"],
-      halo: ["#ffe27a", "#ffe27a"],
-      shadow: ["#a24bff", "#3a0f66"],
-      frost: ["#bfe8ff", "#6fb8ff"],
+      gold: [
+        "#ffd76a",
+        "#ffb83d",
+      ],
+      sparks: [
+        "#fff6c8",
+        "#ffd76a",
+      ],
+      halo: [
+        "#ffe27a",
+        "#ffe27a",
+      ],
+      shadow: [
+        "#a24bff",
+        "#3a0f66",
+      ],
+      frost: [
+        "#bfe8ff",
+        "#6fb8ff",
+      ],
     };
     function aura(kind, k) {
       const b = k.b,
         seed = k.seed;
       const c = AURA[kind];
-      if (!c) return { back: "", front: "" };
+      if (!c)
+        return {
+          back: "",
+          front: "",
+        };
       const id = k.uid("jlA"),
         d0 = (((seed >>> 0) % 997) / 997) * 2;
       const cx = 60,
@@ -2666,19 +3341,24 @@ try {
         `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${id})"><animate attributeName="opacity" values="${op1};${op2};${op1}" dur="${dur}s" begin="-${d0.toFixed(2)}s" repeatCount="indefinite"/></ellipse>`;
 
       const motes = (n, col, shape, size) =>
-        Array.from({ length: n }, (_, i) => {
-          const x = b.L - 8 + ((i * 37 + (seed >>> (i % 8))) % (b.R - b.L + 16)),
-            y0 = 168 - ((i * 23) % 40),
-            dur = 1.8 + (i % 4) * 0.45,
-            beg = ((i * 0.53 + d0) % dur).toFixed(2);
-          const sh =
-            shape === "star"
-              ? `<path d="M0 ${-size} L${size * 0.3} ${-size * 0.3} L${size} 0 L${size * 0.3} ${size * 0.3} L0 ${size} L${-size * 0.3} ${size * 0.3} L${-size} 0 L${-size * 0.3} ${-size * 0.3} Z" fill="${col}"/>`
-              : shape === "flake"
-                ? `<path d="M0 ${-size} V${size} M${-size} 0 H${size} M${-size * 0.7} ${-size * 0.7} L${size * 0.7} ${size * 0.7} M${size * 0.7} ${-size * 0.7} L${-size * 0.7} ${size * 0.7}" stroke="${col}" stroke-width="1.6" stroke-linecap="round"/>`
-                : `<circle r="${size}" fill="${col}"/>`;
-          return `<g opacity="0"><animateTransform attributeName="transform" type="translate" values="${x} ${y0};${x + (i % 2 ? 6 : -6)} ${y0 - 70}" dur="${dur}s" begin="-${beg}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.7;1" dur="${dur}s" begin="-${beg}s" repeatCount="indefinite"/>${sh}</g>`;
-        }).join("");
+        Array.from(
+          {
+            length: n,
+          },
+          (_, i) => {
+            const x = b.L - 8 + ((i * 37 + (seed >>> (i % 8))) % (b.R - b.L + 16)),
+              y0 = 168 - ((i * 23) % 40),
+              dur = 1.8 + (i % 4) * 0.45,
+              beg = ((i * 0.53 + d0) % dur).toFixed(2);
+            const sh =
+              shape === "star"
+                ? `<path d="M0 ${-size} L${size * 0.3} ${-size * 0.3} L${size} 0 L${size * 0.3} ${size * 0.3} L0 ${size} L${-size * 0.3} ${size * 0.3} L${-size} 0 L${-size * 0.3} ${-size * 0.3} Z" fill="${col}"/>`
+                : shape === "flake"
+                  ? `<path d="M0 ${-size} V${size} M${-size} 0 H${size} M${-size * 0.7} ${-size * 0.7} L${size * 0.7} ${size * 0.7} M${size * 0.7} ${-size * 0.7} L${-size * 0.7} ${size * 0.7}" stroke="${col}" stroke-width="1.6" stroke-linecap="round"/>`
+                  : `<circle r="${size}" fill="${col}"/>`;
+            return `<g opacity="0"><animateTransform attributeName="transform" type="translate" values="${x} ${y0};${x + (i % 2 ? 6 : -6)} ${y0 - 70}" dur="${dur}s" begin="-${beg}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.7;1" dur="${dur}s" begin="-${beg}s" repeatCount="indefinite"/>${sh}</g>`;
+          },
+        ).join("");
       if (kind === "gold") {
         back = glow(0.7, 1, 2.4);
         front = motes(9, "#ffe9a0", "dot", 2.6);
@@ -2697,7 +3377,10 @@ try {
           `<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="2.2s" begin="-${d0.toFixed(2)}s" repeatCount="indefinite"/>` +
           `<ellipse cx="60" cy="${t}" rx="19" ry="5.5" fill="none" stroke="#fff3b0" stroke-width="9" opacity=".35"/><ellipse cx="60" cy="${t}" rx="19" ry="5.5" fill="none" stroke="#ffe27a" stroke-width="4"><animate attributeName="stroke-opacity" values=".75;1;.75" dur="1.6s" repeatCount="indefinite"/></ellipse></g>`;
       }
-      return { back, front };
+      return {
+        back,
+        front,
+      };
     }
 
     const blushSvg = (k) =>
@@ -2706,7 +3389,12 @@ try {
 
     D.addStyle({
       id: "legion",
-      hw: { line: LINE, ink: INK, sw: 4, face: INK },
+      hw: {
+        line: LINE,
+        ink: INK,
+        sw: 4,
+        face: INK,
+      },
       name: "Легион",
 
       css: `.jl-doodle .ln{fill:none;stroke:${LINE};stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}.jl-doodle .body{stroke:${LINE};stroke-width:4.5;stroke-linejoin:round}.jl-doodle .face:not([fill]){fill:none}.jl-doodle .face{stroke:${INK};stroke-width:3.5;stroke-linecap:round}.jl-doodle .eye{fill:${INK}}`,
@@ -2715,7 +3403,10 @@ try {
         const hue = Math.floor(r() * 360);
         const fill = `hsl(${hue} ${60 + Math.floor(r() * 25)}% ${64 + Math.floor(r() * 12)}%)`,
           c2 = `hsl(${(hue + 140 + Math.floor(r() * 80)) % 360} 75% 58%)`;
-        return { fill, c2 };
+        return {
+          fill,
+          c2,
+        };
       },
       bodies,
 
@@ -2726,12 +3417,24 @@ try {
           ex: b.narrow ? 8 : 10,
           ey: b.eyeY,
           my: b.eyeY + 14,
-          sx: { l: b.L + (b.square ? 4 : 6), r: b.R - (b.square ? 4 : 6) },
+          sx: {
+            l: b.L + (b.square ? 4 : 6),
+            r: b.R - (b.square ? 4 : 6),
+          },
         };
       },
       body: (k) => `<path class="body" fill="${k.fill}" d="${k.b.d}"/>`,
 
-      eyePool: ["dots", "dots", "big", "happy", "sleepy", "cyclops", "stars", "wide"],
+      eyePool: [
+        "dots",
+        "dots",
+        "big",
+        "happy",
+        "sleepy",
+        "cyclops",
+        "stars",
+        "wide",
+      ],
       eyes(kind, k) {
         const { ex, ey } = k;
         if (kind === "dots")
@@ -2741,7 +3444,10 @@ try {
         if (kind === "cyclops")
           return `<circle cx="60" cy="${ey}" r="10" fill="#fff" class="face"/><circle class="eye" cx="61" cy="${ey + 1}" r="4.5"/>`;
         if (kind === "stars")
-          return [60 - ex, 60 + ex]
+          return [
+            60 - ex,
+            60 + ex,
+          ]
             .map(
               (x) =>
                 `<path class="face" d="M${x - 4} ${ey} h8 M${x} ${ey - 4} v8 M${x - 3} ${ey - 3} l6 6 M${x + 3} ${ey - 3} l-6 6"/>`,
@@ -2749,7 +3455,11 @@ try {
             .join("");
         return `<path class="face" d="M${60 - ex - 4} ${ey + 1} q4 -6 8 0 M${60 + ex - 4} ${ey + 1} q4 -6 8 0"/>`;
       },
-      mouthPool: ["open", "grin", "tongue"],
+      mouthPool: [
+        "open",
+        "grin",
+        "tongue",
+      ],
       mouth(kind, k) {
         const my = k.my;
         if (kind === "open")
@@ -2767,7 +3477,10 @@ try {
               ? `<circle cx="60" cy="${ey}" r="10" fill="#fff" class="face"/><circle class="eye" cx="60" cy="${ey + 3}" r="4.5"/><path class="face" d="M48 ${ey - 13} q12 -8 24 0"/>`
               : `<circle class="eye" cx="${60 - ex}" cy="${ey + 1}" r="4"/><circle class="eye" cx="${60 + ex}" cy="${ey + 1}" r="4"/><path class="face" d="M${60 - ex - 6} ${ey - 7} l9 -4 M${60 + ex + 6} ${ey - 7} l-9 -4"/>`) +
             `<path class="tear" d="M${60 + ex + 4} ${ey + 6} q-3 6 0 8 q3 -2 0 -8 z" fill="#7cc8ff" stroke="${LINE}" stroke-width="1.5"/>`;
-          return { eyes, mouth: `<path class="face" d="M51 ${my + 4} q9 -8 18 0"/>` };
+          return {
+            eyes,
+            mouth: `<path class="face" d="M51 ${my + 4} q9 -8 18 0"/>`,
+          };
         },
         chill(k) {
           const { ex, ey, my } = k;
@@ -2835,8 +3548,14 @@ try {
         up(k) {
           const b = k.b,
             sx = k.sx;
-          const lh = { x: k.L - 16, y: 34 + (b.top > 90 ? 10 : 0) },
-            rh = { x: k.R + 16, y: 34 + (b.top > 90 ? 10 : 0) };
+          const lh = {
+              x: k.L - 16,
+              y: 34 + (b.top > 90 ? 10 : 0),
+            },
+            rh = {
+              x: k.R + 16,
+              y: 34 + (b.top > 90 ? 10 : 0),
+            };
           const arm = (s, h) =>
             `<path class="ln" d="M${s} ${b.armY} C${s + (h.x - s) * 0.2} ${b.armY - 30} ${h.x} ${h.y + 34} ${h.x} ${h.y}"/><path class="ln" d="M${h.x} ${h.y} l-7 -11 M${h.x} ${h.y} l0 -13 M${h.x} ${h.y} l7 -11"/>`;
           return `<g class="arm armL" style="transform-origin:${sx.l}px ${b.armY}px">${arm(sx.l, lh)}</g><g class="arm armR" style="transform-origin:${sx.r}px ${b.armY}px">${arm(sx.r, rh)}</g>`;
@@ -2853,10 +3572,20 @@ try {
         armed(k) {
           const b = k.b,
             sx = k.sx;
-          const hr = { x: k.R + 15, y: b.armY + 12 },
-            hl = { x: k.L - 7, y: b.armY + 20 };
+          const hr = {
+              x: k.R + 15,
+              y: b.armY + 12,
+            },
+            hl = {
+              x: k.L - 7,
+              y: b.armY + 20,
+            };
           const svg = `<g class="arm batL"><path class="ln" d="M${sx.l} ${b.armY} C${sx.l - 8} ${b.armY + 6} ${hl.x + 2} ${hl.y - 8} ${hl.x} ${hl.y}"/></g><g class="arm batR"><path class="ln" d="M${sx.r} ${b.armY} C${sx.r + 8} ${b.armY + 4} ${hr.x - 2} ${hr.y - 8} ${hr.x} ${hr.y}"/></g>`;
-          return { svg, right: hr, left: hl };
+          return {
+            svg,
+            right: hr,
+            left: hl,
+          };
         },
       },
       hand: (k, x, y) => `<circle cx="${x}" cy="${y}" r="5.5" fill="${k.fill}" class="body"/>`,
@@ -2871,7 +3600,10 @@ try {
       weapon,
       shield,
       armor,
-      wear: { line: LINE, ink: INK },
+      wear: {
+        line: LINE,
+        ink: INK,
+      },
       rarityGlow: RARITY,
       gearGlow: (id, color) =>
         `<filter id="${id}" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="3.4" flood-color="${color}" flood-opacity="1"/></filter>`,
@@ -3030,7 +3762,13 @@ try {
     const INK = "#2b1d18";
     const NOSE = "#ff8fa3";
     const STRIPE = "rgba(70,35,15,.32)";
-    const IRIS = ["#9be15d", "#ffd23f", "#f5a623", "#6ec6ff", "#7bdcb5"];
+    const IRIS = [
+      "#9be15d",
+      "#ffd23f",
+      "#f5a623",
+      "#6ec6ff",
+      "#7bdcb5",
+    ];
     const WS = `stroke="${INK}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`;
     const RARITY = {
       common: null,
@@ -3076,7 +3814,14 @@ try {
         ix = f1(60 - hw * 0.3),
         iy = top + 1;
       return {
-        ear: { ox, oy, tx, ty, ix, iy },
+        ear: {
+          ox,
+          oy,
+          tx,
+          ty,
+          ix,
+          iy,
+        },
         seg: `L${tx} ${ty} L${ix} ${iy} Q60 ${top - 2.5} ${f1(120 - ix)} ${iy} L${f1(120 - tx)} ${ty} L${f1(120 - ox)} ${oy}`,
       };
     }
@@ -3313,7 +4058,10 @@ try {
     const FL = `fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"`;
     function eyes(kind, k) {
       const { ex, ey } = k,
-        xs = [60 - ex, 60 + ex],
+        xs = [
+          60 - ex,
+          60 + ex,
+        ],
         col = iris(k);
       if (kind === "dots")
         return xs
@@ -3427,7 +4175,10 @@ try {
       const S = `stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
       let leaves = "";
       for (let i = 0; i < 6; i++)
-        for (const sd of [-1, 1]) {
+        for (const sd of [
+          -1,
+          1,
+        ]) {
           const a = ((200 + i * 14) * Math.PI) / 180,
             x = f1(cx + sd * Math.cos(a) * -(hw + 4)),
             y = f1(t + 9 + Math.sin(a) * 12 - i * 1.5);
@@ -3519,11 +4270,26 @@ try {
             line("M0 2 V14", INK, 2.4) +
             `<path d="M-7 -54 C-10 -40 -10 -16 -7 -3 C-5 4 5 4 7 -3 C10 -16 10 -40 7 -54 C5 -61 -5 -61 -7 -54 Z" fill="${c}" ${WS}/>` +
             [
-              [-2, -44],
-              [3, -34],
-              [-3, -24],
-              [2, -14],
-              [-1, -6],
+              [
+                -2,
+                -44,
+              ],
+              [
+                3,
+                -34,
+              ],
+              [
+                -3,
+                -24,
+              ],
+              [
+                2,
+                -14,
+              ],
+              [
+                -1,
+                -6,
+              ],
             ]
               .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.7" fill="#f6d9cb"/>`)
               .join("") +
@@ -3621,12 +4387,30 @@ try {
           return (
             `<circle r="15" fill="${hi ? m : "#c58a45"}" ${WS}/><circle r="10.5" fill="#7a4a2a" stroke="${INK}" stroke-width="1.6"/>` +
             [
-              [-4, -3],
-              [3, -5],
-              [5, 2],
-              [-2, 4],
-              [-6, 3],
-              [1, -1],
+              [
+                -4,
+                -3,
+              ],
+              [
+                3,
+                -5,
+              ],
+              [
+                5,
+                2,
+              ],
+              [
+                -2,
+                4,
+              ],
+              [
+                -6,
+                3,
+              ],
+              [
+                1,
+                -1,
+              ],
             ]
               .map(
                 ([x, y]) =>
@@ -3684,7 +4468,12 @@ try {
           } else if (kind === "oparry") {
             const c = hi ? m : "#d9dde2";
             let tines = "";
-            for (const x of [-4.8, -1.6, 1.6, 4.8])
+            for (const x of [
+              -4.8,
+              -1.6,
+              1.6,
+              4.8,
+            ])
               tines += `<path d="M${x} -13 V-32" stroke="${INK}" stroke-width="4.4" stroke-linecap="round"/><path d="M${x} -13 V-32" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/>`;
             art =
               tines +
@@ -3725,9 +4514,20 @@ try {
       if (kind === "robe") {
         const base = tr || "#5a3fa0";
         let plaid = "";
-        for (const x of [-30, -15, 0, 15, 30])
+        for (const x of [
+          -30,
+          -15,
+          0,
+          15,
+          30,
+        ])
           plaid += `<path d="M${x} -100 V0" stroke="#ffd23f" stroke-width="3" opacity=".55"/>`;
-        for (const y of [-80, -60, -40, -20])
+        for (const y of [
+          -80,
+          -60,
+          -40,
+          -20,
+        ])
           plaid += `<path d="M-44 ${y} H44" stroke="#ff8fa3" stroke-width="4" opacity=".5"/>`;
         const rc = "catRobeClip" + (++catRobeN).toString(36);
         return (
@@ -3755,17 +4555,36 @@ try {
     }
 
     const AURA = {
-      gold: ["#ffd76a", "#ffb83d"],
-      sparks: ["#fff6c8", "#ffd76a"],
-      halo: ["#ffe27a", "#ffe27a"],
-      shadow: ["#a24bff", "#3a0f66"],
-      frost: ["#bfe8ff", "#6fb8ff"],
+      gold: [
+        "#ffd76a",
+        "#ffb83d",
+      ],
+      sparks: [
+        "#fff6c8",
+        "#ffd76a",
+      ],
+      halo: [
+        "#ffe27a",
+        "#ffe27a",
+      ],
+      shadow: [
+        "#a24bff",
+        "#3a0f66",
+      ],
+      frost: [
+        "#bfe8ff",
+        "#6fb8ff",
+      ],
     };
     function aura(kind, k) {
       const b = k.b,
         seed = k.seed >>> 0;
       const c = AURA[kind];
-      if (!c) return { back: "", front: "" };
+      if (!c)
+        return {
+          back: "",
+          front: "",
+        };
       const id = k.uid("jlA"),
         d0 = ((seed % 997) / 997) * 2;
       const cx = 60,
@@ -3778,21 +4597,26 @@ try {
         `<defs><radialGradient id="${id}"><stop offset=".3" stop-color="${c[0]}"/><stop offset=".62" stop-color="${c[1]}" stop-opacity=".7"/><stop offset="1" stop-color="${c[1]}" stop-opacity="0"/></radialGradient></defs>` +
         `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${id})"><animate attributeName="opacity" values="${op1};${op2};${op1}" dur="${dur}s" begin="-${d0.toFixed(2)}s" repeatCount="indefinite"/></ellipse>`;
       const motes = (n, col, shape, size) =>
-        Array.from({ length: n }, (_, i) => {
-          const x = b.L - 8 + ((i * 37 + (seed >>> (i % 8))) % (b.R - b.L + 16)),
-            y0 = 168 - ((i * 23) % 40),
-            dur = 1.8 + (i % 4) * 0.45,
-            beg = ((i * 0.53 + d0) % dur).toFixed(2);
-          const sh =
-            shape === "paw"
-              ? paw(0, 0, size, col)
-              : shape === "star"
-                ? `<path d="${starP(0, 0, size)}" fill="${col}"/>`
-                : shape === "flake"
-                  ? `<path d="M0 ${-size} V${size} M${-size} 0 H${size} M${f1(-size * 0.7)} ${f1(-size * 0.7)} L${f1(size * 0.7)} ${f1(size * 0.7)} M${f1(size * 0.7)} ${f1(-size * 0.7)} L${f1(-size * 0.7)} ${f1(size * 0.7)}" stroke="${col}" stroke-width="1.6" stroke-linecap="round"/>`
-                  : `<circle r="${size}" fill="${col}"/>`;
-          return `<g opacity="0"><animateTransform attributeName="transform" type="translate" values="${x} ${y0};${x + (i % 2 ? 6 : -6)} ${y0 - 70}" dur="${dur}s" begin="-${beg}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.7;1" dur="${dur}s" begin="-${beg}s" repeatCount="indefinite"/>${sh}</g>`;
-        }).join("");
+        Array.from(
+          {
+            length: n,
+          },
+          (_, i) => {
+            const x = b.L - 8 + ((i * 37 + (seed >>> (i % 8))) % (b.R - b.L + 16)),
+              y0 = 168 - ((i * 23) % 40),
+              dur = 1.8 + (i % 4) * 0.45,
+              beg = ((i * 0.53 + d0) % dur).toFixed(2);
+            const sh =
+              shape === "paw"
+                ? paw(0, 0, size, col)
+                : shape === "star"
+                  ? `<path d="${starP(0, 0, size)}" fill="${col}"/>`
+                  : shape === "flake"
+                    ? `<path d="M0 ${-size} V${size} M${-size} 0 H${size} M${f1(-size * 0.7)} ${f1(-size * 0.7)} L${f1(size * 0.7)} ${f1(size * 0.7)} M${f1(size * 0.7)} ${f1(-size * 0.7)} L${f1(-size * 0.7)} ${f1(size * 0.7)}" stroke="${col}" stroke-width="1.6" stroke-linecap="round"/>`
+                    : `<circle r="${size}" fill="${col}"/>`;
+            return `<g opacity="0"><animateTransform attributeName="transform" type="translate" values="${x} ${y0};${x + (i % 2 ? 6 : -6)} ${y0 - 70}" dur="${dur}s" begin="-${beg}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.7;1" dur="${dur}s" begin="-${beg}s" repeatCount="indefinite"/>${sh}</g>`;
+          },
+        ).join("");
       if (kind === "gold") {
         back = glow(0.7, 1, 2.4);
         front = motes(8, "#ffe9a0", "paw", 5);
@@ -3813,7 +4637,10 @@ try {
           `<path d="M46 ${t - 3} l1 -9 l6 6 M74 ${t - 3} l-1 -9 l-6 6" fill="none" stroke="#ffe27a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>` +
           `<ellipse cx="60" cy="${t}" rx="19" ry="5.5" fill="none" stroke="#ffe27a" stroke-width="4"><animate attributeName="stroke-opacity" values=".75;1;.75" dur="1.6s" repeatCount="indefinite"/></ellipse></g>`;
       }
-      return { back, front };
+      return {
+        back,
+        front,
+      };
     }
 
     const limb = (d, col) =>
@@ -3825,14 +4652,24 @@ try {
     D.addStyle({
       id: "cats",
 
-      hw: { line: INK, ink: INK, sw: 2.6, face: INK, boltsIn: true, fangsThin: true },
+      hw: {
+        line: INK,
+        ink: INK,
+        sw: 2.6,
+        face: INK,
+        boltsIn: true,
+        fangsThin: true,
+      },
       name: "Котики",
       css: "",
 
       palette(r) {
         const fill = FUR[Math.floor(r() * FUR.length)];
         const c2 = `hsl(${Math.floor(r() * 360)} ${70 + Math.floor(r() * 15)}% 58%)`;
-        return { fill, c2 };
+        return {
+          fill,
+          c2,
+        };
       },
 
       colorNames: {
@@ -3857,15 +4694,31 @@ try {
           ex: b.narrow ? 8 : 10,
           ey: b.eyeY,
           my: b.eyeY + 15,
-          sx: { l: b.L + (b.square ? 4 : 6), r: b.R - (b.square ? 4 : 6) },
+          sx: {
+            l: b.L + (b.square ? 4 : 6),
+            r: b.R - (b.square ? 4 : 6),
+          },
         };
       },
       body,
       tail,
 
-      eyePool: ["dots", "big", "big", "slit", "happy", "sleepy", "cyclops", "stars"],
+      eyePool: [
+        "dots",
+        "big",
+        "big",
+        "slit",
+        "happy",
+        "sleepy",
+        "cyclops",
+        "stars",
+      ],
       eyes,
-      mouthPool: ["open", "grin", "tongue"],
+      mouthPool: [
+        "open",
+        "grin",
+        "tongue",
+      ],
       mouth,
       faces,
       blushChance: 0.55,
@@ -3919,10 +4772,20 @@ try {
         armed(k) {
           const b = k.b,
             sx = k.sx;
-          const hr = { x: k.R + 15, y: b.armY + 12 },
-            hl = { x: k.L - 7, y: b.armY + 20 };
+          const hr = {
+              x: k.R + 15,
+              y: b.armY + 12,
+            },
+            hl = {
+              x: k.L - 7,
+              y: b.armY + 20,
+            };
           const svg = `<g class="arm batL">${limb(`M${sx.l} ${b.armY} C${sx.l - 8} ${b.armY + 6} ${hl.x + 2} ${hl.y - 8} ${hl.x} ${hl.y}`, k.fill)}</g><g class="arm batR">${limb(`M${sx.r} ${b.armY} C${sx.r + 8} ${b.armY + 4} ${hr.x - 2} ${hr.y - 8} ${hr.x} ${hr.y}`, k.fill)}</g>`;
-          return { svg, right: hr, left: hl };
+          return {
+            svg,
+            right: hr,
+            left: hl,
+          };
         },
       },
       hand: (k, x, y) => pawHand(x, y, k.fill, -1),
@@ -3948,7 +4811,10 @@ try {
         return "";
       },
       armor,
-      wear: { line: INK, ink: INK },
+      wear: {
+        line: INK,
+        ink: INK,
+      },
       rarityGlow: RARITY,
       gearGlow: (id, color) =>
         `<filter id="${id}" x="-60%" y="-60%" width="220%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="3.2" flood-color="${color}" flood-opacity="1"/></filter>`,
@@ -4139,12 +5005,30 @@ try {
         pretzel: () =>
           bowl(
             [
-              [-16, -19],
-              [-4, -22],
-              [9, -20],
-              [20, -18],
-              [-9, -16],
-              [4, -17],
+              [
+                -16,
+                -19,
+              ],
+              [
+                -4,
+                -22,
+              ],
+              [
+                9,
+                -20,
+              ],
+              [
+                20,
+                -18,
+              ],
+              [
+                -9,
+                -16,
+              ],
+              [
+                4,
+                -17,
+              ],
             ]
               .map(
                 ([x, y], i) =>
@@ -4178,11 +5062,31 @@ try {
         honey_cake: () =>
           `<path d="M0 0 V-24 M0 -8 L-12 -26 M0 -8 L12 -26" stroke="#5a8a3a" stroke-width="3.4" stroke-linecap="round"/>` +
           [
-            [-14, -30, -30],
-            [0, -36, 0],
-            [14, -30, 30],
-            [-8, -18, -40],
-            [9, -18, 40],
+            [
+              -14,
+              -30,
+              -30,
+            ],
+            [
+              0,
+              -36,
+              0,
+            ],
+            [
+              14,
+              -30,
+              30,
+            ],
+            [
+              -8,
+              -18,
+              -40,
+            ],
+            [
+              9,
+              -18,
+              40,
+            ],
           ]
             .map(
               ([x, y, a]) =>
@@ -4205,16 +5109,53 @@ try {
 
       const FRIED = (() => {
         const SP = {
-          roach: [22, 9, "#c9d3dc"],
-          crucian: [20, 12, "#d9b45a"],
-          perch: [22, 10, "#8fb14a"],
-          bream: [21, 14, "#b9a37a"],
-          pike: [30, 7, "#6f8f3a"],
-          zander: [27, 8, "#9aa98a"],
-          catfish: [30, 9, "#4d4a44"],
-          gcarp: [22, 13, "#f2b631"],
+          roach: [
+            22,
+            9,
+            "#c9d3dc",
+          ],
+          crucian: [
+            20,
+            12,
+            "#d9b45a",
+          ],
+          perch: [
+            22,
+            10,
+            "#8fb14a",
+          ],
+          bream: [
+            21,
+            14,
+            "#b9a37a",
+          ],
+          pike: [
+            30,
+            7,
+            "#6f8f3a",
+          ],
+          zander: [
+            27,
+            8,
+            "#9aa98a",
+          ],
+          catfish: [
+            30,
+            9,
+            "#4d4a44",
+          ],
+          gcarp: [
+            22,
+            13,
+            "#f2b631",
+          ],
         };
-        const hx = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+        const hx = (h) =>
+          [
+            1,
+            3,
+            5,
+          ].map((i) => parseInt(h.slice(i, i + 2), 16));
         const mix = (a, b, k) => {
           const B = hx(b);
           return (
@@ -4266,9 +5207,18 @@ try {
         const sprig = (x, y, ink, c = "#7cc84a") =>
           `<path d="M${x} ${y} q-3 -9 -10 -15" stroke="#4e8a2e" stroke-width="2.2" fill="none" stroke-linecap="round"/>` +
           [
-            [-3, -6],
-            [-6, -10],
-            [-9, -14],
+            [
+              -3,
+              -6,
+            ],
+            [
+              -6,
+              -10,
+            ],
+            [
+              -9,
+              -14,
+            ],
           ]
             .map(
               ([dx, dy]) =>
@@ -4295,9 +5245,21 @@ try {
             : "") +
           (sp === "perch"
             ? [
-                [-30, -12, 30],
-                [-24, -16, -20],
-                [-34, -18, 60],
+                [
+                  -30,
+                  -12,
+                  30,
+                ],
+                [
+                  -24,
+                  -16,
+                  -20,
+                ],
+                [
+                  -34,
+                  -18,
+                  60,
+                ],
               ]
                 .map(
                   ([x, y, a]) =>
@@ -4319,9 +5281,16 @@ try {
             ? FRIED_STAR(30, -46, 6) + FRIED_STAR(43, -46, 6)
             : FRIED_STAR(36, -46, 6.5);
       for (const sp of FRIED.ids)
-        for (const z of ["m", "l", "t"])
+        for (const z of [
+          "m",
+          "l",
+          "t",
+        ])
           FOOD[`fried_${sp}_${z}`] = () => FOOD["fried_" + sp]() + FRIED_MARK(z);
-      return { food: FOOD, potion };
+      return {
+        food: FOOD,
+        potion,
+      };
     });
   })();
 } catch (e) {
@@ -4487,12 +5456,30 @@ try {
 `;
       return {
         css,
-        slotIcons: { weapon: "🐟", armor: "🧶", shield: "🥣", helmet: "⛑", trinket: "🔔" },
+        slotIcons: {
+          weapon: "🐟",
+          armor: "🧶",
+          shield: "🥣",
+          helmet: "⛑",
+          trinket: "🔔",
+        },
         stats: {
-          hp: { label: "💗 Мур-ХП", icon: "💗" },
-          def: { label: "🧶 Пушистость", icon: "🧶" },
-          atk: { label: "🐾 Царапки", icon: "🐾" },
-          mag: { label: "✨ Мяу-магия", icon: "✨" },
+          hp: {
+            label: "💗 Мур-ХП",
+            icon: "💗",
+          },
+          def: {
+            label: "🧶 Пушистость",
+            icon: "🧶",
+          },
+          atk: {
+            label: "🐾 Царапки",
+            icon: "🐾",
+          },
+          mag: {
+            label: "✨ Мяу-магия",
+            icon: "✨",
+          },
         },
         texts: {
           recruit: "Котёнок",
@@ -4502,9 +5489,18 @@ try {
           buff: "✨",
         },
         scenes: {
-          death: { title: "😿 МИНУС ЖИЗНЬ", color: "#e8607a" },
-          revive: { title: "😺 ЕЩЁ ОДНА ЖИЗНЬ", color: "#ffd23f" },
-          level: { title: (n) => `🐾 УРОВЕНЬ ${n}`, color: "#ffb84a" },
+          death: {
+            title: "😿 МИНУС ЖИЗНЬ",
+            color: "#e8607a",
+          },
+          revive: {
+            title: "😺 ЕЩЁ ОДНА ЖИЗНЬ",
+            color: "#ffd23f",
+          },
+          level: {
+            title: (n) => `🐾 УРОВЕНЬ ${n}`,
+            color: "#ffb84a",
+          },
         },
       };
     });
@@ -4522,19 +5518,31 @@ try {
       return {
         b: {
           name: "чешуйка",
-          forms: ["чешуйка", "чешуйки", "чешуек"],
+          forms: [
+            "чешуйка",
+            "чешуйки",
+            "чешуек",
+          ],
           color: "#c07a44",
           emoji: "🟤",
         },
         s: {
           name: "серебряная рыбка",
-          forms: ["серебряная рыбка", "серебряные рыбки", "серебряных рыбок"],
+          forms: [
+            "серебряная рыбка",
+            "серебряные рыбки",
+            "серебряных рыбок",
+          ],
           color: "#c8ccd8",
           emoji: "⚪",
         },
         g: {
           name: "золотая рыбка",
-          forms: ["золотая рыбка", "золотые рыбки", "золотых рыбок"],
+          forms: [
+            "золотая рыбка",
+            "золотые рыбки",
+            "золотых рыбок",
+          ],
           color: "#f2c14e",
           emoji: "🟡",
         },
@@ -4548,7 +5556,11 @@ try {
         '<circle cx="19" cy="21" r="14" fill="#ff9fb2" stroke="#2a2236" stroke-width="2.6"/><path d="M8 15 Q19 22 30 13 M7 23 Q19 30 32 21 M12 32 Q20 20 26 8 M17 7 Q12 20 18 35" stroke="#d95f7f" stroke-width="2" fill="none"/><path d="M30 30 Q36 32 37 37" stroke="#d95f7f" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M31 3 l1.6 3.4 3.7 .5 -2.7 2.5 .7 3.7 -3.3 -1.8 -3.3 1.8 .7 -3.7 -2.7 -2.5 3.7 -.5 Z" fill="#ffd23f" stroke="#2a2236" stroke-width="1.4" stroke-linejoin="round"/>';
       return {
         name: "Клубок навыков",
-        forms: ["клубок навыков", "клубка навыков", "клубков навыков"],
+        forms: [
+          "клубок навыков",
+          "клубка навыков",
+          "клубков навыков",
+        ],
         color: "#ff9fb2",
         svg: (size = 22) =>
           `<svg class="tok tok-cats" viewBox="0 0 40 40" width="${size}" height="${size}" aria-hidden="true">${ART}</svg>`,
@@ -4565,7 +5577,10 @@ try {
     if (!D || !D.addPart || !D.legendKit) return;
     D.addPart("cats", "legend", () =>
       D.legendKit.make({
-        glow: ["#ffe9f0", "#ff8fa3"],
+        glow: [
+          "#ffe9f0",
+          "#ff8fa3",
+        ],
         item: "#ffd6e0",
         back: (cx, cy, R, f) =>
           `<path d="M${f(cx - R * 0.78)} ${f(cy - R * 0.6)} l${f(R * 0.12)} ${f(-R * 0.55)} l${f(R * 0.4)} ${f(R * 0.32)} Z M${f(cx + R * 0.78)} ${f(cy - R * 0.6)} l${f(-R * 0.12)} ${f(-R * 0.55)} l${f(-R * 0.4)} ${f(R * 0.32)} Z" fill="#ff9fb2" stroke="#2b1d18" stroke-width="${f(R * 0.035)}" stroke-linejoin="round"/>` +
@@ -4577,7 +5592,17 @@ try {
               x = cx + Math.cos(a) * R * 1.16,
               y = cy + Math.sin(a) * R * 1.16,
               r = R * 0.07;
-            g += `<g transform="rotate(${f((a * 180) / Math.PI + 90)} ${f(x)} ${f(y)})" fill="#e86a8a"><ellipse cx="${f(x)}" cy="${f(y + r * 0.6)}" rx="${f(r * 1.2)}" ry="${f(r)}"/>${[-1.2, -0.4, 0.4, 1.2].map((d) => `<circle cx="${f(x + d * r)}" cy="${f(y - r * (Math.abs(d) > 1 ? 0.5 : 1))}" r="${f(r * 0.42)}"/>`).join("")}</g>`;
+            g += `<g transform="rotate(${f((a * 180) / Math.PI + 90)} ${f(x)} ${f(y)})" fill="#e86a8a"><ellipse cx="${f(x)}" cy="${f(y + r * 0.6)}" rx="${f(r * 1.2)}" ry="${f(r)}"/>${[
+              -1.2,
+              -0.4,
+              0.4,
+              1.2,
+            ]
+              .map(
+                (d) =>
+                  `<circle cx="${f(x + d * r)}" cy="${f(y - r * (Math.abs(d) > 1 ? 0.5 : 1))}" r="${f(r * 0.42)}"/>`,
+              )
+              .join("")}</g>`;
           }
           return g;
         },
@@ -4593,270 +5618,1706 @@ try {
 if (window.MDDoodle && window.MDDoodle.addNames)
   window.MDDoodle.addNames("cats", {
     items: {
-      dagger: { name: "Коготок", chat: ["коготь", "коготок"] },
-      rusty_sword: { name: "Сушёная вобла", chat: ["вобла", "рыба"] },
-      wood_club: { name: "Колбаса-дубинка", chat: ["колбаса"] },
-      pitchfork: { name: "Расчёска-вилы", chat: ["расчёска", "расческа"] },
-      hatchet: { name: "Открывашка", chat: ["открывашка"] },
-      wood_spear: { name: "Дразнилка", chat: ["дразнилка", "перо"] },
-      smith_hammer: { name: "Молоток-пищалка", chat: ["пищалка"] },
-      mace: { name: "Клубок на спицах", chat: ["клубок", "спицы"] },
-      gladius: { name: "Рыбья кость", chat: ["кость"] },
-      hunting_bow: { name: "Рогатка с кормом", chat: ["рогатка"] },
-      bow: { name: "Детская рогатка", chat: ["детская"] },
-      crook: { name: "Мышка на палочке", chat: ["мышка"] },
-      walking_staff: { name: "Указка-трость", chat: ["указка"] },
-      staff: { name: "Лазерная указка", chat: ["лазер"] },
-      copper_censer: { name: "Чашка валерьянки", chat: ["валерьянка"] },
-      censer: { name: "Кадило-валерьянка", chat: ["кадило"] },
-      war_axe: { name: "Боевая открывашка", chat: ["боевая"] },
-      spatha: { name: "Копчёная скумбрия", chat: ["скумбрия"] },
-      storm_staff: { name: "Указка бури", chat: ["бури"] },
-      aquila_blade: { name: "Золотая рыбка", chat: ["рыбка"] },
-      barrel_lid: { name: "Лежанка-пончик", chat: ["лежанка", "пончик"] },
-      buckler: { name: "Крышка консервы", chat: ["крышка"] },
-      wood_shield: { name: "Миска с кормом", chat: ["миска"] },
-      scutum: { name: "Когтеточка", chat: ["когтеточка"] },
-      centurion_shield: { name: "Когтеточка-сотник", chat: ["когтеточка-сотник"] },
-      lorica: { name: "Вязаный свитер", chat: ["свитер"] },
-      robe: { name: "Плед колдуна", chat: ["плед"] },
-      galea: { name: "Шлем кото-легиона", chat: ["шлем"] },
-      laurel: { name: "Венок из мяты", chat: ["венок", "мята"] },
-      spark_charm: { name: "Бубенчик искр", chat: ["бубенчик"] },
-      frost_amulet: { name: "Ошейник вьюги", chat: ["ошейник"] },
-      shadow_amulet: { name: "Ошейник тьмы", chat: ["тьмы"] },
-      aquila_amulet: { name: "Золотой ошейник", chat: ["золотой"] },
-      saint_halo: { name: "Нимб 9-й жизни", chat: ["нимб"] },
-      potion_small: { name: "Малое молочко здоровья", chat: ["молочко", "малое"] },
-      potion_hp: { name: "Большое молочко здоровья", chat: ["большое"] },
-      apple: { name: "Килька", chat: ["килька"] },
-      pear: { name: "Корюшка", chat: ["корюшка"] },
-      pretzel: { name: "Хрустящий корм", chat: ["корм"] },
-      bread: { name: "Миска сметаны", chat: ["сметана", "сметаны"] },
-      kvass: { name: "Блюдце молока", chat: ["блюдце"] },
-      cheese: { name: "Сыр с дырками", chat: ["сыр"] },
-      pie: { name: "Рыбный пирог", chat: ["пирог"] },
-      ham: { name: "Копчёная колбаска", chat: ["колбаска"] },
-      roast: { name: "Целый лосось", chat: ["лосось"] },
-      honey_cake: { name: "Пучок кошачьей мяты", chat: ["мята", "мяты"] },
-      sage_tea: { name: "Тёплое молоко с мёдом", chat: ["молоко", "мёдом", "медом"] },
-      spicy_stew: { name: "Бойцовская уха", chat: ["уха", "уху"] },
-      fried_roach: { name: "Хрустящая плотва", chat: ["плотва", "плотву"] },
-      fried_crucian: { name: "Карась в сметане", chat: ["карась", "карася"] },
-      fried_perch: { name: "Окунь с мятой", chat: ["окунь", "окуня"] },
-      fried_bream: { name: "Лещ на блюдце", chat: ["лещ", "леща"] },
-      fried_pike: { name: "Щука-вкусняшка", chat: ["щука", "щуку"] },
-      fried_zander: { name: "Судак с хвостиком", chat: ["судак", "судака"] },
-      fried_catfish: { name: "Сом для котов", chat: ["сом", "сома"] },
-      fried_gcarp: { name: "Золотой карп-гриль", chat: ["карп", "карпа"] },
-      fried_roach_m: { name: "Сытная плотва", chat: ["плотва", "плотву", "сытная"] },
-      fried_roach_l: { name: "Толстая плотва", chat: ["плотва", "плотву", "толстая"] },
-      fried_roach_t: { name: "Царская плотва", chat: ["плотва", "плотву", "царская"] },
-      fried_crucian_m: { name: "Сытный карась", chat: ["карась", "карася", "сытный"] },
-      fried_crucian_l: { name: "Толстый карась", chat: ["карась", "карася", "толстый"] },
-      fried_crucian_t: { name: "Царский карась", chat: ["карась", "карася", "царский"] },
-      fried_perch_m: { name: "Сытный окунь", chat: ["окунь", "окуня", "сытный"] },
-      fried_perch_l: { name: "Толстый окунь", chat: ["окунь", "окуня", "толстый"] },
-      fried_perch_t: { name: "Царский окунь", chat: ["окунь", "окуня", "царский"] },
-      fried_bream_m: { name: "Сытный лещ", chat: ["лещ", "леща", "сытный"] },
-      fried_bream_l: { name: "Толстый лещ", chat: ["лещ", "леща", "толстый"] },
-      fried_bream_t: { name: "Царский лещ", chat: ["лещ", "леща", "царский"] },
-      fried_pike_m: { name: "Сытная щука", chat: ["щука", "щуку", "сытная"] },
-      fried_pike_l: { name: "Толстая щука", chat: ["щука", "щуку", "толстая"] },
-      fried_pike_t: { name: "Царская щука", chat: ["щука", "щуку", "царская"] },
-      fried_zander_m: { name: "Сытный судак", chat: ["судак", "судака", "сытный"] },
-      fried_zander_l: { name: "Толстый судак", chat: ["судак", "судака", "толстый"] },
-      fried_zander_t: { name: "Царский судак", chat: ["судак", "судака", "царский"] },
-      fried_catfish_m: { name: "Сытный сом", chat: ["сом", "сома", "сытный"] },
-      fried_catfish_l: { name: "Толстый сом", chat: ["сом", "сома", "толстый"] },
-      fried_catfish_t: { name: "Царский сом", chat: ["сом", "сома", "царский"] },
-      fried_gcarp_m: { name: "Сытный карп", chat: ["карп", "карпа", "сытный"] },
-      fried_gcarp_l: { name: "Толстый карп", chat: ["карп", "карпа", "толстый"] },
-      fried_gcarp_t: { name: "Царский карп", chat: ["карп", "карпа", "царский"] },
-      hadrian_wall: { name: "Великая когтеточка", chat: ["когтеточка", "великая когтеточка"] },
-      storm_heart: { name: "Указка-молния", chat: ["указка", "молния"] },
-      vesta_breath: { name: "Священная валерьянка", chat: ["валерьянка"] },
-      diana_bow: { name: "Рогатка Луны", chat: ["рогатка"] },
-      rog_shiv: { name: "Рыболовный крючок", chat: ["крючок"] },
-      rog_dirk: { name: "Коготь форточника", chat: ["форточника"] },
-      rog_kris: { name: "Кривой коготь", chat: ["кривой"] },
-      rog_twin: { name: "Тихая лапка", chat: ["лапка"] },
-      rog_viper: { name: "Жало осы", chat: ["жало"] },
-      mercury_fang: { name: "Клык Мурркурия", chat: ["мурркурия", "клык"] },
-      nec_bone_wand: { name: "Рыбий скелетик", chat: ["скелетик"] },
-      nec_old_book: { name: "Погрызенная книжка", chat: ["книжка"] },
-      nec_skull_staff: { name: "Посох с мышиным черепком", chat: ["черепок"] },
-      nec_grimoire: { name: "Гримуар девяти жизней", chat: ["гримуар"] },
-      nec_crypt_staff: { name: "Посох подвального кота", chat: ["подвального"] },
-      nec_black_book: { name: "Книга чёрного кота", chat: ["чёрного", "черного"] },
-      orcus_scepter: { name: "Скипетр Мурка", chat: ["скипетр"] },
-      pal_novice_mace: { name: "Колотушка послушника", chat: ["колотушка"] },
-      pal_mace: { name: "Освящённая колотушка", chat: ["освящённая", "освященная"] },
-      pal_war_hammer: { name: "Молоток кошачьего храма", chat: ["молоток"] },
-      pal_sun_mace: { name: "Булава солнечного зайчика", chat: ["зайчика"] },
-      pal_guard_hammer: { name: "Молот защитника миски", chat: ["миски"] },
-      sol_hammer: { name: "Молот Непобедимого Солнышка", chat: ["солнышка"] },
-      dragon_scale: { name: "Свитер из драконьей шерсти", chat: ["свитер"] },
-      star_mantle: { name: "Звёздный плед", chat: ["плед"] },
-      triumph_galea: { name: "Корона Котоцезаря", chat: ["корона"] },
-      phoenix_tear: { name: "Девятая жизнь", chat: ["девятая жизнь", "жизнь"] },
-      mars_horn: { name: "Боевое мурчало", chat: ["мурчало"] },
-      lucky_coin: { name: "Блестящая пуговка", chat: ["пуговка"] },
-      wolf_tooth: { name: "Мышиный хвостик", chat: ["хвостик"] },
-      clay_charm: { name: "Колокольчик на ленте", chat: ["колокольчик"] },
-      river_pearl: { name: "Рыбья чешуйка", chat: ["чешуйка"] },
-      iron_sword: { name: "Вяленая вобла", chat: ["вяленая"] },
-      sharp_gladius: { name: "Острая рыбья кость", chat: ["острая кость"] },
-      stiletto: { name: "Острый коготок", chat: ["острый коготок"] },
-      bearded_axe: { name: "Стальная открывашка", chat: ["стальная открывашка"] },
-      pilum: { name: "Дразнилка с бубенцом", chat: ["дразнилка с бубенцом"] },
-      flanged_mace: { name: "Клубок мохера", chat: ["мохер"] },
-      composite_bow: { name: "Рогатка из вилки", chat: ["вилка"] },
-      yew_bow: { name: "Рогатка с резинкой", chat: ["резинка"] },
-      oak_staff: { name: "Указка с батарейкой", chat: ["батарейка"] },
-      druid_crook: { name: "Мышка на удочке", chat: ["удочка"] },
-      silver_censer: { name: "Серебряная валерьянка", chat: ["серебряная"] },
-      iron_buckler: { name: "Крышка от сметаны", chat: ["крышка от сметаны"] },
-      oak_shield: { name: "Миска с косточками", chat: ["косточки"] },
-      veteran_scutum: { name: "Когтеточка-ветеран", chat: ["ветеран"] },
-      chainmail: { name: "Свитер с узорами", chat: ["узоры", "узорами"] },
-      leather_armor: { name: "Пушистая жилетка", chat: ["жилетка"] },
-      adept_robe: { name: "Плед с кисточками", chat: ["кисточки"] },
-      iron_galea: { name: "Шлем-кастрюлька", chat: ["кастрюлька"] },
-      hunter_cap: { name: "Кепка рыбака", chat: ["кепка"] },
-      wizard_hat: { name: "Колпак кота-колдуна", chat: ["колпак"] },
-      legion_charm: { name: "Бубенчик котолегиона", chat: ["бубенчик котолегиона"] },
-      healer_beads: { name: "Ошейник с мятой", chat: ["ошейник с мятой"] },
-      legate_gladius: { name: "Хребет осетра", chat: ["хребет", "осетр"] },
-      champion_mace: { name: "Клубок чемпиона", chat: ["клубок чемпиона"] },
-      warhammer: { name: "Молоток-громыхалка", chat: ["громыхалка"] },
-      triarius_hasta: { name: "Дразнилка с перьями павлина", chat: ["павлин", "павлина"] },
-      assassin_dagger: { name: "Коготь ночного кота", chat: ["ночного"] },
-      retiarius_trident: { name: "Расчёска-трезубец", chat: ["трезубец"] },
-      barbarian_club: { name: "Батон докторской", chat: ["докторская", "батон"] },
-      longbow: { name: "Большая рогатка", chat: ["большая рогатка"] },
-      sagittarius_bow: { name: "Рогатка снайпера", chat: ["снайпер", "снайпера"] },
-      hw_mill_bow: { name: "Мельничная рогатка", chat: ["мельничная", "мельничная рогатка"] },
-      ember_staff: { name: "Указка-уголёк", chat: ["уголёк", "уголек"] },
-      elder_crook: { name: "Мышь-старейшина", chat: ["мышь-старейшина"] },
-      gold_censer: { name: "Золотая валерьянка", chat: ["золотая валерьянка"] },
-      tower_shield: { name: "Когтеточка-башня", chat: ["башня"] },
-      hoplite_shield: { name: "Бронзовая миска", chat: ["бронзовая"] },
-      spiked_buckler: { name: "Крышка с шипами", chat: ["с шипами"] },
-      segmentata: { name: "Свитер в полоску", chat: ["полоску", "полоска"] },
-      scale_armor: { name: "Свитер-чешуя", chat: ["чешуя"] },
-      stargazer_robe: { name: "Плед звездочёта", chat: ["звездочёт", "звездочет"] },
-      crested_helm: { name: "Шлем с хохолком", chat: ["хохолок", "хохолком"] },
-      horned_helm: { name: "Шлем с рожками", chat: ["рожки"] },
-      priest_tiara: { name: "Нимб из мяты", chat: ["нимб из мяты"] },
-      wolfpack_amulet: { name: "Ошейник уличного кота", chat: ["уличного"] },
-      frost_bead: { name: "Льдинка на ленте", chat: ["льдинка"] },
-      praetorian_spatha: { name: "Королевская сёмга", chat: ["сёмга", "семга"] },
-      apollo_bow: { name: "Солнечная рогатка", chat: ["солнечная"] },
-      hw_raven_bow: { name: "Воронья рогатка", chat: ["воронья", "воронья рогатка"] },
-      pontifex_censer: { name: "Кадило кошачьего папы", chat: ["папы", "папа"] },
-      praetorian_armor: { name: "Свитер преторианца", chat: ["свитер преторианца"] },
-      golden_crown: { name: "Корона с бантиком", chat: ["корона"] },
-      quilted_jacket: { name: "Стёганая жилетка", chat: ["жилетка"] },
-      ranger_jacket: { name: "Куртка кота-следопыта", chat: ["куртка"] },
-      hunter_armor: { name: "Доспех ловца мышей", chat: ["доспех ловца", "ловец"] },
-      novice_cassock: { name: "Плед послушника", chat: ["плед послушника"] },
-      archmage_robe: { name: "Плед архикота", chat: ["плед архикота", "архикот"] },
-      archer_hood: { name: "Капюшон с ушками", chat: ["капюшон"] },
-      marksman_hood: { name: "Берет кота-стрелка", chat: ["берет"] },
-      novice_hat: { name: "Колпачок котёнка", chat: ["колпачок"] },
-      archer_charm: { name: "Бубенчик стрелка", chat: ["бубенчик стрелка"] },
-      sage_charm: { name: "Бубенчик мудреца", chat: ["бубенчик мудреца"] },
-      stone_charm: { name: "Каменный бубенчик", chat: ["каменный бубенчик"] },
-      scroll_revive: { name: "Свиток 10-й жизни", chat: ["свиток", "жизни"] },
-      metamorph_seal: { name: "Печать Мурморфозы", chat: ["мурморфозы", "печать мурморфозы"] },
-      enchant_star: { name: "Звёздочка удачи", chat: ["звёздочка", "звездочка"] },
-      enchant_sphere: { name: "Стеклянный шарик", chat: ["шарик"] },
-      rog_jerkin: { name: "Жилетка форточника", chat: ["жилетка форточника"] },
-      rog_leathers: { name: "Кожанка домушника", chat: ["домушника"] },
-      rog_night_coat: { name: "Плащ ночного кота", chat: ["плащ ночного"] },
-      rog_shadow_cloak: { name: "Тень чёрной кошки", chat: ["тень"] },
-      rog_laverna_cloak: { name: "Плащ Мурверны", chat: ["плащ мурверны"] },
-      rog_hood: { name: "Капюшон дворового", chat: ["дворового"] },
-      rog_mask: { name: "Маска енота", chat: ["енота"] },
-      rog_cowl: { name: "Ушки полуночника", chat: ["полуночника", "ушки"] },
-      rog_faceless: { name: "Маска безусого", chat: ["безусого"] },
-      rog_laverna_mask: { name: "Маска Мурверны", chat: ["маска мурверны"] },
-      rog_lockpick: { name: "Скрепка на шнурке", chat: ["скрепка"] },
-      rog_viper_vial: { name: "Пузырёк гадюки", chat: ["пузырёк", "пузырек"] },
-      rog_cat_eye: { name: "Глаз ночной Мурки", chat: ["глаз", "мурки"] },
-      nec_shroud: { name: "Подвальный саван", chat: ["саван"] },
-      nec_undertaker_robe: { name: "Ряса Некромурра", chat: ["ряса"] },
-      nec_bone_mantle: { name: "Мантия из косточек", chat: ["косточек"] },
-      nec_lich_robe: { name: "Плед кота-лича", chat: ["плед кота-лича"] },
-      nec_proserpina_mantle: { name: "Мантия Прозермурры", chat: ["прозермурры"] },
-      nec_hood: { name: "Пыльный капюшон", chat: ["пыльный"] },
-      nec_skull_hood: { name: "Капюшон с черепком", chat: ["капюшон с черепком"] },
-      nec_bone_crown: { name: "Рыбий венец", chat: ["рыбий венец"] },
-      nec_lich_crown: { name: "Корона кота-лича", chat: ["корона кота-лича"] },
-      nec_dis_crown: { name: "Венец Дис Мяутера", chat: ["мяутера"] },
-      nec_dead_finger: { name: "Мышиная косточка", chat: ["мышиная"] },
-      nec_soul_jar: { name: "Баночка с душой", chat: ["баночка"] },
-      nec_phylactery: { name: "Шкатулка 9 жизней", chat: ["шкатулка"] },
-      pal_cuirass: { name: "Кираса котёнка", chat: ["кираса"] },
-      pal_templar_plate: { name: "Латы храма Мурр", chat: ["латы храма"] },
-      pal_blessed_plate: { name: "Латы с солнышком", chat: ["латы с солнышком"] },
-      pal_dawn_plate: { name: "Латы подоконника", chat: ["подоконника"] },
-      pal_apollo_plate: { name: "Доспех Аполмура", chat: ["доспех аполмура"] },
-      pal_helm: { name: "Шлем котёнка", chat: ["шлем котёнка", "шлем котенка"] },
-      pal_great_helm: { name: "Шлем с ушками", chat: ["шлем с ушками"] },
-      pal_winged_helm: { name: "Шлем с крылышками", chat: ["крылышками"] },
-      pal_halo_helm: { name: "Шлем 9-й жизни", chat: ["шлем 9-й"] },
-      pal_apollo_helm: { name: "Шлем Аполмура", chat: ["шлем аполмура"] },
-      pal_ladanka: { name: "Ладанка с мятой", chat: ["ладанка"] },
-      pal_sun_medal: { name: "Медалька-солнышко", chat: ["медалька"] },
-      pal_dawn_sign: { name: "Бубенчик рассвета", chat: ["бубенчик рассвета"] },
-      miner_helmet: { name: "Каска с фонариком", chat: ["каска", "фонарик"] },
-      aurus_seal_5: { name: "Печать Мурруса 5", chat: ["мурруса", "печать"] },
-      aurus_seal_6: { name: "Печать Мурруса 6", chat: ["мурруса", "печать"] },
-      aurus_seal_7: { name: "Печать Мурруса 7", chat: ["мурруса", "печать"] },
-      aurus_seal_8: { name: "Печать Мурруса 8", chat: ["мурруса", "печать"] },
-      aurus_seal_9: { name: "Печать Мурруса 9", chat: ["мурруса", "печать"] },
-      aurus_seal_10: { name: "Печать Мурруса 10", chat: ["мурруса", "печать"] },
-      aurus_seal_11: { name: "Печать Мурруса 11", chat: ["мурруса", "печать"] },
-      aurus_seal_12: { name: "Печать Мурруса 12", chat: ["мурруса", "печать"] },
-      aurus_seal_13: { name: "Печать Мурруса 13", chat: ["мурруса", "печать"] },
-      aurus_seal_14: { name: "Печать Мурруса 14", chat: ["мурруса", "печать"] },
-      aurus_seal_15: { name: "Печать Мурруса 15", chat: ["мурруса", "печать"] },
-      apprentice_tome: { name: "Книжка с лапкой", chat: ["книжка с лапкой", "лапкой"] },
-      magic_orb: { name: "Волшебный клубок", chat: ["клубок"] },
-      sorcerer_glove: { name: "Лапка-рукавичка", chat: ["рукавичка"] },
-      spell_tome: { name: "Мурчащий гримуар", chat: ["гримуар"] },
-      elements_glove: { name: "Когтистая перчатка", chat: ["когтистая"] },
-      star_orb: { name: "Звёздный клубок", chat: ["звёздный клубок", "звездный клубок"] },
-      moon_amulet: { name: "Лунная рыбка", chat: ["лунная рыбка"] },
-      seer_amulet: { name: "Рыбка-провидица", chat: ["провидица"] },
-      stargazer_eye: { name: "Око лунного кота", chat: ["око"] },
-      warrior_amulet: { name: "Коготь на шнурке", chat: ["коготь на шнурке"] },
-      berserk_fang: { name: "Коготь рыси", chat: ["рыси"] },
-      gladiator_sign: { name: "Знак кота-бойца", chat: ["знак кота", "бойца"] },
-      trickster_amulet: { name: "Бубенчик ловкача", chat: ["бубенчик"] },
-      rogue_coin: { name: "Монетка форточника", chat: ["монетка форточника"] },
-      thief_shadow: { name: "Тень кошки-воровки", chat: ["тень воровки"] },
-      pal_novice_hammer: { name: "Молоток послушника", chat: ["послушника"] },
-      rog_stiletto: { name: "Коготь-стилет", chat: ["стилет"] },
-      nec_gravedigger_staff: { name: "Лопатка для лотка", chat: ["лопатка"] },
-      pilgrim_censer: { name: "Кадило с мятой", chat: ["с мятой"] },
-      pal_dawn_mace: { name: "Молот рассвета", chat: ["рассвета"] },
-      rog_sica: { name: "Сика драного кота", chat: ["сика"] },
-      rog_left_knife: { name: "Вязальная спица", chat: ["спица", "спицу"] },
-      rog_main_gauche: { name: "Вилка со стола", chat: ["вилка", "вилку"] },
-      rog_twin_kris: { name: "Коготь-близнец", chat: ["близнец"] },
-      rog_viper_fang: { name: "Жало шершня", chat: ["шершня", "шершень"] },
-      nec_shade_grimoire: { name: "Книга чёрной кошки", chat: ["чёрной кошки", "черной кошки"] },
-      augur_censer: { name: "Кадило авгура", chat: ["авгура"] },
-      pontifex_codex: { name: "Кодекс понтификота", chat: ["кодекс"] },
-      legate_shield: { name: "Когтеточка легата", chat: ["легата"] },
-      sibyl_scroll: { name: "Свиток Мурсивиллы", chat: ["свиток"] },
-      nemean_hide: { name: "Шуба льва-мурлыки", chat: ["шуба льва"] },
-      praetorian_helm: { name: "Шлем преторианца", chat: ["преторианца"] },
-      hunter_hood: { name: "Капюшон ловца", chat: ["капюшон ловца"] },
-      mercury_coin: { name: "Монетка Мурркурия", chat: ["монетка мурркурия"] },
+      dagger: {
+        name: "Коготок",
+        chat: [
+          "коготь",
+          "коготок",
+        ],
+      },
+      rusty_sword: {
+        name: "Сушёная вобла",
+        chat: [
+          "вобла",
+          "рыба",
+        ],
+      },
+      wood_club: {
+        name: "Колбаса-дубинка",
+        chat: [
+          "колбаса",
+        ],
+      },
+      pitchfork: {
+        name: "Расчёска-вилы",
+        chat: [
+          "расчёска",
+          "расческа",
+        ],
+      },
+      hatchet: {
+        name: "Открывашка",
+        chat: [
+          "открывашка",
+        ],
+      },
+      wood_spear: {
+        name: "Дразнилка",
+        chat: [
+          "дразнилка",
+          "перо",
+        ],
+      },
+      smith_hammer: {
+        name: "Молоток-пищалка",
+        chat: [
+          "пищалка",
+        ],
+      },
+      mace: {
+        name: "Клубок на спицах",
+        chat: [
+          "клубок",
+          "спицы",
+        ],
+      },
+      gladius: {
+        name: "Рыбья кость",
+        chat: [
+          "кость",
+        ],
+      },
+      hunting_bow: {
+        name: "Рогатка с кормом",
+        chat: [
+          "рогатка",
+        ],
+      },
+      bow: {
+        name: "Детская рогатка",
+        chat: [
+          "детская",
+        ],
+      },
+      crook: {
+        name: "Мышка на палочке",
+        chat: [
+          "мышка",
+        ],
+      },
+      walking_staff: {
+        name: "Указка-трость",
+        chat: [
+          "указка",
+        ],
+      },
+      staff: {
+        name: "Лазерная указка",
+        chat: [
+          "лазер",
+        ],
+      },
+      copper_censer: {
+        name: "Чашка валерьянки",
+        chat: [
+          "валерьянка",
+        ],
+      },
+      censer: {
+        name: "Кадило-валерьянка",
+        chat: [
+          "кадило",
+        ],
+      },
+      war_axe: {
+        name: "Боевая открывашка",
+        chat: [
+          "боевая",
+        ],
+      },
+      spatha: {
+        name: "Копчёная скумбрия",
+        chat: [
+          "скумбрия",
+        ],
+      },
+      storm_staff: {
+        name: "Указка бури",
+        chat: [
+          "бури",
+        ],
+      },
+      aquila_blade: {
+        name: "Золотая рыбка",
+        chat: [
+          "рыбка",
+        ],
+      },
+      barrel_lid: {
+        name: "Лежанка-пончик",
+        chat: [
+          "лежанка",
+          "пончик",
+        ],
+      },
+      buckler: {
+        name: "Крышка консервы",
+        chat: [
+          "крышка",
+        ],
+      },
+      wood_shield: {
+        name: "Миска с кормом",
+        chat: [
+          "миска",
+        ],
+      },
+      scutum: {
+        name: "Когтеточка",
+        chat: [
+          "когтеточка",
+        ],
+      },
+      centurion_shield: {
+        name: "Когтеточка-сотник",
+        chat: [
+          "когтеточка-сотник",
+        ],
+      },
+      lorica: {
+        name: "Вязаный свитер",
+        chat: [
+          "свитер",
+        ],
+      },
+      robe: {
+        name: "Плед колдуна",
+        chat: [
+          "плед",
+        ],
+      },
+      galea: {
+        name: "Шлем кото-легиона",
+        chat: [
+          "шлем",
+        ],
+      },
+      laurel: {
+        name: "Венок из мяты",
+        chat: [
+          "венок",
+          "мята",
+        ],
+      },
+      spark_charm: {
+        name: "Бубенчик искр",
+        chat: [
+          "бубенчик",
+        ],
+      },
+      frost_amulet: {
+        name: "Ошейник вьюги",
+        chat: [
+          "ошейник",
+        ],
+      },
+      shadow_amulet: {
+        name: "Ошейник тьмы",
+        chat: [
+          "тьмы",
+        ],
+      },
+      aquila_amulet: {
+        name: "Золотой ошейник",
+        chat: [
+          "золотой",
+        ],
+      },
+      saint_halo: {
+        name: "Нимб 9-й жизни",
+        chat: [
+          "нимб",
+        ],
+      },
+      potion_small: {
+        name: "Малое молочко здоровья",
+        chat: [
+          "молочко",
+          "малое",
+        ],
+      },
+      potion_hp: {
+        name: "Большое молочко здоровья",
+        chat: [
+          "большое",
+        ],
+      },
+      apple: {
+        name: "Килька",
+        chat: [
+          "килька",
+        ],
+      },
+      pear: {
+        name: "Корюшка",
+        chat: [
+          "корюшка",
+        ],
+      },
+      pretzel: {
+        name: "Хрустящий корм",
+        chat: [
+          "корм",
+        ],
+      },
+      bread: {
+        name: "Миска сметаны",
+        chat: [
+          "сметана",
+          "сметаны",
+        ],
+      },
+      kvass: {
+        name: "Блюдце молока",
+        chat: [
+          "блюдце",
+        ],
+      },
+      cheese: {
+        name: "Сыр с дырками",
+        chat: [
+          "сыр",
+        ],
+      },
+      pie: {
+        name: "Рыбный пирог",
+        chat: [
+          "пирог",
+        ],
+      },
+      ham: {
+        name: "Копчёная колбаска",
+        chat: [
+          "колбаска",
+        ],
+      },
+      roast: {
+        name: "Целый лосось",
+        chat: [
+          "лосось",
+        ],
+      },
+      honey_cake: {
+        name: "Пучок кошачьей мяты",
+        chat: [
+          "мята",
+          "мяты",
+        ],
+      },
+      sage_tea: {
+        name: "Тёплое молоко с мёдом",
+        chat: [
+          "молоко",
+          "мёдом",
+          "медом",
+        ],
+      },
+      spicy_stew: {
+        name: "Бойцовская уха",
+        chat: [
+          "уха",
+          "уху",
+        ],
+      },
+      fried_roach: {
+        name: "Хрустящая плотва",
+        chat: [
+          "плотва",
+          "плотву",
+        ],
+      },
+      fried_crucian: {
+        name: "Карась в сметане",
+        chat: [
+          "карась",
+          "карася",
+        ],
+      },
+      fried_perch: {
+        name: "Окунь с мятой",
+        chat: [
+          "окунь",
+          "окуня",
+        ],
+      },
+      fried_bream: {
+        name: "Лещ на блюдце",
+        chat: [
+          "лещ",
+          "леща",
+        ],
+      },
+      fried_pike: {
+        name: "Щука-вкусняшка",
+        chat: [
+          "щука",
+          "щуку",
+        ],
+      },
+      fried_zander: {
+        name: "Судак с хвостиком",
+        chat: [
+          "судак",
+          "судака",
+        ],
+      },
+      fried_catfish: {
+        name: "Сом для котов",
+        chat: [
+          "сом",
+          "сома",
+        ],
+      },
+      fried_gcarp: {
+        name: "Золотой карп-гриль",
+        chat: [
+          "карп",
+          "карпа",
+        ],
+      },
+      fried_roach_m: {
+        name: "Сытная плотва",
+        chat: [
+          "плотва",
+          "плотву",
+          "сытная",
+        ],
+      },
+      fried_roach_l: {
+        name: "Толстая плотва",
+        chat: [
+          "плотва",
+          "плотву",
+          "толстая",
+        ],
+      },
+      fried_roach_t: {
+        name: "Царская плотва",
+        chat: [
+          "плотва",
+          "плотву",
+          "царская",
+        ],
+      },
+      fried_crucian_m: {
+        name: "Сытный карась",
+        chat: [
+          "карась",
+          "карася",
+          "сытный",
+        ],
+      },
+      fried_crucian_l: {
+        name: "Толстый карась",
+        chat: [
+          "карась",
+          "карася",
+          "толстый",
+        ],
+      },
+      fried_crucian_t: {
+        name: "Царский карась",
+        chat: [
+          "карась",
+          "карася",
+          "царский",
+        ],
+      },
+      fried_perch_m: {
+        name: "Сытный окунь",
+        chat: [
+          "окунь",
+          "окуня",
+          "сытный",
+        ],
+      },
+      fried_perch_l: {
+        name: "Толстый окунь",
+        chat: [
+          "окунь",
+          "окуня",
+          "толстый",
+        ],
+      },
+      fried_perch_t: {
+        name: "Царский окунь",
+        chat: [
+          "окунь",
+          "окуня",
+          "царский",
+        ],
+      },
+      fried_bream_m: {
+        name: "Сытный лещ",
+        chat: [
+          "лещ",
+          "леща",
+          "сытный",
+        ],
+      },
+      fried_bream_l: {
+        name: "Толстый лещ",
+        chat: [
+          "лещ",
+          "леща",
+          "толстый",
+        ],
+      },
+      fried_bream_t: {
+        name: "Царский лещ",
+        chat: [
+          "лещ",
+          "леща",
+          "царский",
+        ],
+      },
+      fried_pike_m: {
+        name: "Сытная щука",
+        chat: [
+          "щука",
+          "щуку",
+          "сытная",
+        ],
+      },
+      fried_pike_l: {
+        name: "Толстая щука",
+        chat: [
+          "щука",
+          "щуку",
+          "толстая",
+        ],
+      },
+      fried_pike_t: {
+        name: "Царская щука",
+        chat: [
+          "щука",
+          "щуку",
+          "царская",
+        ],
+      },
+      fried_zander_m: {
+        name: "Сытный судак",
+        chat: [
+          "судак",
+          "судака",
+          "сытный",
+        ],
+      },
+      fried_zander_l: {
+        name: "Толстый судак",
+        chat: [
+          "судак",
+          "судака",
+          "толстый",
+        ],
+      },
+      fried_zander_t: {
+        name: "Царский судак",
+        chat: [
+          "судак",
+          "судака",
+          "царский",
+        ],
+      },
+      fried_catfish_m: {
+        name: "Сытный сом",
+        chat: [
+          "сом",
+          "сома",
+          "сытный",
+        ],
+      },
+      fried_catfish_l: {
+        name: "Толстый сом",
+        chat: [
+          "сом",
+          "сома",
+          "толстый",
+        ],
+      },
+      fried_catfish_t: {
+        name: "Царский сом",
+        chat: [
+          "сом",
+          "сома",
+          "царский",
+        ],
+      },
+      fried_gcarp_m: {
+        name: "Сытный карп",
+        chat: [
+          "карп",
+          "карпа",
+          "сытный",
+        ],
+      },
+      fried_gcarp_l: {
+        name: "Толстый карп",
+        chat: [
+          "карп",
+          "карпа",
+          "толстый",
+        ],
+      },
+      fried_gcarp_t: {
+        name: "Царский карп",
+        chat: [
+          "карп",
+          "карпа",
+          "царский",
+        ],
+      },
+      hadrian_wall: {
+        name: "Великая когтеточка",
+        chat: [
+          "когтеточка",
+          "великая когтеточка",
+        ],
+      },
+      storm_heart: {
+        name: "Указка-молния",
+        chat: [
+          "указка",
+          "молния",
+        ],
+      },
+      vesta_breath: {
+        name: "Священная валерьянка",
+        chat: [
+          "валерьянка",
+        ],
+      },
+      diana_bow: {
+        name: "Рогатка Луны",
+        chat: [
+          "рогатка",
+        ],
+      },
+      rog_shiv: {
+        name: "Рыболовный крючок",
+        chat: [
+          "крючок",
+        ],
+      },
+      rog_dirk: {
+        name: "Коготь форточника",
+        chat: [
+          "форточника",
+        ],
+      },
+      rog_kris: {
+        name: "Кривой коготь",
+        chat: [
+          "кривой",
+        ],
+      },
+      rog_twin: {
+        name: "Тихая лапка",
+        chat: [
+          "лапка",
+        ],
+      },
+      rog_viper: {
+        name: "Жало осы",
+        chat: [
+          "жало",
+        ],
+      },
+      mercury_fang: {
+        name: "Клык Мурркурия",
+        chat: [
+          "мурркурия",
+          "клык",
+        ],
+      },
+      nec_bone_wand: {
+        name: "Рыбий скелетик",
+        chat: [
+          "скелетик",
+        ],
+      },
+      nec_old_book: {
+        name: "Погрызенная книжка",
+        chat: [
+          "книжка",
+        ],
+      },
+      nec_skull_staff: {
+        name: "Посох с мышиным черепком",
+        chat: [
+          "черепок",
+        ],
+      },
+      nec_grimoire: {
+        name: "Гримуар девяти жизней",
+        chat: [
+          "гримуар",
+        ],
+      },
+      nec_crypt_staff: {
+        name: "Посох подвального кота",
+        chat: [
+          "подвального",
+        ],
+      },
+      nec_black_book: {
+        name: "Книга чёрного кота",
+        chat: [
+          "чёрного",
+          "черного",
+        ],
+      },
+      orcus_scepter: {
+        name: "Скипетр Мурка",
+        chat: [
+          "скипетр",
+        ],
+      },
+      pal_novice_mace: {
+        name: "Колотушка послушника",
+        chat: [
+          "колотушка",
+        ],
+      },
+      pal_mace: {
+        name: "Освящённая колотушка",
+        chat: [
+          "освящённая",
+          "освященная",
+        ],
+      },
+      pal_war_hammer: {
+        name: "Молоток кошачьего храма",
+        chat: [
+          "молоток",
+        ],
+      },
+      pal_sun_mace: {
+        name: "Булава солнечного зайчика",
+        chat: [
+          "зайчика",
+        ],
+      },
+      pal_guard_hammer: {
+        name: "Молот защитника миски",
+        chat: [
+          "миски",
+        ],
+      },
+      sol_hammer: {
+        name: "Молот Непобедимого Солнышка",
+        chat: [
+          "солнышка",
+        ],
+      },
+      dragon_scale: {
+        name: "Свитер из драконьей шерсти",
+        chat: [
+          "свитер",
+        ],
+      },
+      star_mantle: {
+        name: "Звёздный плед",
+        chat: [
+          "плед",
+        ],
+      },
+      triumph_galea: {
+        name: "Корона Котоцезаря",
+        chat: [
+          "корона",
+        ],
+      },
+      phoenix_tear: {
+        name: "Девятая жизнь",
+        chat: [
+          "девятая жизнь",
+          "жизнь",
+        ],
+      },
+      mars_horn: {
+        name: "Боевое мурчало",
+        chat: [
+          "мурчало",
+        ],
+      },
+      lucky_coin: {
+        name: "Блестящая пуговка",
+        chat: [
+          "пуговка",
+        ],
+      },
+      wolf_tooth: {
+        name: "Мышиный хвостик",
+        chat: [
+          "хвостик",
+        ],
+      },
+      clay_charm: {
+        name: "Колокольчик на ленте",
+        chat: [
+          "колокольчик",
+        ],
+      },
+      river_pearl: {
+        name: "Рыбья чешуйка",
+        chat: [
+          "чешуйка",
+        ],
+      },
+      iron_sword: {
+        name: "Вяленая вобла",
+        chat: [
+          "вяленая",
+        ],
+      },
+      sharp_gladius: {
+        name: "Острая рыбья кость",
+        chat: [
+          "острая кость",
+        ],
+      },
+      stiletto: {
+        name: "Острый коготок",
+        chat: [
+          "острый коготок",
+        ],
+      },
+      bearded_axe: {
+        name: "Стальная открывашка",
+        chat: [
+          "стальная открывашка",
+        ],
+      },
+      pilum: {
+        name: "Дразнилка с бубенцом",
+        chat: [
+          "дразнилка с бубенцом",
+        ],
+      },
+      flanged_mace: {
+        name: "Клубок мохера",
+        chat: [
+          "мохер",
+        ],
+      },
+      composite_bow: {
+        name: "Рогатка из вилки",
+        chat: [
+          "вилка",
+        ],
+      },
+      yew_bow: {
+        name: "Рогатка с резинкой",
+        chat: [
+          "резинка",
+        ],
+      },
+      oak_staff: {
+        name: "Указка с батарейкой",
+        chat: [
+          "батарейка",
+        ],
+      },
+      druid_crook: {
+        name: "Мышка на удочке",
+        chat: [
+          "удочка",
+        ],
+      },
+      silver_censer: {
+        name: "Серебряная валерьянка",
+        chat: [
+          "серебряная",
+        ],
+      },
+      iron_buckler: {
+        name: "Крышка от сметаны",
+        chat: [
+          "крышка от сметаны",
+        ],
+      },
+      oak_shield: {
+        name: "Миска с косточками",
+        chat: [
+          "косточки",
+        ],
+      },
+      veteran_scutum: {
+        name: "Когтеточка-ветеран",
+        chat: [
+          "ветеран",
+        ],
+      },
+      chainmail: {
+        name: "Свитер с узорами",
+        chat: [
+          "узоры",
+          "узорами",
+        ],
+      },
+      leather_armor: {
+        name: "Пушистая жилетка",
+        chat: [
+          "жилетка",
+        ],
+      },
+      adept_robe: {
+        name: "Плед с кисточками",
+        chat: [
+          "кисточки",
+        ],
+      },
+      iron_galea: {
+        name: "Шлем-кастрюлька",
+        chat: [
+          "кастрюлька",
+        ],
+      },
+      hunter_cap: {
+        name: "Кепка рыбака",
+        chat: [
+          "кепка",
+        ],
+      },
+      wizard_hat: {
+        name: "Колпак кота-колдуна",
+        chat: [
+          "колпак",
+        ],
+      },
+      legion_charm: {
+        name: "Бубенчик котолегиона",
+        chat: [
+          "бубенчик котолегиона",
+        ],
+      },
+      healer_beads: {
+        name: "Ошейник с мятой",
+        chat: [
+          "ошейник с мятой",
+        ],
+      },
+      legate_gladius: {
+        name: "Хребет осетра",
+        chat: [
+          "хребет",
+          "осетр",
+        ],
+      },
+      champion_mace: {
+        name: "Клубок чемпиона",
+        chat: [
+          "клубок чемпиона",
+        ],
+      },
+      warhammer: {
+        name: "Молоток-громыхалка",
+        chat: [
+          "громыхалка",
+        ],
+      },
+      triarius_hasta: {
+        name: "Дразнилка с перьями павлина",
+        chat: [
+          "павлин",
+          "павлина",
+        ],
+      },
+      assassin_dagger: {
+        name: "Коготь ночного кота",
+        chat: [
+          "ночного",
+        ],
+      },
+      retiarius_trident: {
+        name: "Расчёска-трезубец",
+        chat: [
+          "трезубец",
+        ],
+      },
+      barbarian_club: {
+        name: "Батон докторской",
+        chat: [
+          "докторская",
+          "батон",
+        ],
+      },
+      longbow: {
+        name: "Большая рогатка",
+        chat: [
+          "большая рогатка",
+        ],
+      },
+      sagittarius_bow: {
+        name: "Рогатка снайпера",
+        chat: [
+          "снайпер",
+          "снайпера",
+        ],
+      },
+      hw_mill_bow: {
+        name: "Мельничная рогатка",
+        chat: [
+          "мельничная",
+          "мельничная рогатка",
+        ],
+      },
+      ember_staff: {
+        name: "Указка-уголёк",
+        chat: [
+          "уголёк",
+          "уголек",
+        ],
+      },
+      elder_crook: {
+        name: "Мышь-старейшина",
+        chat: [
+          "мышь-старейшина",
+        ],
+      },
+      gold_censer: {
+        name: "Золотая валерьянка",
+        chat: [
+          "золотая валерьянка",
+        ],
+      },
+      tower_shield: {
+        name: "Когтеточка-башня",
+        chat: [
+          "башня",
+        ],
+      },
+      hoplite_shield: {
+        name: "Бронзовая миска",
+        chat: [
+          "бронзовая",
+        ],
+      },
+      spiked_buckler: {
+        name: "Крышка с шипами",
+        chat: [
+          "с шипами",
+        ],
+      },
+      segmentata: {
+        name: "Свитер в полоску",
+        chat: [
+          "полоску",
+          "полоска",
+        ],
+      },
+      scale_armor: {
+        name: "Свитер-чешуя",
+        chat: [
+          "чешуя",
+        ],
+      },
+      stargazer_robe: {
+        name: "Плед звездочёта",
+        chat: [
+          "звездочёт",
+          "звездочет",
+        ],
+      },
+      crested_helm: {
+        name: "Шлем с хохолком",
+        chat: [
+          "хохолок",
+          "хохолком",
+        ],
+      },
+      horned_helm: {
+        name: "Шлем с рожками",
+        chat: [
+          "рожки",
+        ],
+      },
+      priest_tiara: {
+        name: "Нимб из мяты",
+        chat: [
+          "нимб из мяты",
+        ],
+      },
+      wolfpack_amulet: {
+        name: "Ошейник уличного кота",
+        chat: [
+          "уличного",
+        ],
+      },
+      frost_bead: {
+        name: "Льдинка на ленте",
+        chat: [
+          "льдинка",
+        ],
+      },
+      praetorian_spatha: {
+        name: "Королевская сёмга",
+        chat: [
+          "сёмга",
+          "семга",
+        ],
+      },
+      apollo_bow: {
+        name: "Солнечная рогатка",
+        chat: [
+          "солнечная",
+        ],
+      },
+      hw_raven_bow: {
+        name: "Воронья рогатка",
+        chat: [
+          "воронья",
+          "воронья рогатка",
+        ],
+      },
+      pontifex_censer: {
+        name: "Кадило кошачьего папы",
+        chat: [
+          "папы",
+          "папа",
+        ],
+      },
+      praetorian_armor: {
+        name: "Свитер преторианца",
+        chat: [
+          "свитер преторианца",
+        ],
+      },
+      golden_crown: {
+        name: "Корона с бантиком",
+        chat: [
+          "корона",
+        ],
+      },
+      quilted_jacket: {
+        name: "Стёганая жилетка",
+        chat: [
+          "жилетка",
+        ],
+      },
+      ranger_jacket: {
+        name: "Куртка кота-следопыта",
+        chat: [
+          "куртка",
+        ],
+      },
+      hunter_armor: {
+        name: "Доспех ловца мышей",
+        chat: [
+          "доспех ловца",
+          "ловец",
+        ],
+      },
+      novice_cassock: {
+        name: "Плед послушника",
+        chat: [
+          "плед послушника",
+        ],
+      },
+      archmage_robe: {
+        name: "Плед архикота",
+        chat: [
+          "плед архикота",
+          "архикот",
+        ],
+      },
+      archer_hood: {
+        name: "Капюшон с ушками",
+        chat: [
+          "капюшон",
+        ],
+      },
+      marksman_hood: {
+        name: "Берет кота-стрелка",
+        chat: [
+          "берет",
+        ],
+      },
+      novice_hat: {
+        name: "Колпачок котёнка",
+        chat: [
+          "колпачок",
+        ],
+      },
+      archer_charm: {
+        name: "Бубенчик стрелка",
+        chat: [
+          "бубенчик стрелка",
+        ],
+      },
+      sage_charm: {
+        name: "Бубенчик мудреца",
+        chat: [
+          "бубенчик мудреца",
+        ],
+      },
+      stone_charm: {
+        name: "Каменный бубенчик",
+        chat: [
+          "каменный бубенчик",
+        ],
+      },
+      scroll_revive: {
+        name: "Свиток 10-й жизни",
+        chat: [
+          "свиток",
+          "жизни",
+        ],
+      },
+      metamorph_seal: {
+        name: "Печать Мурморфозы",
+        chat: [
+          "мурморфозы",
+          "печать мурморфозы",
+        ],
+      },
+      enchant_star: {
+        name: "Звёздочка удачи",
+        chat: [
+          "звёздочка",
+          "звездочка",
+        ],
+      },
+      enchant_sphere: {
+        name: "Стеклянный шарик",
+        chat: [
+          "шарик",
+        ],
+      },
+      rog_jerkin: {
+        name: "Жилетка форточника",
+        chat: [
+          "жилетка форточника",
+        ],
+      },
+      rog_leathers: {
+        name: "Кожанка домушника",
+        chat: [
+          "домушника",
+        ],
+      },
+      rog_night_coat: {
+        name: "Плащ ночного кота",
+        chat: [
+          "плащ ночного",
+        ],
+      },
+      rog_shadow_cloak: {
+        name: "Тень чёрной кошки",
+        chat: [
+          "тень",
+        ],
+      },
+      rog_laverna_cloak: {
+        name: "Плащ Мурверны",
+        chat: [
+          "плащ мурверны",
+        ],
+      },
+      rog_hood: {
+        name: "Капюшон дворового",
+        chat: [
+          "дворового",
+        ],
+      },
+      rog_mask: {
+        name: "Маска енота",
+        chat: [
+          "енота",
+        ],
+      },
+      rog_cowl: {
+        name: "Ушки полуночника",
+        chat: [
+          "полуночника",
+          "ушки",
+        ],
+      },
+      rog_faceless: {
+        name: "Маска безусого",
+        chat: [
+          "безусого",
+        ],
+      },
+      rog_laverna_mask: {
+        name: "Маска Мурверны",
+        chat: [
+          "маска мурверны",
+        ],
+      },
+      rog_lockpick: {
+        name: "Скрепка на шнурке",
+        chat: [
+          "скрепка",
+        ],
+      },
+      rog_viper_vial: {
+        name: "Пузырёк гадюки",
+        chat: [
+          "пузырёк",
+          "пузырек",
+        ],
+      },
+      rog_cat_eye: {
+        name: "Глаз ночной Мурки",
+        chat: [
+          "глаз",
+          "мурки",
+        ],
+      },
+      nec_shroud: {
+        name: "Подвальный саван",
+        chat: [
+          "саван",
+        ],
+      },
+      nec_undertaker_robe: {
+        name: "Ряса Некромурра",
+        chat: [
+          "ряса",
+        ],
+      },
+      nec_bone_mantle: {
+        name: "Мантия из косточек",
+        chat: [
+          "косточек",
+        ],
+      },
+      nec_lich_robe: {
+        name: "Плед кота-лича",
+        chat: [
+          "плед кота-лича",
+        ],
+      },
+      nec_proserpina_mantle: {
+        name: "Мантия Прозермурры",
+        chat: [
+          "прозермурры",
+        ],
+      },
+      nec_hood: {
+        name: "Пыльный капюшон",
+        chat: [
+          "пыльный",
+        ],
+      },
+      nec_skull_hood: {
+        name: "Капюшон с черепком",
+        chat: [
+          "капюшон с черепком",
+        ],
+      },
+      nec_bone_crown: {
+        name: "Рыбий венец",
+        chat: [
+          "рыбий венец",
+        ],
+      },
+      nec_lich_crown: {
+        name: "Корона кота-лича",
+        chat: [
+          "корона кота-лича",
+        ],
+      },
+      nec_dis_crown: {
+        name: "Венец Дис Мяутера",
+        chat: [
+          "мяутера",
+        ],
+      },
+      nec_dead_finger: {
+        name: "Мышиная косточка",
+        chat: [
+          "мышиная",
+        ],
+      },
+      nec_soul_jar: {
+        name: "Баночка с душой",
+        chat: [
+          "баночка",
+        ],
+      },
+      nec_phylactery: {
+        name: "Шкатулка 9 жизней",
+        chat: [
+          "шкатулка",
+        ],
+      },
+      pal_cuirass: {
+        name: "Кираса котёнка",
+        chat: [
+          "кираса",
+        ],
+      },
+      pal_templar_plate: {
+        name: "Латы храма Мурр",
+        chat: [
+          "латы храма",
+        ],
+      },
+      pal_blessed_plate: {
+        name: "Латы с солнышком",
+        chat: [
+          "латы с солнышком",
+        ],
+      },
+      pal_dawn_plate: {
+        name: "Латы подоконника",
+        chat: [
+          "подоконника",
+        ],
+      },
+      pal_apollo_plate: {
+        name: "Доспех Аполмура",
+        chat: [
+          "доспех аполмура",
+        ],
+      },
+      pal_helm: {
+        name: "Шлем котёнка",
+        chat: [
+          "шлем котёнка",
+          "шлем котенка",
+        ],
+      },
+      pal_great_helm: {
+        name: "Шлем с ушками",
+        chat: [
+          "шлем с ушками",
+        ],
+      },
+      pal_winged_helm: {
+        name: "Шлем с крылышками",
+        chat: [
+          "крылышками",
+        ],
+      },
+      pal_halo_helm: {
+        name: "Шлем 9-й жизни",
+        chat: [
+          "шлем 9-й",
+        ],
+      },
+      pal_apollo_helm: {
+        name: "Шлем Аполмура",
+        chat: [
+          "шлем аполмура",
+        ],
+      },
+      pal_ladanka: {
+        name: "Ладанка с мятой",
+        chat: [
+          "ладанка",
+        ],
+      },
+      pal_sun_medal: {
+        name: "Медалька-солнышко",
+        chat: [
+          "медалька",
+        ],
+      },
+      pal_dawn_sign: {
+        name: "Бубенчик рассвета",
+        chat: [
+          "бубенчик рассвета",
+        ],
+      },
+      miner_helmet: {
+        name: "Каска с фонариком",
+        chat: [
+          "каска",
+          "фонарик",
+        ],
+      },
+      aurus_seal_5: {
+        name: "Печать Мурруса 5",
+        chat: [
+          "мурруса",
+          "печать",
+        ],
+      },
+      aurus_seal_6: {
+        name: "Печать Мурруса 6",
+        chat: [
+          "мурруса",
+          "печать",
+        ],
+      },
+      aurus_seal_7: {
+        name: "Печать Мурруса 7",
+        chat: [
+          "мурруса",
+          "печать",
+        ],
+      },
+      aurus_seal_8: {
+        name: "Печать Мурруса 8",
+        chat: [
+          "мурруса",
+          "печать",
+        ],
+      },
+      aurus_seal_9: {
+        name: "Печать Мурруса 9",
+        chat: [
+          "мурруса",
+          "печать",
+        ],
+      },
+      aurus_seal_10: {
+        name: "Печать Мурруса 10",
+        chat: [
+          "мурруса",
+          "печать",
+        ],
+      },
+      aurus_seal_11: {
+        name: "Печать Мурруса 11",
+        chat: [
+          "мурруса",
+          "печать",
+        ],
+      },
+      aurus_seal_12: {
+        name: "Печать Мурруса 12",
+        chat: [
+          "мурруса",
+          "печать",
+        ],
+      },
+      aurus_seal_13: {
+        name: "Печать Мурруса 13",
+        chat: [
+          "мурруса",
+          "печать",
+        ],
+      },
+      aurus_seal_14: {
+        name: "Печать Мурруса 14",
+        chat: [
+          "мурруса",
+          "печать",
+        ],
+      },
+      aurus_seal_15: {
+        name: "Печать Мурруса 15",
+        chat: [
+          "мурруса",
+          "печать",
+        ],
+      },
+      apprentice_tome: {
+        name: "Книжка с лапкой",
+        chat: [
+          "книжка с лапкой",
+          "лапкой",
+        ],
+      },
+      magic_orb: {
+        name: "Волшебный клубок",
+        chat: [
+          "клубок",
+        ],
+      },
+      sorcerer_glove: {
+        name: "Лапка-рукавичка",
+        chat: [
+          "рукавичка",
+        ],
+      },
+      spell_tome: {
+        name: "Мурчащий гримуар",
+        chat: [
+          "гримуар",
+        ],
+      },
+      elements_glove: {
+        name: "Когтистая перчатка",
+        chat: [
+          "когтистая",
+        ],
+      },
+      star_orb: {
+        name: "Звёздный клубок",
+        chat: [
+          "звёздный клубок",
+          "звездный клубок",
+        ],
+      },
+      moon_amulet: {
+        name: "Лунная рыбка",
+        chat: [
+          "лунная рыбка",
+        ],
+      },
+      seer_amulet: {
+        name: "Рыбка-провидица",
+        chat: [
+          "провидица",
+        ],
+      },
+      stargazer_eye: {
+        name: "Око лунного кота",
+        chat: [
+          "око",
+        ],
+      },
+      warrior_amulet: {
+        name: "Коготь на шнурке",
+        chat: [
+          "коготь на шнурке",
+        ],
+      },
+      berserk_fang: {
+        name: "Коготь рыси",
+        chat: [
+          "рыси",
+        ],
+      },
+      gladiator_sign: {
+        name: "Знак кота-бойца",
+        chat: [
+          "знак кота",
+          "бойца",
+        ],
+      },
+      trickster_amulet: {
+        name: "Бубенчик ловкача",
+        chat: [
+          "бубенчик",
+        ],
+      },
+      rogue_coin: {
+        name: "Монетка форточника",
+        chat: [
+          "монетка форточника",
+        ],
+      },
+      thief_shadow: {
+        name: "Тень кошки-воровки",
+        chat: [
+          "тень воровки",
+        ],
+      },
+      pal_novice_hammer: {
+        name: "Молоток послушника",
+        chat: [
+          "послушника",
+        ],
+      },
+      rog_stiletto: {
+        name: "Коготь-стилет",
+        chat: [
+          "стилет",
+        ],
+      },
+      nec_gravedigger_staff: {
+        name: "Лопатка для лотка",
+        chat: [
+          "лопатка",
+        ],
+      },
+      pilgrim_censer: {
+        name: "Кадило с мятой",
+        chat: [
+          "с мятой",
+        ],
+      },
+      pal_dawn_mace: {
+        name: "Молот рассвета",
+        chat: [
+          "рассвета",
+        ],
+      },
+      rog_sica: {
+        name: "Сика драного кота",
+        chat: [
+          "сика",
+        ],
+      },
+      rog_left_knife: {
+        name: "Вязальная спица",
+        chat: [
+          "спица",
+          "спицу",
+        ],
+      },
+      rog_main_gauche: {
+        name: "Вилка со стола",
+        chat: [
+          "вилка",
+          "вилку",
+        ],
+      },
+      rog_twin_kris: {
+        name: "Коготь-близнец",
+        chat: [
+          "близнец",
+        ],
+      },
+      rog_viper_fang: {
+        name: "Жало шершня",
+        chat: [
+          "шершня",
+          "шершень",
+        ],
+      },
+      nec_shade_grimoire: {
+        name: "Книга чёрной кошки",
+        chat: [
+          "чёрной кошки",
+          "черной кошки",
+        ],
+      },
+      augur_censer: {
+        name: "Кадило авгура",
+        chat: [
+          "авгура",
+        ],
+      },
+      pontifex_codex: {
+        name: "Кодекс понтификота",
+        chat: [
+          "кодекс",
+        ],
+      },
+      legate_shield: {
+        name: "Когтеточка легата",
+        chat: [
+          "легата",
+        ],
+      },
+      sibyl_scroll: {
+        name: "Свиток Мурсивиллы",
+        chat: [
+          "свиток",
+        ],
+      },
+      nemean_hide: {
+        name: "Шуба льва-мурлыки",
+        chat: [
+          "шуба льва",
+        ],
+      },
+      praetorian_helm: {
+        name: "Шлем преторианца",
+        chat: [
+          "преторианца",
+        ],
+      },
+      hunter_hood: {
+        name: "Капюшон ловца",
+        chat: [
+          "капюшон ловца",
+        ],
+      },
+      mercury_coin: {
+        name: "Монетка Мурркурия",
+        chat: [
+          "монетка мурркурия",
+        ],
+      },
     },
     roles: {
       recruit: "Котёнок",
@@ -4887,7 +7348,11 @@ if (window.MDDoodle && window.MDDoodle.addNames)
         jack: "Глаза Джека",
         void: "Пустые глазницы",
       },
-      mouths: { open: "Мяу!", grin: "Чеширская улыбка", tongue: "Бе-бе язычок" },
+      mouths: {
+        open: "Мяу!",
+        grin: "Чеширская улыбка",
+        tongue: "Бе-бе язычок",
+      },
       hats: {
         none: "Без шапки",
         tuft: "Вихор",
@@ -4961,7 +7426,12 @@ if (window.MDDoodle && window.MDDoodle.addNames)
         "#7b3fe4": "Ведьмин",
       },
     },
-    places: { camp: { name: "Кошачий привал", sub: "лагерь новобранцев Легиона" } },
+    places: {
+      camp: {
+        name: "Кошачий привал",
+        sub: "лагерь новобранцев Легиона",
+      },
+    },
   });
 
 if (window.MDDoodle && window.MDDoodle.use) window.MDDoodle.use("cats");

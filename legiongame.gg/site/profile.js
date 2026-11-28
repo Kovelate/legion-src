@@ -3,7 +3,13 @@
   const esc = (s) =>
     String(s == null ? "" : s).replace(
       /[&<>"]/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+        })[c],
     );
   const fmt = (n) => Number(n || 0).toLocaleString("ru-RU");
   const RC = {
@@ -15,7 +21,15 @@
     F: "#d98a7a",
     Z: "#e8d27a",
   };
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const style = () => {
     try {
       return (
@@ -32,33 +46,99 @@
     return GST.includes(s) ? s : "legion";
   };
   const CLS = [
-    ["legionary", "Легионер"],
-    ["paladin", "Паладин"],
-    ["rogue", "Разбойник"],
-    ["archer", "Лучник"],
-    ["mage", "Маг"],
-    ["priest", "Жрец"],
-    ["necromancer", "Некромант"],
-    ["recruit", "Новобранец"],
+    [
+      "legionary",
+      "Легионер",
+    ],
+    [
+      "paladin",
+      "Паладин",
+    ],
+    [
+      "rogue",
+      "Разбойник",
+    ],
+    [
+      "archer",
+      "Лучник",
+    ],
+    [
+      "mage",
+      "Маг",
+    ],
+    [
+      "priest",
+      "Жрец",
+    ],
+    [
+      "necromancer",
+      "Некромант",
+    ],
+    [
+      "recruit",
+      "Новобранец",
+    ],
   ];
   const COVERS = [
-    ["style", "var(--gw-acc)"],
-    ["sky", "#8cc4ff"],
-    ["mint", "#8fdc7e"],
-    ["teal", "#6fd6c8"],
-    ["lav", "#c9a2ff"],
-    ["berry", "#d97aa6"],
-    ["slate", "#9aa7b8"],
+    [
+      "style",
+      "var(--gw-acc)",
+    ],
+    [
+      "sky",
+      "#8cc4ff",
+    ],
+    [
+      "mint",
+      "#8fdc7e",
+    ],
+    [
+      "teal",
+      "#6fd6c8",
+    ],
+    [
+      "lav",
+      "#c9a2ff",
+    ],
+    [
+      "berry",
+      "#d97aa6",
+    ],
+    [
+      "slate",
+      "#9aa7b8",
+    ],
   ];
 
   const PCOV = {
-    sunset: [1, "Закат"],
-    sea: [1, "Море"],
-    forest: [1, "Лес"],
-    royal: [1, "Королевская"],
-    aurora: [2, "Северное сияние"],
-    clouds: [2, "Облака"],
-    meteors: [2, "Звездопад"],
+    sunset: [
+      1,
+      "Закат",
+    ],
+    sea: [
+      1,
+      "Море",
+    ],
+    forest: [
+      1,
+      "Лес",
+    ],
+    royal: [
+      1,
+      "Королевская",
+    ],
+    aurora: [
+      2,
+      "Северное сияние",
+    ],
+    clouds: [
+      2,
+      "Облака",
+    ],
+    meteors: [
+      2,
+      "Звездопад",
+    ],
   };
   const PAT = {
     none: "none",
@@ -66,8 +146,16 @@
     dots: "radial-gradient(#fff 22%, transparent 24%) 0 0 / 22px 22px",
     wave: "radial-gradient(circle at 50% 120%, transparent 40%, #fff 41% 46%, transparent 47%) 0 0 / 40px 24px",
   };
-  const PATN = { none: "Без узора", stripe: "Полосы", dots: "Горошек", wave: "Волны" };
-  const TIERN = { 1: "Премиум", 2: "Премиум+" };
+  const PATN = {
+    none: "Без узора",
+    stripe: "Полосы",
+    dots: "Горошек",
+    wave: "Волны",
+  };
+  const TIERN = {
+    1: "Премиум",
+    2: "Премиум+",
+  };
   const NICK_COLORS = {
     gold: "#f2c14e",
     red: "#ff5a5f",
@@ -79,42 +167,142 @@
     teal: "#2ec4b6",
   };
   const NICK_GRADS = {
-    fire: ["#ffb347", "#ff3d6e", "Огонь"],
-    sea: ["#4aa3ff", "#2ec4b6", "Море"],
-    aurora: ["#3ecf8e", "#b07cff", "Сияние"],
-    royal: ["#f2c14e", "#ff7eb6", "Королевский"],
+    fire: [
+      "#ffb347",
+      "#ff3d6e",
+      "Огонь",
+    ],
+    sea: [
+      "#4aa3ff",
+      "#2ec4b6",
+      "Море",
+    ],
+    aurora: [
+      "#3ecf8e",
+      "#b07cff",
+      "Сияние",
+    ],
+    royal: [
+      "#f2c14e",
+      "#ff7eb6",
+      "Королевский",
+    ],
   };
   const HERO_FRAMES = {
-    gold: [1, "Золотая", "#ffd23f"],
-    silver: [1, "Серебряная", "#dfe7f1"],
-    leaf: [1, "Листва", "#5fd38d"],
-    ember: [2, "Угли", "#ff7a2f"],
-    star: [2, "Звёздная", "#b9a2ff"],
+    gold: [
+      1,
+      "Золотая",
+      "#ffd23f",
+    ],
+    silver: [
+      1,
+      "Серебряная",
+      "#dfe7f1",
+    ],
+    leaf: [
+      1,
+      "Листва",
+      "#5fd38d",
+    ],
+    ember: [
+      2,
+      "Угли",
+      "#ff7a2f",
+    ],
+    star: [
+      2,
+      "Звёздная",
+      "#b9a2ff",
+    ],
   };
   const AVATAR_ANIMS = {
-    bob: [1, "Покачивание"],
-    wave: [1, "Привет рукой"],
-    glow: [2, "Сияние"],
-    sparkle: [2, "Искры"],
+    bob: [
+      1,
+      "Покачивание",
+    ],
+    wave: [
+      1,
+      "Привет рукой",
+    ],
+    glow: [
+      2,
+      "Сияние",
+    ],
+    sparkle: [
+      2,
+      "Искры",
+    ],
   };
   const WBG = {
-    parch: [1, "Пергамент", 0],
-    grid: [1, "Клетка", 0],
-    leaf: [1, "Листва", 0],
-    sky: [1, "Лазурь", 0],
-    night: [2, "Звёздная ночь", 1],
-    snow: [2, "Снегопад", 1],
-    ember: [2, "Угли", 1],
+    parch: [
+      1,
+      "Пергамент",
+      0,
+    ],
+    grid: [
+      1,
+      "Клетка",
+      0,
+    ],
+    leaf: [
+      1,
+      "Листва",
+      0,
+    ],
+    sky: [
+      1,
+      "Лазурь",
+      0,
+    ],
+    night: [
+      2,
+      "Звёздная ночь",
+      1,
+    ],
+    snow: [
+      2,
+      "Снегопад",
+      1,
+    ],
+    ember: [
+      2,
+      "Угли",
+      1,
+    ],
   };
   const UNDERLAYS = {
-    parch: [1, "Пергамент"],
-    wood: [1, "Дерево"],
-    marble: [1, "Мрамор"],
-    leather: [1, "Кожа"],
-    velvet: [2, "Бархат"],
-    night: [2, "Звёздная ночь"],
-    gold: [2, "Золото ✦"],
-    aurora: [2, "Сияние ✦"],
+    parch: [
+      1,
+      "Пергамент",
+    ],
+    wood: [
+      1,
+      "Дерево",
+    ],
+    marble: [
+      1,
+      "Мрамор",
+    ],
+    leather: [
+      1,
+      "Кожа",
+    ],
+    velvet: [
+      2,
+      "Бархат",
+    ],
+    night: [
+      2,
+      "Звёздная ночь",
+    ],
+    gold: [
+      2,
+      "Золото ✦",
+    ],
+    aurora: [
+      2,
+      "Сияние ✦",
+    ],
   };
 
   const BADGES = {
@@ -124,24 +312,88 @@
       "#ffcf4a",
       "★",
     ],
-    streamer: ["Стример канала", "Владелец канала, на котором идёт поход", "#c9a2ff", "▶"],
-    mod: ["Модератор", "Помогает следить за порядком на канале", "#62aefc", "⚑"],
-    tester: ["Тестировщик", "Проверял новинки до выхода (betaTesters)", "#7ad36b", "⚙"],
-    vet1: ["Ветеран сезона 1", "Прошёл весь первый сезон похода", "#d08a4a", "I"],
-    halloween: ["Хэллоуин 2026", "Победитель ивента «Ночь тыкв»", "#ff8a3a", "🎃"],
-    arena1: ["Чемпион Арены", "Первое место недели на Арене 5×5", "#ff5a7a", "⚔"],
-    helper: ["Добрый лекарь", "Вылечил союзников 1 000 раз", "#5fd3a0", "✚"],
-    top10: ["Топ-10 соц. рейтинга", "Был в десятке соц. рейтинга канала", "#ffd24a", "♛"],
+    streamer: [
+      "Стример канала",
+      "Владелец канала, на котором идёт поход",
+      "#c9a2ff",
+      "▶",
+    ],
+    mod: [
+      "Модератор",
+      "Помогает следить за порядком на канале",
+      "#62aefc",
+      "⚑",
+    ],
+    tester: [
+      "Тестировщик",
+      "Проверял новинки до выхода (betaTesters)",
+      "#7ad36b",
+      "⚙",
+    ],
+    vet1: [
+      "Ветеран сезона 1",
+      "Прошёл весь первый сезон похода",
+      "#d08a4a",
+      "I",
+    ],
+    halloween: [
+      "Хэллоуин 2026",
+      "Победитель ивента «Ночь тыкв»",
+      "#ff8a3a",
+      "🎃",
+    ],
+    arena1: [
+      "Чемпион Арены",
+      "Первое место недели на Арене 5×5",
+      "#ff5a7a",
+      "⚔",
+    ],
+    helper: [
+      "Добрый лекарь",
+      "Вылечил союзников 1 000 раз",
+      "#5fd3a0",
+      "✚",
+    ],
+    top10: [
+      "Топ-10 соц. рейтинга",
+      "Был в десятке соц. рейтинга канала",
+      "#ffd24a",
+      "♛",
+    ],
   };
   const ST = [
-    ["won", "побед в боях"],
-    ["boss", "главных врагов"],
-    ["fire", "у последнего костра"],
-    ["caught", "рыбы поймано"],
-    ["ore", "камней добыто"],
-    ["sells", "вещей продано"],
-    ["thief", "краж"],
-    ["ach", "достижений"],
+    [
+      "won",
+      "побед в боях",
+    ],
+    [
+      "boss",
+      "главных врагов",
+    ],
+    [
+      "fire",
+      "у последнего костра",
+    ],
+    [
+      "caught",
+      "рыбы поймано",
+    ],
+    [
+      "ore",
+      "камней добыто",
+    ],
+    [
+      "sells",
+      "вещей продано",
+    ],
+    [
+      "thief",
+      "краж",
+    ],
+    [
+      "ach",
+      "достижений",
+    ],
   ];
   const nickStyle = (n) => {
     if (NICK_GRADS[n])
@@ -152,7 +404,10 @@
   const okTier = (need, t) => (t || 0) >= need;
   const day = (t) => {
     try {
-      return new Date(+t).toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+      return new Date(+t).toLocaleDateString("ru-RU", {
+        day: "numeric",
+        month: "long",
+      });
     } catch (e) {
       return "";
     }
@@ -165,7 +420,10 @@
     if (x >= +d0 - 864e5) return "вчера";
     try {
       return new Date(x)
-        .toLocaleDateString("ru-RU", { day: "numeric", month: "short" })
+        .toLocaleDateString("ru-RU", {
+          day: "numeric",
+          month: "short",
+        })
         .replace(".", "");
     } catch (e) {
       return "";
@@ -234,7 +492,10 @@
     }
   }
   const avBg = (login) => {
-    const h = [...login].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 360;
+    const h =
+      [
+        ...login,
+      ].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 360;
     return `hsl(${h} 32% 24%)`;
   };
   const pl = (n, a, b, c) => {
@@ -264,7 +525,13 @@
 
   const P = () => {
     if (!ME() || !tryOn) return D0;
-    const q = { ...D0, pm: Math.max(D0.pm || 0, tryOn.need), pf: { ...(D0.pf || {}) } };
+    const q = {
+      ...D0,
+      pm: Math.max(D0.pm || 0, tryOn.need),
+      pf: {
+        ...(D0.pf || {}),
+      },
+    };
     if (tryOn.key === "cover") q.cover = tryOn.v;
     else q.pf[tryOn.key] = tryOn.v;
     return q;
@@ -272,11 +539,19 @@
   const tier = () => (ME() ? +D0.tier || 0 : 0);
   const full = (p) => (ME() ? !stranger || p.vis === "all" : !!p.full);
   const AB = () =>
-    Object.fromEntries(((D0.own && D0.own.got) || []).concat(D0.show || []).map((a) => [a.id, a]));
+    Object.fromEntries(
+      ((D0.own && D0.own.got) || []).concat(D0.show || []).map((a) => [
+        a.id,
+        a,
+      ]),
+    );
 
   function head(p) {
     const cv = (COVERS.find((c) => c[0] === p.cover) || COVERS[0])[1],
-      cname = (CLS.find((c) => c[0] === p.cls) || [, ""])[1];
+      cname = (CLS.find((c) => c[0] === p.cls) || [
+        ,
+        "",
+      ])[1];
     let acts;
     const likeMe = `<button type="button" class="likec${pop && pop.k === "likes" ? " open" : ""}"${stranger ? " disabled" : ' data-ed="likes" aria-haspopup="dialog"'} title="${stranger ? "Лайки профиля" : "Кто поставил лайк"}">${HEART(true)}<b>${fmt(p.likes)}</b></button>`;
     if (ME())
@@ -334,7 +609,11 @@
         : (p.show || []).map((a) => a.id);
     const mx = p.mx || {},
       cls = CLS.filter(([k]) => mx[k]).sort((a, b) => mx[b[0]][0] - mx[a[0]][0]);
-    const showN = [0, 1, 2]
+    const showN = [
+      0,
+      1,
+      2,
+    ]
       .map((i) => {
         const a = ab[show[i]],
           tag = E()
@@ -348,7 +627,10 @@
       })
       .join("");
     const s = p.stats || {},
-      FRo = p.friends || { total: 0, list: [] },
+      FRo = p.friends || {
+        total: 0,
+        list: [],
+      },
       FR = FRo.list || [],
       onl = FR.filter((f) => f.on).length,
       F = full(p);
@@ -369,8 +651,15 @@
     const bdg = (p.badges || []).filter(([b]) => BADGES[b]);
     const badgesCard = `<section class="card"><h3>Значки <span>${bdg.length}</span>${E() && bdg.length ? '<button type="button" class="lnk" data-ed="badges">✎ Закрепить</button>' : ""}</h3>${bdg.length ? `<div class="bgl">${bdg.map(([b, at]) => `<div class="bgi${(p.pin || []).includes(b) ? " pin" : ""}" title="${esc(BADGES[b][1])}">${badge(b, 38)}<span><b>${esc(BADGES[b][0])}</b><small>${esc(day(at))}</small></span></div>`).join("")}</div>` : '<p class="about empty">Пусто</p>'}</section>`;
     const abT = abDraft != null ? abDraft : p.about || "";
-    const soc = p.soc || { score: 0, place: 0, total: 0 },
-      ach = p.ach || [0, 0];
+    const soc = p.soc || {
+        score: 0,
+        place: 0,
+        total: 0,
+      },
+      ach = p.ach || [
+        0,
+        0,
+      ];
     return `${tryb}${blkb}${ME() && stranger ? `<div class="strb">👁 Так твой профиль видят игроки не из друзей${p.vis === "all" ? " - выбрано «Профиль видят: все игроки», скрыто только «где я сейчас»" : " - выбрано «Профиль видят: только друзья»"}</div>` : ""}<div class="pb"><div class="col">
         ${F ? "" : lock("О себе, статистика, классы и друзья")}
         ${F ? `<section class="card"><h3>О себе ${E() && !aboutEd ? '<button type="button" class="lnk" data-ed="about">✎ Изменить</button>' : ""}</h3>${aboutEd ? `<label class="abed"><textarea data-about maxlength="300" placeholder="Кто ты в Легионе, чем занимаешься, кого ищешь в отряд">${esc(abT)}</textarea><span class="abr"><em>${abT.length} / 300</em><button type="button" class="gl-btn ghost" data-abcancel>Отмена</button><button type="button" class="gl-btn" data-absave>Сохранить</button></span>${abErr ? `<span class="aberr" role="alert">${esc(abErr)}</span>` : '<span class="abhint">Без ссылок, @упоминаний и мата - текст видят все игроки. По жалобам модератор канала может его скрыть.</span>'}</label>` : `<p class="about${p.about ? "" : " empty"}">${p.about ? esc(p.about) : ME() ? "Расскажи о себе - нажми «Изменить»." : "Игрок пока ничего о себе не написал."}</p>`}</section>` : ""}
@@ -468,15 +757,36 @@
         row(
           "Рамка",
           "hf",
-          [["", "Без рамки", 0]].concat(
-            Object.entries(HERO_FRAMES).map(([x, f]) => [x, f[1], f[0], `--dot:${f[2]}`]),
+          [
+            [
+              "",
+              "Без рамки",
+              0,
+            ],
+          ].concat(
+            Object.entries(HERO_FRAMES).map(([x, f]) => [
+              x,
+              f[1],
+              f[0],
+              `--dot:${f[2]}`,
+            ]),
           ),
         ) +
         row(
           "Живой аватар",
           "av",
-          [["", "Неподвижный", 0]].concat(
-            Object.entries(AVATAR_ANIMS).map(([x, a]) => [x, a[1], a[0]]),
+          [
+            [
+              "",
+              "Неподвижный",
+              0,
+            ],
+          ].concat(
+            Object.entries(AVATAR_ANIMS).map(([x, a]) => [
+              x,
+              a[1],
+              a[0],
+            ]),
           ),
         ) +
         '<p class="priv">Сам герой меняется в «Облике».</p>';
@@ -484,8 +794,20 @@
       body = row(
         "",
         "n",
-        [["", "Обычный", 0, ""]].concat(
-          Object.entries(NICK_COLORS).map(([x, c]) => [x, "", 1, `background:${c}`]),
+        [
+          [
+            "",
+            "Обычный",
+            0,
+            "",
+          ],
+        ].concat(
+          Object.entries(NICK_COLORS).map(([x, c]) => [
+            x,
+            "",
+            1,
+            `background:${c}`,
+          ]),
           Object.entries(NICK_GRADS).map(([x, g]) => [
             x,
             g[2] + " (переливается)",
@@ -500,7 +822,14 @@
         row(
           "",
           "bg",
-          [["", "Стиль канала", 0, ""]].concat(
+          [
+            [
+              "",
+              "Стиль канала",
+              0,
+              "",
+            ],
+          ].concat(
             Object.entries(WBG).map(([x, b]) => [
               x,
               b[1] + (b[0] === 2 ? " ✦" : ""),
@@ -513,14 +842,26 @@
       body = row(
         "",
         "w",
-        [["", "Без подложки", 0]].concat(
-          Object.entries(UNDERLAYS).map(([x, a]) => [x, a[1], a[0]]),
+        [
+          [
+            "",
+            "Без подложки",
+            0,
+          ],
+        ].concat(
+          Object.entries(UNDERLAYS).map(([x, a]) => [
+            x,
+            a[1],
+            a[0],
+          ]),
         ),
       );
     else if (k === "title") {
       const tl = (D0.own && D0.own.titles) || [];
       body = tl.length
-        ? `<div class="plist" role="menu">${[""]
+        ? `<div class="plist" role="menu">${[
+            "",
+          ]
             .concat(tl)
             .map(
               (x) =>
@@ -575,7 +916,10 @@
       side,
       x: Math.round((side ? r.right + 10 : r.left) - wr.left),
       y: Math.round((side ? r.top : r.bottom + 8) - wr.top),
-      at: [r.top - wr.top, r.bottom - wr.top],
+      at: [
+        r.top - wr.top,
+        r.bottom - wr.top,
+      ],
     };
     more = false;
     render();
@@ -631,10 +975,22 @@
         rep
           ? `<div class="pmask"><div class="pbox" role="alertdialog" aria-modal="true" aria-labelledby="pfrept"><b id="pfrept">Пожаловаться на профиль ${esc(p.nick)}</b><span class="priv">Что не так? Жалобу увидят модераторы канала.</span>
         <div class="repl">${[
-          ["about", "Текст «О себе»"],
-          ["nick", "Ник"],
-          ["look", "Оформление: аватар, обложка, фон"],
-          ["other", "Другое"],
+          [
+            "about",
+            "Текст «О себе»",
+          ],
+          [
+            "nick",
+            "Ник",
+          ],
+          [
+            "look",
+            "Оформление: аватар, обложка, фон",
+          ],
+          [
+            "other",
+            "Другое",
+          ],
         ]
           .map(
             ([v, n]) =>
@@ -720,15 +1076,36 @@
         return false;
       }
       const s = r.saved || {};
-      for (const k of ["about", "pat", "vis", "online", "pin"]) if (k in s) D0[k] = s[k];
+      for (const k of [
+        "about",
+        "pat",
+        "vis",
+        "online",
+        "pin",
+      ])
+        if (k in s) D0[k] = s[k];
       D0.row = {
         ...(D0.row || {}),
-        ...("cover" in s ? { cover: s.cover } : {}),
-        ...("bg" in s ? { bg: s.bg } : {}),
-        ...("uw" in s ? { uw: s.uw } : {}),
+        ...("cover" in s
+          ? {
+              cover: s.cover,
+            }
+          : {}),
+        ...("bg" in s
+          ? {
+              bg: s.bg,
+            }
+          : {}),
+        ...("uw" in s
+          ? {
+              uw: s.uw,
+            }
+          : {}),
       };
       if ("cover" in s) D0.cover = s.cover;
-      D0.pf = { ...(D0.pf || {}) };
+      D0.pf = {
+        ...(D0.pf || {}),
+      };
       if ("bg" in s) {
         if (s.bg) D0.pf.bg = s.bg;
         else delete D0.pf.bg;
@@ -746,12 +1123,16 @@
 
   async function savePrefs(key, v) {
     const k = key === "n" ? "nc" : key;
-    const r = await X.api("/api/premium/prefs", { [k]: v });
+    const r = await X.api("/api/premium/prefs", {
+      [k]: v,
+    });
     if (!r || !r.ok) {
       toast((r && r.error) || "Не сохранилось");
       return;
     }
-    D0.pf = { ...(D0.pf || {}) };
+    D0.pf = {
+      ...(D0.pf || {}),
+    };
     if (v) D0.pf[key] = v;
     else delete D0.pf[key];
     render();
@@ -790,7 +1171,12 @@
     on("[data-cv]", async (b) => {
       const v = b.dataset.cv;
       if (tryOn && tryOn.key === "cover") tryOn = null;
-      if (await save({ cover: v })) render();
+      if (
+        await save({
+          cover: v,
+        })
+      )
+        render();
     });
     on("[data-pcv]", async (b) => {
       const need = +b.dataset.need;
@@ -806,10 +1192,20 @@
         return;
       }
       tryOn = null;
-      if (await save({ cover: b.dataset.pcv })) render();
+      if (
+        await save({
+          cover: b.dataset.pcv,
+        })
+      )
+        render();
     });
     on("[data-pat]", async (b) => {
-      if (await save({ pat: b.dataset.pat })) render();
+      if (
+        await save({
+          pat: b.dataset.pat,
+        })
+      )
+        render();
     });
     on("[data-pf]", async (b) => {
       const need = +b.dataset.need,
@@ -832,7 +1228,12 @@
       }
       if (tryOn && tryOn.key === k) tryOn = null;
       if (k === "w" || k === "bg") {
-        if (await save({ [k === "w" ? "uw" : "bg"]: v })) render();
+        if (
+          await save({
+            [k === "w" ? "uw" : "bg"]: v,
+          })
+        )
+          render();
         return;
       }
       if (!tier() && v) {
@@ -847,7 +1248,9 @@
     });
     on("[data-bpin]", async (b) => {
       const id = b.dataset.bpin,
-        pin = [...(D0.pin || [])],
+        pin = [
+          ...(D0.pin || []),
+        ],
         i = pin.indexOf(id);
       if (i >= 0) pin.splice(i, 1);
       else if (pin.length < 3) pin.push(id);
@@ -855,7 +1258,12 @@
         toast("У ника уже 3 значка - сними один");
         return;
       }
-      if (await save({ pin })) render();
+      if (
+        await save({
+          pin,
+        })
+      )
+        render();
     });
     on("[data-repgo]", async () => {
       const r0 = $('[name="pfrep"]:checked', w);
@@ -865,7 +1273,11 @@
         return;
       }
       const txt = ($(".pbox textarea", w) || {}).value || "";
-      const r = await X.api("/api/profile/report", { login: D0.login, why: r0.value, text: txt });
+      const r = await X.api("/api/profile/report", {
+        login: D0.login,
+        why: r0.value,
+        text: txt,
+      });
       if (!r || !r.ok) {
         toast((r && r.error) || "Жалоба не ушла");
         return;
@@ -912,11 +1324,22 @@
         i = pop.slot,
         ids = D0.showIds || (D0.show || []).map((a) => a.id),
         at = ids.indexOf(id),
-        sh = [ids[0], ids[1], ids[2]];
+        sh = [
+          ids[0],
+          ids[1],
+          ids[2],
+        ];
       if (at >= 0) sh[at] = sh[i];
       sh[i] = id;
       const next = sh.filter(Boolean);
-      if (await achPick({ show: next }, "Витрина обновлена")) {
+      if (
+        await achPick(
+          {
+            show: next,
+          },
+          "Витрина обновлена",
+        )
+      ) {
         D0.showIds = next;
         pop = null;
         render();
@@ -924,10 +1347,21 @@
     });
     on("[data-sclear]", async () => {
       const ids = D0.showIds || (D0.show || []).map((a) => a.id),
-        sh = [ids[0], ids[1], ids[2]];
+        sh = [
+          ids[0],
+          ids[1],
+          ids[2],
+        ];
       sh[pop.slot] = undefined;
       const next = sh.filter(Boolean);
-      if (await achPick({ show: next }, "Витрина обновлена")) {
+      if (
+        await achPick(
+          {
+            show: next,
+          },
+          "Витрина обновлена",
+        )
+      ) {
         D0.showIds = next;
         pop = null;
         render();
@@ -936,7 +1370,14 @@
     w.querySelectorAll("[data-tpick]").forEach((b) => {
       b.onclick = async () => {
         const t = b.dataset.tpick;
-        if (await achPick({ title: t || null }, t ? `Титул: «${t}»` : "Титул снят")) {
+        if (
+          await achPick(
+            {
+              title: t || null,
+            },
+            t ? `Титул: «${t}»` : "Титул снят",
+          )
+        ) {
           D0.title = t;
           pop = null;
           render();
@@ -946,7 +1387,9 @@
     on("[data-absave]", async () => {
       const t = $("[data-about]", w),
         v = t ? t.value.trim() : D0.about;
-      const r = await X.api("/api/profile/save", { about: v });
+      const r = await X.api("/api/profile/save", {
+        about: v,
+      });
       if (!r || !r.ok) {
         abErr = (r && r.error) || "Не сохранилось";
         abDraft = t ? t.value : v;
@@ -985,17 +1428,30 @@
       if (B) B.scrollTop = 0;
     });
     on("[data-vis]", async (b) => {
-      if (await save({ vis: b.dataset.vis })) render();
+      if (
+        await save({
+          vis: b.dataset.vis,
+        })
+      )
+        render();
     });
     const ol = $("[data-online]", w);
     if (ol)
       ol.onchange = async () => {
-        if (await save({ online: ol.checked })) render();
+        if (
+          await save({
+            online: ol.checked,
+          })
+        )
+          render();
         else render();
       };
     on("[data-friend]", async () => {
       if (D0.sent || D0.friend) return;
-      const r = await X.api("/api/friends", { op: "add", login: D0.login });
+      const r = await X.api("/api/friends", {
+        op: "add",
+        login: D0.login,
+      });
       if (!r || !r.ok) {
         toast((r && r.error) || "Заявка не ушла");
         return;
@@ -1010,7 +1466,9 @@
       const M = window.LGMail;
       if (M && M.open) {
         close();
-        M.open({ compose: D0.login });
+        M.open({
+          compose: D0.login,
+        });
       } else toast("Почта пока закрыта");
     });
     on("[data-more]", (b, e) => {
@@ -1023,7 +1481,10 @@
       more = false;
       if (m === "block") {
         const want = !D0.blocked;
-        const r = await X.api("/api/friends", { op: want ? "block" : "unblock", login: D0.login });
+        const r = await X.api("/api/friends", {
+          op: want ? "block" : "unblock",
+          login: D0.login,
+        });
         if (!r || !r.ok) {
           toast((r && r.error) || "Не вышло");
           render();
@@ -1054,7 +1515,10 @@
     });
     on("[data-like]", async () => {
       const want = !D0.liked;
-      const r = await X.api("/api/profile/like", { login: D0.login, on: want });
+      const r = await X.api("/api/profile/like", {
+        login: D0.login,
+        on: want,
+      });
       if (!r || !r.ok) {
         toast((r && r.error) || "Не вышло");
         return;
@@ -1132,7 +1596,9 @@
   function open(x, data) {
     if (root) close();
     X = x;
-    D0 = { ...data };
+    D0 = {
+      ...data,
+    };
     more = false;
     stranger = false;
     pop = null;
@@ -1167,7 +1633,14 @@
     render();
     still();
     const x0 = $(".gl-x", root);
-    if (x0) x0.focus({ preventScroll: true });
+    if (x0)
+      x0.focus({
+        preventScroll: true,
+      });
   }
-  window.LGProfileWin = { open, close, isOpen: () => !!root };
+  window.LGProfileWin = {
+    open,
+    close,
+    isOpen: () => !!root,
+  };
 })();

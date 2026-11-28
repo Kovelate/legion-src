@@ -5,7 +5,14 @@
   const esc = (s) =>
     String(s ?? "").replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
   const S = {
     ctx: null,
@@ -44,7 +51,15 @@
     try {
       root.localStorage.setItem(
         key(),
-        JSON.stringify({ tabs: S.tabs, active: S.active, ...(S.fold ? { fold: 1 } : {}) }),
+        JSON.stringify({
+          tabs: S.tabs,
+          active: S.active,
+          ...(S.fold
+            ? {
+                fold: 1,
+              }
+            : {}),
+        }),
       );
     } catch (e) {}
   }
@@ -57,7 +72,9 @@
     }
     const tabs =
       v && Array.isArray(v.tabs)
-        ? [...new Set(v.tabs.map(nick).filter((x) => x && x !== S.me))].slice(0, MAX)
+        ? [
+            ...new Set(v.tabs.map(nick).filter((x) => x && x !== S.me)),
+          ].slice(0, MAX)
         : [];
     S.tabs = tabs;
     S.active = v && tabs.includes(nick(v.active)) ? nick(v.active) : tabs[0] || null;
@@ -194,7 +211,15 @@
     const L = S.conv.get(l) || [],
       ids = new Set(L.map((m) => m.id)),
       nw = list.filter((m) => m && m.id && !ids.has(m.id));
-    const all = front ? [...nw, ...L] : [...L, ...nw];
+    const all = front
+      ? [
+          ...nw,
+          ...L,
+        ]
+      : [
+          ...L,
+          ...nw,
+        ];
     S.conv.set(l, all.slice(-KEEP));
     return nw.length;
   };
@@ -223,15 +248,23 @@
       t = String(text || "").trim();
     if (!l || !t || S.sending || !S.ctx) return false;
     S.sending = true;
-    const r = await S.ctx.api("/api/dm/say", { to: l, text: t });
+    const r = await S.ctx.api("/api/dm/say", {
+      to: l,
+      text: t,
+    });
     S.sending = false;
     if (r && r.ok && r.msg) {
-      add(l, [r.msg]);
+      add(l, [
+        r.msg,
+      ]);
       render(true);
       return true;
     }
     const e = (r && r.error) || "не отправилось - нет связи";
-    if (/закрыл тебе личку/.test(e)) S.dmBan = S.dmBan || { until: 0 };
+    if (/закрыл тебе личку/.test(e))
+      S.dmBan = S.dmBan || {
+        until: 0,
+      };
     err(e);
     return false;
   }
@@ -264,8 +297,13 @@
     if (!mine) S.shut = false;
     if (S.pat) S.pat.set(l, Math.max(S.pat.get(l) || 0, +m.at || 0));
     const isNew = !S.tabs.includes(l);
-    if (isNew) open(l, { bg: true });
-    const n = add(l, [m]);
+    if (isNew)
+      open(l, {
+        bg: true,
+      });
+    const n = add(l, [
+      m,
+    ]);
     if (n && !mine && !(S.active === l && visible())) S.un.set(l, (S.un.get(l) || 0) + 1);
     render(S.active === l);
     fire();
@@ -296,7 +334,11 @@
       const me = S.me,
         r = await S.ctx.api("/api/dm/peers");
       if (!r || !r.ok || !Array.isArray(r.peers) || me !== S.me) return false;
-      const ban = r.dmBan ? { until: +r.dmBan.until || 0 } : null;
+      const ban = r.dmBan
+        ? {
+            until: +r.dmBan.until || 0,
+          }
+        : null;
       if (!!ban !== !!S.dmBan) S.dmBan = ban;
       const first = !S.pat,
         pat = S.pat || new Map(),
@@ -315,7 +357,9 @@
         }
         if (first || mine || at <= was || S.blk.has(l)) continue;
         S.shut = false;
-        open(l, { bg: true });
+        open(l, {
+          bg: true,
+        });
         S.un.set(l, (S.un.get(l) || 0) + 1);
       }
       S.pat = pat;
@@ -359,7 +403,12 @@
   let HM = null;
   const hm = (t) => {
     try {
-      HM = HM || new Intl.DateTimeFormat("ru-RU", { hour: "2-digit", minute: "2-digit" });
+      HM =
+        HM ||
+        new Intl.DateTimeFormat("ru-RU", {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
       return HM.format(new Date(t));
     } catch (e) {
       return "";
@@ -386,7 +435,9 @@
         t.scrollLeft += e.deltaY;
         e.preventDefault();
       },
-      { passive: false },
+      {
+        passive: false,
+      },
     );
     el.querySelector(".dm-tabs").addEventListener("click", (e) => {
       const x = e.target.closest("[data-dmx]");
@@ -405,7 +456,9 @@
         S.rep = true;
         render();
         try {
-          el.querySelector(".dm-rep input").focus({ preventScroll: true });
+          el.querySelector(".dm-rep input").focus({
+            preventScroll: true,
+          });
         } catch (e2) {}
       }
       if (b.dataset.dma === "block") block(S.active);
@@ -433,7 +486,13 @@
         inp.dispatchEvent(
           new CustomEvent("lg-chat-sent", {
             bubbles: true,
-            ...(empty ? { detail: { empty: true } } : {}),
+            ...(empty
+              ? {
+                  detail: {
+                    empty: true,
+                  },
+                }
+              : {}),
           }),
         );
       } catch (er) {
@@ -486,7 +545,10 @@
       )
     )
       return false;
-    const r = await S.ctx.api("/api/dm/block", { login: l, on });
+    const r = await S.ctx.api("/api/dm/block", {
+      login: l,
+      on,
+    });
     if (!r || !r.ok) {
       err((r && r.error) || "не вышло");
       return false;
@@ -557,7 +619,11 @@
     if (S.shown !== S.active && tabs.clientWidth) {
       S.shown = S.active;
       const on = tabs.querySelector(".dm-tab.on");
-      if (on && on.scrollIntoView) on.scrollIntoView({ inline: "nearest", block: "nearest" });
+      if (on && on.scrollIntoView)
+        on.scrollIntoView({
+          inline: "nearest",
+          block: "nearest",
+        });
     }
     const l = S.active,
       h = el.querySelector(".dm-h"),
@@ -609,7 +675,11 @@
 
   function dock(k, sec, box) {
     S.docks.delete(k);
-    if (sec && box) S.docks.set(k, { sec, box });
+    if (sec && box)
+      S.docks.set(k, {
+        sec,
+        box,
+      });
     place();
   }
 
@@ -620,7 +690,9 @@
     if (!D()) return;
 
     let d = null;
-    for (const [k, x] of [...S.docks].reverse()) {
+    for (const [k, x] of [
+      ...S.docks,
+    ].reverse()) {
       if (shown(x.sec)) {
         d = x;
         break;

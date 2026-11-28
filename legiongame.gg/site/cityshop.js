@@ -17,7 +17,12 @@
     const shopTiles = (inn, st, h) => C.bld("shop").tiles(inn, st, h),
       tentHots = (inn, st, pos) => C.bld("tent").hots(inn, st, pos);
 
-    const FULL = { forge: 1, magic: 1, tent: 1, shop: 1 };
+    const FULL = {
+      forge: 1,
+      magic: 1,
+      tent: 1,
+      shop: 1,
+    };
     let STOCK = null;
     const loadStock = () =>
       STOCK
@@ -37,8 +42,16 @@
     const OL_DEFS =
       "<defs>" +
       [
-        ["cy-itol", "#ffe9a0", 0.55],
-        ["cy-itol2", "#ffc94d", 0.8],
+        [
+          "cy-itol",
+          "#ffe9a0",
+          0.55,
+        ],
+        [
+          "cy-itol2",
+          "#ffc94d",
+          0.8,
+        ],
       ]
         .map(
           ([id, c, o]) =>
@@ -76,8 +89,17 @@
           const st =
             shopView(id, stockOf(id)) ||
             (id === "forge" || id === "magic"
-              ? { stands: [], shelf1: [], shelf2: [], case: [], mats: [] }
-              : { booths: [], amulets: [] });
+              ? {
+                  stands: [],
+                  shelf1: [],
+                  shelf2: [],
+                  case: [],
+                  mats: [],
+                }
+              : {
+                  booths: [],
+                  amulets: [],
+                });
           C.S.itemPos = {};
           return (
             `<rect width="1920" height="1080" fill="${esc(L.rooms[id].artBg || "#1d1626")}"/>` +
@@ -231,16 +253,34 @@
         groups = [];
       const at = (list) => (list || []).map((it) => it && pos[it.id]).filter(Boolean);
       for (const s of st.stands || [])
-        groups.push(at([...(s.top || []), ...(s.mid || []), ...(s.case || [])]));
+        groups.push(
+          at([
+            ...(s.top || []),
+            ...(s.mid || []),
+            ...(s.case || []),
+          ]),
+        );
       const cols = groups
         .filter((g) => g.length)
-        .map((g) => [Math.min(...g.map((p) => p.x)) - 150, Math.max(...g.map((p) => p.x)) + 150]);
-      return cols.map(([a, b]) => [Math.max(0, a), Math.min(1920, b)]).sort((a, b) => a[0] - b[0]);
+        .map((g) => [
+          Math.min(...g.map((p) => p.x)) - 150,
+          Math.max(...g.map((p) => p.x)) + 150,
+        ]);
+      return cols
+        .map(([a, b]) => [
+          Math.max(0, a),
+          Math.min(1920, b),
+        ])
+        .sort((a, b) => a[0] - b[0]);
     }
 
     const STRIP_W = 640;
 
-    const PSTAND = { legionary: "Легионер", archer: "Лучник", magic: "Маг · Жрец" };
+    const PSTAND = {
+      legionary: "Легионер",
+      archer: "Лучник",
+      magic: "Маг · Жрец",
+    };
     function portShop(r, inn, vw, head, bottom) {
       const id = C.S.panelId,
         st = stockOf(id),
@@ -273,7 +313,12 @@
       box.style.paddingBottom = Math.ceil(bottom) + "px";
       box.innerHTML = st.stands
         .map((S0) => {
-          const sh = [S0.top || [], S0.mid || []].map((l) => l.map(tile).join("")).filter(Boolean),
+          const sh = [
+              S0.top || [],
+              S0.mid || [],
+            ]
+              .map((l) => l.map(tile).join(""))
+              .filter(Boolean),
             cs = (S0.case || []).map(tile).join("");
           return `<section class="cy-pst" data-k="${esc(S0.key || "")}"><h3>${esc(ttl(S0))}</h3>${sh.map((x) => `<div class="cy-pshelf">${x}</div>`).join("")}${cs ? `<div class="cy-pcase">${cs}</div>` : ""}</section>`;
         })
@@ -326,7 +371,11 @@
         n = Math.max(1, Math.ceil((b - a) / STRIP_W)),
         w = (b - a) / n;
       cols = [];
-      for (let i = 0; i < n; i++) cols.push([a + i * w, a + (i + 1) * w]);
+      for (let i = 0; i < n; i++)
+        cols.push([
+          a + i * w,
+          a + (i + 1) * w,
+        ]);
       return cols;
     }
     function stripsOn(r, inn, vw, head, bottom) {
@@ -334,7 +383,9 @@
         sz = r.querySelector(".cy-rsz"),
         svg = inn.querySelector(".cy-rbg");
       if (!rs || !svg) return false;
-      const hots = [...inn.querySelectorAll(".cy-hots > *")],
+      const hots = [
+          ...inn.querySelectorAll(".cy-hots > *"),
+        ],
         cols = stripChunks(C.S.panelId, hots);
       if (cols.length < 2) return false;
       const k = (vw - 12) / Math.max(...cols.map(([a, b]) => b - a)),
@@ -392,7 +443,12 @@
         sz.style.width = vw + "px";
         sz.style.height = Math.ceil(y + bottom) + "px";
       }
-      C.S.roomK = { k, k0: k, left: 0, top: head };
+      C.S.roomK = {
+        k,
+        k0: k,
+        left: 0,
+        top: head,
+      };
       const sn = rs.querySelector(".cy-snaps");
       if (sn) sn.innerHTML = "";
       return true;
@@ -402,9 +458,11 @@
         sz = r.querySelector(".cy-rsz");
       const bg =
         (C.S.L.rooms && C.S.L.rooms[C.S.panelId] && C.S.L.rooms[C.S.panelId].artBg) ||
-        (r.querySelector('.cy-rbg rect[width="1920"]') || { getAttribute: () => "" }).getAttribute(
-          "fill",
-        ) ||
+        (
+          r.querySelector('.cy-rbg rect[width="1920"]') || {
+            getAttribute: () => "",
+          }
+        ).getAttribute("fill") ||
         "#15122e";
       r.classList.add("cy-fit");
       r.style.setProperty("--cy-fitbg", /^#[\da-f]{3,8}$/i.test(bg) ? bg : "#15122e");
@@ -454,7 +512,12 @@
           (pan ? Math.ceil(Math.max(vh, top + h + (SP && mob && !port ? sayH : 0))) : 0) + "px";
       }
       inn.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px) scale(${k.toFixed(4)})`;
-      C.S.roomK = { k, k0, left, top };
+      C.S.roomK = {
+        k,
+        k0,
+        left,
+        top,
+      };
 
       if (rs) {
         let sn = rs.querySelector(".cy-snaps");
@@ -508,9 +571,15 @@
       rs.addEventListener(
         "touchstart",
         (e) => {
-          if (e.touches.length === 2) P = { d: dist(e.touches), z: C.S.roomZ || 1 };
+          if (e.touches.length === 2)
+            P = {
+              d: dist(e.touches),
+              z: C.S.roomZ || 1,
+            };
         },
-        { passive: true },
+        {
+          passive: true,
+        },
       );
       rs.addEventListener(
         "touchmove",
@@ -523,14 +592,18 @@
             (e.touches[0].clientY + e.touches[1].clientY) / 2,
           );
         },
-        { passive: false },
+        {
+          passive: false,
+        },
       );
       rs.addEventListener(
         "touchend",
         (e) => {
           if (e.touches.length < 2) P = null;
         },
-        { passive: true },
+        {
+          passive: true,
+        },
       );
 
       rs.addEventListener(
@@ -555,12 +628,17 @@
             e.clientY,
           );
         },
-        { passive: false },
+        {
+          passive: false,
+        },
       );
     }
     window.addEventListener("resize", () => fitRoom());
 
-    document.addEventListener("scroll", () => popPlace(), { capture: true, passive: true });
+    document.addEventListener("scroll", () => popPlace(), {
+      capture: true,
+      passive: true,
+    });
 
     const TH = {
       k: (h) => (window.LGThief ? window.LGThief.k(h) : 1),
@@ -569,7 +647,13 @@
       arm: (b, h, base) => (window.LGThief ? window.LGThief.arm(b, h, base) : true),
     };
 
-    const WEARS = ["weapon", "armor", "shield", "helmet", "trinket"];
+    const WEARS = [
+      "weapon",
+      "armor",
+      "shield",
+      "helmet",
+      "trinket",
+    ];
 
     const stockOf = (id) => {
       if (!STOCK) return null;
@@ -585,8 +669,16 @@
         : id === "tent"
           ? st.amulets || []
           : id === "shop"
-            ? [...(st.potions || []), ...(st.food || [])]
-            : [...(st.shelf1 || []), ...(st.shelf2 || []), ...(st.case || []), ...(st.mats || [])];
+            ? [
+                ...(st.potions || []),
+                ...(st.food || []),
+              ]
+            : [
+                ...(st.shelf1 || []),
+                ...(st.shelf2 || []),
+                ...(st.case || []),
+                ...(st.mats || []),
+              ];
 
     const coinsFor = (it, h) => {
       const b = it.mat ? 0 : +it.coins || 0;
@@ -594,7 +686,11 @@
     };
     const topIds = () => {
       const o = new Set();
-      for (const k of ["forge", "forgeM", "magic"])
+      for (const k of [
+        "forge",
+        "forgeM",
+        "magic",
+      ])
         for (const x of (STOCK && STOCK[k] && STOCK[k].stands) || [])
           for (const it of x.top || []) o.add(it.id);
       return o;
@@ -603,7 +699,12 @@
       foreignK() > 1 &&
       !homeHere() &&
       !!it &&
-      (!!it.mat || ["epic", "legendary"].includes(it.rarity) || topIds().has(it.id));
+      (!!it.mat ||
+        [
+          "epic",
+          "legendary",
+        ].includes(it.rarity) ||
+        topIds().has(it.id));
     const LOCK_T = "Откроется после захвата";
     const plainMoney = (n) => {
       const d = document.createElement("div");
@@ -615,7 +716,11 @@
       const g = Math.floor(n / 10000),
         s2 = Math.floor(n / 100) % 100,
         b = n % 100;
-      return [g && g + "з", s2 && s2 + "с", (b || (!g && !s2)) && b + "м"]
+      return [
+        g && g + "з",
+        s2 && s2 + "с",
+        (b || (!g && !s2)) && b + "м",
+      ]
         .filter(Boolean)
         .join(" ");
     };
@@ -624,10 +729,24 @@
       if (!st || !csOn()) return st;
       const h = C.X.hero(),
         conv = (it) => {
-          if (it && it.mat) return { ...it, priceText: "Не продаётся" };
-          if (lockedHere(it)) return { ...it, priceText: "🔒" };
+          if (it && it.mat)
+            return {
+              ...it,
+              priceText: "Не продаётся",
+            };
+          if (lockedHere(it))
+            return {
+              ...it,
+              priceText: "🔒",
+            };
           const c = coinsFor(it, h);
-          return c ? { ...it, price: c, priceText: shortMoney(c) } : it;
+          return c
+            ? {
+                ...it,
+                price: c,
+                priceText: shortMoney(c),
+              }
+            : it;
         };
 
       const lvB =
@@ -781,7 +900,10 @@
           buyAsk(it, b, el);
           return;
         }
-        GSEL = { b, id };
+        GSEL = {
+          b,
+          id,
+        };
         C.S.room
           .querySelectorAll(".cy-hot.on, .cy-good.on")
           .forEach((x) => x.classList.remove("on"));
@@ -864,7 +986,10 @@
       const it = findGood(b, id);
       if (!it || buyOpen()) return;
       const h = C.X.hero();
-      GSEL = { b, id };
+      GSEL = {
+        b,
+        id,
+      };
       C.S.room.querySelectorAll(".cy-hot.on, .cy-good.on").forEach((x) => x.classList.remove("on"));
       el.classList.add("on");
       cardDrop();
@@ -876,7 +1001,12 @@
         q.setAttribute("aria-label", "Купить?");
         q.innerHTML = popHtml(it, h);
         C.S.room.appendChild(q);
-        POP = { q, el, b, id };
+        POP = {
+          q,
+          el,
+          b,
+          id,
+        };
         q.querySelector("[data-popbuy]").onclick = () => {
           const g = findGood(b, id);
           if (g) buyAsk(g, b, el);
@@ -1030,7 +1160,9 @@
       new MutationObserver(sync).observe(box, {
         subtree: true,
         attributes: true,
-        attributeFilter: ["class"],
+        attributeFilter: [
+          "class",
+        ],
       });
       place();
       olR();
@@ -1076,7 +1208,10 @@
           return;
         unselect();
       },
-      { capture: true, passive: true },
+      {
+        capture: true,
+        passive: true,
+      },
     );
     function unselect() {
       buyClose();
@@ -1212,8 +1347,16 @@
             {
               item: it.id,
               price: c,
-              ...(qn > 1 ? { n: qn } : {}),
-              ...(inTown() ? { town: C.TOWN.id } : {}),
+              ...(qn > 1
+                ? {
+                    n: qn,
+                  }
+                : {}),
+              ...(inTown()
+                ? {
+                    town: C.TOWN.id,
+                  }
+                : {}),
             },
             `Куплено: «${nm}»${qn > 1 ? ` ×${qn}` : ""} — сейчас будет в сумке`,
             btn,

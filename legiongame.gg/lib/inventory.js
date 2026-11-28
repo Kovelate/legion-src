@@ -9,9 +9,22 @@
   const esc = (s) =>
     String(s == null ? "" : s).replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
-  const RORD = { legendary: 0, epic: 1, rare: 2, uncommon: 3, common: 4 };
+  const RORD = {
+    legendary: 0,
+    epic: 1,
+    rare: 2,
+    uncommon: 3,
+    common: 4,
+  };
 
   function cells(list, stack, o = {}) {
     const out = [],
@@ -25,7 +38,17 @@
       if (it.qty) {
         let c = byQ.get(it.id);
         if (!c) {
-          c = { it: { ...it, q: +it.q || 0 }, n: 1, uids: [it.uid], q: 1 };
+          c = {
+            it: {
+              ...it,
+              q: +it.q || 0,
+            },
+            n: 1,
+            uids: [
+              it.uid,
+            ],
+            q: 1,
+          };
           byQ.set(it.id, c);
           out.push(c);
         } else {
@@ -39,7 +62,12 @@
       if (it.event && !it.wearable) {
         let c = byE.get(it.id);
         if (!c) {
-          c = { it, n: 0, uids: [], ev: true };
+          c = {
+            it,
+            n: 0,
+            uids: [],
+            ev: true,
+          };
           byE.set(it.id, c);
           out.push(c);
         }
@@ -48,12 +76,23 @@
         continue;
       }
       if (it.wearable) {
-        out.push({ it, n: 1, uids: [it.uid] });
+        out.push({
+          it,
+          n: 1,
+          uids: [
+            it.uid,
+          ],
+        });
         continue;
       }
       let c = by.get(it.id);
       if (!c || c.n >= k) {
-        c = { it, n: 0, uids: [], ck: c ? c.ck + 1 : 0 };
+        c = {
+          it,
+          n: 0,
+          uids: [],
+          ck: c ? c.ck + 1 : 0,
+        };
         by.set(it.id, c);
         out.push(c);
       }
@@ -78,7 +117,12 @@
   }
 
   function place(cs, L, total) {
-    const by = new Map(cs.map((c) => [c.key || cellKey(c), c])),
+    const by = new Map(
+        cs.map((c) => [
+          c.key || cellKey(c),
+          c,
+        ]),
+      ),
       pos = [],
       used = new Set();
     for (let i = 0; i < (L || []).length; i++) {
@@ -129,7 +173,13 @@
     const f = (v, c) => (typeof v === "function" ? v(c) : v);
     const body = cs
       .map((c) =>
-        cell(c, { ...o, on: f(o.on, c), drag: f(o.drag, c), off: f(o.off, c), attr: f(o.attr, c) }),
+        cell(c, {
+          ...o,
+          on: f(o.on, c),
+          drag: f(o.drag, c),
+          off: f(o.off, c),
+          attr: f(o.attr, c),
+        }),
       )
       .join("");
     const empty = Math.max(0, Math.min(200, (+o.cap || 0) - cs.filter((c) => !c.ev).length));
@@ -248,8 +298,20 @@
     function targetAt(x, y) {
       const e = document.elementFromPoint(x, y),
         t = e && e.closest(DROP);
-      if (!t || !root.contains(t)) return [null, null];
-      return !o.ok || o.ok(D.src, t) ? [t, null] : [null, t];
+      if (!t || !root.contains(t))
+        return [
+          null,
+          null,
+        ];
+      return !o.ok || o.ok(D.src, t)
+        ? [
+            t,
+            null,
+          ]
+        : [
+            null,
+            t,
+          ];
     }
     function move(x, y) {
       D.px = x;
@@ -270,7 +332,10 @@
       if (D.sc) {
         const r =
             D.sc === document.scrollingElement
-              ? { top: 0, bottom: window.innerHeight }
+              ? {
+                  top: 0,
+                  bottom: window.innerHeight,
+                }
               : D.sc.getBoundingClientRect(),
           E = 56;
         D.vy =
@@ -421,10 +486,14 @@
       if (o.tap) o.tap(s, e);
     };
     root.addEventListener("pointerdown", onDown);
-    window.addEventListener("pointermove", onMove, { passive: false });
+    window.addEventListener("pointermove", onMove, {
+      passive: false,
+    });
     window.addEventListener("pointerup", onUp);
     window.addEventListener("pointercancel", onCancel);
-    window.addEventListener("touchmove", onTouch, { passive: false });
+    window.addEventListener("touchmove", onTouch, {
+      passive: false,
+    });
     root.addEventListener("contextmenu", onCtx);
     root.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);
@@ -452,8 +521,14 @@
     scrollAt = Date.now();
   };
   if (typeof document !== "undefined" && document.addEventListener)
-    for (const t of ["scroll", "wheel"])
-      document.addEventListener(t, scrollMark, { capture: true, passive: true });
+    for (const t of [
+      "scroll",
+      "wheel",
+    ])
+      document.addEventListener(t, scrollMark, {
+        capture: true,
+        passive: true,
+      });
   const scrollHot = () => Date.now() - scrollAt < SCROLL_MS;
   let MENU = null;
 
@@ -609,7 +684,14 @@
       }
       if (!e || !e.target || !el.contains(e.target)) menuClose(false);
     };
-    MENU = { el, out, key, sc, back, pk };
+    MENU = {
+      el,
+      out,
+      key,
+      sc,
+      back,
+      pk,
+    };
     setTimeout(() => {
       if (MENU && MENU.el === el) {
         document.addEventListener("pointerdown", out, true);
@@ -619,10 +701,26 @@
     }, 0);
     document.addEventListener("keydown", key, true);
     const f = btns()[0];
-    if (f) f.focus({ preventScroll: true });
-    return { close: () => menuClose(false), el };
+    if (f)
+      f.focus({
+        preventScroll: true,
+      });
+    return {
+      close: () => menuClose(false),
+      el,
+    };
   }
-  const items = { esc, cells, cell, grid, drag, menu, menuClose, cellKey, place };
+  const items = {
+    esc,
+    cells,
+    cell,
+    grid,
+    drag,
+    menu,
+    menuClose,
+    cellKey,
+    place,
+  };
 
   let ENGF = () => root.MDDoodle,
     PARTF = null;
@@ -650,11 +748,26 @@
   }
   const LINE = 'stroke="#f5f2ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
   const AURA = {
-    sparks: ["#ffe27a", "#ff9f3d"],
-    frost: ["#bff1ff", "#4ab0ff"],
-    shadow: ["#b06bff", "#3a1a6a"],
-    gold: ["#ffe08a", "#e8a32a"],
-    halo: ["#fff6c8", "#ffd76a"],
+    sparks: [
+      "#ffe27a",
+      "#ff9f3d",
+    ],
+    frost: [
+      "#bff1ff",
+      "#4ab0ff",
+    ],
+    shadow: [
+      "#b06bff",
+      "#3a1a6a",
+    ],
+    gold: [
+      "#ffe08a",
+      "#e8a32a",
+    ],
+    halo: [
+      "#fff6c8",
+      "#ffd76a",
+    ],
   };
   const FOOD = {
     apple: (c = "#e8455c") =>
@@ -680,52 +793,164 @@
   };
 
   const FOOD_ID = {
-    apple: ["apple"],
-    candy_apple: ["apple", "#b3122a"],
-    pear: ["apple", "#9fe39a"],
-    bread: ["bread"],
-    pretzel: ["pretzel"],
-    cheese: ["cheese"],
-    pie: ["pie"],
-    ham: ["ham"],
-    roast: ["ham"],
-    kvass: ["mug"],
-    honey_cake: ["cake"],
-    sage_tea: ["cup"],
-    spicy_stew: ["bowl"],
+    apple: [
+      "apple",
+    ],
+    candy_apple: [
+      "apple",
+      "#b3122a",
+    ],
+    pear: [
+      "apple",
+      "#9fe39a",
+    ],
+    bread: [
+      "bread",
+    ],
+    pretzel: [
+      "pretzel",
+    ],
+    cheese: [
+      "cheese",
+    ],
+    pie: [
+      "pie",
+    ],
+    ham: [
+      "ham",
+    ],
+    roast: [
+      "ham",
+    ],
+    kvass: [
+      "mug",
+    ],
+    honey_cake: [
+      "cake",
+    ],
+    sage_tea: [
+      "cup",
+    ],
+    spicy_stew: [
+      "bowl",
+    ],
   };
   let HATS = null,
     artN = 0;
 
   const ORE_C = {
-    stone: ["#a39a8e", "#6f675d"],
-    basalt: ["#5b5560", "#36323a"],
-    frost_stone: ["#cfe3ee", "#7fa3b8"],
-    limestone: ["#e6dcc0", "#b3a37c"],
-    sandstone: ["#e2b77a", "#a8783f"],
-    rubble: ["#b0a596", "#776b5c"],
-    coal: ["#4a4a52", "#1d1d22"],
-    iron: ["#c9a28a", "#8a5a44"],
-    copper: ["#e3925a", "#a3542a"],
-    sulfur: ["#f2df4a", "#b19a17"],
-    peat: ["#7a5a3a", "#4a331d"],
-    bone_dust: ["#efe6d2", "#b7a98a"],
-    salt: ["#f4f2ee", "#bdb6aa"],
-    silver: ["#e6ecf2", "#9aa7b4"],
-    relic: ["#d6b56a", "#8a6a2a"],
-    gold: ["#ffd84a", "#c48a12"],
-    crystal: ["#b7f0ff", "#4aa9d6"],
-    adamant: ["#9fb6ff", "#3a4fb8"],
-    fire_opal: ["#ff8a4a", "#c0341c"],
-    emerald: ["#5ee08a", "#1a8a4a"],
-    amber: ["#ffc24a", "#c47a12"],
-    sapphire: ["#5a8cff", "#1c3aa8"],
-    topaz: ["#ffd27a", "#d08a1a"],
-    malachite: ["#3ad0a0", "#11735a"],
-    morion: ["#6a5a7a", "#2a1f36"],
-    aquamarine: ["#8af0e8", "#2aa8b0"],
-    ruby: ["#ff4a6a", "#a8142e"],
-    runestone: ["#9aa0b8", "#4a5070"],
+    stone: [
+      "#a39a8e",
+      "#6f675d",
+    ],
+    basalt: [
+      "#5b5560",
+      "#36323a",
+    ],
+    frost_stone: [
+      "#cfe3ee",
+      "#7fa3b8",
+    ],
+    limestone: [
+      "#e6dcc0",
+      "#b3a37c",
+    ],
+    sandstone: [
+      "#e2b77a",
+      "#a8783f",
+    ],
+    rubble: [
+      "#b0a596",
+      "#776b5c",
+    ],
+    coal: [
+      "#4a4a52",
+      "#1d1d22",
+    ],
+    iron: [
+      "#c9a28a",
+      "#8a5a44",
+    ],
+    copper: [
+      "#e3925a",
+      "#a3542a",
+    ],
+    sulfur: [
+      "#f2df4a",
+      "#b19a17",
+    ],
+    peat: [
+      "#7a5a3a",
+      "#4a331d",
+    ],
+    bone_dust: [
+      "#efe6d2",
+      "#b7a98a",
+    ],
+    salt: [
+      "#f4f2ee",
+      "#bdb6aa",
+    ],
+    silver: [
+      "#e6ecf2",
+      "#9aa7b4",
+    ],
+    relic: [
+      "#d6b56a",
+      "#8a6a2a",
+    ],
+    gold: [
+      "#ffd84a",
+      "#c48a12",
+    ],
+    crystal: [
+      "#b7f0ff",
+      "#4aa9d6",
+    ],
+    adamant: [
+      "#9fb6ff",
+      "#3a4fb8",
+    ],
+    fire_opal: [
+      "#ff8a4a",
+      "#c0341c",
+    ],
+    emerald: [
+      "#5ee08a",
+      "#1a8a4a",
+    ],
+    amber: [
+      "#ffc24a",
+      "#c47a12",
+    ],
+    sapphire: [
+      "#5a8cff",
+      "#1c3aa8",
+    ],
+    topaz: [
+      "#ffd27a",
+      "#d08a1a",
+    ],
+    malachite: [
+      "#3ad0a0",
+      "#11735a",
+    ],
+    morion: [
+      "#6a5a7a",
+      "#2a1f36",
+    ],
+    aquamarine: [
+      "#8af0e8",
+      "#2aa8b0",
+    ],
+    ruby: [
+      "#ff4a6a",
+      "#a8142e",
+    ],
+    runestone: [
+      "#9aa0b8",
+      "#4a5070",
+    ],
   };
   function oreArt(it, q) {
     const res = it.res || String(it.id || "").replace(/^ore_/, "");
@@ -735,7 +960,10 @@
         if (s) return s;
       } catch (e) {}
     }
-    const [c1, c2] = ORE_C[res] || ["#b0a596", "#776b5c"],
+    const [c1, c2] = ORE_C[res] || [
+        "#b0a596",
+        "#776b5c",
+      ],
       L = 'stroke="#2a2018" stroke-width="2.5" stroke-linejoin="round"';
     if (it.ore === "gem")
       return (
@@ -766,7 +994,18 @@
         return d.armorArt ? d.armorArt(kind, r) : "";
       }
       if (it.slot === "helmet") {
-        HATS = HATS || d.jHats({ top: 0, hw: 22, square: false, eyeY: 30 }, "#ff9fb2", "#4ab0ff");
+        HATS =
+          HATS ||
+          d.jHats(
+            {
+              top: 0,
+              hw: 22,
+              square: false,
+              eyeY: 30,
+            },
+            "#ff9fb2",
+            "#4ab0ff",
+          );
         return (
           HATS[(lk.hat || "legion") + "@" + r] || HATS[lk.hat || "legion"] || HATS.legion || ""
         );
@@ -787,7 +1026,16 @@
 
       if (it.slot === "relic") {
         const q = "s" + ++artN;
-        const rays = [0, 45, 90, 135, 180, 225, 270, 315]
+        const rays = [
+          0,
+          45,
+          90,
+          135,
+          180,
+          225,
+          270,
+          315,
+        ]
           .map((a) => {
             const c = Math.cos((a * Math.PI) / 180),
               s2 = Math.sin((a * Math.PI) / 180),
@@ -796,12 +1044,17 @@
             return `<path d="M${(c * r1).toFixed(1)} ${(-26 + s2 * r1).toFixed(1)}L${(c * r2).toFixed(1)} ${(-26 + s2 * r2).toFixed(1)}" stroke="#e7c8ff" stroke-width="${a % 90 ? 2 : 3}" stroke-linecap="round" opacity=".85"/>`;
           })
           .join("");
-        const runes = Array.from({ length: 12 }, (_, i) => {
-          const a = ((i * 30 + 15) * Math.PI) / 180,
-            x = Math.cos(a) * 20.5,
-            y = -26 + Math.sin(a) * 20.5;
-          return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i % 3 ? 1.4 : 2.2}" fill="#fff3c4"/>`;
-        }).join("");
+        const runes = Array.from(
+          {
+            length: 12,
+          },
+          (_, i) => {
+            const a = ((i * 30 + 15) * Math.PI) / 180,
+              x = Math.cos(a) * 20.5,
+              y = -26 + Math.sin(a) * 20.5;
+            return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i % 3 ? 1.4 : 2.2}" fill="#fff3c4"/>`;
+          },
+        ).join("");
         return (
           `<defs><radialGradient id="${q}g"><stop offset="0" stop-color="#d59bff" stop-opacity=".75"/><stop offset=".55" stop-color="#8b5cf6" stop-opacity=".28"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>` +
           `<radialGradient id="${q}d" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#f0c6ff"/><stop offset=".45" stop-color="#9b4dff"/><stop offset="1" stop-color="#3a1670"/></radialGradient>` +
@@ -851,7 +1104,9 @@
       if (it.slot === "scroll")
         return `<rect x="-20" y="-34" width="40" height="28" rx="3" fill="#f3e2b8" ${LINE}/><rect x="-26" y="-38" width="8" height="36" rx="4" fill="#e0c690" ${LINE}/><rect x="18" y="-38" width="8" height="36" rx="4" fill="#e0c690" ${LINE}/><path d="M-12-27H10M-12-20H6" stroke="#8a6a3a" stroke-width="2.5"/>${it.effect && it.effect.revive ? `<circle cx="6" cy="-12" r="6" fill="#e8455c" ${LINE}/>` : ""}`;
       if (it.slot === "food") {
-        const [k, c] = FOOD_ID[it.id] || ["bread"];
+        const [k, c] = FOOD_ID[it.id] || [
+          "bread",
+        ];
         return FOOD[k](c);
       }
     } catch (e) {
@@ -893,7 +1148,15 @@
       .replace(/<g opacity="0">/g, '<g opacity=".8">');
   function art(it, cls = "") {
     const lk = it.look || {},
-      key = [it.slot, it.id, lk.weapon, lk.shield, lk.hat, lk.aura, it.rarity].join("|");
+      key = [
+        it.slot,
+        it.id,
+        lk.weapon,
+        lk.shield,
+        lk.hat,
+        lk.aura,
+        it.rarity,
+      ].join("|");
     const inner = artInner(it);
 
     if (it.boss && it.aura) {
@@ -902,7 +1165,12 @@
         try {
           const [x, y, w, h] = viewBoxFor(key, inner).split(" ").map(Number),
             k = 1 / 1.16,
-            box = { x: x + (w * (1 - k)) / 2, y: y + (h * (1 - k)) / 2, w: w * k, h: h * k };
+            box = {
+              x: x + (w * (1 - k)) / 2,
+              y: y + (h * (1 - k)) / 2,
+              w: w * k,
+              h: h * k,
+            };
           return `<svg class="art lgd ${cls}" viewBox="${L.viewBox(box)}" aria-hidden="true">${still(L.wrap(inner, it, box))}</svg>`;
         } catch (e) {
           console.warn("легендарка", it.id, e);
@@ -915,11 +1183,38 @@
     it && it.rarity === "legendary" ? '<i class="lgx" aria-hidden="true"></i>' : "";
 
   const EMPTY = {
-    weapon: { slot: "weapon", id: "_w", look: { weapon: "sword" } },
-    armor: { slot: "armor", id: "lorica" },
-    shield: { slot: "shield", id: "_s", look: { shield: "scutum" } },
-    helmet: { slot: "helmet", id: "_h", look: { hat: "legion" } },
-    trinket: { slot: "trinket", id: "_t", look: { aura: "gold" } },
+    weapon: {
+      slot: "weapon",
+      id: "_w",
+      look: {
+        weapon: "sword",
+      },
+    },
+    armor: {
+      slot: "armor",
+      id: "lorica",
+    },
+    shield: {
+      slot: "shield",
+      id: "_s",
+      look: {
+        shield: "scutum",
+      },
+    },
+    helmet: {
+      slot: "helmet",
+      id: "_h",
+      look: {
+        hat: "legion",
+      },
+    },
+    trinket: {
+      slot: "trinket",
+      id: "_t",
+      look: {
+        aura: "gold",
+      },
+    },
   };
   function configure(o = {}) {
     if (o.engine) ENGF = o.engine;
@@ -931,11 +1226,34 @@
     for (const k of Object.keys(PC)) delete PC[k];
   }
 
-  const VARIANTS = ["full", "compact", "sheet", "inline"],
-    MODES = ["equip", "storage", "pick", "view"];
-  const SLOTS5 = ["helmet", "weapon", "armor", "shield", "trinket"],
-    LEFT = ["helmet", "armor", "trinket"],
-    RIGHT = ["weapon", "shield"];
+  const VARIANTS = [
+      "full",
+      "compact",
+      "sheet",
+      "inline",
+    ],
+    MODES = [
+      "equip",
+      "storage",
+      "pick",
+      "view",
+    ];
+  const SLOTS5 = [
+      "helmet",
+      "weapon",
+      "armor",
+      "shield",
+      "trinket",
+    ],
+    LEFT = [
+      "helmet",
+      "armor",
+      "trinket",
+    ],
+    RIGHT = [
+      "weapon",
+      "shield",
+    ];
   const SLOT_RU = {
     weapon: "оружие",
     shield: "щит",
@@ -975,7 +1293,11 @@
     luck: "Удача",
     resist: "Сопротивление",
   };
-  const USE = new Set(["food", "potion", "scroll"]);
+  const USE = new Set([
+    "food",
+    "potion",
+    "scroll",
+  ]);
   const FILTER_RU = {
     all: "Все",
     weapon: "Оружие",
@@ -986,12 +1308,32 @@
     use: "Еда и зелья",
     other: "Прочее",
   };
-  const FILTERS = ["all", "weapon", "armor", "helmet", "shield", "trinket", "other"];
+  const FILTERS = [
+    "all",
+    "weapon",
+    "armor",
+    "helmet",
+    "shield",
+    "trinket",
+    "other",
+  ];
   const SORTS = [
-    ["rar", "редкость"],
-    ["slot", "тип"],
-    ["name", "название"],
-    ["new", "как в сумке"],
+    [
+      "rar",
+      "редкость",
+    ],
+    [
+      "slot",
+      "тип",
+    ],
+    [
+      "name",
+      "название",
+    ],
+    [
+      "new",
+      "как в сумке",
+    ],
   ];
   const TXT = {
     bag: "Сумка",
@@ -1022,7 +1364,10 @@
     trashYes: "Да, выбросить",
     trashNo: "Отмена",
   };
-  const RAR_LOW = { epic: "эпическая", legendary: "легендарная" };
+  const RAR_LOW = {
+    epic: "эпическая",
+    legendary: "легендарная",
+  };
 
   let DLG = null;
   function dlgClose() {
@@ -1033,7 +1378,9 @@
     document.removeEventListener("keydown", d.key, true);
     if (d.back && d.back.isConnected)
       try {
-        d.back.focus({ preventScroll: true });
+        d.back.focus({
+          preventScroll: true,
+        });
       } catch {}
   }
   function trashAsk(o) {
@@ -1041,7 +1388,10 @@
     const n = Math.max(1, +o.n || 1),
       many = n > 1 && !o.ore,
       rare = RAR_LOW[o.rarity] || "",
-      t = { ...TXT, ...(o.labels || {}) };
+      t = {
+        ...TXT,
+        ...(o.labels || {}),
+      };
     const el = document.createElement("div");
     el.className = "lgi-dlgw";
     const head = (k) => `Выбросить «${esc(o.name)}»${k > 1 ? ` (×${k})` : ""}?`;
@@ -1098,12 +1448,21 @@
         }
       }
     };
-    DLG = { el, key, back: o.back || document.activeElement };
+    DLG = {
+      el,
+      key,
+      back: o.back || document.activeElement,
+    };
     document.addEventListener("keydown", key, true);
     try {
-      el.querySelector('[data-dlg="no"]').focus({ preventScroll: true });
+      el.querySelector('[data-dlg="no"]').focus({
+        preventScroll: true,
+      });
     } catch {}
-    return { close: () => dlgClose(), el };
+    return {
+      close: () => dlgClose(),
+      el,
+    };
   }
 
   let QTY = null;
@@ -1117,7 +1476,9 @@
     if (q.pk) q.pk.off();
     if (back && q.back && q.back.isConnected)
       try {
-        q.back.focus({ preventScroll: true });
+        q.back.focus({
+          preventScroll: true,
+        });
       } catch (e) {}
     if (q.cancel && q.no)
       try {
@@ -1185,7 +1546,10 @@
       y = r.bottom + hh + 8 <= vh ? r.bottom + 6 : r.top - hh - 6;
     }
     y = Math.max(8, Math.min(vh - hh - 8, y));
-    const pk = popKeep(el, { x, y }),
+    const pk = popKeep(el, {
+        x,
+        y,
+      }),
       touch = touchUi();
     el.addEventListener("click", (e) => {
       const b = e.target.closest("[data-q]");
@@ -1199,8 +1563,14 @@
       sync();
 
       try {
-        if (!touch) inp.focus({ preventScroll: true });
-        else if (document.activeElement === inp || b.disabled) go.focus({ preventScroll: true });
+        if (!touch)
+          inp.focus({
+            preventScroll: true,
+          });
+        else if (document.activeElement === inp || b.disabled)
+          go.focus({
+            preventScroll: true,
+          });
       } catch (x2) {}
     });
     inp.addEventListener("input", () => {
@@ -1272,13 +1642,21 @@
     sync();
 
     try {
-      if (touch) go.focus({ preventScroll: true });
+      if (touch)
+        go.focus({
+          preventScroll: true,
+        });
       else {
-        inp.focus({ preventScroll: true });
+        inp.focus({
+          preventScroll: true,
+        });
         inp.select();
       }
     } catch (e) {}
-    return { close: () => qtyClose(false), el };
+    return {
+      close: () => qtyClose(false),
+      el,
+    };
   }
 
   function vitals(h) {
@@ -1324,8 +1702,15 @@
       list = [
         ...Object.entries(d.equipped || {})
           .filter(([, x]) => x)
-          .map(([sl, x]) => ({ ...x, slot: x.slot || sl, on: true })),
-        ...(d.bag || []).map((x) => ({ ...x, on: false })),
+          .map(([sl, x]) => ({
+            ...x,
+            slot: x.slot || sl,
+            on: true,
+          })),
+        ...(d.bag || []).map((x) => ({
+          ...x,
+          on: false,
+        })),
       ];
     return {
       hero,
@@ -1375,7 +1760,12 @@
         : null;
     const a = it.stats || {},
       b = (eq && eq.stats) || {},
-      keys = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter((k) => a[k] || b[k]);
+      keys = [
+        ...new Set([
+          ...Object.keys(a),
+          ...Object.keys(b),
+        ]),
+      ].filter((k) => a[k] || b[k]);
     const rows = keys
       .map((k) => {
         const v = +a[k] || 0,
@@ -1458,7 +1848,9 @@
     const v = VARIANTS.includes(cfg.variant) ? cfg.variant : "compact",
       mode = MODES.includes(cfg.mode) ? cfg.mode : "equip";
     let A = cfg.actions || {},
-      O = { ...(cfg.options || {}) },
+      O = {
+        ...(cfg.options || {}),
+      },
       D = norm(cfg.data);
     const ID = String(++MOUNTS);
     el.dataset.lgiId = ID;
@@ -1475,7 +1867,10 @@
     };
 
     S.sortSt = S.sort;
-    const T = () => ({ ...TXT, ...(O.labels || {}) });
+    const T = () => ({
+      ...TXT,
+      ...(O.labels || {}),
+    });
     if (O.storeKey)
       try {
         const p = JSON.parse(root.localStorage.getItem(O.storeKey) || "{}");
@@ -1488,7 +1883,11 @@
         try {
           root.localStorage.setItem(
             O.storeKey,
-            JSON.stringify({ f: S.f, sort: S.sort, sortSt: S.sortSt }),
+            JSON.stringify({
+              f: S.f,
+              sort: S.sort,
+              sortSt: S.sortSt,
+            }),
           );
         } catch (e) {}
     };
@@ -1581,7 +1980,15 @@
     };
 
     const PE = O.dollEl && O.dollEl.nodeType === 1 ? O.dollEl : null;
-    const roots = () => (PE ? [el, PE] : [el]);
+    const roots = () =>
+      PE
+        ? [
+            el,
+            PE,
+          ]
+        : [
+            el,
+          ];
     const q = (n) =>
       el.querySelector(`[data-lgi="${n}"]`) || (PE && PE.querySelector(`[data-lgi="${n}"]`));
 
@@ -1596,7 +2003,9 @@
       const list = src.filter(
         (it) => shown(it) && (from === "ob" || S.f === "all" || kindOf(it) === S.f),
       );
-      const cs = cells(list, stack, { keep: true });
+      const cs = cells(list, stack, {
+        keep: true,
+      });
       if (from === "st") for (const c of cs) c.st = 1;
       return sortCells(cs, filters() || O.sort !== false ? sortOf(from) : "new");
     }
@@ -1729,8 +2138,14 @@
     function slots() {
       if (doll()) {
         for (const [n, list] of [
-          ["eqL", LEFT],
-          ["eqR", RIGHT],
+          [
+            "eqL",
+            LEFT,
+          ],
+          [
+            "eqR",
+            RIGHT,
+          ],
         ])
           for (const sl of list) {
             const box = q(n);
@@ -1773,7 +2188,13 @@
       put("lv", V.lv, () => `ур. ${V.lv}`);
       put(
         "vit",
-        [V.hpNow, V.hpMax, V.xin, V.xneed, money].join("|"),
+        [
+          V.hpNow,
+          V.hpMax,
+          V.xin,
+          V.xneed,
+          money,
+        ].join("|"),
         () =>
           (V.hpMax
             ? `<div class="lgi-mt hp" title="Здоровье"><span>♥</span><i><b style="width:${pct(V.hpNow, V.hpMax)}%"></b></i><em>${Math.round(V.hpNow)} / ${V.hpMax}</em></div>`
@@ -1789,7 +2210,11 @@
       const src = all().filter((it) => !it.on && shown(it) && !(it.ob && obOn())),
         cnt = (k) => src.filter((it) => k === "all" || kindOf(it) === k).length;
       const ns = (fl || []).map((k) => cnt(k)),
-        key = [S.f, S.sort, ns.join(",")].join("|");
+        key = [
+          S.f,
+          S.sort,
+          ns.join(","),
+        ].join("|");
       put(
         "f",
         key,
@@ -1911,7 +2336,12 @@
 
       const pins = pinsOf(from);
       for (const p of pins) {
-        const k = ["pin", p.id, p.label, p.aria || p.name || ""].join("#");
+        const k = [
+          "pin",
+          p.id,
+          p.label,
+          p.aria || p.name || "",
+        ].join("#");
         let b = old.get(k);
         if (b) old.delete(k);
         else {
@@ -2009,7 +2439,11 @@
       return "";
     }
     function cellOf(uid) {
-      for (const from of ["bag", "ob", "st"]) {
+      for (const from of [
+        "bag",
+        "ob",
+        "st",
+      ]) {
         const src = srcOf(from);
         const c = cells(src, from === "st" ? D.storageStack : D.stack).find((x) =>
           x.uids.includes(uid),
@@ -2085,7 +2519,14 @@
       if (v === "full")
         put("det", it ? key : "none", () =>
           it
-            ? `<div class="lgi-card" data-r="${esc(it.rarity || "common")}">${cardHtml({ ...it, n }, all(), O)}</div>`
+            ? `<div class="lgi-card" data-r="${esc(it.rarity || "common")}">${cardHtml(
+                {
+                  ...it,
+                  n,
+                },
+                all(),
+                O,
+              )}</div>`
             : `<p class="muted">${esc(T().none)}</p>`,
         );
     }
@@ -2117,12 +2558,33 @@
         n = cc ? cc.n : 1;
       if (O.cardTip) {
         try {
-          O.cardTip(c, n > 1 ? { ...it, n, uids: cc.uids } : it, D.hero);
+          O.cardTip(
+            c,
+            n > 1
+              ? {
+                  ...it,
+                  n,
+                  uids: cc.uids,
+                }
+              : it,
+            D.hero,
+          );
         } catch (e) {}
         S.tip = true;
         return;
       }
-      tipShow(c, cardHtml({ ...it, n }, all(), O), it.rarity);
+      tipShow(
+        c,
+        cardHtml(
+          {
+            ...it,
+            n,
+          },
+          all(),
+          O,
+        ),
+        it.rarity,
+      );
       S.tip = true;
     }
     function cardOff() {
@@ -2206,7 +2668,9 @@
           const pos = layPos(dst);
           if (!pos[at]) {
             const a = pos.slice();
-            a[at] = { key };
+            a[at] = {
+              key,
+            };
             lay = layKeys(a);
           }
         }
@@ -2255,8 +2719,17 @@
     }
 
     function layApply(from, keys) {
-      D.lay = { ...(D.lay || {}), [from]: keys };
-      S.layHold = { ...(S.layHold || {}), [from]: { keys, until: Date.now() + 4000 } };
+      D.lay = {
+        ...(D.lay || {}),
+        [from]: keys,
+      };
+      S.layHold = {
+        ...(S.layHold || {}),
+        [from]: {
+          keys,
+          until: Date.now() + 4000,
+        },
+      };
       grids();
       mark();
       S.layQ = (S.layQ || Promise.resolve())
@@ -2271,7 +2744,11 @@
             Array.isArray(cur) &&
             JSON.stringify(layKeysOf(cur)) === JSON.stringify(layKeysOf(h.keys));
         if (same || Date.now() > h.until || !D.lay) delete S.layHold[from];
-        else D.lay = { ...D.lay, [from]: h.keys };
+        else
+          D.lay = {
+            ...D.lay,
+            [from]: h.keys,
+          };
       }
     }
     const layKeysOf = (a) => {
@@ -2350,7 +2827,11 @@
         return;
       }
       const c = cellOf(uid),
-        uids = c ? c.uids.slice() : [uid],
+        uids = c
+          ? c.uids.slice()
+          : [
+              uid,
+            ],
         n = uids.length;
       cardOff();
       menuClose(false);
@@ -2375,12 +2856,29 @@
       }
       cardOff();
       menu(
-        e && !(e.clientX === 0 && e.clientY === 0) ? { x: e.clientX, y: e.clientY } : src,
+        e && !(e.clientX === 0 && e.clientY === 0)
+          ? {
+              x: e.clientX,
+              y: e.clientY,
+            }
+          : src,
         [
-          { t: "1", v: 1 },
-          { t: "Половину", v: Math.ceil(c.n / 2) },
-          { t: `${T().all} (${c.n})`, v: c.n },
-          { t: "Сколько…", v: "n" },
+          {
+            t: "1",
+            v: 1,
+          },
+          {
+            t: "Половину",
+            v: Math.ceil(c.n / 2),
+          },
+          {
+            t: `${T().all} (${c.n})`,
+            v: c.n,
+          },
+          {
+            t: "Сколько…",
+            v: "n",
+          },
         ],
         {
           title: c.it.name,
@@ -2405,7 +2903,12 @@
         src.dataset.ig,
         null,
         null,
-        e && !(e.clientX === 0 && e.clientY === 0) ? { x: e.clientX, y: e.clientY } : src,
+        e && !(e.clientX === 0 && e.clientY === 0)
+          ? {
+              x: e.clientX,
+              y: e.clientY,
+            }
+          : src,
       );
     }
     function bindDrag() {
@@ -2490,7 +2993,10 @@
             trashOn() && O.menu
               ? (src) => {
                   const r = src.getBoundingClientRect();
-                  ctx(src, { clientX: r.left, clientY: r.bottom + 4 });
+                  ctx(src, {
+                    clientX: r.left,
+                    clientY: r.bottom + 4,
+                  });
                 }
               : undefined,
           reject: (src, t) => {
@@ -2667,7 +3173,10 @@
         const how = S.sort,
           nm = (SORTS.find(([k]) => k === how) || [])[1] || "";
         const sorted = {};
-        for (const f of ["bag", "ob"])
+        for (const f of [
+          "bag",
+          "ob",
+        ])
           if (Array.isArray(D.lay[f])) sorted[f] = listCells(f).map((c) => cellKey(c));
         S.sort = "new";
         e.target.value = "new";
@@ -2740,7 +3249,13 @@
           cols0 = Math.max(1, all.filter((x) => x.offsetTop === all[0].offsetTop).length),
           p = +c.dataset.pos;
         const j =
-          p + ({ ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols0, ArrowDown: cols0 }[e.key] || 0);
+          p +
+          ({
+            ArrowLeft: -1,
+            ArrowRight: 1,
+            ArrowUp: -cols0,
+            ArrowDown: cols0,
+          }[e.key] || 0);
         if (!(p >= 0) || j < 0 || j >= all.filter((x) => x.dataset.pos != null).length) return;
         e.preventDefault();
         const uid = c.dataset.ig;
@@ -2763,7 +3278,14 @@
       }
       const top = list[0].offsetTop,
         cols = Math.max(1, list.filter((x) => x.offsetTop === top).length);
-      const j = i + ({ ArrowLeft: -1, ArrowRight: 1, ArrowUp: -cols, ArrowDown: cols }[e.key] || 0);
+      const j =
+        i +
+        ({
+          ArrowLeft: -1,
+          ArrowRight: 1,
+          ArrowUp: -cols,
+          ArrowDown: cols,
+        }[e.key] || 0);
       if (j >= 0 && j < list.length && j !== i) {
         e.preventDefault();
         list[j].focus();
@@ -2803,7 +3325,10 @@
         r.addEventListener("keydown", onKey);
       }
       document.addEventListener("keydown", onEsc);
-      el.addEventListener("scroll", onScroll, { capture: true, passive: true });
+      el.addEventListener("scroll", onScroll, {
+        capture: true,
+        passive: true,
+      });
       el.addEventListener("contextmenu", onCtxAll);
       bindDrag();
     }
@@ -2817,7 +3342,9 @@
         r.removeEventListener("keydown", onKey);
       }
       document.removeEventListener("keydown", onEsc);
-      el.removeEventListener("scroll", onScroll, { capture: true });
+      el.removeEventListener("scroll", onScroll, {
+        capture: true,
+      });
       el.removeEventListener("contextmenu", onCtxAll);
       if (S.drag) {
         S.drag.off();
@@ -2847,7 +3374,10 @@
       set(o) {
         if (S.dead) return api;
         if (o.actions) A = o.actions;
-        O = { ...O, ...(o.options || o) };
+        O = {
+          ...O,
+          ...(o.options || o),
+        };
         delete O.actions;
         unbind();
         skeleton();
@@ -2863,7 +3393,12 @@
         trashAskFor(uid);
         return api;
       },
-      state: () => ({ f: S.f, sort: S.sort, sel: S.sel, busy: S.busy }),
+      state: () => ({
+        f: S.f,
+        sort: S.sort,
+        sel: S.sel,
+        busy: S.busy,
+      }),
       dragging: () => !!(S.drag && S.drag.dragging()),
       destroy() {
         if (S.dead) return;

@@ -10,12 +10,22 @@
     };
 
     const newsTags = (p) =>
-      (Array.isArray(p.tags) ? p.tags : p.tag ? [p.tag] : []).filter(
-        (k, i, a) => NEWS_TAGS[k] && a.indexOf(k) === i,
-      );
+      (Array.isArray(p.tags)
+        ? p.tags
+        : p.tag
+          ? [
+              p.tag,
+            ]
+          : []
+      ).filter((k, i, a) => NEWS_TAGS[k] && a.indexOf(k) === i);
     let NEWS = [];
     const newsDay = (t) =>
-      t ? new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "long" }) : "";
+      t
+        ? new Date(t).toLocaleDateString("ru-RU", {
+            day: "numeric",
+            month: "long",
+          })
+        : "";
 
     const newsText = (html) => {
       const d = document.createElement("template");
@@ -29,7 +39,9 @@
       let r = null;
       try {
         r = await (
-          await fetch((window.LG_BASE || "") + "/api/news", { credentials: "same-origin" })
+          await fetch((window.LG_BASE || "") + "/api/news", {
+            credentials: "same-origin",
+          })
         ).json();
       } catch {}
       if (!C.S || C.S.panelId !== "board") return;
@@ -50,7 +62,16 @@
                 .map((k) => NEWS_TAGS[k])
                 .join(" · ");
 
-            return `<li class="cy-note" data-read="${i}" style="--r:${[-1.5, 1, -0.5, 1.5, -1, 0.5][i]}deg"><div class="cy-nin"><span class="cy-ntop">${tag ? `<em>${esc(tag)}</em>` : ""}<time>${esc(newsDay(p.at))}</time></span><b id="cyn-${i}">${esc(p.title)}</b><p>${esc(t.length > 140 ? t.slice(0, 138) + "…" : t)}</p><button type="button" class="cy-nr" aria-describedby="cyn-${i}">Читать полностью</button></div></li>`;
+            return `<li class="cy-note" data-read="${i}" style="--r:${
+              [
+                -1.5,
+                1,
+                -0.5,
+                1.5,
+                -1,
+                0.5,
+              ][i]
+            }deg"><div class="cy-nin"><span class="cy-ntop">${tag ? `<em>${esc(tag)}</em>` : ""}<time>${esc(newsDay(p.at))}</time></span><b id="cyn-${i}">${esc(p.title)}</b><p>${esc(t.length > 140 ? t.slice(0, 138) + "…" : t)}</p><button type="button" class="cy-nr" aria-describedby="cyn-${i}">Читать полностью</button></div></li>`;
           })
           .join("")}</ul>` +
         `<div class="cy-nbtn"><button type="button" class="btn primary" data-read="0">Читать на весь экран</button><button type="button" class="btn ghost" data-news>Все новости</button></div>`;
@@ -128,9 +149,9 @@
         return;
       }
       if (e.key === "Tab") {
-        const f = [...readEl.querySelectorAll("button, a[href]")].filter(
-          (x) => x.offsetParent !== null,
-        );
+        const f = [
+          ...readEl.querySelectorAll("button, a[href]"),
+        ].filter((x) => x.offsetParent !== null);
         if (!f.length) return;
         const a = f[0],
           z = f[f.length - 1];
@@ -160,11 +181,20 @@
         : fetch((window.LG_BASE || "") + "/api/dailies/act", {
             credentials: "same-origin",
             method: "POST",
-            headers: { "content-type": "application/json" },
+            headers: {
+              "content-type": "application/json",
+            },
             body: JSON.stringify(b),
           }).then(
-            (r) => r.json().catch(() => ({ ok: false, error: "не вышло" })),
-            () => ({ ok: false, error: "нет связи" }),
+            (r) =>
+              r.json().catch(() => ({
+                ok: false,
+                error: "не вышло",
+              })),
+            () => ({
+              ok: false,
+              error: "нет связи",
+            }),
           );
     let TB = null,
       pickSel = null;
@@ -173,7 +203,11 @@
       if (!box) return;
       let r = null;
       try {
-        r = await api(b || { op: "board" });
+        r = await api(
+          b || {
+            op: "board",
+          },
+        );
       } catch (e) {
         r = null;
       }
@@ -190,7 +224,13 @@
       const B = TB;
       if (!B) return;
       const li = (x, i) =>
-        `<li class="cy-note cy-task${x.done ? " done" : ""}" style="--r:${[-1, 1, -0.5][i % 3]}deg"><div class="cy-nin"><b>${esc(x.t)}</b><p>${x.took ? `${x.got} / ${x.n} ${esc(x.u)}` : `нужно: ${x.n} ${esc(x.u)}`}</p>` +
+        `<li class="cy-note cy-task${x.done ? " done" : ""}" style="--r:${
+          [
+            -1,
+            1,
+            -0.5,
+          ][i % 3]
+        }deg"><div class="cy-nin"><b>${esc(x.t)}</b><p>${x.took ? `${x.got} / ${x.n} ${esc(x.u)}` : `нужно: ${x.n} ${esc(x.u)}`}</p>` +
         (x.done
           ? '<span class="cy-tk-ok">Выполнено</span>'
           : x.took
@@ -210,7 +250,10 @@
       box.querySelectorAll("[data-take]").forEach((b) => {
         b.onclick = () => {
           b.disabled = true;
-          loadTasks({ op: "boardTake", id: b.dataset.take });
+          loadTasks({
+            op: "boardTake",
+            id: b.dataset.take,
+          });
         };
       });
       box.querySelectorAll("[data-pick]").forEach((c) => {
@@ -223,7 +266,12 @@
       if (ok)
         ok.onclick = () => {
           ok.disabled = true;
-          loadTasks({ op: "boardPick", ids: [...pickSel] });
+          loadTasks({
+            op: "boardPick",
+            ids: [
+              ...pickSel,
+            ],
+          });
         };
     }
 

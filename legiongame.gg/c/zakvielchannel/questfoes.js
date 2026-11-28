@@ -8,7 +8,11 @@ try {
         `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
 
       function wolf(o) {
-        const c = ["#7a7488", "#5a5468", "#a8a2b4"],
+        const c = [
+            "#7a7488",
+            "#5a5468",
+            "#a8a2b4",
+          ],
           big = o.boss,
           sp = (1.1 + ((o.seed || 0) % 7) / 10).toFixed(2);
         return `<g class="qb-idle" style="animation-duration:${sp}s">
@@ -131,7 +135,11 @@ try {
             IRON = "#8e959c",
             IRON_D = "#5f666d",
             LEATHER = "#5a3a24";
-          const cloak = ["#7a5236", "#6b4a30", "#8a6040"][(h >>> 27) % 3];
+          const cloak = [
+            "#7a5236",
+            "#6b4a30",
+            "#8a6040",
+          ][(h >>> 27) % 3];
           const rust = (pts) =>
             `<g fill="${SK.RUST}" opacity=".85">${pts.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>`;
           let s = '<g class="qb-idle">';
@@ -154,8 +162,16 @@ try {
             s +=
               `<path d="M-22 -29 Q-24 -18 -25 -10 L-15 -10 Q-14 -18 -11 -29 Q-16 -32 -22 -29 Z" fill="${IRON}" stroke="${L}" stroke-width="2.2" stroke-linejoin="round"/><path d="M-21 -22 l6 -1 M-22 -15 l3 2" stroke="${IRON_D}" stroke-width="1.4"/>` +
               rust([
-                [-17, -26, 1.6],
-                [-21, -13, 1.3],
+                [
+                  -17,
+                  -26,
+                  1.6,
+                ],
+                [
+                  -21,
+                  -13,
+                  1.3,
+                ],
               ]);
 
           let sp = "";
@@ -167,7 +183,12 @@ try {
 
           if (belt) {
             s +=
-              [-15, -8, 9, 16]
+              [
+                -15,
+                -8,
+                9,
+                16,
+              ]
                 .filter((x, i) => (h >>> (28 + i)) & 1 || i === 0)
                 .map(
                   (x, i) =>
@@ -192,16 +213,32 @@ try {
 
           if (breast)
             s +=
-              [-109, -101, -93]
+              [
+                -109,
+                -101,
+                -93,
+              ]
                 .map(
                   (y, i) =>
                     `<path d="M3 ${y} Q11 ${y - 2} 19 ${y + 1} L18 ${y + 6} Q10 ${y + 3} 3 ${y + 5} Z" fill="${i === 1 ? IRON_D : IRON}" stroke="${L}" stroke-width="1.8" stroke-linejoin="round"/>`,
                 )
                 .join("") +
               rust([
-                [14, -106, 1.6],
-                [8, -97, 1.3],
-                [15, -90, 1.4],
+                [
+                  14,
+                  -106,
+                  1.6,
+                ],
+                [
+                  8,
+                  -97,
+                  1.3,
+                ],
+                [
+                  15,
+                  -90,
+                  1.4,
+                ],
               ]) +
               `<circle cx="6" cy="-106" r="1.2" fill="${L}"/><circle cx="6" cy="-90" r="1.2" fill="${L}"/>`;
           if (arrow)
@@ -213,8 +250,16 @@ try {
             s +=
               `<path d="M6 -121 Q18 -128 27 -117 L25 -107 L22 -110 L19 -106 L15 -110 L11 -107 Q9 -112 6 -113 Z" fill="${IRON}" stroke="${L}" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 -119 q8 -3 14 2" fill="none" stroke="${IRON_D}" stroke-width="1.4"/>` +
               rust([
-                [20, -115, 1.8],
-                [12, -113, 1.2],
+                [
+                  20,
+                  -115,
+                  1.8,
+                ],
+                [
+                  12,
+                  -113,
+                  1.2,
+                ],
               ]) +
               `<circle cx="16" cy="-121" r="1.3" fill="${L}"/>`;
 
@@ -228,9 +273,21 @@ try {
               `<path d="M${cx - 21} ${cy - 12.5} H${cx + 17}" stroke="${IRON_D}" stroke-width="2.6"/>` +
               `<path d="M${cx + 6} ${cy - 25} l-2 5 l3 3" fill="none" stroke="${SK.INK}" stroke-width="1.3"/>` +
               rust([
-                [cx - 14, cy - 18, 2],
-                [cx + 10, cy - 16, 1.6],
-                [cx - 4, cy - 14, 1.2],
+                [
+                  cx - 14,
+                  cy - 18,
+                  2,
+                ],
+                [
+                  cx + 10,
+                  cy - 16,
+                  1.6,
+                ],
+                [
+                  cx - 4,
+                  cy - 14,
+                  1.2,
+                ],
               ]) +
               (hv === 1
                 ? `<path d="M${cx - 2} ${cy - 27} l-3 -7 M${cx + 1} ${cy - 27} l1 -8 M${cx + 4} ${cy - 26} l4 -6" stroke="#6b4423" stroke-width="2.4" stroke-linecap="round"/>`
@@ -239,7 +296,12 @@ try {
                 ? `<path d="M${cx + 18} ${cy - 12} L${cx + 23} ${cy - 2} L${cx + 17} ${cy - 3} Z" fill="${IRON_D}" stroke="${L}" stroke-width="2" stroke-linejoin="round"/>`
                 : "");
           }
-          s += `<g transform="rotate(${tilt} 0 -128)">${skSkull(-2, -142, { boss, crack: crack && !helm, gap, jaw })}${helmet}</g>`;
+          s += `<g transform="rotate(${tilt} 0 -128)">${skSkull(-2, -142, {
+            boss,
+            crack: crack && !helm,
+            gap,
+            jaw,
+          })}${helmet}</g>`;
 
           s +=
             `<g class="qb-arm" style="transform-origin:-16px -114px">` +
@@ -266,8 +328,17 @@ try {
         }
 
         let skN = 0;
-        const G = { L: "#ffe08a", M: "#e8b13a", D: "#a9741c", X: "#5a3a0c" };
-        const RED = { L: "#e8455c", M: "#c0182b", D: "#7a0d18" };
+        const G = {
+          L: "#ffe08a",
+          M: "#e8b13a",
+          D: "#a9741c",
+          X: "#5a3a0c",
+        };
+        const RED = {
+          L: "#e8455c",
+          M: "#c0182b",
+          D: "#7a0d18",
+        };
         const OL = (w) =>
           `stroke="${SK.LINE}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
         const EN = (w) =>
@@ -296,20 +367,56 @@ try {
           let g = `<path d="${m1}" fill="${G.D}" ${EN(0.7)}/><path d="${m2}" fill="${G.M}" ${EN(0.6)}/>`;
           g += `<circle cx="${f1(cx - 4.4 * k)}" cy="${f1(cy - 5 * k)}" r="${f1(1.8 * k)}" fill="${G.M}" ${EN(0.6)}/><circle cx="${f1(cx + 4.4 * k)}" cy="${f1(cy - 5 * k)}" r="${f1(1.8 * k)}" fill="${G.M}" ${EN(0.6)}/>`;
           g += `<path d="${P([
-            [-5, -4],
-            [5, -4],
-            [6, 1],
-            [3.6, 6],
-            [0, 7.4],
-            [-3.6, 6],
-            [-6, 1],
+            [
+              -5,
+              -4,
+            ],
+            [
+              5,
+              -4,
+            ],
+            [
+              6,
+              1,
+            ],
+            [
+              3.6,
+              6,
+            ],
+            [
+              0,
+              7.4,
+            ],
+            [
+              -3.6,
+              6,
+            ],
+            [
+              -6,
+              1,
+            ],
           ])}" fill="${G.M}" ${EN(0.8)}/>`;
           g += `<path d="${P([
-            [-3.4, 2],
-            [3.4, 2],
-            [3, 5.6],
-            [0, 6.8],
-            [-3, 5.6],
+            [
+              -3.4,
+              2,
+            ],
+            [
+              3.4,
+              2,
+            ],
+            [
+              3,
+              5.6,
+            ],
+            [
+              0,
+              6.8,
+            ],
+            [
+              -3,
+              5.6,
+            ],
           ])}" fill="${G.L}"/>`;
           g += `<path d="M${f1(cx - 4.4 * k)} ${f1(cy - 2.6 * k)} l${f1(3 * k)} ${f1(1 * k)} M${f1(cx + 4.4 * k)} ${f1(cy - 2.6 * k)} l${f1(-3 * k)} ${f1(1 * k)}" fill="none" ${EN(0.9 * k)}/>`;
           g += `<circle cx="${f1(cx - 2.4 * k)}" cy="${f1(cy - 0.8 * k)}" r="${f1(0.8 * k)}" fill="${G.X}"/><circle cx="${f1(cx + 2.4 * k)}" cy="${f1(cy - 0.8 * k)}" r="${f1(0.8 * k)}" fill="${G.X}"/>`;
@@ -464,8 +571,14 @@ try {
             `<path d="M${cx + 7} ${cy - 9} H${cx + 16} L${cx + 17} ${cy + 17} Q${cx + 12} ${cy + 23} ${cx + 8} ${cy + 19} Z" fill="url(#${id}h)" ${OL(2.4)}/>` +
             skRivets(
               [
-                [cx + 12, cy - 4],
-                [cx + 12.6, cy + 12],
+                [
+                  cx + 12,
+                  cy - 4,
+                ],
+                [
+                  cx + 12.6,
+                  cy + 12,
+                ],
               ],
               1.2,
             );
@@ -474,7 +587,10 @@ try {
             sy = -70,
             R = 44;
           let laurel = "";
-          for (const sd of [-1, 1])
+          for (const sd of [
+            -1,
+            1,
+          ])
             for (let i = 0; i < 9; i++) {
               const a = Math.PI / 2 + sd * (0.25 + i * 0.27),
                 x = sx + Math.cos(a) * (R - 13),
@@ -485,7 +601,10 @@ try {
           const rim = [];
           for (let i = 0; i < 16; i++) {
             const a = (i / 16) * Math.PI * 2;
-            rim.push([sx + Math.cos(a) * (R - 3.6), sy + Math.sin(a) * (R - 3.6)]);
+            rim.push([
+              sx + Math.cos(a) * (R - 3.6),
+              sy + Math.sin(a) * (R - 3.6),
+            ]);
           }
           s +=
             `<circle cx="${sx}" cy="${sy}" r="${R}" fill="url(#${id}s)" ${OL(3.6)}/>` +
@@ -504,7 +623,12 @@ try {
           let spear =
             `<path d="M-54 6 V-176" stroke="${L}" stroke-width="8" stroke-linecap="round"/><path d="M-54 6 V-176" stroke="#5a2e14" stroke-width="4.4" stroke-linecap="round"/>` +
             `<path d="M-54 -20 V-150" stroke="#7a4220" stroke-width="1.2"/>` +
-            [-24, -60, -150, -170]
+            [
+              -24,
+              -60,
+              -150,
+              -170,
+            ]
               .map(
                 (y) =>
                   `<rect x="-58" y="${y}" width="8" height="5" rx="1.6" fill="${G.M}" ${EN(0.9)}/>`,
@@ -514,7 +638,10 @@ try {
 
           {
             let w = "";
-            for (const sd of [-1, 1])
+            for (const sd of [
+              -1,
+              1,
+            ])
               for (let i = 0; i < 5; i++) {
                 const x0 = -54 + sd * 3,
                   len = 10 + i * 3.4,
@@ -532,14 +659,25 @@ try {
             skBone("M-24 -122 L-36 -98", 6.2) +
             skJoint(-36, -98, 4.6) +
             `<path d="M-38 -96 L-52 -108" stroke="${L}" stroke-width="12" stroke-linecap="round"/><path d="M-38 -96 L-52 -108" stroke="${G.M}" stroke-width="8" stroke-linecap="round"/><path d="M-42 -95 l-3 -6 M-47 -100 l-3 -5" ${EN(1.2)}/>` +
-            `<g fill="${SK.BONE}" stroke="${L}" stroke-width="1.8">${[-112, -107, -102].map((y, i) => `<rect x="-60" y="${y}" width="9" height="4.4" rx="2"/>`).join("")}</g><circle cx="-50" cy="-108" r="4.4" fill="${SK.BONE}" stroke="${L}" stroke-width="2"/>` +
+            `<g fill="${SK.BONE}" stroke="${L}" stroke-width="1.8">${[
+              -112,
+              -107,
+              -102,
+            ]
+              .map((y, i) => `<rect x="-60" y="${y}" width="9" height="4.4" rx="2"/>`)
+              .join(
+                "",
+              )}</g><circle cx="-50" cy="-108" r="4.4" fill="${SK.BONE}" stroke="${L}" stroke-width="2"/>` +
             nearPauldron +
             "</g>";
 
           return s + "</g>";
         }
 
-        return { skeleton, skullMissile };
+        return {
+          skeleton,
+          skullMissile,
+        };
       })();
       const skeleton = (o) => SKEL.skeleton(o);
       const SKULL = `<svg width="40" height="40" viewBox="-20 -20 40 40">${SKEL.skullMissile()}</svg>`;
@@ -602,7 +740,12 @@ try {
         if (o.boss) return botFarm(o);
         const h = bBits(o.seed || 0),
           L = BT.LINE;
-        const hood = ["#8a8f9e", "#6f7486", "#9a9fae", "#7c7290"][h % 4],
+        const hood = [
+            "#8a8f9e",
+            "#6f7486",
+            "#9a9fae",
+            "#7c7290",
+          ][h % 4],
           hoodD = "#4c5060",
           acc = (h >>> 3) % 3;
         let s = '<g class="qb-idle">';
@@ -680,7 +823,19 @@ try {
         }
         s += ph;
 
-        s += `<g class="qb-eye">${[0, 1, 2, 3, 4, 5].map((i) => `<circle cx="34.6" cy="${-142 + i * 22}" r="2.6" fill="${i % 3 === 1 ? BT.LIVE : "#46e07a"}"/>`).join("")}</g>`;
+        s += `<g class="qb-eye">${[
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+        ]
+          .map(
+            (i) =>
+              `<circle cx="34.6" cy="${-142 + i * 22}" r="2.6" fill="${i % 3 === 1 ? BT.LIVE : "#46e07a"}"/>`,
+          )
+          .join("")}</g>`;
 
         s +=
           `<rect x="-34" y="-190" width="68" height="40" rx="6" fill="#4a4e5e" ${bOL(3.2)}/><rect x="-29" y="-185" width="58" height="30" rx="3" fill="${BT.SCREEN}"/>` +
@@ -739,27 +894,81 @@ try {
       function spamGirl(o, boss) {
         const h = bBits(o.seed || 0),
           L = BT.LINE,
-          SKIN = ["#ffe2d0", "#f6cdb0", "#e8b896"][(h >>> 5) % 3];
+          SKIN = [
+            "#ffe2d0",
+            "#f6cdb0",
+            "#e8b896",
+          ][(h >>> 5) % 3];
         const HAIR = boss
             ? "#e8622c"
-            : ["#ffd36a", "#5a3a2a", "#2a1c1a", "#ff8fc8", "#b58cff"][h % 5],
+            : [
+                "#ffd36a",
+                "#5a3a2a",
+                "#2a1c1a",
+                "#ff8fc8",
+                "#b58cff",
+              ][h % 5],
           HAIR_D = "rgba(80,20,10,.3)";
-        const EYE = boss ? BT.MAG : ["#3f8cff", "#46b06a", "#8a5a2a"][(h >>> 3) % 3],
-          TOP = boss ? BT.PINK : ["#fff", "#7fd6e6", "#ffe27a"][(h >>> 7) % 3];
+        const EYE = boss
+            ? BT.MAG
+            : [
+                "#3f8cff",
+                "#46b06a",
+                "#8a5a2a",
+              ][(h >>> 3) % 3],
+          TOP = boss
+            ? BT.PINK
+            : [
+                "#fff",
+                "#7fd6e6",
+                "#ffe27a",
+              ][(h >>> 7) % 3];
         let s = '<g class="qb-idle">';
 
         const hs = boss
           ? [
-              [34, -176, 1.3],
-              [50, -140, 1],
-              [-62, -156, 1.1],
-              [58, -100, 0.9],
-              [-30, -192, 0.9],
+              [
+                34,
+                -176,
+                1.3,
+              ],
+              [
+                50,
+                -140,
+                1,
+              ],
+              [
+                -62,
+                -156,
+                1.1,
+              ],
+              [
+                58,
+                -100,
+                0.9,
+              ],
+              [
+                -30,
+                -192,
+                0.9,
+              ],
             ]
           : [
-              [36, -160, 1],
-              [-56, -150, 0.9],
-              [48, -124, 0.8],
+              [
+                36,
+                -160,
+                1,
+              ],
+              [
+                -56,
+                -150,
+                0.9,
+              ],
+              [
+                48,
+                -124,
+                0.8,
+              ],
             ].slice(0, 2 + ((h >>> 9) & 1));
         s += `<g class="qb-eye">${hs.map(([x, y, k]) => bHeart(x, y, k, BT.PINK)).join("")}</g>`;
 
@@ -789,11 +998,31 @@ try {
           bHeart(1, -66, 1.2, boss ? "#fff" : BT.PINK_D) +
           `<g fill="${BT.GOB_D}" opacity=".7"><circle cx="-24" cy="-60" r="2"/><circle cx="24" cy="-70" r="1.6"/><circle cx="-22" cy="-48" r="1.4"/></g>` +
           bChain([
-            [-20, -44, 10],
-            [-10, -42, -10],
-            [0, -41, 10],
-            [10, -42, -10],
-            [20, -44, 10],
+            [
+              -20,
+              -44,
+              10,
+            ],
+            [
+              -10,
+              -42,
+              -10,
+            ],
+            [
+              0,
+              -41,
+              10,
+            ],
+            [
+              10,
+              -42,
+              -10,
+            ],
+            [
+              20,
+              -44,
+              10,
+            ],
           ]);
 
         s += `<path d="M-8 -104 L-9 -92 H9 L8 -104 Z" fill="${BT.GOB}" ${bOL(2.4)}/>`;
@@ -824,12 +1053,36 @@ try {
           bLimb(boss ? "M-20 -86 Q-32 -84 -40 -96" : "M-20 -86 Q-34 -80 -48 -84", BT.GOB, 8) +
           (boss
             ? bChain([
-                [-49, -98, 0],
-                [-59, -100, -12],
-                [-68, -106, -35],
-                [-74, -115, -62],
-                [-75, -126, -95],
-                [-70, -135, -130],
+                [
+                  -49,
+                  -98,
+                  0,
+                ],
+                [
+                  -59,
+                  -100,
+                  -12,
+                ],
+                [
+                  -68,
+                  -106,
+                  -35,
+                ],
+                [
+                  -74,
+                  -115,
+                  -62,
+                ],
+                [
+                  -75,
+                  -126,
+                  -95,
+                ],
+                [
+                  -70,
+                  -135,
+                  -130,
+                ],
               ]) + `<path d="M-66 -142 l7 -1 l-3 6 z" fill="${BT.MAG}" ${bOL(1.4)}/>`
             : `<g transform="translate(-62 -88) rotate(-14)">${bPlane(0.85)}</g>`) +
           `<circle cx="${hx}" cy="${hy}" r="5.6" fill="${BT.GOB}" ${bOL(2)}/><path d="M${hx - 4} ${hy - 3} l2 -3" stroke="#ff5fb0" stroke-width="2.4" stroke-linecap="round"/></g>`;
@@ -841,7 +1094,10 @@ try {
       const KNIFE = `<svg width="44" height="44" viewBox="-22 -22 44 44"><path d="M-16 4 L10 -6 L18 -4 L12 2 L-14 8 Z" fill="#d8dce8" ${O(2.4)}/><path d="M-20 6 l6 -3 l2 5 l-6 3 Z" fill="#6a4a30" ${O(2.2)}/></svg>`;
 
       const GUARDS = (() => {
-        const GD = { INK: "#07050a", RIM: "#4a3f55" };
+        const GD = {
+          INK: "#07050a",
+          RIM: "#4a3f55",
+        };
         const gf = (v) => +(+v).toFixed(1);
         const gRng = (seed) => {
           let a = ((seed >>> 0) ^ 0x9e3779b9) >>> 0;
@@ -853,7 +1109,10 @@ try {
             return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
           };
         };
-        const gLerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+        const gLerp = (a, b, t) => [
+          a[0] + (b[0] - a[0]) * t,
+          a[1] + (b[1] - a[1]) * t,
+        ];
         function gSmooth(pts, closed) {
           const n = pts.length,
             P = (i) => (closed ? pts[(i + n) % n] : pts[Math.max(0, Math.min(n - 1, i))]);
@@ -890,7 +1149,9 @@ try {
           return `M${gf(x + nx * w)} ${gf(y + ny * w)}Q${gf(mx + nx * w * 0.45)} ${gf(my + ny * w * 0.45)} ${gf(ex)} ${gf(ey)}Q${gf(mx - nx * w * 0.45)} ${gf(my - ny * w * 0.45)} ${gf(x - nx * w)} ${gf(y - ny * w)}Z`;
         }
         function gAlong(pts) {
-          const L = [0];
+          const L = [
+            0,
+          ];
           for (let i = 1; i < pts.length; i++)
             L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
           const T = L[L.length - 1];
@@ -900,7 +1161,11 @@ try {
             while (i < L.length - 1 && L[i] < d) i++;
             const u = (d - L[i - 1]) / (L[i] - L[i - 1] || 1),
               p = gLerp(pts[i - 1], pts[i], u);
-            return [p[0], p[1], Math.atan2(pts[i][1] - pts[i - 1][1], pts[i][0] - pts[i - 1][0])];
+            return [
+              p[0],
+              p[1],
+              Math.atan2(pts[i][1] - pts[i - 1][1], pts[i][0] - pts[i - 1][0]),
+            ];
           };
         }
 
@@ -925,10 +1190,20 @@ try {
             const ang = Math.atan2(b[1] - a[1], b[0] - a[0]),
               nx = -Math.sin(ang),
               ny = Math.cos(ang);
-            A.push([p[0] + nx * ws[i], p[1] + ny * ws[i]]);
-            B.push([p[0] - nx * ws[i], p[1] - ny * ws[i]]);
+            A.push([
+              p[0] + nx * ws[i],
+              p[1] + ny * ws[i],
+            ]);
+            B.push([
+              p[0] - nx * ws[i],
+              p[1] - ny * ws[i],
+            ]);
           });
-          return { d: gSmooth(A.concat(B.slice().reverse()), true), A, B };
+          return {
+            d: gSmooth(A.concat(B.slice().reverse()), true),
+            A,
+            B,
+          };
         }
 
         function gHand(R, x, y, a, n, len, spread, col, tip, curl) {
@@ -960,8 +1235,14 @@ try {
             gFur(
               R,
               [
-                [hk[0] - 2, hk[1] - 10],
-                [hk[0] + 1, hk[1]],
+                [
+                  hk[0] - 2,
+                  hk[1] - 10,
+                ],
+                [
+                  hk[0] + 1,
+                  hk[1],
+                ],
               ],
               9,
               9,
@@ -976,10 +1257,22 @@ try {
             claws = "",
             kn = "";
           [
-            [2.42, 15],
-            [2.76, 19],
-            [3.02, 21],
-            [0.55, 8],
+            [
+              2.42,
+              15,
+            ],
+            [
+              2.76,
+              19,
+            ],
+            [
+              3.02,
+              21,
+            ],
+            [
+              0.55,
+              8,
+            ],
           ].forEach(([a, l]) => {
             toes += gStrand(ax, ay, a, l, -l * 0.08, 2.2);
             const ex = ax + Math.cos(a) * l * 0.86,
@@ -1020,8 +1313,14 @@ try {
               a = D(t),
               w =
                 bw * Math.sin(Math.PI * Math.min(1, 0.1 + t * 0.9)) ** 0.6 * Math.min(1, t / 0.08);
-            const l = [p[0] + Math.cos(a - 1.05) * w, p[1] + Math.sin(a - 1.05) * w],
-              r = [p[0] + Math.cos(a + 1.05) * w, p[1] + Math.sin(a + 1.05) * w];
+            const l = [
+                p[0] + Math.cos(a - 1.05) * w,
+                p[1] + Math.sin(a - 1.05) * w,
+              ],
+              r = [
+                p[0] + Math.cos(a + 1.05) * w,
+                p[1] + Math.sin(a + 1.05) * w,
+              ];
             A.push(l);
             Bs.push(r);
             if (i > 0 && i < N)
@@ -1053,11 +1352,21 @@ try {
               B = Ls.map((p, i) => gLerp(p, Rs[i], cuts[k + 1]));
             const tip = gLerp(A[N], B[N], 0.5 + (R() - 0.5) * 0.3);
             tip[1] += hem * (0.5 + R() * 0.9);
-            s += `<path d="${gPoly(A.concat([tip], B.reverse()))}" fill="${cols[k % cols.length]}" stroke="${GD.INK}" stroke-width=".7" stroke-linejoin="round"/>`;
+            s += `<path d="${gPoly(
+              A.concat(
+                [
+                  tip,
+                ],
+                B.reverse(),
+              ),
+            )}" fill="${cols[k % cols.length]}" stroke="${GD.INK}" stroke-width=".7" stroke-linejoin="round"/>`;
           }
           if (edge)
             s += gLine(gSmooth(Ls, false), edge, 1.3) + gLine(gSmooth(Rs, false), edge, 1.1);
-          return { s, at };
+          return {
+            s,
+            at,
+          };
         }
 
         function gFeathers(R, Lf, Rf, col, fw, fl, rows, edge) {
@@ -1082,8 +1391,14 @@ try {
                 s += `<path d="M0 ${gf(l * 0.15)}L${gf((R() - 0.5) * 2)} ${gf(l * 0.8)}" transform="translate(${gf(x)} ${gf(y - fl * 0.3)}) rotate(${gf(tilt)})" stroke="#ffffff" stroke-opacity=".07" stroke-width=".9"/>`;
             }
           }
-          const L = [...Array(12)].map((_, i) => at(0, i / 11)),
-            Rr = [...Array(12)].map((_, i) => at(1, i / 11)).reverse();
+          const L = [
+              ...Array(12),
+            ].map((_, i) => at(0, i / 11)),
+            Rr = [
+              ...Array(12),
+            ]
+              .map((_, i) => at(1, i / 11))
+              .reverse();
           return {
             s:
               gPath(gSmooth(L.concat(Rr), true), "#0c090c") +
@@ -1132,13 +1447,34 @@ try {
 
         function gGlowRing(R, x, y, r, rot, cols) {
           const pts = [
-            [0, -1.25],
-            [0.72, -0.35],
-            [0.66, 0.42],
-            [0, 1.1],
-            [-0.66, 0.42],
-            [-0.72, -0.35],
-          ].map(([x, y]) => [x * r * (0.92 + R() * 0.16), y * r * (0.92 + R() * 0.16)]);
+            [
+              0,
+              -1.25,
+            ],
+            [
+              0.72,
+              -0.35,
+            ],
+            [
+              0.66,
+              0.42,
+            ],
+            [
+              0,
+              1.1,
+            ],
+            [
+              -0.66,
+              0.42,
+            ],
+            [
+              -0.72,
+              -0.35,
+            ],
+          ].map(([x, y]) => [
+            x * r * (0.92 + R() * 0.16),
+            y * r * (0.92 + R() * 0.16),
+          ]);
           const d = gSmooth(pts, true);
           return `<g transform="translate(${gf(x)} ${gf(y)}) rotate(${gf(rot)})"><path d="${d}" fill="#0b0709"/>${gLine(d, cols[0], r * 0.55 + 4, 0.16)}${gLine(d, cols[1], r * 0.22 + 2.4, 0.55)}${gLine(d, cols[2], 1.6)}</g>`;
         }
@@ -1175,11 +1511,24 @@ try {
           s += gLeg(
             R,
             [
-              [-16, -46],
-              [-25, -24],
-              [-21, -7],
+              [
+                -16,
+                -46,
+              ],
+              [
+                -25,
+                -24,
+              ],
+              [
+                -21,
+                -7,
+              ],
             ],
-            [6, 4, 3.4],
+            [
+              6,
+              4,
+              3.4,
+            ],
             "#0d090e",
             "#1c141c",
             "#5a4a52",
@@ -1187,11 +1536,24 @@ try {
           s += gLeg(
             R,
             [
-              [15, -46],
-              [21, -24],
-              [17, -7],
+              [
+                15,
+                -46,
+              ],
+              [
+                21,
+                -24,
+              ],
+              [
+                17,
+                -7,
+              ],
             ],
-            [6, 4, 3.4],
+            [
+              6,
+              4,
+              3.4,
+            ],
             "#0b080c",
             "#1c141c",
             "#5a4a52",
@@ -1209,8 +1571,14 @@ try {
           };
           const far = gFeathers(
             R,
-            (v) => [3 + 8 * v + 2 * Math.sin(Math.PI * v), -172 + 132 * v],
-            (v) => [34 + 32 * v + 10 * Math.sin(Math.PI * v * 0.9), -180 + 136 * v],
+            (v) => [
+              3 + 8 * v + 2 * Math.sin(Math.PI * v),
+              -172 + 132 * v,
+            ],
+            (v) => [
+              34 + 32 * v + 10 * Math.sin(Math.PI * v * 0.9),
+              -180 + 136 * v,
+            ],
             mcol(true),
             7,
             21,
@@ -1218,8 +1586,14 @@ try {
           );
           const near = gFeathers(
             R,
-            (v) => [-36 - 30 * v - 7 * Math.sin(Math.PI * v * 0.9), -178 + 138 * v],
-            (v) => [-2 + 9 * v + 3 * Math.sin(Math.PI * v), -170 + 134 * v],
+            (v) => [
+              -36 - 30 * v - 7 * Math.sin(Math.PI * v * 0.9),
+              -178 + 138 * v,
+            ],
+            (v) => [
+              -2 + 9 * v + 3 * Math.sin(Math.PI * v),
+              -170 + 134 * v,
+            ],
             mcol(false),
             7,
             21,
@@ -1228,7 +1602,9 @@ try {
           s += far.s + near.s;
           s += gLine(
             gSmooth(
-              [...Array(10)].map((_, i) => near.at(1, i / 9)),
+              [
+                ...Array(10),
+              ].map((_, i) => near.at(1, i / 9)),
               false,
             ),
             GD.INK,
@@ -1246,18 +1622,54 @@ try {
           s += spots(
             near,
             [
-              [0.28, 0.3, 4],
-              [0.62, 0.46, 4.6],
-              [0.22, 0.62, 3.6],
-              [0.7, 0.74, 4.2],
-              [0.42, 0.86, 3.4],
-              [0.5, 0.16, 3],
+              [
+                0.28,
+                0.3,
+                4,
+              ],
+              [
+                0.62,
+                0.46,
+                4.6,
+              ],
+              [
+                0.22,
+                0.62,
+                3.6,
+              ],
+              [
+                0.7,
+                0.74,
+                4.2,
+              ],
+              [
+                0.42,
+                0.86,
+                3.4,
+              ],
+              [
+                0.5,
+                0.16,
+                3,
+              ],
             ].concat(
               boss
                 ? [
-                    [0.84, 0.3, 3.2],
-                    [0.14, 0.84, 3],
-                    [0.82, 0.9, 3],
+                    [
+                      0.84,
+                      0.3,
+                      3.2,
+                    ],
+                    [
+                      0.14,
+                      0.84,
+                      3,
+                    ],
+                    [
+                      0.82,
+                      0.9,
+                      3,
+                    ],
                   ]
                 : [],
             ),
@@ -1265,15 +1677,39 @@ try {
           s += spots(
             far,
             [
-              [0.26, 0.28, 3.6],
-              [0.5, 0.5, 4.2],
-              [0.3, 0.76, 3.6],
-              [0.62, 0.9, 3],
+              [
+                0.26,
+                0.28,
+                3.6,
+              ],
+              [
+                0.5,
+                0.5,
+                4.2,
+              ],
+              [
+                0.3,
+                0.76,
+                3.6,
+              ],
+              [
+                0.62,
+                0.9,
+                3,
+              ],
             ].concat(
               boss
                 ? [
-                    [0.4, 0.14, 3],
-                    [0.7, 0.66, 3.4],
+                    [
+                      0.4,
+                      0.14,
+                      3,
+                    ],
+                    [
+                      0.7,
+                      0.66,
+                      3.4,
+                    ],
                   ]
                 : [],
             ),
@@ -1283,12 +1719,29 @@ try {
 
           const fa = gLimb(
             [
-              [28, -166],
-              [36, -134],
-              [26, -116],
-              [12, -110],
+              [
+                28,
+                -166,
+              ],
+              [
+                36,
+                -134,
+              ],
+              [
+                26,
+                -116,
+              ],
+              [
+                12,
+                -110,
+              ],
             ],
-            [6, 4.4, 3.6, 3],
+            [
+              6,
+              4.4,
+              3.6,
+              3,
+            ],
           );
           s +=
             gShape(fa.d, "#0c080d", GD.RIM, 1) +
@@ -1296,8 +1749,14 @@ try {
               gFur(
                 R,
                 [
-                  [31, -160],
-                  [36, -138],
+                  [
+                    31,
+                    -160,
+                  ],
+                  [
+                    36,
+                    -138,
+                  ],
                 ],
                 6,
                 7,
@@ -1313,13 +1772,34 @@ try {
           let arm = gShape(
             gLimb(
               [
-                [-32, -170],
-                [-50, -156],
-                [-64, -136],
-                [-68, -116],
-                [-70, -100],
+                [
+                  -32,
+                  -170,
+                ],
+                [
+                  -50,
+                  -156,
+                ],
+                [
+                  -64,
+                  -136,
+                ],
+                [
+                  -68,
+                  -116,
+                ],
+                [
+                  -70,
+                  -100,
+                ],
               ],
-              [6.4, 5.6, 4.6, 3.8, 3.2],
+              [
+                6.4,
+                5.6,
+                4.6,
+                3.8,
+                3.2,
+              ],
             ).d,
             "#0d090e",
             GD.RIM,
@@ -1329,8 +1809,14 @@ try {
             gFur(
               R,
               [
-                [-40, -166],
-                [-62, -140],
+                [
+                  -40,
+                  -166,
+                ],
+                [
+                  -62,
+                  -140,
+                ],
               ],
               8,
               8,
@@ -1356,16 +1842,46 @@ try {
           s += `<g class="qb-arm" style="transform-origin:-32px -170px">${arm}</g>`;
 
           const ruff = [
-            [-48, -188],
-            [-42, -214],
-            [-18, -228],
-            [16, -228],
-            [42, -214],
-            [50, -188],
-            [42, -164],
-            [18, -150],
-            [-14, -148],
-            [-42, -160],
+            [
+              -48,
+              -188,
+            ],
+            [
+              -42,
+              -214,
+            ],
+            [
+              -18,
+              -228,
+            ],
+            [
+              16,
+              -228,
+            ],
+            [
+              42,
+              -214,
+            ],
+            [
+              50,
+              -188,
+            ],
+            [
+              42,
+              -164,
+            ],
+            [
+              18,
+              -150,
+            ],
+            [
+              -14,
+              -148,
+            ],
+            [
+              -42,
+              -160,
+            ],
           ];
           s += gShape(gSmooth(ruff, true), "#6a1014", "#2a0608", 1);
           {
@@ -1401,19 +1917,48 @@ try {
             s += items.map(([, d, c]) => `<path d="${d}" fill="${c}"/>`).join("");
           }
           s += gPath(
-            gFur(R, ruff.concat([ruff[0]]), 70, 10, 1.6, (tg) => tg - Math.PI / 2, 0.7, 0.5),
+            gFur(
+              R,
+              ruff.concat([
+                ruff[0],
+              ]),
+              70,
+              10,
+              1.6,
+              (tg) => tg - Math.PI / 2,
+              0.7,
+              0.5,
+            ),
             "#8a161a",
           );
           s += gPath(
             gFur(
               R,
               [
-                [-46, -170],
-                [-30, -156],
-                [-10, -150],
-                [12, -150],
-                [32, -156],
-                [48, -172],
+                [
+                  -46,
+                  -170,
+                ],
+                [
+                  -30,
+                  -156,
+                ],
+                [
+                  -10,
+                  -150,
+                ],
+                [
+                  12,
+                  -150,
+                ],
+                [
+                  32,
+                  -156,
+                ],
+                [
+                  48,
+                  -172,
+                ],
               ],
               72,
               16,
@@ -1428,12 +1973,30 @@ try {
             gFur(
               R,
               [
-                [-44, -168],
-                [-28, -156],
-                [-8, -151],
-                [14, -151],
-                [34, -158],
-                [46, -172],
+                [
+                  -44,
+                  -168,
+                ],
+                [
+                  -28,
+                  -156,
+                ],
+                [
+                  -8,
+                  -151,
+                ],
+                [
+                  14,
+                  -151,
+                ],
+                [
+                  34,
+                  -158,
+                ],
+                [
+                  46,
+                  -172,
+                ],
               ],
               22,
               11,
@@ -1448,11 +2011,26 @@ try {
             gFur(
               R,
               [
-                [-40, -172],
-                [-20, -162],
-                [0, -160],
-                [22, -162],
-                [40, -174],
+                [
+                  -40,
+                  -172,
+                ],
+                [
+                  -20,
+                  -162,
+                ],
+                [
+                  0,
+                  -160,
+                ],
+                [
+                  22,
+                  -162,
+                ],
+                [
+                  40,
+                  -174,
+                ],
               ],
               26,
               9,
@@ -1468,45 +2046,129 @@ try {
           if (boss) {
             let cr = "";
             [
-              [-38, -232, -2.3],
-              [-30, -246, -2],
-              [-16, -254, -1.75],
-              [2, -256, -1.45],
-              [18, -252, -1.2],
-              [32, -242, -0.95],
-              [40, -228, -0.7],
+              [
+                -38,
+                -232,
+                -2.3,
+              ],
+              [
+                -30,
+                -246,
+                -2,
+              ],
+              [
+                -16,
+                -254,
+                -1.75,
+              ],
+              [
+                2,
+                -256,
+                -1.45,
+              ],
+              [
+                18,
+                -252,
+                -1.2,
+              ],
+              [
+                32,
+                -242,
+                -0.95,
+              ],
+              [
+                40,
+                -228,
+                -0.7,
+              ],
             ].forEach(([x, y, a]) => {
               cr += gStrand(x, y, a, 18 + R() * 10, (R() - 0.5) * 6, 2.6);
             });
             s += gShape(cr, "#e4d6c0", "#2a2026", 0.8);
           }
           const cap = [
-            [-34, -210],
-            [-38, -230],
-            [-26, -246],
-            [-6, -253],
-            [16, -249],
-            [30, -235],
-            [34, -214],
-            [20, -206],
-            [0, -208],
-            [-18, -206],
+            [
+              -34,
+              -210,
+            ],
+            [
+              -38,
+              -230,
+            ],
+            [
+              -26,
+              -246,
+            ],
+            [
+              -6,
+              -253,
+            ],
+            [
+              16,
+              -249,
+            ],
+            [
+              30,
+              -235,
+            ],
+            [
+              34,
+              -214,
+            ],
+            [
+              20,
+              -206,
+            ],
+            [
+              0,
+              -208,
+            ],
+            [
+              -18,
+              -206,
+            ],
           ];
           s +=
             gShape(gSmooth(cap, true), "#09060a", "#1a1420", 1) +
             gPath(
-              gFur(R, cap.slice(6).concat([cap[0]]), 40, 22, 1.3, Math.PI / 2, 0.3, 0.4),
+              gFur(
+                R,
+                cap.slice(6).concat([
+                  cap[0],
+                ]),
+                40,
+                22,
+                1.3,
+                Math.PI / 2,
+                0.3,
+                0.4,
+              ),
               "#09060a",
             );
           s += gPath(
             gFur(
               R,
               [
-                [-36, -232],
-                [-26, -247],
-                [-6, -254],
-                [16, -250],
-                [30, -236],
+                [
+                  -36,
+                  -232,
+                ],
+                [
+                  -26,
+                  -247,
+                ],
+                [
+                  -6,
+                  -254,
+                ],
+                [
+                  16,
+                  -250,
+                ],
+                [
+                  30,
+                  -236,
+                ],
               ],
               60,
               34,
@@ -1521,10 +2183,22 @@ try {
             gFur(
               R,
               [
-                [-30, -246],
-                [-6, -252],
-                [20, -248],
-                [38, -230],
+                [
+                  -30,
+                  -246,
+                ],
+                [
+                  -6,
+                  -252,
+                ],
+                [
+                  20,
+                  -248,
+                ],
+                [
+                  38,
+                  -230,
+                ],
               ],
               26,
               22,
@@ -1538,25 +2212,67 @@ try {
           );
 
           const face = [
-            [-27, -229],
-            [-17, -238],
-            [-5, -235],
-            [-1, -221],
-            [-5, -205],
-            [-13, -196],
-            [-21, -201],
-            [-27, -215],
+            [
+              -27,
+              -229,
+            ],
+            [
+              -17,
+              -238,
+            ],
+            [
+              -5,
+              -235,
+            ],
+            [
+              -1,
+              -221,
+            ],
+            [
+              -5,
+              -205,
+            ],
+            [
+              -13,
+              -196,
+            ],
+            [
+              -21,
+              -201,
+            ],
+            [
+              -27,
+              -215,
+            ],
           ];
           s += gShape(gSmooth(face, true), "#dacdb4", "#2a2228", 0.9);
           s += gPath(
             gSmooth(
               [
-                [-5, -234],
-                [-1, -221],
-                [-5, -205],
-                [-12, -197],
-                [-8, -210],
-                [-7, -226],
+                [
+                  -5,
+                  -234,
+                ],
+                [
+                  -1,
+                  -221,
+                ],
+                [
+                  -5,
+                  -205,
+                ],
+                [
+                  -12,
+                  -197,
+                ],
+                [
+                  -8,
+                  -210,
+                ],
+                [
+                  -7,
+                  -226,
+                ],
               ],
               true,
             ),
@@ -1566,10 +2282,22 @@ try {
             gPath(
               gSmooth(
                 [
-                  [-25, -224],
-                  [-19, -226],
-                  [-14, -222],
-                  [-19, -218],
+                  [
+                    -25,
+                    -224,
+                  ],
+                  [
+                    -19,
+                    -226,
+                  ],
+                  [
+                    -14,
+                    -222,
+                  ],
+                  [
+                    -19,
+                    -218,
+                  ],
                 ],
                 true,
               ),
@@ -1579,10 +2307,22 @@ try {
             gPath(
               gSmooth(
                 [
-                  [-11, -225],
-                  [-6, -226],
-                  [-3, -222],
-                  [-8, -219],
+                  [
+                    -11,
+                    -225,
+                  ],
+                  [
+                    -6,
+                    -226,
+                  ],
+                  [
+                    -3,
+                    -222,
+                  ],
+                  [
+                    -8,
+                    -219,
+                  ],
                 ],
                 true,
               ),
@@ -1595,9 +2335,18 @@ try {
             gFur(
               R,
               [
-                [-20, -203],
-                [-14, -198],
-                [-8, -203],
+                [
+                  -20,
+                  -203,
+                ],
+                [
+                  -14,
+                  -198,
+                ],
+                [
+                  -8,
+                  -203,
+                ],
               ],
               16,
               18,
@@ -1613,10 +2362,22 @@ try {
             gFur(
               R,
               [
-                [-46, -214],
-                [-42, -232],
-                [-34, -242],
-                [-26, -246],
+                [
+                  -46,
+                  -214,
+                ],
+                [
+                  -42,
+                  -232,
+                ],
+                [
+                  -34,
+                  -242,
+                ],
+                [
+                  -26,
+                  -246,
+                ],
               ],
               40,
               96,
@@ -1631,8 +2392,14 @@ try {
             gFur(
               R,
               [
-                [-44, -220],
-                [-30, -242],
+                [
+                  -44,
+                  -220,
+                ],
+                [
+                  -30,
+                  -242,
+                ],
               ],
               16,
               84,
@@ -1648,10 +2415,22 @@ try {
             gFur(
               R,
               [
-                [10, -248],
-                [30, -240],
-                [44, -222],
-                [46, -206],
+                [
+                  10,
+                  -248,
+                ],
+                [
+                  30,
+                  -240,
+                ],
+                [
+                  44,
+                  -222,
+                ],
+                [
+                  46,
+                  -206,
+                ],
               ],
               30,
               56,
@@ -1666,8 +2445,14 @@ try {
             gFur(
               R,
               [
-                [16, -246],
-                [40, -228],
+                [
+                  16,
+                  -246,
+                ],
+                [
+                  40,
+                  -228,
+                ],
               ],
               10,
               46,
@@ -1683,8 +2468,14 @@ try {
             gFur(
               R,
               [
-                [-28, -232],
-                [-27, -222],
+                [
+                  -28,
+                  -232,
+                ],
+                [
+                  -27,
+                  -222,
+                ],
               ],
               4,
               26,
@@ -1708,7 +2499,11 @@ try {
           o = o || {};
           const boss = !!o.boss,
             R = gRng((o.seed || 0) * 13 + 5),
-            GL = ["#ff5a14", "#ff8a24", "#ffd23a"];
+            GL = [
+              "#ff5a14",
+              "#ff8a24",
+              "#ffd23a",
+            ];
           let s = '<g class="qb-idle">';
           if (boss)
             s +=
@@ -1720,33 +2515,96 @@ try {
 
           const wing = (sx) => {
             const p = [
-              [-30, -122],
-              [-52, -96],
-              [-70, -56],
-              [-82, -20],
-              [-76, 0],
-              [-58, -4],
-              [-44, -30],
-              [-32, -76],
-            ].map(([x, y]) => [x * sx, y]);
+              [
+                -30,
+                -122,
+              ],
+              [
+                -52,
+                -96,
+              ],
+              [
+                -70,
+                -56,
+              ],
+              [
+                -82,
+                -20,
+              ],
+              [
+                -76,
+                0,
+              ],
+              [
+                -58,
+                -4,
+              ],
+              [
+                -44,
+                -30,
+              ],
+              [
+                -32,
+                -76,
+              ],
+            ].map(([x, y]) => [
+              x * sx,
+              y,
+            ]);
             const q = [
-              [-36, -106],
-              [-52, -82],
-              [-66, -46],
-              [-74, -14],
-              [-62, -10],
-              [-48, -34],
-              [-38, -70],
-            ].map(([x, y]) => [x * sx, y]);
+              [
+                -36,
+                -106,
+              ],
+              [
+                -52,
+                -82,
+              ],
+              [
+                -66,
+                -46,
+              ],
+              [
+                -74,
+                -14,
+              ],
+              [
+                -62,
+                -10,
+              ],
+              [
+                -48,
+                -34,
+              ],
+              [
+                -38,
+                -70,
+              ],
+            ].map(([x, y]) => [
+              x * sx,
+              y,
+            ]);
             let w =
               `<path d="${gSmooth(p, true)}" fill="#ff6a1a" opacity=".14" stroke="#ff6a1a" stroke-width="7" stroke-opacity=".12"/>` +
               gShape(gSmooth(p, true), "#a83c14", "#e0702a", 1.2) +
               gPath(gSmooth(q, true), "#e8822a", 0.8);
             w += gPath(gFur(R, q.slice(1, 5), 20, 10, 2.4, Math.PI / 2, 1.2, 0.8), "#ffc04a", 0.55);
             w += [
-              [-52, -40, 3],
-              [-60, -22, 2.4],
-              [-44, -64, 2.2],
+              [
+                -52,
+                -40,
+                3,
+              ],
+              [
+                -60,
+                -22,
+                2.4,
+              ],
+              [
+                -44,
+                -64,
+                2.2,
+              ],
             ]
               .map(
                 ([x, y, r]) =>
@@ -1765,11 +2623,24 @@ try {
           s += gLeg(
             R,
             [
-              [-14, -44],
-              [-23, -24],
-              [-19, -7],
+              [
+                -14,
+                -44,
+              ],
+              [
+                -23,
+                -24,
+              ],
+              [
+                -19,
+                -7,
+              ],
             ],
-            [5.6, 3.8, 3.2],
+            [
+              5.6,
+              3.8,
+              3.2,
+            ],
             "#0d090e",
             "#1c141c",
             "#4a3e46",
@@ -1777,11 +2648,24 @@ try {
           s += gLeg(
             R,
             [
-              [14, -44],
-              [20, -24],
-              [16, -7],
+              [
+                14,
+                -44,
+              ],
+              [
+                20,
+                -24,
+              ],
+              [
+                16,
+                -7,
+              ],
             ],
-            [5.6, 3.8, 3.2],
+            [
+              5.6,
+              3.8,
+              3.2,
+            ],
             "#0b080c",
             "#1c141c",
             "#4a3e46",
@@ -1794,8 +2678,14 @@ try {
           };
           const far = gFeathers(
             R,
-            (v) => [2 + 8 * v, -192 + 150 * v],
-            (v) => [22 + 36 * v + 12 * Math.sin(Math.PI * v * 0.9), -200 + 154 * v],
+            (v) => [
+              2 + 8 * v,
+              -192 + 150 * v,
+            ],
+            (v) => [
+              22 + 36 * v + 12 * Math.sin(Math.PI * v * 0.9),
+              -200 + 154 * v,
+            ],
             ecol,
             8,
             19,
@@ -1803,8 +2693,14 @@ try {
           );
           const near = gFeathers(
             R,
-            (v) => [-24 - 32 * v - 10 * Math.sin(Math.PI * v * 0.9), -196 + 154 * v],
-            (v) => [-1 + 8 * v + 3 * Math.sin(Math.PI * v), -190 + 150 * v],
+            (v) => [
+              -24 - 32 * v - 10 * Math.sin(Math.PI * v * 0.9),
+              -196 + 154 * v,
+            ],
+            (v) => [
+              -1 + 8 * v + 3 * Math.sin(Math.PI * v),
+              -190 + 150 * v,
+            ],
             ecol,
             8,
             19,
@@ -1815,7 +2711,9 @@ try {
             near.s +
             gLine(
               gSmooth(
-                [...Array(10)].map((_, i) => near.at(1, i / 9)),
+                [
+                  ...Array(10),
+                ].map((_, i) => near.at(1, i / 9)),
                 false,
               ),
               "#000",
@@ -1841,10 +2739,32 @@ try {
             rings(
               near,
               [
-                [0.5, 0.2, 4],
-                [0.45, 0.46, 9],
-                [0.42, 0.74, 7],
-              ].concat(boss ? [[0.18, 0.6, 4]] : []),
+                [
+                  0.5,
+                  0.2,
+                  4,
+                ],
+                [
+                  0.45,
+                  0.46,
+                  9,
+                ],
+                [
+                  0.42,
+                  0.74,
+                  7,
+                ],
+              ].concat(
+                boss
+                  ? [
+                      [
+                        0.18,
+                        0.6,
+                        4,
+                      ],
+                    ]
+                  : [],
+              ),
             ) +
             chev(near, 0.45, 0.6, 0.25) +
             chev(near, 0.42, 0.88, 0.28);
@@ -1852,16 +2772,40 @@ try {
             rings(
               far,
               [
-                [0.4, 0.14, 3.4],
-                [0.55, 0.38, 10],
-                [0.48, 0.68, 8],
-              ].concat(boss ? [[0.8, 0.5, 4]] : []),
+                [
+                  0.4,
+                  0.14,
+                  3.4,
+                ],
+                [
+                  0.55,
+                  0.38,
+                  10,
+                ],
+                [
+                  0.48,
+                  0.68,
+                  8,
+                ],
+              ].concat(
+                boss
+                  ? [
+                      [
+                        0.8,
+                        0.5,
+                        4,
+                      ],
+                    ]
+                  : [],
+              ),
             ) +
             chev(far, 0.52, 0.54, 0.3) +
             chev(far, 0.5, 0.84, 0.3);
           s += `<g transform="translate(-12 -170)"><circle r="7" fill="#d8f05a" opacity=".16"/><circle r="4.4" fill="#0b0709" stroke="#d8f05a" stroke-width="1.8"/></g>`;
 
-          s += [...Array(boss ? 14 : 7)]
+          s += [
+            ...Array(boss ? 14 : 7),
+          ]
             .map(
               () =>
                 `<circle cx="${gf((R() - 0.5) * 110)}" cy="${gf(-20 - R() * 180)}" r="${gf(0.6 + R() * 1.2)}" fill="${GL[1 + ((R() * 2) | 0)]}" opacity="${gf(0.5 + R() * 0.5)}"/>`,
@@ -1871,13 +2815,34 @@ try {
           let arm = gShape(
             gLimb(
               [
-                [-26, -180],
-                [-44, -164],
-                [-52, -136],
-                [-54, -112],
-                [-54, -98],
+                [
+                  -26,
+                  -180,
+                ],
+                [
+                  -44,
+                  -164,
+                ],
+                [
+                  -52,
+                  -136,
+                ],
+                [
+                  -54,
+                  -112,
+                ],
+                [
+                  -54,
+                  -98,
+                ],
               ],
-              [6.2, 5.4, 4.4, 3.6, 3],
+              [
+                6.2,
+                5.4,
+                4.4,
+                3.6,
+                3,
+              ],
             ).d,
             "#0d090e",
             GD.RIM,
@@ -1887,8 +2852,14 @@ try {
             gFur(
               R,
               [
-                [-36, -176],
-                [-50, -150],
+                [
+                  -36,
+                  -176,
+                ],
+                [
+                  -50,
+                  -150,
+                ],
               ],
               10,
               9,
@@ -1903,27 +2874,71 @@ try {
           s += `<g class="qb-arm" style="transform-origin:-26px -180px">${arm}</g>`;
 
           const col = [
-            [-34, -186],
-            [-26, -204],
-            [0, -210],
-            [26, -204],
-            [34, -186],
-            [18, -176],
-            [-18, -176],
+            [
+              -34,
+              -186,
+            ],
+            [
+              -26,
+              -204,
+            ],
+            [
+              0,
+              -210,
+            ],
+            [
+              26,
+              -204,
+            ],
+            [
+              34,
+              -186,
+            ],
+            [
+              18,
+              -176,
+            ],
+            [
+              -18,
+              -176,
+            ],
           ];
           s += gShape(gSmooth(col, true), "#141015", "#2a2230", 1);
           s += gPath(
-            gFur(R, col.concat([col[0]]), 60, 12, 2, (tg) => tg - Math.PI / 2, 0.9, 0.6),
+            gFur(
+              R,
+              col.concat([
+                col[0],
+              ]),
+              60,
+              12,
+              2,
+              (tg) => tg - Math.PI / 2,
+              0.9,
+              0.6,
+            ),
             "#1d161c",
           );
           s += gPath(
             gFur(
               R,
               [
-                [-30, -184],
-                [-10, -180],
-                [10, -180],
-                [30, -184],
+                [
+                  -30,
+                  -184,
+                ],
+                [
+                  -10,
+                  -180,
+                ],
+                [
+                  10,
+                  -180,
+                ],
+                [
+                  30,
+                  -184,
+                ],
               ],
               24,
               12,
@@ -1936,13 +2951,34 @@ try {
           );
 
           const hood = [
-            [-28, -196],
-            [-30, -222],
-            [-16, -242],
-            [6, -244],
-            [24, -228],
-            [26, -200],
-            [0, -198],
+            [
+              -28,
+              -196,
+            ],
+            [
+              -30,
+              -222,
+            ],
+            [
+              -16,
+              -242,
+            ],
+            [
+              6,
+              -244,
+            ],
+            [
+              24,
+              -228,
+            ],
+            [
+              26,
+              -200,
+            ],
+            [
+              0,
+              -198,
+            ],
           ];
           s +=
             gShape(gSmooth(hood, true), "#120d11", GD.RIM, 1.2) +
@@ -1951,12 +2987,30 @@ try {
               "#120d11",
             );
           const mask = [
-            [-28, -224],
-            [-17, -234],
-            [-2, -228],
-            [1, -212],
-            [-10, -198],
-            [-22, -204],
+            [
+              -28,
+              -224,
+            ],
+            [
+              -17,
+              -234,
+            ],
+            [
+              -2,
+              -228,
+            ],
+            [
+              1,
+              -212,
+            ],
+            [
+              -10,
+              -198,
+            ],
+            [
+              -22,
+              -204,
+            ],
           ];
           s +=
             gShape(gSmooth(mask, true), "#08060a", "#2a2230", 0.9) +
@@ -1969,13 +3023,24 @@ try {
           o = o || {};
           const boss = !!o.boss,
             R = gRng((o.seed || 0) * 17 + 3),
-            GR = ["#2e5a22", "#8ab83a", "#c8e85a"],
+            GR = [
+              "#2e5a22",
+              "#8ab83a",
+              "#c8e85a",
+            ],
             TE = "#2a8a8a";
           let s = '<g class="qb-idle">';
           if (boss)
             s +=
               gWisps(R, 0, -150, "#6ad03a", 30, 140) +
-              `<g transform="translate(-8 -212)"><circle r="36" fill="none" stroke="#8ad03a" stroke-width="9" opacity=".14"/><circle r="36" fill="none" stroke="#a8e04a" stroke-width="2.6" opacity=".6"/><circle r="36" fill="none" stroke="#e6ff9a" stroke-width=".9"/>${[...Array(8)].map((_, i) => `<path d="M0 -36 l3 -6 l-3 -6 l-3 6 Z" fill="#a8e04a" transform="rotate(${i * 45})"/>`).join("")}</g>`;
+              `<g transform="translate(-8 -212)"><circle r="36" fill="none" stroke="#8ad03a" stroke-width="9" opacity=".14"/><circle r="36" fill="none" stroke="#a8e04a" stroke-width="2.6" opacity=".6"/><circle r="36" fill="none" stroke="#e6ff9a" stroke-width=".9"/>${[
+                ...Array(8),
+              ]
+                .map(
+                  (_, i) =>
+                    `<path d="M0 -36 l3 -6 l-3 -6 l-3 6 Z" fill="#a8e04a" transform="rotate(${i * 45})"/>`,
+                )
+                .join("")}</g>`;
           s += `<ellipse cx="0" cy="1" rx="66" ry="6.5" fill="#000" opacity=".4"/>`;
 
           const comb = (x0, y0, cx, cy, x1, y1) => {
@@ -1999,26 +3064,78 @@ try {
 
           const wing = (sx, big) => {
             const k = big ? 1.08 : 1,
-              P = (pts) => pts.map(([x, y]) => [x * sx * k, y]);
+              P = (pts) =>
+                pts.map(([x, y]) => [
+                  x * sx * k,
+                  y,
+                ]);
             const out = P([
-              [-20, -132],
-              [-40, -116],
-              [-56, -90],
-              [-68, -60],
-              [-74, -36],
-              [-70, -18],
+              [
+                -20,
+                -132,
+              ],
+              [
+                -40,
+                -116,
+              ],
+              [
+                -56,
+                -90,
+              ],
+              [
+                -68,
+                -60,
+              ],
+              [
+                -74,
+                -36,
+              ],
+              [
+                -70,
+                -18,
+              ],
             ]);
             const body = P([
-              [-20, -132],
-              [-40, -116],
-              [-56, -90],
-              [-68, -60],
-              [-74, -36],
-              [-70, -18],
-              [-58, -20],
-              [-46, -40],
-              [-34, -72],
-              [-22, -104],
+              [
+                -20,
+                -132,
+              ],
+              [
+                -40,
+                -116,
+              ],
+              [
+                -56,
+                -90,
+              ],
+              [
+                -68,
+                -60,
+              ],
+              [
+                -74,
+                -36,
+              ],
+              [
+                -70,
+                -18,
+              ],
+              [
+                -58,
+                -20,
+              ],
+              [
+                -46,
+                -40,
+              ],
+              [
+                -34,
+                -72,
+              ],
+              [
+                -22,
+                -104,
+              ],
             ]);
             const A = gAlong(out),
               saw = [];
@@ -2026,25 +3143,61 @@ try {
               const [x, y, tg] = A(i / 34),
                 o = i % 2 ? 2.5 + R() * 6 : 0,
                 nA = tg + (Math.PI / 2) * sx;
-              saw.push([x + Math.cos(nA) * o, y + Math.sin(nA) * o]);
+              saw.push([
+                x + Math.cos(nA) * o,
+                y + Math.sin(nA) * o,
+              ]);
             }
             const inner = P([
-              [-58, -20],
-              [-46, -40],
-              [-34, -72],
-              [-22, -104],
+              [
+                -58,
+                -20,
+              ],
+              [
+                -46,
+                -40,
+              ],
+              [
+                -34,
+                -72,
+              ],
+              [
+                -22,
+                -104,
+              ],
             ]);
             let w = gShape(gPoly(saw.concat(inner)), "#122016", "#4a7a3a", 1.1);
             w += gPath(
               gSmooth(
                 P([
-                  [-24, -124],
-                  [-42, -104],
-                  [-56, -74],
-                  [-64, -44],
-                  [-60, -28],
-                  [-48, -46],
-                  [-34, -84],
+                  [
+                    -24,
+                    -124,
+                  ],
+                  [
+                    -42,
+                    -104,
+                  ],
+                  [
+                    -56,
+                    -74,
+                  ],
+                  [
+                    -64,
+                    -44,
+                  ],
+                  [
+                    -60,
+                    -28,
+                  ],
+                  [
+                    -48,
+                    -46,
+                  ],
+                  [
+                    -34,
+                    -84,
+                  ],
                 ]),
                 true,
               ),
@@ -2054,12 +3207,30 @@ try {
             w += gPath(
               gSmooth(
                 P([
-                  [-30, -112],
-                  [-46, -90],
-                  [-56, -62],
-                  [-58, -44],
-                  [-50, -50],
-                  [-38, -82],
+                  [
+                    -30,
+                    -112,
+                  ],
+                  [
+                    -46,
+                    -90,
+                  ],
+                  [
+                    -56,
+                    -62,
+                  ],
+                  [
+                    -58,
+                    -44,
+                  ],
+                  [
+                    -50,
+                    -50,
+                  ],
+                  [
+                    -38,
+                    -82,
+                  ],
                 ]),
                 true,
               ),
@@ -2069,11 +3240,26 @@ try {
             w += gPath(
               gSmooth(
                 P([
-                  [-36, -100],
-                  [-48, -76],
-                  [-52, -60],
-                  [-46, -66],
-                  [-40, -86],
+                  [
+                    -36,
+                    -100,
+                  ],
+                  [
+                    -48,
+                    -76,
+                  ],
+                  [
+                    -52,
+                    -60,
+                  ],
+                  [
+                    -46,
+                    -66,
+                  ],
+                  [
+                    -40,
+                    -86,
+                  ],
                 ]),
                 true,
               ),
@@ -2082,15 +3268,30 @@ try {
             );
             w += gLine(
               P([
-                [-22, -128],
-                [-50, -86],
-                [-66, -40],
+                [
+                  -22,
+                  -128,
+                ],
+                [
+                  -50,
+                  -86,
+                ],
+                [
+                  -66,
+                  -40,
+                ],
               ])
                 .map((p, i) => `${i ? "L" : "M"}${gf(p[0])} ${p[1]}`)
                 .join("") +
                 P([
-                  [-30, -110],
-                  [-60, -66],
+                  [
+                    -30,
+                    -110,
+                  ],
+                  [
+                    -60,
+                    -66,
+                  ],
                 ])
                   .map((p, i) => `${i ? "L" : "M"}${gf(p[0])} ${p[1]}`)
                   .join(""),
@@ -2098,10 +3299,20 @@ try {
               0.9,
               0.7,
             );
-            const c = P([[-54, -64]])[0];
+            const c = P([
+              [
+                -54,
+                -64,
+              ],
+            ])[0];
             w += `<g fill="none" stroke="#1a3a14" stroke-width="2"><circle cx="${gf(c[0])}" cy="${c[1]}" r="9"/><circle cx="${gf(c[0])}" cy="${c[1]}" r="4.6"/></g><circle cx="${gf(c[0])}" cy="${c[1]}" r="1.8" fill="#1a3a14"/>`;
             w += `<path d="M${gf(-44 * sx * k)} -96 l${-4 * sx} 5 l${4 * sx} 5 l${4 * sx} -5 Z" fill="#1a3a14"/>`;
-            const e = P([[-70, -18]])[0],
+            const e = P([
+                [
+                  -70,
+                  -18,
+                ],
+              ])[0],
               d = `M${gf(e[0])} ${e[1]} C${gf(e[0] - 4 * sx)} -6 ${gf(e[0] + 10 * sx)} -2 ${gf(e[0] + 10 * sx)} -10 C${gf(e[0] + 10 * sx)} -16 ${gf(e[0] + 3 * sx)} -16 ${gf(e[0] + 4 * sx)} -11`;
             return w + gLine(d, "#0a1414", 6) + gLine(d, TE, 3.6) + gLine(d, "#5ac8b8", 1.2, 0.8);
           };
@@ -2109,11 +3320,24 @@ try {
           s += gLeg(
             R,
             [
-              [-12, -40],
-              [-20, -22],
-              [-16, -7],
+              [
+                -12,
+                -40,
+              ],
+              [
+                -20,
+                -22,
+              ],
+              [
+                -16,
+                -7,
+              ],
             ],
-            [5, 3.6, 3],
+            [
+              5,
+              3.6,
+              3,
+            ],
             "#0b0d0e",
             "#121618",
             "#3a4a48",
@@ -2121,11 +3345,24 @@ try {
           s += gLeg(
             R,
             [
-              [12, -40],
-              [18, -22],
-              [14, -7],
+              [
+                12,
+                -40,
+              ],
+              [
+                18,
+                -22,
+              ],
+              [
+                14,
+                -7,
+              ],
             ],
-            [5, 3.6, 3],
+            [
+              5,
+              3.6,
+              3,
+            ],
             "#090b0c",
             "#121618",
             "#3a4a48",
@@ -2163,7 +3400,10 @@ try {
 
           const lap = (pts, n) => {
             let d = gShape(gPoly(pts), "#1e3a22", "#4a6a2a", 0.9);
-            const A = gAlong([gLerp(pts[0], pts[3], 0.5), gLerp(pts[1], pts[2], 0.5)]);
+            const A = gAlong([
+              gLerp(pts[0], pts[3], 0.5),
+              gLerp(pts[1], pts[2], 0.5),
+            ]);
             for (let i = 0; i < n; i++) {
               const [x, y] = A((i + 0.5) / n);
               d += `<path d="M${gf(x)} ${gf(y - 2.4)} l2 2.4 l-2 2.4 l-2 -2.4 Z" fill="${GR[1]}"/>`;
@@ -2173,19 +3413,43 @@ try {
           s +=
             lap(
               [
-                [12, -170],
-                [20, -168],
-                [2, -116],
-                [-6, -116],
+                [
+                  12,
+                  -170,
+                ],
+                [
+                  20,
+                  -168,
+                ],
+                [
+                  2,
+                  -116,
+                ],
+                [
+                  -6,
+                  -116,
+                ],
               ],
               7,
             ) +
             lap(
               [
-                [-12, -170],
-                [-4, -170],
-                [-2, -140],
-                [-8, -136],
+                [
+                  -12,
+                  -170,
+                ],
+                [
+                  -4,
+                  -170,
+                ],
+                [
+                  -2,
+                  -140,
+                ],
+                [
+                  -8,
+                  -136,
+                ],
               ],
               4,
             );
@@ -2218,11 +3482,24 @@ try {
             gLine("M-38 -118 L-27 -121", GR[1], 1.6);
           const fa = gLimb(
             [
-              [-34, -120],
-              [-46, -104],
-              [-56, -90],
+              [
+                -34,
+                -120,
+              ],
+              [
+                -46,
+                -104,
+              ],
+              [
+                -56,
+                -90,
+              ],
             ],
-            [3.6, 3.2, 2.8],
+            [
+              3.6,
+              3.2,
+              2.8,
+            ],
           );
           arm += gShape(fa.d, "#0a0c0d", "#3a4a48", 1);
           let sp = "";
@@ -2241,13 +3518,34 @@ try {
             crest += gStrand(8 + i * 1.6, -214 + i * 6, -0.5 + i * 0.08, 8 - i * 0.5, 0, 1.6);
           s += gPath(crest, "#1e4a4a");
           const head = [
-            [-32, -201],
-            [-22, -215],
-            [-6, -223],
-            [10, -219],
-            [16, -206],
-            [6, -192],
-            [-14, -187],
+            [
+              -32,
+              -201,
+            ],
+            [
+              -22,
+              -215,
+            ],
+            [
+              -6,
+              -223,
+            ],
+            [
+              10,
+              -219,
+            ],
+            [
+              16,
+              -206,
+            ],
+            [
+              6,
+              -192,
+            ],
+            [
+              -14,
+              -187,
+            ],
           ];
           s += gShape(gSmooth(head, true), "#0b0e0f", "#3a5a58", 1.1);
           s += gLine("M-30 -200 Q-20 -196 -12 -190 M-22 -194 l-2 4", "#2a3a3a", 1);
@@ -2267,25 +3565,72 @@ try {
           return `<path d="M-14 6 Q0 -18 16 -2 Q2 -10 -14 6 Z" fill="#8ab83a" stroke="#c8e85a" stroke-width="1.2" stroke-linejoin="round"/><path d="M-14 6 Q0 -18 16 -2" fill="none" stroke="#c8f04a" stroke-width="5" opacity=".2"/>`;
         }
 
-        return { gMoth, gEmber, gMantis, gMothMissile, gEmberMissile, gMantisMissile };
+        return {
+          gMoth,
+          gEmber,
+          gMantis,
+          gMothMissile,
+          gEmberMissile,
+          gMantisMissile,
+        };
       })();
 
       const WOLF3 = (() => {
         const WOLF_COATS = [
-          ["#7a7488", "#5a5468", "#a8a2b4", "#ffd34d"],
-          ["#8a6a4e", "#644a34", "#cbb08e", "#ffd34d"],
-          ["#4e4a58", "#34303e", "#8e889a", "#ffb43a"],
-          ["#d4d8e2", "#a2a8bc", "#f6f7fb", "#6ac8ff"],
-          ["#b4663c", "#7e4428", "#ecc8a2", "#ffe066"],
-          ["#5e7896", "#435a76", "#aabed2", "#ffd34d"],
-          ["#7c68a0", "#5a4a7c", "#beb0d8", "#9cff8a"],
+          [
+            "#7a7488",
+            "#5a5468",
+            "#a8a2b4",
+            "#ffd34d",
+          ],
+          [
+            "#8a6a4e",
+            "#644a34",
+            "#cbb08e",
+            "#ffd34d",
+          ],
+          [
+            "#4e4a58",
+            "#34303e",
+            "#8e889a",
+            "#ffb43a",
+          ],
+          [
+            "#d4d8e2",
+            "#a2a8bc",
+            "#f6f7fb",
+            "#6ac8ff",
+          ],
+          [
+            "#b4663c",
+            "#7e4428",
+            "#ecc8a2",
+            "#ffe066",
+          ],
+          [
+            "#5e7896",
+            "#435a76",
+            "#aabed2",
+            "#ffd34d",
+          ],
+          [
+            "#7c68a0",
+            "#5a4a7c",
+            "#beb0d8",
+            "#9cff8a",
+          ],
         ];
         function wolf(o) {
           const sd = (o.seed || 0) >>> 0,
             big = o.boss,
             sp = (1.1 + (sd % 7) / 10).toFixed(2);
           const [M, D, Lt, E] = big
-            ? ["#3e3848", "#2a2634", "#cfcddc", "#ff4a3a"]
+            ? [
+                "#3e3848",
+                "#2a2634",
+                "#cfcddc",
+                "#ff4a3a",
+              ]
             : WOLF_COATS[(sd * 5 + 1) % WOLF_COATS.length];
           const fur = (w) =>
             `fill="none" stroke="${D}" stroke-width="${w || 1.6}" stroke-linecap="round"`;
@@ -2376,14 +3721,22 @@ try {
             const a = pts[Math.max(0, i - 1)],
               b = pts[Math.min(pts.length - 1, i + 1)],
               ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
-            A.push([p[0] - Math.sin(ang) * ws[i], p[1] + Math.cos(ang) * ws[i]]);
-            B.push([p[0] + Math.sin(ang) * ws[i], p[1] - Math.cos(ang) * ws[i]]);
+            A.push([
+              p[0] - Math.sin(ang) * ws[i],
+              p[1] + Math.cos(ang) * ws[i],
+            ]);
+            B.push([
+              p[0] + Math.sin(ang) * ws[i],
+              p[1] - Math.cos(ang) * ws[i],
+            ]);
           });
           return vSmooth(A.concat(B.reverse()), true);
         }
 
         function vRing(pts, n) {
-          const L = [0];
+          const L = [
+            0,
+          ];
           for (let i = 1; i <= pts.length; i++) {
             const a = pts[i - 1],
               b = pts[i % pts.length];
@@ -2419,8 +3772,14 @@ try {
               cx = x + Math.sin(ph + t * k * Math.PI) * amp * t + lean * h * t,
               cy = y - h * t,
               ww = w * (1 - t) ** 0.75 + 0.25;
-            A.push([cx - ww, cy]);
-            B.push([cx + ww, cy]);
+            A.push([
+              cx - ww,
+              cy,
+            ]);
+            B.push([
+              cx + ww,
+              cy,
+            ]);
           }
           return vSmooth(A.concat(B.reverse()), true);
         }
@@ -2430,7 +3789,10 @@ try {
           for (let i = 0; i < 14; i++) {
             const a = (i / 14) * Math.PI * 2,
               k = 0.78 + R() * 0.45;
-            p.push([x + Math.cos(a) * w * k, -0.5 + Math.sin(a) * 4.2 * k]);
+            p.push([
+              x + Math.cos(a) * w * k,
+              -0.5 + Math.sin(a) * 4.2 * k,
+            ]);
           }
           return vSmooth(p, true);
         }
@@ -2446,86 +3808,274 @@ try {
             OL = 5;
 
           const torso = [
-            [-46, -86],
-            [-20, -96],
-            [14, -94],
-            [42, -90],
-            [58, -78],
-            [58, -56],
-            [44, -46],
-            [14, -48],
-            [-18, -46],
-            [-40, -44],
-            [-56, -56],
-            [-56, -76],
+            [
+              -46,
+              -86,
+            ],
+            [
+              -20,
+              -96,
+            ],
+            [
+              14,
+              -94,
+            ],
+            [
+              42,
+              -90,
+            ],
+            [
+              58,
+              -78,
+            ],
+            [
+              58,
+              -56,
+            ],
+            [
+              44,
+              -46,
+            ],
+            [
+              14,
+              -48,
+            ],
+            [
+              -18,
+              -46,
+            ],
+            [
+              -40,
+              -44,
+            ],
+            [
+              -56,
+              -56,
+            ],
+            [
+              -56,
+              -76,
+            ],
           ];
           const head = [
-            [-50, -88],
-            [-66, -90],
-            [-80, -80],
-            [-94, -62],
-            [-108, -46],
-            [-108, -36],
-            [-96, -30],
-            [-80, -32],
-            [-64, -42],
-            [-48, -56],
+            [
+              -50,
+              -88,
+            ],
+            [
+              -66,
+              -90,
+            ],
+            [
+              -80,
+              -80,
+            ],
+            [
+              -94,
+              -62,
+            ],
+            [
+              -108,
+              -46,
+            ],
+            [
+              -108,
+              -36,
+            ],
+            [
+              -96,
+              -30,
+            ],
+            [
+              -80,
+              -32,
+            ],
+            [
+              -64,
+              -42,
+            ],
+            [
+              -48,
+              -56,
+            ],
           ];
           const earN = [
-              [-78, -80],
-              [-77, -106],
-              [-63, -86],
+              [
+                -78,
+                -80,
+              ],
+              [
+                -77,
+                -106,
+              ],
+              [
+                -63,
+                -86,
+              ],
             ],
             earF = [
-              [-67, -88],
-              [-59, -109],
-              [-52, -92],
+              [
+                -67,
+                -88,
+              ],
+              [
+                -59,
+                -109,
+              ],
+              [
+                -52,
+                -92,
+              ],
             ];
           const tailPts = boss
             ? [
-                [54, -84],
-                [74, -108],
-                [84, -136],
-                [76, -162],
-                [58, -174],
-                [42, -170],
+                [
+                  54,
+                  -84,
+                ],
+                [
+                  74,
+                  -108,
+                ],
+                [
+                  84,
+                  -136,
+                ],
+                [
+                  76,
+                  -162,
+                ],
+                [
+                  58,
+                  -174,
+                ],
+                [
+                  42,
+                  -170,
+                ],
               ]
             : [
-                [54, -84],
-                [72, -98],
-                [88, -112],
-                [96, -130],
-                [92, -146],
+                [
+                  54,
+                  -84,
+                ],
+                [
+                  72,
+                  -98,
+                ],
+                [
+                  88,
+                  -112,
+                ],
+                [
+                  96,
+                  -130,
+                ],
+                [
+                  92,
+                  -146,
+                ],
               ];
-          const tailW = boss ? [10, 12, 12, 10, 6, 2.5] : [10, 13, 14, 11, 5];
+          const tailW = boss
+            ? [
+                10,
+                12,
+                12,
+                10,
+                6,
+                2.5,
+              ]
+            : [
+                10,
+                13,
+                14,
+                11,
+                5,
+              ];
           const legs = {
             farF: [
-              [-22, -56],
-              [-30, -32],
-              [-40, -9],
-              [-47, -3],
+              [
+                -22,
+                -56,
+              ],
+              [
+                -30,
+                -32,
+              ],
+              [
+                -40,
+                -9,
+              ],
+              [
+                -47,
+                -3,
+              ],
             ],
             farH: [
-              [30, -60],
-              [44, -36],
-              [44, -18],
-              [41, -3],
+              [
+                30,
+                -60,
+              ],
+              [
+                44,
+                -36,
+              ],
+              [
+                44,
+                -18,
+              ],
+              [
+                41,
+                -3,
+              ],
             ],
             nearH: [
-              [44, -60],
-              [60, -36],
-              [60, -16],
-              [57, -3],
+              [
+                44,
+                -60,
+              ],
+              [
+                60,
+                -36,
+              ],
+              [
+                60,
+                -16,
+              ],
+              [
+                57,
+                -3,
+              ],
             ],
             nearF: [
-              [-38, -58],
-              [-48, -34],
-              [-60, -9],
-              [-68, -3],
+              [
+                -38,
+                -58,
+              ],
+              [
+                -48,
+                -34,
+              ],
+              [
+                -60,
+                -9,
+              ],
+              [
+                -68,
+                -3,
+              ],
             ],
           };
-          const LW = [10, 7.4, 6, 6.2];
-          const farA = [vLimb(legs.farF, LW), vLimb(legs.farH, LW)],
+          const LW = [
+            10,
+            7.4,
+            6,
+            6.2,
+          ];
+          const farA = [
+              vLimb(legs.farF, LW),
+              vLimb(legs.farH, LW),
+            ],
             farD = farA.join(""),
             nearHD = vLimb(legs.nearH, LW);
           const bodyA = [
@@ -2548,33 +4098,89 @@ try {
               PINK = "#ff4ad8";
             const fl = [];
             [
-              [-40, -88, 30],
-              [-24, -95, 46],
-              [-4, -96, 34],
-              [16, -95, 50],
-              [36, -91, 38],
-              [52, -82, 26],
+              [
+                -40,
+                -88,
+                30,
+              ],
+              [
+                -24,
+                -95,
+                46,
+              ],
+              [
+                -4,
+                -96,
+                34,
+              ],
+              [
+                16,
+                -95,
+                50,
+              ],
+              [
+                36,
+                -91,
+                38,
+              ],
+              [
+                52,
+                -82,
+                26,
+              ],
             ].forEach(([x, y, h]) =>
               fl.push(vFlame(R, x, y + 6, h * (0.8 + R() * 0.4), 7 + R() * 2.4, 0.3 + R() * 0.2)),
             );
             fl.push(vFlame(R, -62, -86, 18 + R() * 8, 5, 0.15));
             [
-              [92, -142, 28, 6],
-              [96, -128, 22, 6],
-              [86, -112, 18, 5],
+              [
+                92,
+                -142,
+                28,
+                6,
+              ],
+              [
+                96,
+                -128,
+                22,
+                6,
+              ],
+              [
+                86,
+                -112,
+                18,
+                5,
+              ],
             ].forEach(([x, y, h, w]) => fl.push(vFlame(R, x, y, h * (0.85 + R() * 0.3), w, 0.2)));
             const flD = fl.join("");
             const pud = [
-              [-47, 12],
-              [41, 12],
-              [57, 14],
+              [
+                -47,
+                12,
+              ],
+              [
+                41,
+                12,
+              ],
+              [
+                57,
+                14,
+              ],
             ]
               .map(([x, w]) => vPuddle(R, x, w))
               .join("");
 
             s += `<path d="${pud}" fill="${SHADE}" stroke="${LINE}" stroke-width="2.6"/>`;
             s += out(bodyD + flD + farD + nearHD);
-            s += each(farA, SHADE) + each(fl, CORE) + each([nearHD].concat(bodyA), CORE);
+            s +=
+              each(farA, SHADE) +
+              each(fl, CORE) +
+              each(
+                [
+                  nearHD,
+                ].concat(bodyA),
+                CORE,
+              );
             s += fl
               .map(
                 (d) => `<path d="${d}" fill="${TIP}" opacity=".35" transform="translate(0 -1)"/>`,
@@ -2583,27 +4189,75 @@ try {
 
             s += `<path d="${vSmooth(
               [
-                [-50, -56],
-                [-20, -52],
-                [14, -54],
-                [44, -52],
-                [56, -60],
-                [40, -47],
-                [14, -48],
-                [-18, -46],
-                [-40, -45],
+                [
+                  -50,
+                  -56,
+                ],
+                [
+                  -20,
+                  -52,
+                ],
+                [
+                  14,
+                  -54,
+                ],
+                [
+                  44,
+                  -52,
+                ],
+                [
+                  56,
+                  -60,
+                ],
+                [
+                  40,
+                  -47,
+                ],
+                [
+                  14,
+                  -48,
+                ],
+                [
+                  -18,
+                  -46,
+                ],
+                [
+                  -40,
+                  -45,
+                ],
               ],
               true,
             )}" fill="${SHADE}"/>`;
             s += `<path d="${vSmooth(
               [
-                [-104, -36],
-                [-90, -36],
-                [-74, -40],
-                [-62, -48],
-                [-70, -38],
-                [-84, -32],
-                [-98, -31],
+                [
+                  -104,
+                  -36,
+                ],
+                [
+                  -90,
+                  -36,
+                ],
+                [
+                  -74,
+                  -40,
+                ],
+                [
+                  -62,
+                  -48,
+                ],
+                [
+                  -70,
+                  -38,
+                ],
+                [
+                  -84,
+                  -32,
+                ],
+                [
+                  -98,
+                  -31,
+                ],
               ],
               true,
             )}" fill="${SHADE}"/>`;
@@ -2616,12 +4270,30 @@ try {
 
             s += `<path d="${vSmooth(
               [
-                [-54, -74],
-                [-40, -80],
-                [-28, -70],
-                [-32, -54],
-                [-46, -50],
-                [-56, -60],
+                [
+                  -54,
+                  -74,
+                ],
+                [
+                  -40,
+                  -80,
+                ],
+                [
+                  -28,
+                  -70,
+                ],
+                [
+                  -32,
+                  -54,
+                ],
+                [
+                  -46,
+                  -50,
+                ],
+                [
+                  -56,
+                  -60,
+                ],
               ],
               true,
             )}" fill="${CORE}"/>`;
@@ -2647,12 +4319,25 @@ try {
             });
           const shD = shards.join("");
           const claws = [
-            [-47, -3],
-            [41, -3],
-            [57, -3],
+            [
+              -47,
+              -3,
+            ],
+            [
+              41,
+              -3,
+            ],
+            [
+              57,
+              -3,
+            ],
           ]
             .map(([x, y]) =>
-              [0, 1, 2]
+              [
+                0,
+                1,
+                2,
+              ]
                 .map((i) => vStrand(x + 2 - i * 2.8, y, Math.PI - 0.2 - i * 0.25, 9 + i, -1.6, 1.6))
                 .join(""),
             )
@@ -2663,30 +4348,135 @@ try {
             `<path d="${claws}" fill="#2a1420"/>` +
             each(farA, SHADE) +
             each(shards, CORE) +
-            each([nearHD].concat(bodyA), CORE);
+            each(
+              [
+                nearHD,
+              ].concat(bodyA),
+              CORE,
+            );
 
           s += `<path d="M-40 -82 l8 6 l-2 8 M-14 -90 l6 8 M12 -88 l4 10 l-4 6 M38 -84 l6 10 M52 -74 l4 12 M-48 -66 l-4 10 M28 -60 l6 6 M70 -120 l6 4 M80 -146 l5 2" fill="none" stroke="${RIM}" stroke-width="1.2" stroke-linecap="round"/>`;
           const eyes = [
-            [-40, -76, 3.6, -30],
-            [-26, -86, 3, -20],
-            [-12, -74, 4.4, -10],
-            [2, -88, 3.2, 0],
-            [14, -76, 5, 10],
-            [30, -86, 3.4, 15],
-            [40, -70, 4.2, 30],
-            [50, -80, 2.8, 35],
-            [-30, -58, 2.8, -40],
-            [4, -60, 3, 0],
-            [26, -58, 2.6, 10],
-            [74, -118, 3.6, 60],
-            [80, -142, 3.2, 90],
-            [72, -160, 3.4, 130],
-            [56, -168, 2.6, 160],
-            [64, -96, 2.6, 40],
-            [52, -40, 2.6, 75],
-            [50, -22, 2.4, 80],
-            [36, -30, 2.2, 80],
-            [-26, -36, 2.2, 80],
+            [
+              -40,
+              -76,
+              3.6,
+              -30,
+            ],
+            [
+              -26,
+              -86,
+              3,
+              -20,
+            ],
+            [
+              -12,
+              -74,
+              4.4,
+              -10,
+            ],
+            [
+              2,
+              -88,
+              3.2,
+              0,
+            ],
+            [
+              14,
+              -76,
+              5,
+              10,
+            ],
+            [
+              30,
+              -86,
+              3.4,
+              15,
+            ],
+            [
+              40,
+              -70,
+              4.2,
+              30,
+            ],
+            [
+              50,
+              -80,
+              2.8,
+              35,
+            ],
+            [
+              -30,
+              -58,
+              2.8,
+              -40,
+            ],
+            [
+              4,
+              -60,
+              3,
+              0,
+            ],
+            [
+              26,
+              -58,
+              2.6,
+              10,
+            ],
+            [
+              74,
+              -118,
+              3.6,
+              60,
+            ],
+            [
+              80,
+              -142,
+              3.2,
+              90,
+            ],
+            [
+              72,
+              -160,
+              3.4,
+              130,
+            ],
+            [
+              56,
+              -168,
+              2.6,
+              160,
+            ],
+            [
+              64,
+              -96,
+              2.6,
+              40,
+            ],
+            [
+              52,
+              -40,
+              2.6,
+              75,
+            ],
+            [
+              50,
+              -22,
+              2.4,
+              80,
+            ],
+            [
+              36,
+              -30,
+              2.2,
+              80,
+            ],
+            [
+              -26,
+              -36,
+              2.2,
+              80,
+            ],
           ];
           s += `<g class="qb-eye">${eyes.map(([x, y, r, a]) => vEye(x + (R() - 0.5) * 2, y + (R() - 0.5) * 2, r * (1.25 + R() * 0.3), a + (R() - 0.5) * 16)).join("")}`;
           s +=
@@ -2707,26 +4497,54 @@ try {
 
           const leg = "";
           const ring = legs.nearF
-            .map((q) => [q[0] + 6, q[1]])
+            .map((q) => [
+              q[0] + 6,
+              q[1],
+            ])
             .concat(
               legs.nearF
                 .slice()
                 .reverse()
-                .map((q) => [q[0] - 6, q[1]]),
+                .map((q) => [
+                  q[0] - 6,
+                  q[1],
+                ]),
             );
-          const nc = [0, 1, 2]
+          const nc = [
+            0,
+            1,
+            2,
+          ]
             .map((i) => vStrand(-66 - i * 2.8, -3, Math.PI - 0.2 - i * 0.25, 9 + i, -1.6, 1.6))
             .join("");
           const legAll = vLimb(legs.nearF, LW) + leg;
           s += `<g class="qb-arm" style="transform-origin:-38px -58px">${out(legAll + nc)}<path d="${nc}" fill="#2a1420"/><path d="${vLimb(legs.nearF, LW)}" fill="${CORE}"/>${leg ? `<path d="${leg}" fill="${CORE}"/>` : ""}${vEye(-50, -34, 3.4, 70)}</g>`;
           s += `<path d="${vSmooth(
             [
-              [-54, -74],
-              [-40, -80],
-              [-28, -70],
-              [-32, -54],
-              [-46, -50],
-              [-56, -60],
+              [
+                -54,
+                -74,
+              ],
+              [
+                -40,
+                -80,
+              ],
+              [
+                -28,
+                -70,
+              ],
+              [
+                -32,
+                -54,
+              ],
+              [
+                -46,
+                -50,
+              ],
+              [
+                -56,
+                -60,
+              ],
             ],
             true,
           )}" fill="${CORE}"/>${vEye(-42, -66, 3.4, -20)}`;
@@ -2757,20 +4575,64 @@ try {
         };
 
         const TSKIN = [
-          ["#d9452e", "#a32e1e", "#f08a6a"],
-          ["#5aa04a", "#3e7a32", "#9acb7a"],
-          ["#3a8ad6", "#2a62a0", "#8ac0ec"],
-          ["#e8c23a", "#b8902a", "#f6dc86"],
-          ["#8a4ab0", "#64328a", "#b88ad6"],
-          ["#f07a2a", "#c0561a", "#f8a870"],
-          ["#3aaaa0", "#26807a", "#8ad6ce"],
-          ["#8a6a4a", "#5e4630", "#b89a76"],
+          [
+            "#d9452e",
+            "#a32e1e",
+            "#f08a6a",
+          ],
+          [
+            "#5aa04a",
+            "#3e7a32",
+            "#9acb7a",
+          ],
+          [
+            "#3a8ad6",
+            "#2a62a0",
+            "#8ac0ec",
+          ],
+          [
+            "#e8c23a",
+            "#b8902a",
+            "#f6dc86",
+          ],
+          [
+            "#8a4ab0",
+            "#64328a",
+            "#b88ad6",
+          ],
+          [
+            "#f07a2a",
+            "#c0561a",
+            "#f8a870",
+          ],
+          [
+            "#3aaaa0",
+            "#26807a",
+            "#8ad6ce",
+          ],
+          [
+            "#8a6a4a",
+            "#5e4630",
+            "#b89a76",
+          ],
         ];
         const TSCARF = [
-          ["#3a3236", "#26202a"],
-          ["#2e3a5a", "#1e2840"],
-          ["#5a2a2a", "#3e1a1a"],
-          ["#3e4a2e", "#2a3220"],
+          [
+            "#3a3236",
+            "#26202a",
+          ],
+          [
+            "#2e3a5a",
+            "#1e2840",
+          ],
+          [
+            "#5a2a2a",
+            "#3e1a1a",
+          ],
+          [
+            "#3e4a2e",
+            "#2a3220",
+          ],
         ];
         const TOL = (w) =>
           `stroke="${TD.LINE}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
@@ -2806,17 +4668,34 @@ try {
             h = tBits(o.seed || 0),
             L = TD.LINE;
           const mage = !boss && (h >>> 14) % 3 === 0;
-          const [SK, SKD, SKL] = boss ? ["#a0874a", "#6e5a2e", "#cdb47a"] : TSKIN[h % TSKIN.length];
+          const [SK, SKD, SKL] = boss
+            ? [
+                "#a0874a",
+                "#6e5a2e",
+                "#cdb47a",
+              ]
+            : TSKIN[h % TSKIN.length];
           const [SC, SCD] = boss
-            ? ["#8a1e22", "#5a1216"]
+            ? [
+                "#8a1e22",
+                "#5a1216",
+              ]
             : mage
-              ? ["#3e4a6a", "#2c3650"]
+              ? [
+                  "#3e4a6a",
+                  "#2c3650",
+                ]
               : TSCARF[(h >>> 3) % TSCARF.length];
           const SHIRT = boss
             ? "#2e2a32"
             : mage
               ? "#c8c4dc"
-              : ["#e8dcc0", "#e6d8bc", "#ddd2bc", "#e8d6b4"][(h >>> 6) % 4];
+              : [
+                  "#e8dcc0",
+                  "#e6d8bc",
+                  "#ddd2bc",
+                  "#e8d6b4",
+                ][(h >>> 6) % 4];
           const SHIRT_D = boss ? "#1e1a22" : mage ? "#9a96b4" : "#b8a888";
           let s = '<g class="qb-idle">';
 
@@ -2831,11 +4710,36 @@ try {
                 2.8,
               ) +
               `<g fill="${SK}" opacity=".5">${[
-                [38, -60, 3.4, 2],
-                [44, -44, 2.6, 1.6],
-                [-34, -56, 2.6, 1.6],
-                [-30, -40, 2, 1.3],
-                [40, -78, 2, 1.3],
+                [
+                  38,
+                  -60,
+                  3.4,
+                  2,
+                ],
+                [
+                  44,
+                  -44,
+                  2.6,
+                  1.6,
+                ],
+                [
+                  -34,
+                  -56,
+                  2.6,
+                  1.6,
+                ],
+                [
+                  -30,
+                  -40,
+                  2,
+                  1.3,
+                ],
+                [
+                  40,
+                  -78,
+                  2,
+                  1.3,
+                ],
               ]
                 .map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`)
                 .join("")}</g>`;
@@ -2892,12 +4796,42 @@ try {
           s += `<path d="M-9 -103 L-3 -66 L9 -66 L8 -103 Z" fill="${boss ? "#5a1216" : TD.PANTS}"/><path d="M-9 -103 L-3 -66" stroke="${SHIRT_D}" stroke-width="1.4"/>`;
           if (!boss && !mage)
             s += `<g fill="${SK}">${[
-              [-18, -92, 2.6, 2],
-              [-22, -78, 2.2, 2.8],
-              [16, -94, 2.4, 1.8],
-              [20, -80, 2.8, 2.2],
-              [14, -72, 1.6, 1.6],
-              [-16, -70, 1.6, 1.4],
+              [
+                -18,
+                -92,
+                2.6,
+                2,
+              ],
+              [
+                -22,
+                -78,
+                2.2,
+                2.8,
+              ],
+              [
+                16,
+                -94,
+                2.4,
+                1.8,
+              ],
+              [
+                20,
+                -80,
+                2.8,
+                2.2,
+              ],
+              [
+                14,
+                -72,
+                1.6,
+                1.6,
+              ],
+              [
+                -16,
+                -70,
+                1.6,
+                1.4,
+              ],
             ]
               .map(([x, y, rx, ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`)
               .join("")}</g>`;
@@ -2962,11 +4896,31 @@ try {
           s += `<path d="M-24 -123 Q0 -118 24 -124" fill="none" stroke="${SKD}" stroke-width="2.2" stroke-linecap="round"/><path d="M-24 -123 q-2 2 -1 4 M24 -124 q2 2 1 4" fill="none" stroke="${SKD}" stroke-width="1.6" stroke-linecap="round"/>`;
           s += `<ellipse cx="-4" cy="-133" rx="1.1" ry=".8" fill="${SKD}"/><ellipse cx="4" cy="-133" rx="1.1" ry=".8" fill="${SKD}"/>`;
           s += `<g fill="${SKD}" opacity=".45">${[
-            [-10, -140, 1.4],
-            [8, -141, 1.2],
-            [-18, -130, 1.1],
-            [17, -131, 1.2],
-            [0, -144, 1],
+            [
+              -10,
+              -140,
+              1.4,
+            ],
+            [
+              8,
+              -141,
+              1.2,
+            ],
+            [
+              -18,
+              -130,
+              1.1,
+            ],
+            [
+              17,
+              -131,
+              1.2,
+            ],
+            [
+              0,
+              -144,
+              1,
+            ],
           ]
             .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${boss ? r * 1.5 : r}"/>`)
             .join("")}</g>`;
@@ -3009,7 +4963,18 @@ try {
                 SC,
                 2.8,
               ) +
-              `<path d="M-22 -94 Q0 -88 22 -94" fill="none" stroke="${TD.LEATHER_D}" stroke-width="1.4"/><g fill="#e8dcc0" stroke="${TD.INK}" stroke-width=".6">${[-12, -6, 0, 6, 12].map((x, i) => `<circle cx="${x}" cy="${-91 + Math.abs(i - 2) * -1.2}" r="${i === 2 ? 2.6 : 1.6}"/>`).join("")}</g>`;
+              `<path d="M-22 -94 Q0 -88 22 -94" fill="none" stroke="${TD.LEATHER_D}" stroke-width="1.4"/><g fill="#e8dcc0" stroke="${TD.INK}" stroke-width=".6">${[
+                -12,
+                -6,
+                0,
+                6,
+                12,
+              ]
+                .map(
+                  (x, i) =>
+                    `<circle cx="${x}" cy="${-91 + Math.abs(i - 2) * -1.2}" r="${i === 2 ? 2.6 : 1.6}"/>`,
+                )
+                .join("")}</g>`;
           else
             s +=
               tp(
@@ -3034,7 +4999,10 @@ try {
           return `<path d="${p}Z" fill="${TD.STEEL}" stroke="${TD.LINE}" stroke-width="2" stroke-linejoin="round"/><circle r="3" fill="${TD.PANTS}"/><path d="M-6 -2 L-12 0" stroke="#fff" stroke-width="1" opacity=".8"/>`;
         }
 
-        return { toad, shuriken };
+        return {
+          toad,
+          shuriken,
+        };
       })();
       return {
         wolf: {
@@ -3050,31 +5018,57 @@ try {
             }
           },
           top: 68,
-          attacks: { shield: "lunge", duck: "leap", scatter: "wave" },
+          attacks: {
+            shield: "lunge",
+            duck: "leap",
+            scatter: "wave",
+          },
         },
         skeleton: {
           draw: skeleton,
           top: 184,
           scale: 1.25,
-          attacks: { shield: "lunge", duck: "throw", scatter: "wave" },
-          missile: { svg: SKULL },
+          attacks: {
+            shield: "lunge",
+            duck: "throw",
+            scatter: "wave",
+          },
+          missile: {
+            svg: SKULL,
+          },
         },
         bandit: {
           draw: bandit,
           top: 164,
-          attacks: { shield: "lunge", duck: "throw", scatter: "burst" },
-          missile: { svg: KNIFE },
+          attacks: {
+            shield: "lunge",
+            duck: "throw",
+            scatter: "burst",
+          },
+          missile: {
+            svg: KNIFE,
+          },
         },
         viewbot: {
           draw: viewbot,
           top: 172,
-          attacks: { shield: "lunge", duck: "leap", scatter: "wave" },
+          attacks: {
+            shield: "lunge",
+            duck: "leap",
+            scatter: "wave",
+          },
         },
         spambot: {
           draw: spambot,
           top: 176,
-          attacks: { shield: "lunge", duck: "throw", scatter: "burst" },
-          missile: { svg: spamPlane() },
+          attacks: {
+            shield: "lunge",
+            duck: "throw",
+            scatter: "burst",
+          },
+          missile: {
+            svg: spamPlane(),
+          },
         },
 
         mothGuard: {
@@ -3086,7 +5080,11 @@ try {
             }
           },
           top: 250,
-          attacks: { shield: "swoop", duck: "throw", scatter: "wave" },
+          attacks: {
+            shield: "swoop",
+            duck: "throw",
+            scatter: "wave",
+          },
           missile: {
             svg: (() => {
               try {
@@ -3106,7 +5104,11 @@ try {
             }
           },
           top: 245,
-          attacks: { shield: "charge", duck: "spit", scatter: "burst" },
+          attacks: {
+            shield: "charge",
+            duck: "spit",
+            scatter: "burst",
+          },
           missile: {
             svg: (() => {
               try {
@@ -3126,7 +5128,11 @@ try {
             }
           },
           top: 228,
-          attacks: { shield: "leap", duck: "throw", scatter: "lunge" },
+          attacks: {
+            shield: "leap",
+            duck: "throw",
+            scatter: "lunge",
+          },
           missile: {
             svg: (() => {
               try {
@@ -3140,7 +5146,11 @@ try {
         toad: {
           draw: TOAD.toad,
           top: 168,
-          attacks: { shield: "lunge", duck: "throw", scatter: "wave" },
+          attacks: {
+            shield: "lunge",
+            duck: "throw",
+            scatter: "wave",
+          },
           missile: {
             svg: (() => {
               try {
@@ -3253,7 +5263,10 @@ try {
               `<path d="M-40 -102 q-12 32 0 62 M0 -118 v82 M40 -102 q12 32 0 62 M-30 -70 q14 -6 20 6 q-8 10 -20 -6 z M18 -56 q12 -4 18 6 q-10 8 -18 -6 z" fill="${C.rotP}" stroke="${C.rotP}" stroke-width="4"/>` +
               `<g class="qb-arm" style="transform-origin:-46px -82px">${limb("M-46 -82 Q-94 -72 -104 -28", 13, C.vine)}<path d="M-104 -36 q-14 2 -14 14 q2 12 14 12 q12 -2 12 -14 q-2 -12 -12 -12 z" fill="${C.pumpD}" ${O(3)}/></g>` +
               limb("M46 -82 Q88 -62 92 -26", 13, C.vine) +
-              `<g class="hwx-head">${pumpkinHead(-2, -152, 42, { dark: true, glow: C.fireY })}</g>` +
+              `<g class="hwx-head">${pumpkinHead(-2, -152, 42, {
+                dark: true,
+                glow: C.fireY,
+              })}</g>` +
               `<path d="M-30 -188 l6 -16 l7 11 l9 -14 l8 13 l7 -10 l5 16 z" fill="${C.boneD}" ${O(2.6)}/>`,
           );
         return idle(
@@ -3487,7 +5500,9 @@ try {
             `<g class="qb-arm" style="transform-origin:-30px -140px">${limb("M-30 -140 Q-60 -120 -66 -90", 9, C.clothD)}<path d="M-66 -90 V-70" stroke="${INK}" stroke-width="2"/>` +
             `<g transform="translate(-66 -56)"><circle r="26" fill="${C.fire}" opacity=".2"/><path d="M-12 -14 h24 l-4 26 h-16 z" fill="${C.metal}" ${O(2.6)}/><ellipse cx="0" cy="0" rx="8" ry="10" fill="${C.fire}"/></g></g>` +
             limb("M30 -140 Q56 -116 60 -84", 9, C.clothD) +
-            pumpkinHead(0, -186, 32, { glow: C.fireY }) +
+            pumpkinHead(0, -186, 32, {
+              glow: C.fireY,
+            }) +
             `<path d="M-28 -212 h56 M-18 -212 v-30 h36 v30" fill="${C.fur}" ${O(3)}/><path d="M-18 -220 h36" stroke="${C.lilacL}" stroke-width="4"/>`,
         );
       }
@@ -3560,77 +5575,140 @@ try {
           draw: pumpkin,
           top: 157,
           topBoss: 212,
-          attacks: { shield: "css:hwroll", duck: "throw", scatter: "burst" },
-          missile: { svg: M_SEEDS },
+          attacks: {
+            shield: "css:hwroll",
+            duck: "throw",
+            scatter: "burst",
+          },
+          missile: {
+            svg: M_SEEDS,
+          },
         },
         hw_pumpkinlet: {
           draw: pumpkinlet,
           top: 70,
-          attacks: { shield: "lunge", duck: "leap", scatter: "css:hwtumble" },
+          attacks: {
+            shield: "lunge",
+            duck: "leap",
+            scatter: "css:hwtumble",
+          },
         },
         hw_ghost: {
           draw: ghost,
           top: 160,
           topBoss: 190,
-          attacks: { shield: "css:hwpass", duck: "swoop", scatter: "wave" },
+          attacks: {
+            shield: "css:hwpass",
+            duck: "swoop",
+            scatter: "wave",
+          },
         },
         hw_bat: {
           draw: bat,
           top: 150,
           topBoss: 202,
-          attacks: { shield: "swoop", duck: "css:hwflock", scatter: "css:hwscreech" },
+          attacks: {
+            shield: "swoop",
+            duck: "css:hwflock",
+            scatter: "css:hwscreech",
+          },
         },
         hw_witch: {
           draw: witch,
           top: 216,
           topBoss: 246,
-          attacks: { shield: "css:hwbroom", duck: "swoop", scatter: "burst" },
-          missile: { svg: M_POTION },
+          attacks: {
+            shield: "css:hwbroom",
+            duck: "swoop",
+            scatter: "burst",
+          },
+          missile: {
+            svg: M_POTION,
+          },
         },
         hw_zombie: {
           draw: zombie,
           top: 168,
           topBoss: 176,
-          attacks: { shield: "lunge", duck: "throw", scatter: "css:hwdig" },
-          missile: { svg: M_HAND },
+          attacks: {
+            shield: "lunge",
+            duck: "throw",
+            scatter: "css:hwdig",
+          },
+          missile: {
+            svg: M_HAND,
+          },
         },
         hw_spider: {
           draw: spider,
           top: 100,
           topBoss: 118,
-          attacks: { shield: "lunge", duck: "leap", scatter: "spit" },
-          missile: { svg: M_WEB, blob: C.lilacL },
+          attacks: {
+            shield: "lunge",
+            duck: "leap",
+            scatter: "spit",
+          },
+          missile: {
+            svg: M_WEB,
+            blob: C.lilacL,
+          },
         },
         hw_cat: {
           draw: cat,
           top: 130,
-          attacks: { shield: "lunge", duck: "leap", scatter: "css:hwhiss" },
+          attacks: {
+            shield: "lunge",
+            duck: "leap",
+            scatter: "css:hwhiss",
+          },
         },
         hw_scarecrow: {
           draw: scarecrow,
           top: 196,
-          attacks: { shield: "css:hwscythe", duck: "throw", scatter: "burst" },
-          missile: { svg: M_CROW },
+          attacks: {
+            shield: "css:hwscythe",
+            duck: "throw",
+            scatter: "burst",
+          },
+          missile: {
+            svg: M_CROW,
+          },
         },
         hw_skeleton: {
           draw: skeleton,
           top: 162,
           topBoss: 182,
           scale: 1.15,
-          attacks: { shield: "lunge", duck: "throw", scatter: "css:hwcollapse" },
-          missile: { svg: M_SKULL },
+          attacks: {
+            shield: "lunge",
+            duck: "throw",
+            scatter: "css:hwcollapse",
+          },
+          missile: {
+            svg: M_SKULL,
+          },
         },
         hw_crow: {
           draw: crow,
           top: 104,
-          attacks: { shield: "css:hwpeck", duck: "swoop", scatter: "css:hwflock" },
+          attacks: {
+            shield: "css:hwpeck",
+            duck: "swoop",
+            scatter: "css:hwflock",
+          },
         },
         hw_jack: {
           draw: jack,
           top: 256,
           scale: 1.15,
-          attacks: { shield: "lunge", duck: "throw", scatter: "burst" },
-          missile: { svg: M_ROTPUMP },
+          attacks: {
+            shield: "lunge",
+            duck: "throw",
+            scatter: "burst",
+          },
+          missile: {
+            svg: M_ROTPUMP,
+          },
         },
         css,
       };
@@ -3705,16 +5783,48 @@ try {
           c2 = big ? "#a85a2a" : "#b8844a",
           seg = big
             ? [
-                [30, -20, 30],
-                [14, -56, 30],
-                [-8, -90, 30],
-                [-34, -112, 30],
+                [
+                  30,
+                  -20,
+                  30,
+                ],
+                [
+                  14,
+                  -56,
+                  30,
+                ],
+                [
+                  -8,
+                  -90,
+                  30,
+                ],
+                [
+                  -34,
+                  -112,
+                  30,
+                ],
               ]
             : [
-                [26, -16, 22],
-                [12, -44, 22],
-                [-6, -70, 22],
-                [-26, -88, 22],
+                [
+                  26,
+                  -16,
+                  22,
+                ],
+                [
+                  12,
+                  -44,
+                  22,
+                ],
+                [
+                  -6,
+                  -70,
+                  22,
+                ],
+                [
+                  -26,
+                  -88,
+                  22,
+                ],
               ];
         let body = "";
         for (const [x, y, r] of seg.slice().reverse())
@@ -3789,7 +5899,11 @@ try {
         ${eyes2(-30, -40, 22, 6, "#ffd34d")}
         <path d="M-28 -26 q10 6 22 0" stroke="${LINE}" stroke-width="3" fill="none"/>`,
           );
-        const C = ["#7aff5a", "#c86aff", "#ff5a6a"][(o.seed || 0) % 3];
+        const C = [
+          "#7aff5a",
+          "#c86aff",
+          "#ff5a6a",
+        ][(o.seed || 0) % 3];
         return idle(
           o,
           1,
@@ -3838,11 +5952,31 @@ try {
           ch = big ? -130 : -96;
         let dots = "";
         for (const [x, y, r] of [
-          [-0.5, 0.35, 0.12],
-          [0.1, 0.55, 0.14],
-          [0.55, 0.3, 0.1],
-          [-0.15, 0.15, 0.09],
-          [0.35, 0.7, 0.08],
+          [
+            -0.5,
+            0.35,
+            0.12,
+          ],
+          [
+            0.1,
+            0.55,
+            0.14,
+          ],
+          [
+            0.55,
+            0.3,
+            0.1,
+          ],
+          [
+            -0.15,
+            0.15,
+            0.09,
+          ],
+          [
+            0.35,
+            0.7,
+            0.08,
+          ],
         ])
           dots += `<circle cx="${(x * w).toFixed(1)}" cy="${(ch + 6 - y * w * 0.7).toFixed(1)}" r="${(r * w).toFixed(1)}" fill="#f8f4e8"/>`;
         const hand = big
@@ -3900,7 +6034,16 @@ try {
         ${limb(`M-${W * 0.4} 0 v-22 M${W * 0.4} 0 v-22`, big ? 14 : 11, "#5a5a62")}
         <rect x="-${W}" y="${H0 * 0.78}" width="${W * 2}" height="${-H0 * 0.6}" rx="8" fill="${b}" ${O(3.4)}/>
         <path d="M-${W - 8} ${H0 * 0.6} H${W - 8}" stroke="${b2}" stroke-width="4"/>
-        ${[0.7, 0.5, 0.3].map((k) => `<circle cx="-${W - 8}" cy="${(H0 * k).toFixed(0)}" r="3" fill="${b2}"/><circle cx="${W - 8}" cy="${(H0 * k).toFixed(0)}" r="3" fill="${b2}"/>`).join("")}
+        ${[
+          0.7,
+          0.5,
+          0.3,
+        ]
+          .map(
+            (k) =>
+              `<circle cx="-${W - 8}" cy="${(H0 * k).toFixed(0)}" r="3" fill="${b2}"/><circle cx="${W - 8}" cy="${(H0 * k).toFixed(0)}" r="3" fill="${b2}"/>`,
+          )
+          .join("")}
         <circle cx="0" cy="${(H0 * 0.48).toFixed(0)}" r="${W * 0.36}" fill="#e8dcc0" ${I(2)}/><path d="M0 ${(H0 * 0.48).toFixed(0)} l0 -${W * 0.26} M0 ${(H0 * 0.48).toFixed(0)} l${W * 0.2} 4" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
         <path d="M${W} ${H0 * 0.55} h14 m0 -12 v24 m0 -12 h10 m0 -10 v20" stroke="#8a8a92" stroke-width="5" stroke-linecap="round" fill="none"/>
         ${arm(-W + 4, H0 * 0.7, `${limb(`M-${W - 4} ${H0 * 0.7} L-${W + 30} ${H0 * 0.45}`, 9, "#7a7a82")}<rect x="-${W + 44}" y="${H0 * 0.45 - 12}" width="26" height="22" rx="3" fill="#5a5a62" ${O(2.6)}/>`)}
@@ -4263,7 +6406,13 @@ try {
         const big = !!o.boss,
           Wd = big ? 56 : 38,
           y0 = big ? -110 : -80,
-          c = big ? "#5a2a6a" : ["#8a3a2a", "#2a5a8a", "#3a6a3a"][(o.seed || 0) % 3];
+          c = big
+            ? "#5a2a6a"
+            : [
+                "#8a3a2a",
+                "#2a5a8a",
+                "#3a6a3a",
+              ][(o.seed || 0) % 3];
         return idle(
           o,
           big ? 1.6 : 1,
@@ -4356,7 +6505,14 @@ try {
             `${shadow(60)}
         ${limb("M-30 -24 L-38 0 M30 -24 L40 0", 14, "#4a4a58")}
         <path d="M-50 -30 Q-56 -90 0 -96 Q56 -90 50 -30 Q0 -20 -50 -30 Z" fill="#6a6a78" ${O(3.4)}/>
-        <path d="M-40 -60 H40 M-44 -44 H44" stroke="#4a4a58" stroke-width="4"/>${[-30, -10, 10, 30].map((x) => `<circle cx="${x}" cy="-76" r="3" fill="#4a4a58"/>`).join("")}
+        <path d="M-40 -60 H40 M-44 -44 H44" stroke="#4a4a58" stroke-width="4"/>${[
+          -30,
+          -10,
+          10,
+          30,
+        ]
+          .map((x) => `<circle cx="${x}" cy="-76" r="3" fill="#4a4a58"/>`)
+          .join("")}
         ${arm(0, -90, `<path d="M10 -90 L-80 -130 L-90 -110 L0 -74 Z" fill="#3a3a44" ${O(3.4)}/><ellipse cx="-86" cy="-120" rx="8" ry="12" fill="${INK}" transform="rotate(-24 -86 -120)"/>`)}
         ${eyes2(-20, -60, 30, 6, "#ff6a1a")}
         <path d="M-60 -24 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0 M36 -24 a12 12 0 1 0 24 0 a12 12 0 1 0 -24 0" fill="#7a5a3a" ${O(2.6)}/>`,
@@ -4440,12 +6596,30 @@ try {
           <ellipse cx="0" cy="-4" rx="104" ry="14" fill="${INK}" opacity=".45"/>
           <path d="M-100 0 L-108 -90 Q-100 -170 -40 -196 Q20 -214 74 -186 Q118 -160 112 -80 L104 0 Z" fill="${st}" ${O(4)}/>
           ${[
-            [-80, -150],
-            [-30, -178],
-            [30, -170],
-            [80, -130],
-            [-90, -60],
-            [90, -50],
+            [
+              -80,
+              -150,
+            ],
+            [
+              -30,
+              -178,
+            ],
+            [
+              30,
+              -170,
+            ],
+            [
+              80,
+              -130,
+            ],
+            [
+              -90,
+              -60,
+            ],
+            [
+              90,
+              -50,
+            ],
           ]
             .map(
               ([x, y]) =>
@@ -4475,11 +6649,26 @@ try {
           <path d="M-50 0 v-50 M40 0 v-50" stroke="${LINE}" stroke-width="40" stroke-linecap="round"/><path d="M-50 0 v-50 M40 0 v-50" stroke="${stD}" stroke-width="32" stroke-linecap="round"/>
           <path d="M-84 -50 L-92 -170 Q-60 -200 0 -204 Q60 -200 90 -170 L82 -50 Q0 -36 -84 -50 Z" fill="${st}" ${O(4)}/>
           ${[
-            [-60, -150],
-            [0, -184],
-            [56, -150],
-            [-56, -84],
-            [56, -84],
+            [
+              -60,
+              -150,
+            ],
+            [
+              0,
+              -184,
+            ],
+            [
+              56,
+              -150,
+            ],
+            [
+              -56,
+              -84,
+            ],
+            [
+              56,
+              -84,
+            ],
           ]
             .map(
               ([x, y]) =>
@@ -4572,13 +6761,28 @@ try {
           <path d="M-36 -4 h22 M10 -4 h24" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>
           <path d="M56 -150 l30 -10 v-16 l14 0 v16 l12 4 l-12 4 v16 h-14 v-16 Z" fill="${brass}" ${O(3)}/>
           <path d="M-56 -40 L-50 -160 Q0 -186 52 -160 L60 -40 Q30 -52 0 -36 Q-30 -52 -56 -40 Z" fill="${coat}" ${O(4)}/>
-          <path d="M0 -168 V-40" stroke="${coatD}" stroke-width="5"/>${[-140, -116, -92, -68].map((y) => `<circle cx="10" cy="${y}" r="5" fill="${brass}" stroke="${INK}" stroke-width="2"/>`).join("")}
+          <path d="M0 -168 V-40" stroke="${coatD}" stroke-width="5"/>${[
+            -140,
+            -116,
+            -92,
+            -68,
+          ]
+            .map(
+              (y) =>
+                `<circle cx="10" cy="${y}" r="5" fill="${brass}" stroke="${INK}" stroke-width="2"/>`,
+            )
+            .join("")}
           <path d="M-10 -150 q-20 18 -8 40" stroke="${brass}" stroke-width="4" fill="none"/><circle cx="-18" cy="-108" r="9" fill="${face}" stroke="${INK}" stroke-width="2.5"/>
           <circle cx="-6" cy="-210" r="44" fill="${face}" ${O(4)}/><circle cx="-6" cy="-210" r="36" fill="none" stroke="${brassD}" stroke-width="3"/>
-          ${Array.from({ length: 12 }, (_, i) => {
-            const a = (i / 12) * 6.283;
-            return `<path d="M${(-6 + Math.cos(a) * 30).toFixed(1)} ${(-210 + Math.sin(a) * 30).toFixed(1)} L${(-6 + Math.cos(a) * 36).toFixed(1)} ${(-210 + Math.sin(a) * 36).toFixed(1)}" stroke="${INK}" stroke-width="${i % 3 ? 2 : 4}"/>`;
-          }).join("")}
+          ${Array.from(
+            {
+              length: 12,
+            },
+            (_, i) => {
+              const a = (i / 12) * 6.283;
+              return `<path d="M${(-6 + Math.cos(a) * 30).toFixed(1)} ${(-210 + Math.sin(a) * 30).toFixed(1)} L${(-6 + Math.cos(a) * 36).toFixed(1)} ${(-210 + Math.sin(a) * 36).toFixed(1)}" stroke="${INK}" stroke-width="${i % 3 ? 2 : 4}"/>`;
+            },
+          ).join("")}
           <path d="M-6 -210 L-6 -236 M-6 -210 L12 -200" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>
           <g class="qb-eye"><circle cx="-24" cy="-214" r="6" fill="#ff7a2a" stroke="${INK}" stroke-width="2"/><circle cx="12" cy="-218" r="6" fill="#ff7a2a" stroke="${INK}" stroke-width="2"/></g>
           <path d="M-56 -248 h100 l-8 10 h-84 Z" fill="${INK}" stroke="${LINE}" stroke-width="3"/><path d="M-40 -248 v-50 h68 v50 Z" fill="${INK}" stroke="${LINE}" stroke-width="3"/><path d="M-40 -262 h68" stroke="${brass}" stroke-width="6"/>
@@ -4613,12 +6817,36 @@ try {
           <path d="M-120 -186 Q-110 -282 0 -290 Q110 -282 120 -186 Q60 -170 0 -176 Q-60 -170 -120 -186 Z" fill="${cap}" ${O(4.4)}/>
           <path d="M-110 -190 Q-60 -176 0 -182 Q60 -176 110 -190" stroke="${capD}" stroke-width="6" fill="none"/>
           ${[
-            [-70, -240, 16],
-            [-20, -266, 12],
-            [40, -250, 18],
-            [86, -214, 10],
-            [-96, -206, 9],
-            [6, -220, 9],
+            [
+              -70,
+              -240,
+              16,
+            ],
+            [
+              -20,
+              -266,
+              12,
+            ],
+            [
+              40,
+              -250,
+              18,
+            ],
+            [
+              86,
+              -214,
+              10,
+            ],
+            [
+              -96,
+              -206,
+              9,
+            ],
+            [
+              6,
+              -220,
+              9,
+            ],
           ]
             .map(
               ([x, y, r]) =>
@@ -4677,57 +6905,105 @@ try {
             draw: light,
             top: 150,
             scale: 1.05,
-            attacks: { shield: "lunge", duck: "swoop", scatter: "burst" },
-            missile: { svg: DARK },
+            attacks: {
+              shield: "lunge",
+              duck: "swoop",
+              scatter: "burst",
+            },
+            missile: {
+              svg: DARK,
+            },
           },
           dgb_golem: {
             draw: golem,
             top: 230,
             scale: 0.85,
-            attacks: { shield: "charge", duck: "throw", scatter: "wave" },
-            missile: { emoji: "🪨" },
+            attacks: {
+              shield: "charge",
+              duck: "throw",
+              scatter: "wave",
+            },
+            missile: {
+              emoji: "🪨",
+            },
           },
           dgb_maze: {
             draw: maze,
             top: 250,
             scale: 0.8,
-            attacks: { shield: "charge", duck: "leap", scatter: "wave" },
-            missile: { emoji: "🪓" },
+            attacks: {
+              shield: "charge",
+              duck: "leap",
+              scatter: "wave",
+            },
+            missile: {
+              emoji: "🪓",
+            },
           },
           dgb_spider: {
             draw: spider,
             top: 200,
             scale: 0.95,
-            attacks: { shield: "lunge", duck: "leap", scatter: "burst" },
-            missile: { emoji: "🕸" },
+            attacks: {
+              shield: "lunge",
+              duck: "leap",
+              scatter: "burst",
+            },
+            missile: {
+              emoji: "🕸",
+            },
           },
           dgb_clock: {
             draw: clock,
             top: 300,
             scale: 0.75,
-            attacks: { shield: "lunge", duck: "throw", scatter: "burst" },
-            missile: { emoji: "⚙" },
+            attacks: {
+              shield: "lunge",
+              duck: "throw",
+              scatter: "burst",
+            },
+            missile: {
+              emoji: "⚙",
+            },
           },
           dgb_shroom: {
             draw: shroom,
             top: 300,
             scale: 0.75,
-            attacks: { shield: "lunge", duck: "throw", scatter: "burst" },
-            missile: { emoji: "🍄" },
+            attacks: {
+              shield: "lunge",
+              duck: "throw",
+              scatter: "burst",
+            },
+            missile: {
+              emoji: "🍄",
+            },
           },
           dgb_knight: {
             draw: knight,
             top: 300,
             scale: 0.78,
-            attacks: { shield: "charge", duck: "leap", scatter: "wave" },
-            missile: { emoji: "🗡" },
+            attacks: {
+              shield: "charge",
+              duck: "leap",
+              scatter: "wave",
+            },
+            missile: {
+              emoji: "🗡",
+            },
           },
           dgb_living: {
             draw: living,
             top: 150,
             scale: 1.05,
-            attacks: { shield: "charge", duck: "throw", scatter: "wave" },
-            missile: { emoji: "🪨" },
+            attacks: {
+              shield: "charge",
+              duck: "throw",
+              scatter: "wave",
+            },
+            missile: {
+              emoji: "🪨",
+            },
           },
         };
       })();
@@ -4737,7 +7013,11 @@ try {
             draw: dg_mummy,
             top: 160,
             bossK: 0.87,
-            attacks: { shield: "lunge", duck: "throw", scatter: "wave" },
+            attacks: {
+              shield: "lunge",
+              duck: "throw",
+              scatter: "wave",
+            },
             missile: {
               svg: svg40(
                 `<path d="M-14 -6 q14 -10 28 0 q-14 10 -28 0 z M-12 4 q12 -8 24 0" fill="#e8dcc0" stroke="${INK}" stroke-width="2"/>`,
@@ -4748,40 +7028,70 @@ try {
             draw: dg_sandworm,
             top: 113,
             bossK: 0.8,
-            attacks: { shield: "lunge", duck: "leap", scatter: "css:burrow" },
+            attacks: {
+              shield: "lunge",
+              duck: "leap",
+              scatter: "css:burrow",
+            },
           },
           dg_tinnik: {
             draw: dg_tinnik,
             top: 152,
             bossK: 1,
-            attacks: { shield: "lunge", duck: "throw", scatter: "css:ring" },
-            missile: { blob: "#5a7a3a" },
+            attacks: {
+              shield: "lunge",
+              duck: "throw",
+              scatter: "css:ring",
+            },
+            missile: {
+              blob: "#5a7a3a",
+            },
           },
           dg_potion: {
             draw: dg_potion,
             top: 104,
             bossK: 0.87,
-            attacks: { shield: "charge", duck: "leap", scatter: "css:puff" },
-            missile: { blob: "#7aff5a" },
+            attacks: {
+              shield: "charge",
+              duck: "leap",
+              scatter: "css:puff",
+            },
+            missile: {
+              blob: "#7aff5a",
+            },
           },
           dg_rootworm: {
             draw: dg_rootworm,
             top: 113,
             bossK: 0.62,
-            attacks: { shield: "charge", duck: "leap", scatter: "wave" },
+            attacks: {
+              shield: "charge",
+              duck: "leap",
+              scatter: "wave",
+            },
           },
           dg_mushroom: {
             draw: dg_mushroom,
             top: 140,
             bossK: 0.76,
-            attacks: { shield: "lunge", duck: "leap", scatter: "burst" },
-            missile: { blob: "#e8d8f0" },
+            attacks: {
+              shield: "lunge",
+              duck: "leap",
+              scatter: "burst",
+            },
+            missile: {
+              blob: "#e8d8f0",
+            },
           },
           dg_minerghost: {
             draw: dg_minerghost,
             top: 168,
             bossK: 1,
-            attacks: { shield: "lunge", duck: "throw", scatter: "wave" },
+            attacks: {
+              shield: "lunge",
+              duck: "throw",
+              scatter: "wave",
+            },
             missile: {
               svg: svg40(
                 `<path d="M-12 -8 l10 -6 l12 4 l4 12 l-10 8 l-14 -4 z" fill="#8a8478" stroke="${INK}" stroke-width="2"/>`,
@@ -4792,7 +7102,11 @@ try {
             draw: dg_automaton,
             top: 114,
             bossK: 0.64,
-            attacks: { shield: "charge", duck: "throw", scatter: "burst" },
+            attacks: {
+              shield: "charge",
+              duck: "throw",
+              scatter: "burst",
+            },
             missile: {
               svg: svg40(
                 `<circle r="12" fill="#c89a4a" stroke="${INK}" stroke-width="2"/><circle r="5" fill="${INK}"/>`,
@@ -4803,7 +7117,11 @@ try {
             draw: dg_icelet,
             top: 134,
             bossK: 0.71,
-            attacks: { shield: "charge", duck: "throw", scatter: "wave" },
+            attacks: {
+              shield: "charge",
+              duck: "throw",
+              scatter: "wave",
+            },
             missile: {
               svg: svg40(
                 `<circle r="13" fill="#f0f8ff" stroke="${INK}" stroke-width="2"/><path d="M-6 -4 l4 4 l6 -6" stroke="#8ac8e8" stroke-width="2" fill="none"/>`,
@@ -4814,7 +7132,11 @@ try {
             draw: dg_frostdead,
             top: 154,
             bossK: 0.78,
-            attacks: { shield: "lunge", duck: "throw", scatter: "wave" },
+            attacks: {
+              shield: "lunge",
+              duck: "throw",
+              scatter: "wave",
+            },
             missile: {
               svg: svg40(
                 `<path d="M0 -16 l6 12 l-6 20 l-6 -20 z" fill="#c8f0ff" stroke="${INK}" stroke-width="2"/>`,
@@ -4825,13 +7147,21 @@ try {
             draw: dg_monk,
             top: 172,
             bossK: 1,
-            attacks: { shield: "lunge", duck: "leap", scatter: "css:ring" },
+            attacks: {
+              shield: "lunge",
+              duck: "leap",
+              scatter: "css:ring",
+            },
           },
           dg_astro: {
             draw: dg_astro,
             top: 122,
             bossK: 0.8,
-            attacks: { shield: "lunge", duck: "throw", scatter: "css:spin" },
+            attacks: {
+              shield: "lunge",
+              duck: "throw",
+              scatter: "css:spin",
+            },
             missile: {
               svg: svg40(
                 `<path d="M0 -14 l4 9 l10 1 l-7 7 l2 10 l-9 -5 l-9 5 l2 -10 l-7 -7 l10 -1 z" fill="#ffe08a" stroke="${INK}" stroke-width="2"/>`,
@@ -4842,14 +7172,24 @@ try {
             draw: dg_lavaslime,
             top: 69,
             bossK: 0.89,
-            attacks: { shield: "charge", duck: "leap", scatter: "spit" },
-            missile: { blob: "#ff6a1a" },
+            attacks: {
+              shield: "charge",
+              duck: "leap",
+              scatter: "spit",
+            },
+            missile: {
+              blob: "#ff6a1a",
+            },
           },
           dg_imp: {
             draw: dg_imp,
             top: 132,
             bossK: 1,
-            attacks: { shield: "lunge", duck: "throw", scatter: "burst" },
+            attacks: {
+              shield: "lunge",
+              duck: "throw",
+              scatter: "burst",
+            },
             missile: {
               svg: svg40(
                 `<rect x="-10" y="-6" width="20" height="12" rx="3" fill="#ff8a2a" stroke="${INK}" stroke-width="2"/>`,
@@ -4860,13 +7200,21 @@ try {
             draw: dg_voidling,
             top: 122,
             bossK: 0.62,
-            attacks: { shield: "lunge", duck: "css:blink", scatter: "wave" },
+            attacks: {
+              shield: "lunge",
+              duck: "css:blink",
+              scatter: "wave",
+            },
           },
           dg_clockwork: {
             draw: dg_clockwork,
             top: 124,
             bossK: 0.62,
-            attacks: { shield: "lunge", duck: "swoop", scatter: "css:spin" },
+            attacks: {
+              shield: "lunge",
+              duck: "swoop",
+              scatter: "css:spin",
+            },
             missile: {
               svg: svg40(
                 `<circle r="12" fill="#c89a4a" stroke="${INK}" stroke-width="2"/><path d="M0 -12 v-4 M0 12 v4 M-12 0 h-4 M12 0 h4" stroke="${INK}" stroke-width="3"/>`,
@@ -4877,20 +7225,34 @@ try {
             draw: dg_splasher,
             top: 114,
             bossK: 0.75,
-            attacks: { shield: "lunge", duck: "spit", scatter: "wave" },
-            missile: { blob: "#6ac8e8" },
+            attacks: {
+              shield: "lunge",
+              duck: "spit",
+              scatter: "wave",
+            },
+            missile: {
+              blob: "#6ac8e8",
+            },
           },
           dg_rat: {
             draw: dg_rat,
             top: 93,
             bossK: 0.9,
-            attacks: { shield: "charge", duck: "leap", scatter: "wave" },
+            attacks: {
+              shield: "charge",
+              duck: "leap",
+              scatter: "wave",
+            },
           },
           dg_smuggler: {
             draw: dg_smuggler,
             top: 172,
             bossK: 1,
-            attacks: { shield: "lunge", duck: "throw", scatter: "burst" },
+            attacks: {
+              shield: "lunge",
+              duck: "throw",
+              scatter: "burst",
+            },
             missile: {
               svg: svg40(
                 `<path d="M-4 -14 v6 l-6 6 v14 h20 v-14 l-6 -6 v-6 z" fill="#5a8a5a" stroke="${INK}" stroke-width="2"/>`,
@@ -4901,7 +7263,11 @@ try {
             draw: dg_squire,
             top: 194,
             bossK: 1,
-            attacks: { shield: "charge", duck: "throw", scatter: "wave" },
+            attacks: {
+              shield: "charge",
+              duck: "throw",
+              scatter: "wave",
+            },
             missile: {
               svg: svg40(
                 `<path d="M-16 4 L12 -4 l6 -6 l-2 8 z" fill="#c8ccd8" stroke="${INK}" stroke-width="2"/>`,
@@ -4912,13 +7278,21 @@ try {
             draw: dg_skullguard,
             top: 158,
             bossK: 1,
-            attacks: { shield: "charge", duck: "leap", scatter: "css:ring" },
+            attacks: {
+              shield: "charge",
+              duck: "leap",
+              scatter: "css:ring",
+            },
           },
           dg_book: {
             draw: dg_book,
             top: 120,
             bossK: 0.72,
-            attacks: { shield: "lunge", duck: "swoop", scatter: "burst" },
+            attacks: {
+              shield: "lunge",
+              duck: "swoop",
+              scatter: "burst",
+            },
             missile: {
               svg: svg40(
                 `<path d="M-14 -10 h28 v20 h-28 z" fill="#f0e4c8" stroke="${INK}" stroke-width="2"/><path d="M-8 -4 h16 M-8 2 h12" stroke="#b8a888" stroke-width="2"/>`,
@@ -4929,13 +7303,21 @@ try {
             draw: dg_crab,
             top: 78,
             bossK: 0.71,
-            attacks: { shield: "charge", duck: "leap", scatter: "wave" },
+            attacks: {
+              shield: "charge",
+              duck: "leap",
+              scatter: "wave",
+            },
           },
           dg_sailor: {
             draw: dg_sailor,
             top: 154,
             bossK: 0.99,
-            attacks: { shield: "lunge", duck: "throw", scatter: "burst" },
+            attacks: {
+              shield: "lunge",
+              duck: "throw",
+              scatter: "burst",
+            },
             missile: {
               svg: svg40(
                 `<path d="M0 -14 v24 M-10 4 q10 12 20 0 M-6 -10 h12" stroke="#5a5a62" stroke-width="4" fill="none" stroke-linecap="round"/>`,
@@ -4946,7 +7328,11 @@ try {
             draw: dg_prisoner,
             top: 150,
             bossK: 0.9,
-            attacks: { shield: "lunge", duck: "throw", scatter: "wave" },
+            attacks: {
+              shield: "lunge",
+              duck: "throw",
+              scatter: "wave",
+            },
             missile: {
               svg: svg40(`<circle r="12" fill="#3a3a44" stroke="${INK}" stroke-width="2"/>`),
             },
@@ -4955,7 +7341,11 @@ try {
             draw: dg_armory,
             top: 179,
             bossK: 1,
-            attacks: { shield: "charge", duck: "swoop", scatter: "burst" },
+            attacks: {
+              shield: "charge",
+              duck: "swoop",
+              scatter: "burst",
+            },
             missile: {
               svg: svg40(
                 `<circle r="11" fill="#2a2a32" stroke="${INK}" stroke-width="2"/><circle cx="-3" cy="-3" r="3" fill="#8a8a92"/>`,

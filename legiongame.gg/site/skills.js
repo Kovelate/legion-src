@@ -9,7 +9,13 @@
   try {
     cls = localStorage.getItem("lgSkCls") || null;
   } catch {}
-  const STEPS = [0, 5, 10, 20, 30];
+  const STEPS = [
+    0,
+    5,
+    10,
+    20,
+    30,
+  ];
 
   const BI = {
     blade: '<path d="M19.5 4.5 20 4l-.5 4.5L9.5 18.5l-4-4zM7.5 16.5l-3 3M4 15l5 5"/>',
@@ -57,8 +63,16 @@
 
   const XSD = () => window.LGGameData.xstats;
   const xnote = () => ({
-    pierce: [XSD().fromFx.pierce, XSD().label.pierce, "%"],
-    resist: [XSD().fromFx.resist, XSD().label.resist, ""],
+    pierce: [
+      XSD().fromFx.pierce,
+      XSD().label.pierce,
+      "%",
+    ],
+    resist: [
+      XSD().fromFx.resist,
+      XSD().label.resist,
+      "",
+    ],
   });
   const xCrit = () => 1 + XSD().base.critDmg / 100;
 
@@ -73,7 +87,12 @@
     if (!(n.max > 1)) return "";
     const m = /\{(\w+)\}/.exec(n.text || "");
     if (!m) return "";
-    return Array.from({ length: n.max }, (_, i) => kv(n.fx || {}, i + 1, m[1])).join(" → ");
+    return Array.from(
+      {
+        length: n.max,
+      },
+      (_, i) => kv(n.fx || {}, i + 1, m[1]),
+    ).join(" → ");
   }
 
   const relAct = (c, n) => {
@@ -102,7 +121,10 @@
     );
   }
 
-  const ELEM = { fire: "var(--br-fire)", frost: "var(--br-frost)" };
+  const ELEM = {
+    fire: "var(--br-fire)",
+    frost: "var(--br-frost)",
+  };
   const brC = (B, bi) => ELEM[B.id] || `var(--br${(bi % 3) + 1})`;
 
   const actEl = (a, c) => {
@@ -125,12 +147,33 @@
       ? `<li class="ska on"><span class="ska-w">класс</span><div><b>${X.esc(c.innate)}</b> <span class="ska-t">всегда, пока в руках оружие класса</span></div></li>`
       : "";
 
-  const AB = { d: null, cls: "", loading: false, err: "", at: 0, sel: "", busyKey: "", msg: null };
+  const AB = {
+    d: null,
+    cls: "",
+    loading: false,
+    err: "",
+    at: 0,
+    sel: "",
+    busyKey: "",
+    msg: null,
+  };
   const AB_KIND = [
-    ["lv", "Ступень"],
-    ["pow", "Мощь"],
-    ["eff", "Мастерство"],
-    ["dur", "Размах"],
+    [
+      "lv",
+      "Ступень",
+    ],
+    [
+      "pow",
+      "Мощь",
+    ],
+    [
+      "eff",
+      "Мастерство",
+    ],
+    [
+      "dur",
+      "Размах",
+    ],
   ];
   const tokArt = (size = 20) => {
     try {
@@ -192,7 +235,12 @@
     });
   }
   const pips = (n, of, cls2 = "") =>
-    `<span class="ab-pp${cls2}" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i${i < n ? ' class="on"' : ""}></i>`).join("")}</span>`;
+    `<span class="ab-pp${cls2}" aria-hidden="true">${Array.from(
+      {
+        length: of,
+      },
+      (_, i) => `<i${i < n ? ' class="on"' : ""}></i>`,
+    ).join("")}</span>`;
   function abSlot(S, slot, br, X, D, canAct) {
     if (!S) return "";
     const max = D.max,
@@ -254,7 +302,12 @@
       .map((B, bi) => {
         const act = B.id === D.br,
           vw = B.id === AB.sel;
-        return `<div class="ab-b${act ? " act" : ""}${vw ? " vw" : ""}" style="--bc:${brC({ id: B.id }, bi)}">
+        return `<div class="ab-b${act ? " act" : ""}${vw ? " vw" : ""}" style="--bc:${brC(
+          {
+            id: B.id,
+          },
+          bi,
+        )}">
         <button type="button" class="ab-bv" data-absel="${X.esc(B.id)}" aria-pressed="${vw}"><span class="ab-bn">${svg(BI[B.id] || DIAM)}<b>${X.esc(bname(B.id))}</b>${act ? "<em>активная</em>" : ""}</span>
           <span class="ab-bl"><small>3-й ход</small>${X.esc(B.ab ? B.ab.name : "-")}${B.ab && B.ab.up.lv > 1 ? ` <i>ст. ${B.ab.up.lv}</i>` : ""}</span><span class="ab-bl"><small>5-й ход</small>${X.esc(B.ult ? B.ult.name : "-")}${B.ult && B.ult.up.lv > 1 ? ` <i>ст. ${B.ult.up.lv}</i>` : ""}</span></button>
         ${act ? '<p class="ab-on">Бьётся на Арене</p>' : `<button type="button" class="skx-btn gh ab-pick" data-abpick="${X.esc(B.id)}"${canAct ? "" : " disabled"}>Сделать активной</button>`}</div>`;
@@ -288,20 +341,29 @@
       if (r && r.ok && r.view) {
         AB.d = r.view;
         AB.at = Date.now();
-        AB.msg = [ok, "ok"];
-      } else AB.msg = [(r && r.error) || "не вышло", "dn"];
+        AB.msg = [
+          ok,
+          "ok",
+        ];
+      } else
+        AB.msg = [
+          (r && r.error) || "не вышло",
+          "dn",
+        ];
       X.rerender();
     };
     el.querySelectorAll("[data-abpick]").forEach(
       (b) =>
         (b.onclick = () => {
           b.disabled = true;
-          X.api("/api/abtokens/act", { op: "pick", cls: AB.cls, br: b.dataset.abpick }).then(
-            (r) => {
-              if (r && r.ok) AB.sel = b.dataset.abpick;
-              done(r, "Ветка способностей выбрана");
-            },
-          );
+          X.api("/api/abtokens/act", {
+            op: "pick",
+            cls: AB.cls,
+            br: b.dataset.abpick,
+          }).then((r) => {
+            if (r && r.ok) AB.sel = b.dataset.abpick;
+            done(r, "Ветка способностей выбрана");
+          });
         }),
     );
     el.querySelectorAll("[data-abup]").forEach(
@@ -310,14 +372,24 @@
           const [br, slot, kind] = b.dataset.abup.split(".");
           AB.busyKey = b.dataset.abup;
           b.disabled = true;
-          X.api("/api/abtokens/act", { op: "up", cls: AB.cls, br, slot, kind }).then((r) =>
-            done(r, "Улучшено"),
-          );
+          X.api("/api/abtokens/act", {
+            op: "up",
+            cls: AB.cls,
+            br,
+            slot,
+            kind,
+          }).then((r) => done(r, "Улучшено"));
         }),
     );
   }
 
-  const LD_STEPS = [5000, 10000, 20000, 40000, 60000];
+  const LD_STEPS = [
+    5000,
+    10000,
+    20000,
+    40000,
+    60000,
+  ];
   let ldFails = 0,
     ldAt = 0;
   function load(X) {
@@ -357,7 +429,11 @@
 
   function st(sk, c) {
     const t = (sk.t && sk.t[c.id]) || {},
-      m = (sk.m && sk.m[c.id]) || [1, 0, null];
+      m = (sk.m && sk.m[c.id]) || [
+        1,
+        0,
+        null,
+      ];
     const pts = byHero(sk) ? Math.max(1, +sk.lv || 1) : Math.max(1, +m[0] || 1);
     const inB = {};
     let spent = 0;
@@ -407,7 +483,12 @@
         : "Свободных очков нет - они приходят с уровнем героя";
     return "";
   }
-  const KIND = { act: "умение", ctl: "контроль", cap: "вершина", key: "ключевой" };
+  const KIND = {
+    act: "умение",
+    ctl: "контроль",
+    cap: "вершина",
+    key: "ключевой",
+  };
   const unlockText = (a, c, X) =>
     a.unlock && a.unlock.mastery
       ? byHero(SK0)
@@ -444,13 +525,25 @@
       )
         if (!seen.has(p) && p.scrollTop > 0) {
           seen.add(p);
-          list.push([p, p.scrollTop]);
+          list.push([
+            p,
+            p.scrollTop,
+          ]);
         }
       const d = s.querySelector(".skd");
-      if (d && d.scrollTop > 0) list.push(["skd", d.scrollTop]);
+      if (d && d.scrollTop > 0)
+        list.push([
+          "skd",
+          d.scrollTop,
+        ]);
     }
     const se = document.scrollingElement;
-    KEEP = { at: Date.now(), sel, list, y: se ? se.scrollTop : 0 };
+    KEEP = {
+      at: Date.now(),
+      sel,
+      list,
+      y: se ? se.scrollTop : 0,
+    };
   }
   function backScroll(el) {
     const K = KEEP;
@@ -480,7 +573,11 @@
     if (!list.length)
       return `<section class="panel sk"><p class="empty">Деревьев навыков пока нет.</p></section>`;
 
-    if (sk.nv && window.LGSkillMap) return window.LGSkillMap.html(h, X, { tree: TREE, list });
+    if (sk.nv && window.LGSkillMap)
+      return window.LGSkillMap.html(h, X, {
+        tree: TREE,
+        list,
+      });
     if (!cls || !list.some((c) => c.id === cls))
       cls = list.some((c) => c.id === sk.c) ? sk.c : list[0].id;
     const c = list.find((x) => x.id === cls),
@@ -488,7 +585,15 @@
       name = (id, fb) => X.roleOf(id, fb);
     if (!br || !c.branches.some((b) => b.id === br)) br = c.branches[0].id;
     const node =
-      sel && c.branches.flatMap((b) => b.nodes.map((n) => [b, n])).find(([, n]) => n.id === sel);
+      sel &&
+      c.branches
+        .flatMap((b) =>
+          b.nodes.map((n) => [
+            b,
+            n,
+          ]),
+        )
+        .find(([, n]) => n.id === sel);
     const busy = !!h.busy,
       ghost = !!h.ghost,
       off = !!sk.off,
@@ -523,7 +628,12 @@
             const r = +S.t[n.id] || 0,
               w = why(c, S, B, n, X),
               can = !w && !busy && !ghost && !off;
-            return `<button type="button" class="skn${r ? " has" : ""}${r >= n.max ? " max" : ""}${can ? " can" : ""}${!open || (n.pre && !(+S.t[n.pre] > 0)) ? " lock" : ""}" data-skn="${n.id}" aria-pressed="${sel === n.id}" title="${X.esc(n.name)}: ${X.esc(txt(n, Math.max(1, r)))}"><span class="skn-n">${X.esc(n.name)}</span>${n.kind ? `<span class="skn-k">${KIND[n.kind] || ""}</span>` : ""}<span class="skn-r" aria-label="ранг ${r} из ${n.max}">${Array.from({ length: n.max }, (_, i) => `<i${i < r ? ' class="f"' : ""}></i>`).join("")}</span></button>`;
+            return `<button type="button" class="skn${r ? " has" : ""}${r >= n.max ? " max" : ""}${can ? " can" : ""}${!open || (n.pre && !(+S.t[n.pre] > 0)) ? " lock" : ""}" data-skn="${n.id}" aria-pressed="${sel === n.id}" title="${X.esc(n.name)}: ${X.esc(txt(n, Math.max(1, r)))}"><span class="skn-n">${X.esc(n.name)}</span>${n.kind ? `<span class="skn-k">${KIND[n.kind] || ""}</span>` : ""}<span class="skn-r" aria-label="ранг ${r} из ${n.max}">${Array.from(
+              {
+                length: n.max,
+              },
+              (_, i) => `<i${i < r ? ' class="f"' : ""}></i>`,
+            ).join("")}</span></button>`;
           })
           .join("")}</div></div>`;
       }).join("");
@@ -623,43 +733,150 @@
   ]);
 
   const ALT = {
-    cross: ["drop", "heart", "sun", "leaf"],
-    heart: ["drop", "leaf", "cross"],
-    shield: ["hex", "ring"],
-    sword: ["dagger", "bolt"],
-    bow: ["eye", "tri"],
-    spark: ["fire", "star", "sun"],
-    wind: ["tri", "leaf"],
-    eye: ["ring"],
-    skull: ["shadow", "drop"],
-    sun: ["spark", "star"],
-    fire: ["spark"],
-    frost: ["spark", "hex"],
-    vial: ["drop"],
-    coin: ["ring"],
-    drop: ["heart", "leaf"],
+    cross: [
+      "drop",
+      "heart",
+      "sun",
+      "leaf",
+    ],
+    heart: [
+      "drop",
+      "leaf",
+      "cross",
+    ],
+    shield: [
+      "hex",
+      "ring",
+    ],
+    sword: [
+      "dagger",
+      "bolt",
+    ],
+    bow: [
+      "eye",
+      "tri",
+    ],
+    spark: [
+      "fire",
+      "star",
+      "sun",
+    ],
+    wind: [
+      "tri",
+      "leaf",
+    ],
+    eye: [
+      "ring",
+    ],
+    skull: [
+      "shadow",
+      "drop",
+    ],
+    sun: [
+      "spark",
+      "star",
+    ],
+    fire: [
+      "spark",
+    ],
+    frost: [
+      "spark",
+      "hex",
+    ],
+    vial: [
+      "drop",
+    ],
+    coin: [
+      "ring",
+    ],
+    drop: [
+      "heart",
+      "leaf",
+    ],
   };
-  const GEO = ["hex", "diam", "tri", "ring", "sq", "dots", "bars"];
+  const GEO = [
+    "hex",
+    "diam",
+    "tri",
+    "ring",
+    "sq",
+    "dots",
+    "bars",
+  ];
   const FXI = [
-    [/^(melee|dmg|cleave|first|a_natisk|cd_natisk)$/, "sword"],
-    [/^(def|block|shieldBlock|resist|a_stoyka)$/, "shield"],
-    [/^(ranged|volley|pierce|a_pricel|a_grad|cd_grad)$/, "bow"],
-    [/^(magic|crit|critDmg|a_vspyshka|cd_vspyshka)$/, "spark"],
-    [/^(hp|regen|leech|healIn)$/, "heart"],
-    [/^(healPow|healCrit|a_obereg|cd_obereg|a_siyanie|cd_siyanie)$/, "cross"],
-    [/^(low|lastStand)$/, "skull"],
-    [/^(dodge|trapDodge)$/, "wind"],
-    [/^(steady|lead)$/, "eye"],
-    [/^(a_oznob|cd_oznob)$/, "frost"],
+    [
+      /^(melee|dmg|cleave|first|a_natisk|cd_natisk)$/,
+      "sword",
+    ],
+    [
+      /^(def|block|shieldBlock|resist|a_stoyka)$/,
+      "shield",
+    ],
+    [
+      /^(ranged|volley|pierce|a_pricel|a_grad|cd_grad)$/,
+      "bow",
+    ],
+    [
+      /^(magic|crit|critDmg|a_vspyshka|cd_vspyshka)$/,
+      "spark",
+    ],
+    [
+      /^(hp|regen|leech|healIn)$/,
+      "heart",
+    ],
+    [
+      /^(healPow|healCrit|a_obereg|cd_obereg|a_siyanie|cd_siyanie)$/,
+      "cross",
+    ],
+    [
+      /^(low|lastStand)$/,
+      "skull",
+    ],
+    [
+      /^(dodge|trapDodge)$/,
+      "wind",
+    ],
+    [
+      /^(steady|lead)$/,
+      "eye",
+    ],
+    [
+      /^(a_oznob|cd_oznob)$/,
+      "frost",
+    ],
 
-    [/^(poison|poisonT|a_yad|cd_yad)$/, "vial"],
-    [/^(steal|loot)$/, "coin"],
-    [/^(a_vspinu|cd_vspinu)$/, "dagger"],
-    [/^(skel|skelT|skelN|a_podnyat|cd_podnyat)$/, "skull"],
-    [/^(drain|a_vytyanut|cd_vytyanut)$/, "drop"],
-    [/^(hex|a_proklyat|cd_proklyat)$/, "fire"],
-    [/^(holy|a_svet)$/, "sun"],
-    [/^(aura|a_dlan|cd_dlan|cd_aura)$/, "cross"],
+    [
+      /^(poison|poisonT|a_yad|cd_yad)$/,
+      "vial",
+    ],
+    [
+      /^(steal|loot)$/,
+      "coin",
+    ],
+    [
+      /^(a_vspinu|cd_vspinu)$/,
+      "dagger",
+    ],
+    [
+      /^(skel|skelT|skelN|a_podnyat|cd_podnyat)$/,
+      "skull",
+    ],
+    [
+      /^(drain|a_vytyanut|cd_vytyanut)$/,
+      "drop",
+    ],
+    [
+      /^(hex|a_proklyat|cd_proklyat)$/,
+      "fire",
+    ],
+    [
+      /^(holy|a_svet)$/,
+      "sun",
+    ],
+    [
+      /^(aura|a_dlan|cd_dlan|cd_aura)$/,
+      "cross",
+    ],
   ];
   function iconOf(n, B) {
     if (n.kind === "cap") return "crown";
@@ -684,7 +901,11 @@
     for (const n of B.nodes) {
       if (n.kind) continue;
       const k0 = iconOf(n, B),
-        list = [k0, ...(ALT[k0] || []), ...GEO].filter((k) => k && NI[k]);
+        list = [
+          k0,
+          ...(ALT[k0] || []),
+          ...GEO,
+        ].filter((k) => k && NI[k]);
       out[n.id] = list.find((k) => !used.has(k)) || k0;
       used.add(out[n.id]);
     }
@@ -703,7 +924,26 @@
   const TH = 140,
     TOP = 40,
     BOT = 80,
-    XS = { 1: [50], 2: [28, 72], 3: [18, 50, 82], 4: [14, 38, 62, 86] };
+    XS = {
+      1: [
+        50,
+      ],
+      2: [
+        28,
+        72,
+      ],
+      3: [
+        18,
+        50,
+        82,
+      ],
+      4: [
+        14,
+        38,
+        62,
+        86,
+      ],
+    };
   const BH = TOP + TH * (STEPS.length - 1) + BOT;
   let TIPS = {};
   const nodeIcon = (n, B) => {
@@ -845,7 +1085,12 @@
                 : '<p class="sxt-k">Нажми — карточка навыка</p>');
             btns += `<button type="button" class="skx${stc}" style="left:${x}%;top:${y}px" data-skn="${n.id}" data-sd="${side}" data-lo="${low}" aria-pressed="${sel === n.id}" aria-label="${X.esc(n.name)}, ранг ${r} из ${n.max}${st2 ? ", " + st2 : ""}">
             <span class="skx-i">${nodeIcon(n, B)}${shut ? `<span class="skx-l">${svg(LOCK)}</span>` : r >= n.max ? `<span class="skx-l mx">${svg(NI.star)}</span>` : ""}</span>
-            <span class="skx-r" aria-hidden="true">${Array.from({ length: n.max }, (_, i) => `<i${i < r ? ' class="on"' : ""}></i>`).join("")}</span><span class="skx-n">${X.esc(n.name)}</span></button>`;
+            <span class="skx-r" aria-hidden="true">${Array.from(
+              {
+                length: n.max,
+              },
+              (_, i) => `<i${i < r ? ' class="on"' : ""}></i>`,
+            ).join("")}</span><span class="skx-n">${X.esc(n.name)}</span></button>`;
             if (sel === n.id) {
               pop = `<aside class="skd skx-pop open sd-${side}${low ? " lo" : ""}" style="--x:${x}%;--y:${y}px;--yb:${BH - y}px" aria-label="Навык ${X.esc(n.name)}">
               <button type="button" class="skd-x" data-skx aria-label="Закрыть">${svg('<path d="M6 6l12 12M18 6 6 18"/>')}</button>${nodeCard(c, S, B, n, X, can, mine)}
@@ -957,7 +1202,9 @@
           re();
           const d = el.querySelector(".skd [data-skl]:not([disabled]), .skd [data-skx]");
           if (d && (tree || window.LGSiteUi.is("(max-width: 899px)")))
-            d.focus({ preventScroll: true });
+            d.focus({
+              preventScroll: true,
+            });
         }),
     );
     tipBind(el);
@@ -975,7 +1222,16 @@
     );
     el.querySelectorAll("[data-skl]").forEach(
       (b) =>
-        (b.onclick = () => X.act("/api/skill", { cls, node: b.dataset.skl }, "Очко вложено", b)),
+        (b.onclick = () =>
+          X.act(
+            "/api/skill",
+            {
+              cls,
+              node: b.dataset.skl,
+            },
+            "Очко вложено",
+            b,
+          )),
     );
     el.querySelectorAll("[data-skr]").forEach(
       (b) =>
@@ -991,7 +1247,14 @@
           confirmReset = false;
           if (k === "go") {
             AB.at = 0;
-            X.act("/api/skillReset", { cls }, "Дерево сброшено", b);
+            X.act(
+              "/api/skillReset",
+              {
+                cls,
+              },
+              "Дерево сброшено",
+              b,
+            );
           } else re();
         }),
     );
@@ -1047,6 +1310,18 @@
       TREE = null;
     },
     fit: fitName,
-    ico: { NI, BI, CLI, DIAM, svg, branchIcons, txt, tokArt, tokName, tokTitle, brC },
+    ico: {
+      NI,
+      BI,
+      CLI,
+      DIAM,
+      svg,
+      branchIcons,
+      txt,
+      tokArt,
+      tokName,
+      tokTitle,
+      brC,
+    },
   };
 })();

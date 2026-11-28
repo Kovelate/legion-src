@@ -14,9 +14,20 @@ window.LGBug = (() => {
     n >= 1048576
       ? (n / 1048576).toFixed(1).replace(".", ",") + " МБ"
       : Math.max(1, Math.round(n / 1024)) + " КБ";
-  const len = (s) => [...String(s)].length;
+  const len = (s) =>
+    [
+      ...String(s),
+    ].length;
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     let s = "";
     try {
@@ -30,7 +41,11 @@ window.LGBug = (() => {
     }
     return GST.includes(s) ? s : "legion";
   };
-  const draft = { title: "", body: "", imgs: [] };
+  const draft = {
+    title: "",
+    body: "",
+    imgs: [],
+  };
   let W = null,
     ctx = null,
     busy = false,
@@ -62,7 +77,9 @@ window.LGBug = (() => {
   async function shrink(file) {
     let src = null;
     try {
-      src = await createImageBitmap(file, { imageOrientation: "from-image" });
+      src = await createImageBitmap(file, {
+        imageOrientation: "from-image",
+      });
     } catch {
       src = await loadImg(file);
     }
@@ -71,10 +88,22 @@ window.LGBug = (() => {
     if (!w0 || !h0) throw new Error("img");
     const k0 = Math.min(1, L.side / Math.max(w0, h0));
     for (const [k, q] of [
-      [k0, L.q],
-      [k0, 0.72],
-      [k0 * 0.75, 0.8],
-      [k0 * 0.5, 0.8],
+      [
+        k0,
+        L.q,
+      ],
+      [
+        k0,
+        0.72,
+      ],
+      [
+        k0 * 0.75,
+        0.8,
+      ],
+      [
+        k0 * 0.5,
+        0.8,
+      ],
     ]) {
       const w = Math.max(1, Math.round(w0 * k)),
         h = Math.max(1, Math.round(h0 * k));
@@ -95,13 +124,19 @@ window.LGBug = (() => {
         try {
           src.close && src.close();
         } catch {}
-        return { blob: b, w, h };
+        return {
+          blob: b,
+          w,
+          h,
+        };
       }
     }
     throw new Error("big");
   }
   async function addFiles(files) {
-    const list = [...files].filter(Boolean);
+    const list = [
+      ...files,
+    ].filter(Boolean);
     if (!list.length) return;
     let err = "";
     for (const f of list) {
@@ -117,12 +152,21 @@ window.LGBug = (() => {
         err = "Картинка слишком большая (больше 20 МБ)";
         continue;
       }
-      const slot = { blob: null, url: "", w: 0, h: 0, wait: true };
+      const slot = {
+        blob: null,
+        url: "",
+        w: 0,
+        h: 0,
+        wait: true,
+      };
       draft.imgs.push(slot);
       drawThumbs();
       try {
         const r = await shrink(f);
-        Object.assign(slot, r, { url: URL.createObjectURL(r.blob), wait: false });
+        Object.assign(slot, r, {
+          url: URL.createObjectURL(r.blob),
+          wait: false,
+        });
       } catch (e) {
         draft.imgs.splice(draft.imgs.indexOf(slot), 1);
         err =
@@ -161,7 +205,14 @@ window.LGBug = (() => {
             : /Linux/.test(u)
               ? "Linux"
               : "";
-    return [name && name + " " + m[2], os].filter(Boolean).join(", ") || "браузер";
+    return (
+      [
+        name && name + " " + m[2],
+        os,
+      ]
+        .filter(Boolean)
+        .join(", ") || "браузер"
+    );
   }
   function context() {
     let tz = "";
@@ -185,7 +236,12 @@ window.LGBug = (() => {
     };
   }
   function ctxText(c) {
-    const where = [ctx.tabName, ctx.viewName].filter(Boolean).join(" · ");
+    const where = [
+      ctx.tabName,
+      ctx.viewName,
+    ]
+      .filter(Boolean)
+      .join(" · ");
     return [
       where && `раздел «${where}»`,
       c.ch && `канал ${c.ch}`,
@@ -221,13 +277,39 @@ window.LGBug = (() => {
           <details class="bugm-ctx"><summary><span>Будет приложено:</span> ${esc(ctxText(c))}</summary>
             <p>Это поможет найти ошибку. Ник в Twitch тоже будет виден стримеру.</p>
             <dl>${[
-              ["Страница", c.page],
-              ["Раздел", [ctx.tabName, ctx.viewName].filter(Boolean).join(" · ") || c.tab],
-              ["Канал", c.ch],
-              ["Браузер", c.ua],
-              ["Экран", `${c.screen} (окно ${c.vp}, масштаб ${c.dpr})`],
-              ["Версия сайта", c.ver],
-              ["Оформление", c.style],
+              [
+                "Страница",
+                c.page,
+              ],
+              [
+                "Раздел",
+                [
+                  ctx.tabName,
+                  ctx.viewName,
+                ]
+                  .filter(Boolean)
+                  .join(" · ") || c.tab,
+              ],
+              [
+                "Канал",
+                c.ch,
+              ],
+              [
+                "Браузер",
+                c.ua,
+              ],
+              [
+                "Экран",
+                `${c.screen} (окно ${c.vp}, масштаб ${c.dpr})`,
+              ],
+              [
+                "Версия сайта",
+                c.ver,
+              ],
+              [
+                "Оформление",
+                c.style,
+              ],
             ]
               .filter((x) => x[1])
               .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
@@ -248,8 +330,16 @@ window.LGBug = (() => {
       draft.title = ti.value;
       draft.body = bo.value;
       for (const [n, el, max] of [
-        ["title", ti, L.title],
-        ["body", bo, L.body],
+        [
+          "title",
+          ti,
+          L.title,
+        ],
+        [
+          "body",
+          bo,
+          L.body,
+        ],
       ]) {
         const x = W.querySelector(`[data-n="${n}"]`),
           v = len(el.value);
@@ -280,7 +370,12 @@ window.LGBug = (() => {
 
     const box = W.querySelector(".bugm-box");
     box.addEventListener("dragover", (e) => {
-      if (e.dataTransfer && [...e.dataTransfer.types].includes("Files")) {
+      if (
+        e.dataTransfer &&
+        [
+          ...e.dataTransfer.types,
+        ].includes("Files")
+      ) {
         e.preventDefault();
         drop.classList.add("over");
       }
@@ -343,14 +438,25 @@ window.LGBug = (() => {
 
   async function req(url, opt) {
     try {
-      const r = await fetch(url, { credentials: "same-origin", ...opt });
+      const r = await fetch(url, {
+        credentials: "same-origin",
+        ...opt,
+      });
       let j = null;
       try {
         j = await r.json();
       } catch {}
-      return { status: r.status, j: j || {} };
+      return {
+        status: r.status,
+        j: j || {},
+      };
     } catch {
-      return { status: 0, j: { text: "Нет связи с сайтом - проверь интернет и попробуй ещё раз" } };
+      return {
+        status: 0,
+        j: {
+          text: "Нет связи с сайтом - проверь интернет и попробуй ещё раз",
+        },
+      };
     }
   }
   async function send() {
@@ -363,17 +469,29 @@ window.LGBug = (() => {
     let bad = null;
     if (!t) {
       ti.setAttribute("aria-invalid", "true");
-      bad = bad || [ti, "Напиши тему"];
+      bad = bad || [
+        ti,
+        "Напиши тему",
+      ];
     } else if (len(t) > L.title) {
       ti.setAttribute("aria-invalid", "true");
-      bad = bad || [ti, `Тема - не длиннее ${L.title} символов`];
+      bad = bad || [
+        ti,
+        `Тема - не длиннее ${L.title} символов`,
+      ];
     }
     if (!b) {
       bo.setAttribute("aria-invalid", "true");
-      bad = bad || [bo, "Опиши, что случилось"];
+      bad = bad || [
+        bo,
+        "Опиши, что случилось",
+      ];
     } else if (len(b) > L.body) {
       bo.setAttribute("aria-invalid", "true");
-      bad = bad || [bo, `Описание - не длиннее ${L.body} символов`];
+      bad = bad || [
+        bo,
+        `Описание - не длиннее ${L.body} символов`,
+      ];
     }
     if (bad) {
       say(bad[1]);
@@ -410,7 +528,9 @@ window.LGBug = (() => {
       const up = () =>
         req("/api/bugs/img", {
           method: "POST",
-          headers: { "Content-Type": imgs[i].blob.type || "application/octet-stream" },
+          headers: {
+            "Content-Type": imgs[i].blob.type || "application/octet-stream",
+          },
           body: imgs[i].blob,
         });
       let r = await up();
@@ -436,7 +556,9 @@ window.LGBug = (() => {
     btn.textContent = "Отправляем…";
     const r = await req("/api/bugs", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: {
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify({
         title: t,
         body: b,
@@ -495,7 +617,9 @@ window.LGBug = (() => {
   }
   function onPaste(e) {
     if (!W || busy) return;
-    const fs = [...((e.clipboardData && e.clipboardData.items) || [])]
+    const fs = [
+      ...((e.clipboardData && e.clipboardData.items) || []),
+    ]
       .filter((x) => x.kind === "file" && OK.test(x.type))
       .map((x) => x.getAsFile());
     if (fs.length) {
@@ -518,7 +642,9 @@ window.LGBug = (() => {
       if (W) {
         W.classList.add("on");
         const ti = W.querySelector("[name=title]");
-        (ti.value ? W.querySelector("[name=body]") : ti).focus({ preventScroll: true });
+        (ti.value ? W.querySelector("[name=body]") : ti).focus({
+          preventScroll: true,
+        });
       }
     });
   }
@@ -530,9 +656,17 @@ window.LGBug = (() => {
     document.removeEventListener("keydown", onKey, true);
     document.removeEventListener("paste", onPaste);
     try {
-      if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true });
+      if (lastFocus && lastFocus.isConnected)
+        lastFocus.focus({
+          preventScroll: true,
+        });
     } catch {}
     if (ctx && ctx.onClose) ctx.onClose();
   }
-  return { open, close, draft, L };
+  return {
+    open,
+    close,
+    draft,
+    L,
+  };
 })();

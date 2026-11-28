@@ -9,7 +9,11 @@
 
   const hx = (c) => {
     const n = parseInt(c.slice(1), 16);
-    return [n >> 16, (n >> 8) & 255, n & 255];
+    return [
+      n >> 16,
+      (n >> 8) & 255,
+      n & 255,
+    ];
   };
   const mix = (a, b, k) => {
     const A = hx(a),
@@ -48,7 +52,10 @@
     for (let i = 0; i < n; i++) {
       const a = a0 + (i / n) * 6.283,
         k = 1 - jit + r() * jit * 2;
-      pts.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]);
+      pts.push([
+        cx + Math.cos(a) * rx * k,
+        cy + Math.sin(a) * ry * k,
+      ]);
     }
     return smooth(pts);
   }
@@ -74,8 +81,16 @@
       edge: 0.35,
       vig: 0.22,
       fx: "crumb",
-      rock: ["#a08a72", "#c0aa90", "#73624f"],
-      hard: ["#7e7468", "#9c9284", "#57504a"],
+      rock: [
+        "#a08a72",
+        "#c0aa90",
+        "#73624f",
+      ],
+      hard: [
+        "#7e7468",
+        "#9c9284",
+        "#57504a",
+      ],
     },
     {
       id: "clay",
@@ -97,8 +112,16 @@
       edge: 0.42,
       vig: 0.3,
       fx: "dust",
-      rock: ["#b07a5a", "#cc9a78", "#7e5038"],
-      hard: ["#8e624a", "#aa7e64", "#62402e"],
+      rock: [
+        "#b07a5a",
+        "#cc9a78",
+        "#7e5038",
+      ],
+      hard: [
+        "#8e624a",
+        "#aa7e64",
+        "#62402e",
+      ],
     },
     {
       id: "stone",
@@ -120,8 +143,16 @@
       edge: 0.5,
       vig: 0.38,
       fx: "drip",
-      rock: ["#8e8c94", "#b0aeb8", "#62606a"],
-      hard: ["#666874", "#848694", "#45464f"],
+      rock: [
+        "#8e8c94",
+        "#b0aeb8",
+        "#62606a",
+      ],
+      hard: [
+        "#666874",
+        "#848694",
+        "#45464f",
+      ],
     },
     {
       id: "granite",
@@ -143,8 +174,16 @@
       edge: 0.6,
       vig: 0.48,
       fx: "spark",
-      rock: ["#6a6878", "#8a88a0", "#46445a"],
-      hard: ["#4e4c5e", "#666480", "#302e40"],
+      rock: [
+        "#6a6878",
+        "#8a88a0",
+        "#46445a",
+      ],
+      hard: [
+        "#4e4c5e",
+        "#666480",
+        "#302e40",
+      ],
     },
     {
       id: "grotto",
@@ -166,8 +205,16 @@
       edge: 0.66,
       vig: 0.56,
       fx: "spore",
-      rock: ["#5a7078", "#7a96a0", "#3a4c54"],
-      hard: ["#465a62", "#5e7a84", "#2a3a42"],
+      rock: [
+        "#5a7078",
+        "#7a96a0",
+        "#3a4c54",
+      ],
+      hard: [
+        "#465a62",
+        "#5e7a84",
+        "#2a3a42",
+      ],
     },
     {
       id: "abyss",
@@ -189,8 +236,16 @@
       edge: 0.72,
       vig: 0.62,
       fx: "ember",
-      rock: ["#4e3a40", "#6e5258", "#2e2026"],
-      hard: ["#3e2a32", "#583c46", "#20141a"],
+      rock: [
+        "#4e3a40",
+        "#6e5258",
+        "#2e2026",
+      ],
+      hard: [
+        "#3e2a32",
+        "#583c46",
+        "#20141a",
+      ],
     },
 
     {
@@ -213,8 +268,16 @@
       edge: 0.73,
       vig: 0.64,
       fx: "glint",
-      rock: ["#5a5076", "#7e72a4", "#38304e"],
-      hard: ["#463c66", "#62568c", "#28223e"],
+      rock: [
+        "#5a5076",
+        "#7e72a4",
+        "#38304e",
+      ],
+      hard: [
+        "#463c66",
+        "#62568c",
+        "#28223e",
+      ],
     },
     {
       id: "lake",
@@ -236,8 +299,16 @@
       edge: 0.74,
       vig: 0.66,
       fx: "drop",
-      rock: ["#4a626e", "#6a8694", "#2e3e48"],
-      hard: ["#3a525e", "#52707e", "#22323a"],
+      rock: [
+        "#4a626e",
+        "#6a8694",
+        "#2e3e48",
+      ],
+      hard: [
+        "#3a525e",
+        "#52707e",
+        "#22323a",
+      ],
     },
     {
       id: "dwarf",
@@ -259,8 +330,16 @@
       edge: 0.75,
       vig: 0.68,
       fx: "rune",
-      rock: ["#6a5e54", "#8c7e70", "#443a32"],
-      hard: ["#54483e", "#706254", "#342c24"],
+      rock: [
+        "#6a5e54",
+        "#8c7e70",
+        "#443a32",
+      ],
+      hard: [
+        "#54483e",
+        "#706254",
+        "#342c24",
+      ],
     },
     {
       id: "fossil",
@@ -282,8 +361,16 @@
       edge: 0.76,
       vig: 0.7,
       fx: "pollen",
-      rock: ["#5e5c4a", "#7e7c66", "#3c3a2e"],
-      hard: ["#4a4a3a", "#666650", "#2e2e22"],
+      rock: [
+        "#5e5c4a",
+        "#7e7c66",
+        "#3c3a2e",
+      ],
+      hard: [
+        "#4a4a3a",
+        "#666650",
+        "#2e2e22",
+      ],
     },
     {
       id: "mirror",
@@ -305,8 +392,16 @@
       edge: 0.77,
       vig: 0.72,
       fx: "prism",
-      rock: ["#56506e", "#7a7298", "#363048"],
-      hard: ["#443e5e", "#5e587e", "#2a263c"],
+      rock: [
+        "#56506e",
+        "#7a7298",
+        "#363048",
+      ],
+      hard: [
+        "#443e5e",
+        "#5e587e",
+        "#2a263c",
+      ],
     },
     {
       id: "heart",
@@ -329,8 +424,16 @@
       vig: 0.76,
       fx: "heat",
       pulse: 1,
-      rock: ["#5a3e34", "#7a5446", "#38241e"],
-      hard: ["#48302a", "#64423a", "#2c1a16"],
+      rock: [
+        "#5a3e34",
+        "#7a5446",
+        "#38241e",
+      ],
+      hard: [
+        "#48302a",
+        "#64423a",
+        "#2c1a16",
+      ],
     },
   ];
   const themeIx = (n) => {
@@ -344,20 +447,71 @@
       nx = THEMES[i + 1];
     return nx ? `${T.from}-${nx.from - 1}` : `${T.from} и глубже`;
   };
-  const DEEP = new Set(["crystal", "lake", "dwarf", "fossil", "mirror", "heart"]);
+  const DEEP = new Set([
+    "crystal",
+    "lake",
+    "dwarf",
+    "fossil",
+    "mirror",
+    "heart",
+  ]);
 
   const BIO = {
-    meadow: { tint: "#a8b84a", k: 0.16, acc: "meadow" },
-    forest: { tint: "#3e6e34", k: 0.18, acc: "roots" },
-    taiga: { tint: "#3e6a74", k: 0.16, acc: "roots" },
-    ice: { tint: "#9ac8f0", k: 0.24, acc: "ice" },
-    swamp: { tint: "#4e6a3a", k: 0.2, acc: "swamp" },
-    blight: { tint: "#7a3e9a", k: 0.22, acc: "blight" },
-    coast: { tint: "#2e8aa8", k: 0.16, acc: "coast" },
-    desert: { tint: "#d8a050", k: 0.22, acc: "desert" },
-    ruin: { tint: "#a8a090", k: 0.12, acc: "ruin" },
-    ash: { tint: "#a02a10", k: 0.2, acc: "ash" },
-    mount: { tint: "#8a8a9a", k: 0, acc: "" },
+    meadow: {
+      tint: "#a8b84a",
+      k: 0.16,
+      acc: "meadow",
+    },
+    forest: {
+      tint: "#3e6e34",
+      k: 0.18,
+      acc: "roots",
+    },
+    taiga: {
+      tint: "#3e6a74",
+      k: 0.16,
+      acc: "roots",
+    },
+    ice: {
+      tint: "#9ac8f0",
+      k: 0.24,
+      acc: "ice",
+    },
+    swamp: {
+      tint: "#4e6a3a",
+      k: 0.2,
+      acc: "swamp",
+    },
+    blight: {
+      tint: "#7a3e9a",
+      k: 0.22,
+      acc: "blight",
+    },
+    coast: {
+      tint: "#2e8aa8",
+      k: 0.16,
+      acc: "coast",
+    },
+    desert: {
+      tint: "#d8a050",
+      k: 0.22,
+      acc: "desert",
+    },
+    ruin: {
+      tint: "#a8a090",
+      k: 0.12,
+      acc: "ruin",
+    },
+    ash: {
+      tint: "#a02a10",
+      k: 0.2,
+      acc: "ash",
+    },
+    mount: {
+      tint: "#8a8a9a",
+      k: 0,
+      acc: "",
+    },
   };
   function themeOf(n, biome) {
     const T0 = THEMES[themeIx(n)],
@@ -395,8 +549,16 @@
 
   const wrapIn = (P, x, y, rr, fn) => {
     let g = "";
-    for (const dx of [-P, 0, P])
-      for (const dy of [-P, 0, P]) {
+    for (const dx of [
+      -P,
+      0,
+      P,
+    ])
+      for (const dy of [
+        -P,
+        0,
+        P,
+      ]) {
         const X = x + dx,
           Y = y + dy;
         if (X + rr < 0 || X - rr > P || Y + rr < 0 || Y - rr > P) continue;
@@ -411,11 +573,19 @@
     for (let i = 0; i < n; i++) {
       const a = a0 + (i / n) * 6.283,
         k = 1 - jit + r() * jit * 2;
-      pts.push([x + Math.cos(a) * rx * k, y + Math.sin(a) * ry * k]);
+      pts.push([
+        x + Math.cos(a) * rx * k,
+        y + Math.sin(a) * ry * k,
+      ]);
     }
     const d = smooth(pts),
       sc = (s, dx, dy) =>
-        smooth(pts.map(([px, py]) => [x + (px - x) * s + dx, y + (py - y) * s + dy]));
+        smooth(
+          pts.map(([px, py]) => [
+            x + (px - x) * s + dx,
+            y + (py - y) * s + dy,
+          ]),
+        );
 
     return `<path d="${d}" fill="${C[2]}"/><path d="${sc(0.84, -rx * 0.09, -ry * 0.13)}" fill="${C[0]}"/><path d="${sc(0.5, -rx * 0.22, -ry * 0.32)}" fill="${C[1]}"/><path d="${d}" fill="none" ${O(ow, C[3])}/>`;
   }
@@ -489,20 +659,45 @@
           s = 26 + r() * 22,
           c = r() < 0.5 ? T.wallL : T.wall;
         const q = [
-          [x - s, y + s * 0.4],
-          [x - s * 0.5, y - s * 0.7],
-          [x + s * 0.6, y - s * 0.6],
-          [x + s, y + s * 0.3],
-          [x + s * 0.2, y + s * 0.8],
+          [
+            x - s,
+            y + s * 0.4,
+          ],
+          [
+            x - s * 0.5,
+            y - s * 0.7,
+          ],
+          [
+            x + s * 0.6,
+            y - s * 0.6,
+          ],
+          [
+            x + s,
+            y + s * 0.3,
+          ],
+          [
+            x + s * 0.2,
+            y + s * 0.8,
+          ],
         ];
         g += wrapIn(P, x, y, s + 4, (X, Y) => {
-          const Q = q.map(([a, b]) => [a - x + X, b - y + Y]),
+          const Q = q.map(([a, b]) => [
+              a - x + X,
+              b - y + Y,
+            ]),
             D = `M${Q.map((p) => f1(p[0]) + " " + f1(p[1])).join(" L")} Z`;
           return `<path d="${D}" fill="${c}"/><path d="M${f1(Q[0][0])} ${f1(Q[0][1])} L${f1(Q[1][0])} ${f1(Q[1][1])} L${f1(Q[2][0])} ${f1(Q[2][1])} L${f1(X)} ${f1(Y)} Z" fill="${mix(c, "#ffffff", 0.12)}"/><path d="M${f1(X)} ${f1(Y)} L${f1(Q[3][0])} ${f1(Q[3][1])} L${f1(Q[4][0])} ${f1(Q[4][1])} Z" fill="${mix(T.wallD, "#000000", 0.15)}"/><path d="${D}" fill="none" ${O(2.4, ink)}/>`;
         });
       }
       for (let k = 0; k < 30; k++)
-        g += `<circle cx="${f1(r() * P)}" cy="${f1(r() * P)}" r="${f1(1 + r() * 1.8)}" fill="${["#d8d4e8", "#8a7a9a", "#c89aa8", "#0a080e"][k % 4]}"/>`;
+        g += `<circle cx="${f1(r() * P)}" cy="${f1(r() * P)}" r="${f1(1 + r() * 1.8)}" fill="${
+          [
+            "#d8d4e8",
+            "#8a7a9a",
+            "#c89aa8",
+            "#0a080e",
+          ][k % 4]
+        }"/>`;
     } else if (T.id === "grotto") {
       for (let k = 0; k < 6; k++) {
         const x = k * 40 + r() * 10,
@@ -591,7 +786,14 @@
         }
     } else if (T.id === "granite") {
       for (let k = 0; k < 34; k++)
-        g += `<circle cx="${f1(r() * P)}" cy="${f1(r() * P)}" r="${f1(1 + r() * 2.2)}" fill="${["#cfcadc", D(0.2), "#9a8aa8", L(0.12)][k % 4]}" fill-opacity=".7"/>`;
+        g += `<circle cx="${f1(r() * P)}" cy="${f1(r() * P)}" r="${f1(1 + r() * 2.2)}" fill="${
+          [
+            "#cfcadc",
+            D(0.2),
+            "#9a8aa8",
+            L(0.12),
+          ][k % 4]
+        }" fill-opacity=".7"/>`;
       for (let k = 0; k < 3; k++) {
         const x = r() * (P - 50),
           y = r() * P;
@@ -621,7 +823,14 @@
           const x = gx * 50 + (gy % 2) * 25,
             y = gy * 50 + 25;
           g += wrapIn(P, x, y, 32, (X, Y) => {
-            const hp = [0, 1, 2, 3, 4, 5].map((k) => [
+            const hp = [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+            ].map((k) => [
               X + Math.cos(k * 1.047) * 27,
               Y + Math.sin(k * 1.047) * 25,
             ]);
@@ -643,14 +852,24 @@
       yBot = G.H - 30,
       yb = G.Y0 + G.GRID_H;
 
-    const nich = { L: [], R: [] };
-    for (const s of ["L", "R"]) {
+    const nich = {
+      L: [],
+      R: [],
+    };
+    for (const s of [
+      "L",
+      "R",
+    ]) {
       const n = 1 + Math.floor(r() * 3);
       for (let k = 0; k < n; k++) {
         const cy = G.Y0 + 120 + ((k + r() * 0.7) / n) * (G.GRID_H - 300),
           hh = 70 + r() * 50,
           dep = 40 + r() * 46;
-        nich[s].push({ cy, hh, dep });
+        nich[s].push({
+          cy,
+          hh,
+          dep,
+        });
       }
     }
     const edgeX = (s, y) => {
@@ -664,8 +883,14 @@
     const left = [],
       right = [];
     for (let y = yTop + 40; y <= yBot - 30; y += 46) {
-      left.push([edgeX("L", y), y]);
-      right.push([G.W - edgeX("R", y), y]);
+      left.push([
+        edgeX("L", y),
+        y,
+      ]);
+      right.push([
+        G.W - edgeX("R", y),
+        y,
+      ]);
     }
     const top = [];
     const x0 = left[0][0],
@@ -674,16 +899,37 @@
       const t = k / 12,
         x = x0 + (x1 - x0) * t,
         near = Math.abs(x - exitX) < 130;
-      top.push([x, yTop - Math.sin(Math.PI * t) * 46 + (near ? 0 : -10 + r() * 20)]);
+      top.push([
+        x,
+        yTop - Math.sin(Math.PI * t) * 46 + (near ? 0 : -10 + r() * 20),
+      ]);
     }
     const bot = [];
     for (let k = 10; k >= 0; k--) {
       const t = k / 10;
-      bot.push([x0 + (x1 - x0) * t, yBot + Math.sin(Math.PI * t) * 34 + (k % 2 ? 4 : -4)]);
+      bot.push([
+        x0 + (x1 - x0) * t,
+        yBot + Math.sin(Math.PI * t) * 34 + (k % 2 ? 4 : -4),
+      ]);
     }
-    const pts = [...top, ...right, ...bot, ...left.reverse()];
+    const pts = [
+      ...top,
+      ...right,
+      ...bot,
+      ...left.reverse(),
+    ];
     left.reverse();
-    return { d: smooth(pts), left, right, nich, SIDE, yTop, yBot, yb, spots: [] };
+    return {
+      d: smooth(pts),
+      left,
+      right,
+      nich,
+      SIDE,
+      yTop,
+      yBot,
+      yb,
+      spots: [],
+    };
   }
 
   const WOOD = "#8a5a32",
@@ -694,7 +940,19 @@
     IRON_L = "#a8a8b8",
     IRON_D = "#3e3e4a";
 
-  function beamV(x, y, w, h, c = [WOOD, WOOD_L, WOOD_D, WOOD_G], grain = true) {
+  function beamV(
+    x,
+    y,
+    w,
+    h,
+    c = [
+      WOOD,
+      WOOD_L,
+      WOOD_D,
+      WOOD_G,
+    ],
+    grain = true,
+  ) {
     let g = `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${c[0]}"/><rect x="${f1(x)}" y="${f1(y)}" width="${f1(w * 0.3)}" height="${f1(h)}" fill="${c[1]}"/><rect x="${f1(x + w * 0.7)}" y="${f1(y)}" width="${f1(w * 0.3)}" height="${f1(h)}" fill="${c[2]}"/>`;
     if (grain)
       g += `<path d="M${f1(x + w * 0.5)} ${f1(y + h * 0.15)} q${f1(w * 0.14)} 9 0 18 M${f1(x + w * 0.45)} ${f1(y + h * 0.55)} q${f1(w * 0.14)} 9 0 18" stroke="${c[3]}" stroke-width="1.8" fill="none"/>`;
@@ -703,7 +961,18 @@
       `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="none" ${O(3.4)}/>`
     );
   }
-  function beamH(x, y, w, h, c = [WOOD, WOOD_L, WOOD_D, WOOD_G]) {
+  function beamH(
+    x,
+    y,
+    w,
+    h,
+    c = [
+      WOOD,
+      WOOD_L,
+      WOOD_D,
+      WOOD_G,
+    ],
+  ) {
     return `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${c[0]}"/><rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h * 0.32)}" fill="${c[1]}"/><rect x="${f1(x)}" y="${f1(y + h * 0.7)}" width="${f1(w)}" height="${f1(h * 0.3)}" fill="${c[2]}"/><path d="M${f1(x + w * 0.3)} ${f1(y + h * 0.5)} q9 ${f1(-h * 0.14)} 18 0 M${f1(x + w * 0.7)} ${f1(y + h * 0.5)} q9 ${f1(-h * 0.14)} 18 0" stroke="${c[3]}" stroke-width="1.6" fill="none"/><rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="none" ${O(3.4)}/>`;
   }
   const rivetsB = (pts, rr = 2.3) =>
@@ -734,25 +1003,61 @@
           yt + 14 + k * 30,
           90,
           22,
-          k % 2 ? [WOOD_D, "#7a4c2a", "#3e2412", WOOD_G] : ["#7a4c2a", "#9a6838", WOOD_D, WOOD_G],
+          k % 2
+            ? [
+                WOOD_D,
+                "#7a4c2a",
+                "#3e2412",
+                WOOD_G,
+              ]
+            : [
+                "#7a4c2a",
+                "#9a6838",
+                WOOD_D,
+                WOOD_G,
+              ],
         );
       g +=
         beamV(x - 9, yt, 18, y + 18 - yt) +
-        beamH(bx0, yt - 12, 92, 18, [WOOD, WOOD_L, WOOD_D, WOOD_G]);
+        beamH(bx0, yt - 12, 92, 18, [
+          WOOD,
+          WOOD_L,
+          WOOD_D,
+          WOOD_G,
+        ]);
       g += `<path d="M${x} ${yt + 30} L${x + out * 24} ${yt + 6}" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M${x} ${yt + 30} L${x + out * 24} ${yt + 6}" stroke="${WOOD}" stroke-width="7" stroke-linecap="round"/><path d="M${x - out * 1} ${yt + 28} L${x + out * 22} ${yt + 5}" stroke="${WOOD_L}" stroke-width="2.4" stroke-linecap="round"/>`;
       g += `<path d="M${x - 11} ${yt - 6} h22 M${x - 11} ${y - 12} h22" stroke="${INK}" stroke-width="6"/><path d="M${x - 10} ${yt - 6} h20 M${x - 10} ${y - 12} h20" stroke="${IRON_L}" stroke-width="2.6"/>`;
     } else if (T.post === "banded") {
       g += `<path d="${blob(x, y + 12, 24, 11, r, 7, 0.15)}" fill="${T.wallL}"/><path d="${blob(x - 4, y + 8, 14, 5, r, 6, 0.2)}" fill="${mix(T.wallL, "#ffffff", 0.16)}"/><path d="${blob(x, y + 12, 24, 11, r, 7, 0.15)}" fill="none" ${O(3)}/>`;
       g +=
-        beamV(x - 10, yt, 20, y + 8 - yt, ["#7a5634", "#9a7248", "#54381e", "#3e2810"]) +
-        beamH(bx0 + 2, yt - 12, 90, 18, ["#7a5634", "#9a7248", "#54381e", "#3e2810"]);
-      for (const yy of [yt + 16, y - 22])
+        beamV(x - 10, yt, 20, y + 8 - yt, [
+          "#7a5634",
+          "#9a7248",
+          "#54381e",
+          "#3e2810",
+        ]) +
+        beamH(bx0 + 2, yt - 12, 90, 18, [
+          "#7a5634",
+          "#9a7248",
+          "#54381e",
+          "#3e2810",
+        ]);
+      for (const yy of [
+        yt + 16,
+        y - 22,
+      ])
         g +=
           `<rect x="${x - 13}" y="${yy}" width="26" height="10" rx="2" fill="${IRON}"/><rect x="${x - 13}" y="${yy}" width="26" height="3.5" rx="1.5" fill="${IRON_L}"/><rect x="${x - 13}" y="${yy}" width="26" height="10" rx="2" fill="none" ${O(2.4)}/>` +
           rivetsB(
             [
-              [x - 7, yy + 6],
-              [x + 7, yy + 6],
+              [
+                x - 7,
+                yy + 6,
+              ],
+              [
+                x + 7,
+                yy + 6,
+              ],
             ],
             1.8,
           );
@@ -761,7 +1066,17 @@
     } else if (T.post === "iron") {
       g += `<rect x="${x - 13}" y="${yt}" width="26" height="${y + 18 - yt}" fill="${IRON_D}"/><rect x="${x - 13}" y="${yt}" width="7" height="${y + 18 - yt}" fill="${IRON}"/><rect x="${x + 6}" y="${yt}" width="7" height="${y + 18 - yt}" fill="${IRON}"/><rect x="${x - 13}" y="${yt}" width="2.6" height="${y + 18 - yt}" fill="${IRON_L}"/><rect x="${x + 6}" y="${yt}" width="2.6" height="${y + 18 - yt}" fill="${IRON_L}"/><rect x="${x - 13}" y="${yt}" width="26" height="${y + 18 - yt}" fill="none" ${O(3.4)}/>`;
       const rv = [];
-      for (let yy = yt + 14; yy < y + 10; yy += 24) rv.push([x - 9.5, yy], [x + 9.5, yy]);
+      for (let yy = yt + 14; yy < y + 10; yy += 24)
+        rv.push(
+          [
+            x - 9.5,
+            yy,
+          ],
+          [
+            x + 9.5,
+            yy,
+          ],
+        );
       g += rivetsB(rv, 1.9);
       g += `<rect x="${bx0 - 2}" y="${yt - 12}" width="96" height="16" fill="${IRON_D}"/><rect x="${bx0 - 2}" y="${yt - 12}" width="96" height="5" fill="${IRON}"/><rect x="${bx0 - 2}" y="${yt - 12}" width="96" height="16" fill="none" ${O(3.2)}/>`;
       g += `<path d="M${x} ${yt + 28} L${x + out * 22} ${yt + 4}" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M${x} ${yt + 28} L${x + out * 22} ${yt + 4}" stroke="${IRON}" stroke-width="5" stroke-linecap="round"/>`;
@@ -791,8 +1106,14 @@
     g += `<path d="M${px} ${ya} H${lx + s * 4} M${px} ${ya + 20} L${px + s * 24} ${ya}" stroke="${INK}" stroke-width="8.5" stroke-linecap="round"/><path d="M${px} ${ya} H${lx + s * 4} M${px} ${ya + 20} L${px + s * 24} ${ya}" stroke="${IR}" stroke-width="4.4" stroke-linecap="round"/><path d="M${px} ${ya - 1.4} H${lx + s * 3}" stroke="${IRON_L}" stroke-width="1.6" stroke-linecap="round"/>`;
     g += rivetsB(
       [
-        [px, ya - 1],
-        [px, ya + 12],
+        [
+          px,
+          ya - 1,
+        ],
+        [
+          px,
+          ya + 12,
+        ],
       ],
       2,
     );
@@ -831,9 +1152,21 @@
         `<rect x="${x - 10}" y="${y + 5}" width="20" height="6" rx="2" fill="#4a4a58"/><rect x="${x - 10}" y="${y + 5}" width="20" height="2.4" rx="1" fill="#6a6a7a"/><rect x="${x - 10}" y="${y + 5}" width="20" height="6" rx="2" fill="none" ${O(2.4)}/>`;
     else if (T.light === "crystal")
       g += [
-        [-8, -22, -14],
-        [2, -34, 0],
-        [10, -20, 16],
+        [
+          -8,
+          -22,
+          -14,
+        ],
+        [
+          2,
+          -34,
+          0,
+        ],
+        [
+          10,
+          -20,
+          16,
+        ],
       ]
         .map(([dx, h, a]) => {
           const t = `transform="rotate(${a} ${x + dx} ${y + 8})"`,
@@ -843,9 +1176,21 @@
         .join("");
     else if (T.light === "shroom")
       g += [
-        [-10, 0, 9],
-        [6, -6, 12],
-        [14, 6, 7],
+        [
+          -10,
+          0,
+          9,
+        ],
+        [
+          6,
+          -6,
+          12,
+        ],
+        [
+          14,
+          6,
+          7,
+        ],
       ]
         .map(
           ([dx, dy, s]) =>
@@ -879,10 +1224,26 @@
   function crystal(x, y, s, c, r, a0 = 0) {
     let g = `<circle cx="${f1(x)}" cy="${f1(y - 18 * s)}" r="${f1(46 * s)}" fill="url(#mnbA)"/>`;
     for (const [dx, h, a] of [
-      [-10, 26, -22],
-      [0, 40, -4],
-      [11, 30, 18],
-      [20, 18, 34],
+      [
+        -10,
+        26,
+        -22,
+      ],
+      [
+        0,
+        40,
+        -4,
+      ],
+      [
+        11,
+        30,
+        18,
+      ],
+      [
+        20,
+        18,
+        34,
+      ],
     ].slice(0, 2 + Math.floor(r() * 3))) {
       const bx = x + dx * s,
         hh = h * s,
@@ -909,8 +1270,20 @@
   const stalactite = (x, y, h, c) =>
     `<path d="M${f1(x - h * 0.22)} ${f1(y)} Q${f1(x - 3)} ${f1(y + h * 0.6)} ${f1(x)} ${f1(y + h)} Q${f1(x + 3)} ${f1(y + h * 0.6)} ${f1(x + h * 0.22)} ${f1(y)} Z" fill="${c}" ${O(3)}/>`;
 
-  const DEEP_LIGHT = new Set(["rune", "amber", "prism", "core"]);
-  const RAINBOW = ["#ff8a9a", "#ffc46a", "#f0ec7a", "#7ae8a0", "#6ac8ff", "#b48aff"];
+  const DEEP_LIGHT = new Set([
+    "rune",
+    "amber",
+    "prism",
+    "core",
+  ]);
+  const RAINBOW = [
+    "#ff8a9a",
+    "#ffc46a",
+    "#f0ec7a",
+    "#7ae8a0",
+    "#6ac8ff",
+    "#b48aff",
+  ];
   const deg = (a) => (a * 180) / Math.PI;
   const poly = (Q) => `M${Q.map((p) => f1(p[0]) + " " + f1(p[1])).join(" L")} Z`;
   const lite = (c, k = 0.14) => mix(c, "#ffffff", k),
@@ -987,7 +1360,10 @@
       g += `<path d="M${f1(x + cs * (w - 12))} ${f1(cy + sn * (w - 12))} L${f1(x + cs * (w + 12))} ${f1(cy + sn * (w + 12))}" stroke="${INK}" stroke-width="2.5"/>`;
     }
     for (let yy = cy + 30; yy < y - 10; yy += 34)
-      for (const sx of [-1, 1])
+      for (const sx of [
+        -1,
+        1,
+      ])
         g += `<path d="M${f1(x + sx * (w - 12))} ${f1(yy)} h${f1(sx * 24)}" stroke="${INK}" stroke-width="2.5"/>`;
     return (
       g +
@@ -1005,7 +1381,11 @@
         : `L${f1(x + w)} ${f1(top)} L${f1(x - w)} ${f1(top)}`,
       D = `M${f1(x - w)} ${f1(y - 14)} L${f1(x + w)} ${f1(y - 14)} ${tp} Z`;
     g += `<path d="${D}" fill="${c}"/><rect x="${f1(x - w)}" y="${f1(top + 12)}" width="${f1(w * 0.45)}" height="${f1(Math.max(4, h - 26))}" fill="${lite(c, 0.14)}"/><rect x="${f1(x + w * 0.45)}" y="${f1(top + 12)}" width="${f1(w * 0.55)}" height="${f1(Math.max(4, h - 26))}" fill="${dark(c, 0.25)}"/>`;
-    for (const k of [-0.5, 0, 0.5])
+    for (const k of [
+      -0.5,
+      0,
+      0.5,
+    ])
       g += `<path d="M${f1(x + k * w)} ${f1(y - 18)} V${f1(top + 16)}" stroke="${cd}" stroke-width="2.2"/>`;
     g += `<path d="${D}" fill="none" ${O(3)}/>`;
     if (!broken)
@@ -1042,15 +1422,48 @@
           s = 24 + r() * 20,
           c = r() < 0.5 ? T.wallL : T.wall;
         const q = [
-          [x, y - s],
-          [x + s * 0.75, y - s * 0.15],
-          [x + s * 0.45, y + s * 0.7],
-          [x - s * 0.5, y + s * 0.6],
-          [x - s * 0.8, y - s * 0.2],
+          [
+            x,
+            y - s,
+          ],
+          [
+            x + s * 0.75,
+            y - s * 0.15,
+          ],
+          [
+            x + s * 0.45,
+            y + s * 0.7,
+          ],
+          [
+            x - s * 0.5,
+            y + s * 0.6,
+          ],
+          [
+            x - s * 0.8,
+            y - s * 0.2,
+          ],
         ];
         g += wrapIn(P, x, y, s + 4, (X, Y) => {
-          const Q = q.map(([a, b]) => [a - x + X, b - y + Y]);
-          return `<path d="${poly(Q)}" fill="${c}"/><path d="${poly([Q[4], Q[0], Q[1], [X, Y]])}" fill="${mix(c, T.lc, 0.12)}"/><path d="${poly([[X, Y], Q[2], Q[3]])}" fill="${sh}"/><path d="${poly(Q)}" fill="none" ${O(2.4, ink)}/>`;
+          const Q = q.map(([a, b]) => [
+            a - x + X,
+            b - y + Y,
+          ]);
+          return `<path d="${poly(Q)}" fill="${c}"/><path d="${poly([
+            Q[4],
+            Q[0],
+            Q[1],
+            [
+              X,
+              Y,
+            ],
+          ])}" fill="${mix(c, T.lc, 0.12)}"/><path d="${poly([
+            [
+              X,
+              Y,
+            ],
+            Q[2],
+            Q[3],
+          ])}" fill="${sh}"/><path d="${poly(Q)}" fill="none" ${O(2.4, ink)}/>`;
         });
       }
       for (let k = 0; k < 7; k++) {
@@ -1151,8 +1564,22 @@
             c = pt[j + 1][i + 1],
             d = pt[j + 1][i];
           for (const [tri, up] of [
-            [[a, b, c], 1],
-            [[a, c, d], 0],
+            [
+              [
+                a,
+                b,
+                c,
+              ],
+              1,
+            ],
+            [
+              [
+                a,
+                c,
+                d,
+              ],
+              0,
+            ],
           ]) {
             const v = r(),
               col =
@@ -1242,7 +1669,10 @@
           22,
           (X, Y) =>
             `<ellipse cx="${f1(X)}" cy="${f1(Y)}" rx="20" ry="13" fill="${L(0.05)}"/>` +
-            [6, 12]
+            [
+              6,
+              12,
+            ]
               .map(
                 (j) =>
                   `<ellipse cx="${f1(X)}" cy="${f1(Y)}" rx="${j * 1.5}" ry="${j}" fill="none" stroke="${D(0.12)}" stroke-width="1.8" stroke-opacity=".7"/>`,
@@ -1292,21 +1722,44 @@
     let g = "";
     const hgt = y + 18 - yt;
     if (T.post === "crys") {
-      const SC = ["#3a3452", "#5a5276", "#262038"];
+      const SC = [
+        "#3a3452",
+        "#5a5276",
+        "#262038",
+      ];
       g += `<rect x="${x - 12}" y="${yt}" width="24" height="${hgt}" fill="${SC[2]}"/><rect x="${x - 12}" y="${yt}" width="7" height="${hgt}" fill="${SC[0]}"/><rect x="${x + 5}" y="${yt}" width="7" height="${hgt}" fill="${SC[0]}"/><rect x="${x - 12}" y="${yt}" width="2.6" height="${hgt}" fill="${SC[1]}"/><rect x="${x + 5}" y="${yt}" width="2.6" height="${hgt}" fill="${SC[1]}"/><rect x="${x - 12}" y="${yt}" width="24" height="${hgt}" fill="none" ${O(3.4)}/>`;
       const rv = [];
-      for (let yy = yt + 14; yy < y + 10; yy += 28) rv.push([x - 8.5, yy], [x + 8.5, yy]);
+      for (let yy = yt + 14; yy < y + 10; yy += 28)
+        rv.push(
+          [
+            x - 8.5,
+            yy,
+          ],
+          [
+            x + 8.5,
+            yy,
+          ],
+        );
       g += rivetsB(rv, 1.8);
       g += `<rect x="${bx0 - 2}" y="${yt - 12}" width="96" height="16" fill="${SC[2]}"/><rect x="${bx0 - 2}" y="${yt - 12}" width="96" height="5" fill="${SC[1]}"/><rect x="${bx0 - 2}" y="${yt - 12}" width="96" height="16" fill="none" ${O(3.2)}/>`;
       g +=
         crystal(x + s * 6, y + 16, 0.6, T.lc, r, s * 14) +
         crystal(x + s * 54, yt - 6, 0.45, T.ac, r, s * 30);
     } else if (T.post === "pier") {
-      const WC = ["#4e3e2c", "#6a5640", "#33281c", "#241a10"];
+      const WC = [
+        "#4e3e2c",
+        "#6a5640",
+        "#33281c",
+        "#241a10",
+      ];
       g += `<path d="${blob(x, y + 12, 22, 10, r, 7, 0.2)}" fill="#3e6a5a"/><path d="${blob(x - 4, y + 8, 12, 4, r, 6, 0.2)}" fill="#5e8e7a"/><path d="${blob(x, y + 12, 22, 10, r, 7, 0.2)}" fill="none" ${O(2.6)}/>`;
       g += beamV(x - 10, yt, 20, y + 6 - yt, WC) + beamH(bx0, yt - 12, 92, 18, WC);
       g += `<path d="M${x - 3} ${yt + 12} V${y - 24}" stroke="#a8d8f0" stroke-width="2" opacity=".35"/>`;
-      for (const yy of [yt + 26, yt + 38, y - 30])
+      for (const yy of [
+        yt + 26,
+        yt + 38,
+        y - 30,
+      ])
         g += `<path d="M${x - 11} ${yy} l22 6" stroke="${INK}" stroke-width="6.5" stroke-linecap="round"/><path d="M${x - 11} ${yy} l22 6" stroke="#c8a870" stroke-width="3.4" stroke-linecap="round"/>`;
     } else if (T.post === "column") {
       const c = mix(T.wallL, "#8a7a6a", 0.55),
@@ -1399,7 +1852,10 @@
       });
 
       if (!narrow)
-        for (const left of [true, false]) {
+        for (const left of [
+          true,
+          false,
+        ]) {
           const cx = left ? x0 * 0.55 : W + (x1 - W) * 0.45,
             rx = (left ? -x0 : x1 - W) * 0.42;
           g +=
@@ -1493,7 +1949,10 @@
       160 + ((k + 0.2 + r() * 0.6) / n) * (G.H - 320),
     ];
     const each = (n, fn) => {
-      for (const left of [true, false])
+      for (const left of [
+        true,
+        false,
+      ])
         for (let k = 0; k < n; k++) {
           const [x, y] = at(left, k, n);
           g += fn(x, y, left);
@@ -1524,7 +1983,13 @@
         1,
         (x, y) =>
           lakeP(x, y, 150, 50, T, r) +
-          [-90, -40, 20, 70, 110]
+          [
+            -90,
+            -40,
+            20,
+            70,
+            110,
+          ]
             .map((dx) => {
               const h = 20 + r() * 30;
               return `<path d="M${f1(x + dx - h * 0.2)} ${f1(y - 30)} Q${f1(x + dx)} ${f1(y - 30 + h)} ${f1(x + dx + h * 0.2)} ${f1(y - 30)} Z" fill="#9ad8ff" opacity=".12"/>`;
@@ -1536,9 +2001,18 @@
       each(2, (x, y) => {
         let p = "";
         for (const [dx, h] of [
-          [-22, 46 + r() * 30],
-          [4, 70 + r() * 40],
-          [26, 36 + r() * 24],
+          [
+            -22,
+            46 + r() * 30,
+          ],
+          [
+            4,
+            70 + r() * 40,
+          ],
+          [
+            26,
+            36 + r() * 24,
+          ],
         ])
           p += `<path d="M${f1(x + dx - h * 0.26)} ${f1(y)} Q${f1(x + dx - 4)} ${f1(y - h * 0.6)} ${f1(x + dx)} ${f1(y - h)} Q${f1(x + dx + 4)} ${f1(y - h * 0.6)} ${f1(x + dx + h * 0.26)} ${f1(y)} Z" fill="${T.wallL}" ${O(3)}/><path d="M${f1(x + dx - h * 0.1)} ${f1(y - 6)} Q${f1(x + dx - 3)} ${f1(y - h * 0.5)} ${f1(x + dx - 1)} ${f1(y - h * 0.85)}" stroke="${mix(T.wallL, "#9ad8ff", 0.4)}" stroke-width="3" fill="none"/>`;
         return (
@@ -1565,8 +2039,14 @@
       each(1, (x, y) => {
         let p = "";
         for (const [sx, yy] of [
-          [-1, -150],
-          [1, -60],
+          [
+            -1,
+            -150,
+          ],
+          [
+            1,
+            -60,
+          ],
         ])
           p += `<path d="M${f1(x + sx * 30)} ${f1(y + yy)} l${f1(sx * 52)} -30" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M${f1(x + sx * 30)} ${f1(y + yy)} l${f1(sx * 52)} -30" stroke="${c}" stroke-width="15" stroke-linecap="round"/><path d="M${f1(x + sx * 30)} ${f1(y + yy - 4)} l${f1(sx * 48)} -28" stroke="${lite(c, 0.16)}" stroke-width="4" stroke-linecap="round"/>`;
         p +=
@@ -1588,11 +2068,31 @@
           p += `<path d="M${f1(x)} ${f1(y - 30)} l${f1(Math.cos(a) * 260)} ${f1(Math.sin(a) * 260)}" stroke="${RAINBOW[k]}" stroke-width="16" opacity=".09" stroke-linecap="round"/>`;
         }
         for (const [dx, dy, s] of [
-          [-34, 10, 1.3],
-          [30, 14, 1.2],
-          [0, -20, 2],
-          [-14, 34, 1],
-          [20, 40, 0.9],
+          [
+            -34,
+            10,
+            1.3,
+          ],
+          [
+            30,
+            14,
+            1.2,
+          ],
+          [
+            0,
+            -20,
+            2,
+          ],
+          [
+            -14,
+            34,
+            1,
+          ],
+          [
+            20,
+            40,
+            0.9,
+          ],
         ])
           p += gem(x + dx, y + dy, s, mix(RAINBOW[Math.floor(r() * 6)], T.wallL, 0.25));
         return `<circle cx="${f1(x)}" cy="${f1(y)}" r="120" fill="url(#mnbL)"/>` + p;
@@ -1721,8 +2221,14 @@
         w = 14 + r() * 22,
         c = k % 2 ? T.wallL : T.wallD;
       for (const [a, b] of [
-        [x0, -10],
-        [W + 10, x1],
+        [
+          x0,
+          -10,
+        ],
+        [
+          W + 10,
+          x1,
+        ],
       ])
         g += `<path d="M${f1(a)} ${f1(y)} Q${f1((a + b) / 2)} ${f1(y - 30 + r() * 60)} ${f1(b)} ${f1(y + (-20 + r() * 40))}" stroke="${c}" stroke-width="${f1(w)}" fill="none" opacity="${T.id === "clay" ? 0.6 : 0.35}"/>`;
     }
@@ -1806,10 +2312,17 @@
       }
     } else if (T.id === "grotto") {
       if (!narrow)
-        for (const left of [true, false]) {
+        for (const left of [
+          true,
+          false,
+        ]) {
           const bx = left ? x0 + 120 + r() * 140 : x1 - 120 - r() * 140,
             pts = [];
-          for (let y = -20; y <= G.H + 40; y += 120) pts.push([bx + (-50 + r() * 100), y]);
+          for (let y = -20; y <= G.H + 40; y += 120)
+            pts.push([
+              bx + (-50 + r() * 100),
+              y,
+            ]);
           const d = smooth(pts, false);
           g += `<path d="${d}" stroke="${INK}" stroke-width="44" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#1e5a78" stroke-width="36" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#3a8ab0" stroke-width="16" fill="none" stroke-linecap="round" opacity=".7"/><path d="${d}" stroke="#bff0ff" stroke-width="3" fill="none" stroke-dasharray="10 46" opacity=".8"/>`;
         }
@@ -1844,7 +2357,10 @@
         g += crystal(x, y, 0.8 + r() * 0.6, "#3a2440", r, (isLeft(x) ? 1 : -1) * r() * 30);
       }
       if (!narrow)
-        for (const left of [true, false]) {
+        for (const left of [
+          true,
+          false,
+        ]) {
           const cx = left ? x0 + 160 + r() * 100 : x1 - 160 - r() * 100,
             cy = 500 + r() * (G.H - 1000);
           g += `<path d="${blob(cx, cy, 90, 200, r, 9, 0.2)}" fill="#ff4a12" opacity=".2"/><path d="${blob(cx, cy, 70, 180, r, 9, 0.2)}" fill="#050204" ${O(5, "#ff6a2a")}/>`;
@@ -1907,7 +2423,10 @@
   function rim(T, G, H, r) {
     let g = "";
     const at = (s, k) => (s === "L" ? H.left : H.right)[k];
-    for (const s of ["L", "R"]) {
+    for (const s of [
+      "L",
+      "R",
+    ]) {
       const sg = s === "L" ? 1 : -1;
 
       const E = s === "L" ? H.left : H.right;
@@ -1918,7 +2437,12 @@
           x = ex - sg * rx * 0.35,
           lim = s === "L" ? H.SIDE - 2 : G.W - H.SIDE + 2;
         if (s === "L" ? x + rx > lim : x - rx < lim) continue;
-        H.spots.push({ x, y, k: "edge", w: rx });
+        H.spots.push({
+          x,
+          y,
+          k: "edge",
+          w: rx,
+        });
         g += slab(x, y, rx, rx * (0.62 + r() * 0.2), tone(T, r() < 0.6 ? 1 : 0), r, 3, 7, 0.18);
       }
 
@@ -1947,7 +2471,12 @@
                         ? deepNiche(T, r)
                         : "lava",
           kind = kind0;
-        H.spots.push({ x: xc, y, k: kind, w: a.dep * 0.5 });
+        H.spots.push({
+          x: xc,
+          y,
+          k: kind,
+          w: a.dep * 0.5,
+        });
         if (kind === "water")
           g += `<path d="${blob(xc, y + a.hh * 0.3, a.dep * 0.5, 12, r, 8, 0.15)}" fill="#2a5a78" ${O(3)}/><path d="M${f1(xc - a.dep * 0.25)} ${f1(y + a.hh * 0.3 - 3)} h${f1(a.dep * 0.2)}" stroke="#bfe8ff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>`;
         if (kind === "lava")
@@ -1973,7 +2502,12 @@
         if (s === "L" ? x > H.SIDE - 14 : x < G.W - H.SIDE + 14) continue;
         if (y > H.yb - 20) continue;
         const c = r();
-        H.spots.push({ x, y, k: "rim", w: 12 });
+        H.spots.push({
+          x,
+          y,
+          k: "rim",
+          w: 12,
+        });
         if (T.id === "roots" || T.acc === "meadow")
           g +=
             c < 0.6
@@ -2054,7 +2588,10 @@
     let pools = "";
     for (let gy = 0; gy <= 12; gy += 4) {
       const y = G.Y0 + gy * G.RH - 20;
-      for (const x of [H.SIDE * 0.5, G.W - H.SIDE * 0.5])
+      for (const x of [
+        H.SIDE * 0.5,
+        G.W - H.SIDE * 0.5,
+      ])
         pools += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(150 * T.glow)}" ry="${f1(90 * T.glow)}" fill="url(#mnbL)" fill-opacity=".7"/>`;
     }
     s += `<g clip-path="url(#mnbH)">${floorMarks(T, G, H, r)}${pools}<path d="${H.d}" fill="none" stroke="#000" stroke-width="44" opacity=".22"/></g>`;
@@ -2064,22 +2601,38 @@
     for (let gy = 0; gy <= 12; gy += 2) {
       const y = G.Y0 + gy * G.RH;
       for (const [x, sd] of [
-        [H.SIDE * 0.5, -1],
-        [G.W - H.SIDE * 0.5, 1],
+        [
+          H.SIDE * 0.5,
+          -1,
+        ],
+        [
+          G.W - H.SIDE * 0.5,
+          1,
+        ],
       ])
         s += post(T, x, y, sd, r);
     }
     for (let gy = 0; gy <= 12; gy += 4) {
       const y = G.Y0 + gy * G.RH;
       for (const [x, sd] of [
-        [H.SIDE * 0.5, -1],
-        [G.W - H.SIDE * 0.5, 1],
+        [
+          H.SIDE * 0.5,
+          -1,
+        ],
+        [
+          G.W - H.SIDE * 0.5,
+          1,
+        ],
       ])
         s += lampMount(T, x, y, sd, r);
     }
 
     s += `<rect x="${x0}" y="0" width="${VW}" height="${G.TOP + 520}" fill="url(#mnbTop)"/>`;
-    return { svg: s + "</svg>", T, H };
+    return {
+      svg: s + "</svg>",
+      T,
+      H,
+    };
   }
 
   const CSS = `.mnb-bg{position:absolute;top:0;pointer-events:none;opacity:0;transition:opacity .9s ease;max-width:none;-webkit-user-drag:none;user-select:none}
@@ -2120,54 +2673,108 @@
   const FX = {
     crumb: {
       a: "mnb-fall",
-      c: ["#6a4a2e", "#8a6a44"],
-      s: [3, 5],
-      d: [7, 11],
+      c: [
+        "#6a4a2e",
+        "#8a6a44",
+      ],
+      s: [
+        3,
+        5,
+      ],
+      d: [
+        7,
+        11,
+      ],
       o: 0.7,
       dy: "65vh",
       dx: 12,
     },
     dust: {
       a: "mnb-fall",
-      c: ["#f0d0a8", "#ffe8c8"],
-      s: [2, 4],
-      d: [12, 18],
+      c: [
+        "#f0d0a8",
+        "#ffe8c8",
+      ],
+      s: [
+        2,
+        4,
+      ],
+      d: [
+        12,
+        18,
+      ],
       o: 0.45,
       dy: "30vh",
       dx: 60,
     },
     drip: {
       a: "mnb-fall",
-      c: ["#9ad0e8", "#bfe8ff"],
-      s: [3, 3],
-      d: [2.2, 3.4],
+      c: [
+        "#9ad0e8",
+        "#bfe8ff",
+      ],
+      s: [
+        3,
+        3,
+      ],
+      d: [
+        2.2,
+        3.4,
+      ],
       o: 0.6,
       dy: "38vh",
       dx: 0,
     },
     spark: {
       a: "mnb-tw",
-      c: ["#bfeaff", "#d8b8ff"],
-      s: [3, 5],
-      d: [2.6, 4.6],
+      c: [
+        "#bfeaff",
+        "#d8b8ff",
+      ],
+      s: [
+        3,
+        5,
+      ],
+      d: [
+        2.6,
+        4.6,
+      ],
       o: 0.9,
       dy: "0",
       dx: 0,
     },
     spore: {
       a: "mnb-rise",
-      c: ["#7ff8d8", "#9ad0ff"],
-      s: [3, 5],
-      d: [9, 14],
+      c: [
+        "#7ff8d8",
+        "#9ad0ff",
+      ],
+      s: [
+        3,
+        5,
+      ],
+      d: [
+        9,
+        14,
+      ],
       o: 0.75,
       dy: "45vh",
       dx: 30,
     },
     ember: {
       a: "mnb-rise",
-      c: ["#ff8a2a", "#ffc04a"],
-      s: [2, 4],
-      d: [5, 9],
+      c: [
+        "#ff8a2a",
+        "#ffc04a",
+      ],
+      s: [
+        2,
+        4,
+      ],
+      d: [
+        5,
+        9,
+      ],
       o: 0.85,
       dy: "60vh",
       dx: 24,
@@ -2175,54 +2782,112 @@
 
     glint: {
       a: "mnb-tw",
-      c: ["#e4ccff", "#9af0ff"],
-      s: [6, 9],
-      d: [2.4, 4.2],
+      c: [
+        "#e4ccff",
+        "#9af0ff",
+      ],
+      s: [
+        6,
+        9,
+      ],
+      d: [
+        2.4,
+        4.2,
+      ],
       o: 0.9,
       dy: "0",
       dx: 0,
     },
     drop: {
       a: "mnb-fall",
-      c: ["#9ad8ff", "#d8f4ff"],
-      s: [3, 3],
-      d: [2.6, 3.8],
+      c: [
+        "#9ad8ff",
+        "#d8f4ff",
+      ],
+      s: [
+        3,
+        3,
+      ],
+      d: [
+        2.6,
+        3.8,
+      ],
       o: 0.55,
       dy: "42vh",
       dx: 0,
     },
     rune: {
       a: "mnb-rise",
-      c: ["#ffd27a", "#7ae0ff"],
-      s: [2, 4],
-      d: [10, 16],
+      c: [
+        "#ffd27a",
+        "#7ae0ff",
+      ],
+      s: [
+        2,
+        4,
+      ],
+      d: [
+        10,
+        16,
+      ],
       o: 0.7,
       dy: "40vh",
       dx: 20,
     },
     pollen: {
       a: "mnb-fall",
-      c: ["#d8d0a0", "#a8b878"],
-      s: [2, 4],
-      d: [14, 20],
+      c: [
+        "#d8d0a0",
+        "#a8b878",
+      ],
+      s: [
+        2,
+        4,
+      ],
+      d: [
+        14,
+        20,
+      ],
       o: 0.5,
       dy: "35vh",
       dx: 50,
     },
     prism: {
       a: "mnb-tw",
-      c: ["#ff8a9a", "#ffd27a", "#8af0a8", "#7ad0ff", "#c8a0ff", "#fff4e0"],
-      s: [6, 9],
-      d: [2.2, 4],
+      c: [
+        "#ff8a9a",
+        "#ffd27a",
+        "#8af0a8",
+        "#7ad0ff",
+        "#c8a0ff",
+        "#fff4e0",
+      ],
+      s: [
+        6,
+        9,
+      ],
+      d: [
+        2.2,
+        4,
+      ],
       o: 0.9,
       dy: "0",
       dx: 0,
     },
     heat: {
       a: "mnb-rise",
-      c: ["#ff9a4a", "#ffd27a"],
-      s: [2, 4],
-      d: [7, 11],
+      c: [
+        "#ff9a4a",
+        "#ffd27a",
+      ],
+      s: [
+        2,
+        4,
+      ],
+      d: [
+        7,
+        11,
+      ],
       o: 0.7,
       dy: "50vh",
       dx: 18,
@@ -2259,7 +2924,9 @@
     el.innerHTML = h;
 
     if (!S.mnbIdle) {
-      const st = { at: Date.now() },
+      const st = {
+          at: Date.now(),
+        },
         root = S.el,
         fx = () => root.querySelector(".mnb-fx");
       S.mnbIdle = st;
@@ -2268,8 +2935,15 @@
         const f = fx();
         if (f && f.classList.contains("idle")) f.classList.remove("idle");
       };
-      for (const ev of ["pointermove", "pointerdown", "wheel", "keydown"])
-        root.addEventListener(ev, poke, { passive: true });
+      for (const ev of [
+        "pointermove",
+        "pointerdown",
+        "wheel",
+        "keydown",
+      ])
+        root.addEventListener(ev, poke, {
+          passive: true,
+        });
       const t = setInterval(() => {
         if (!root.isConnected) {
           clearInterval(t);
@@ -2296,7 +2970,9 @@
             [
               `<svg xmlns="http://www.w3.org/2000/svg" width="${WP}" height="${WP}" viewBox="0 0 ${WP} ${WP}"><defs>${wallTile(T)}</defs><rect width="${WP}" height="${WP}" fill="url(#mnbW)"/></svg>`,
             ],
-            { type: "image/svg+xml" },
+            {
+              type: "image/svg+xml",
+            },
           ),
         ),
       );
@@ -2310,7 +2986,16 @@
   }
   function urlOf(key, make) {
     if (URLS.has(key)) return URLS.get(key);
-    const u = URL.createObjectURL(new Blob([make()], { type: "image/svg+xml" }));
+    const u = URL.createObjectURL(
+      new Blob(
+        [
+          make(),
+        ],
+        {
+          type: "image/svg+xml",
+        },
+      ),
+    );
     URLS.set(key, u);
     while (URLS.size > 2) {
       const [k0, u0] = URLS.entries().next().value;
@@ -2356,7 +3041,10 @@
       } catch (e) {
         console.warn("[шахта] фон этажа", e);
       }
-      for (const o of [...S.world.querySelectorAll(".mnb-bg")]) if (o !== box) o.remove();
+      for (const o of [
+        ...S.world.querySelectorAll(".mnb-bg"),
+      ])
+        if (o !== box) o.remove();
       img.src = "";
     };
     img.src = url;
@@ -2371,7 +3059,11 @@
       T = themeOf(st.n, st.biome),
       lite = liteOn(S);
     const key = `${st.seed}|${st.n}|${st.biome}|${narrow ? "n" : "w"}${lite ? "l" : ""}`;
-    const B = S.mnb || (S.mnb = { key: "" });
+    const B =
+      S.mnb ||
+      (S.mnb = {
+        key: "",
+      });
     if (B.key !== key) {
       B.key = key;
       B.lite = lite;
@@ -2406,7 +3098,9 @@
         img.height = G.H;
         img.style.width = VW + "px";
         img.style.height = G.H + "px";
-        const old = [...S.world.querySelectorAll(".mnb-bg")];
+        const old = [
+          ...S.world.querySelectorAll(".mnb-bg"),
+        ];
         img.onload = () => {
           requestAnimationFrame(() => {
             img.classList.add("on");
@@ -2458,7 +3152,10 @@
 
       const mk = `${st.id || "mine"}|${st.week}`,
         was = LAST[mk];
-      LAST[mk] = { id: T.id, n: st.n };
+      LAST[mk] = {
+        id: T.id,
+        n: st.n,
+      };
       if (was && was.id !== T.id) banner(S, T, st.n < was.n);
     }
   }

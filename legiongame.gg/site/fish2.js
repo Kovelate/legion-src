@@ -18,48 +18,76 @@
     roach: {
       n: "Плотва",
       g: "f",
-      kg: [0.1, 0.4],
+      kg: [
+        0.1,
+        0.4,
+      ],
       p: 1,
       xb: 4,
       kind: "calm",
       bp: "small",
-      z: { near: 30, mid: 10, far: 0 },
+      z: {
+        near: 30,
+        mid: 10,
+        far: 0,
+      },
       col: "#c9d3dc",
       tier: 0,
     },
     crucian: {
       n: "Карась",
       g: "m",
-      kg: [0.2, 0.8],
+      kg: [
+        0.2,
+        0.8,
+      ],
       p: 1,
       xb: 6,
       kind: "calm",
       bp: "small",
-      z: { near: 25, mid: 18, far: 4 },
+      z: {
+        near: 25,
+        mid: 18,
+        far: 4,
+      },
       col: "#d9b45a",
       tier: 0,
     },
     perch: {
       n: "Окунь",
       g: "m",
-      kg: [0.2, 1.2],
+      kg: [
+        0.2,
+        1.2,
+      ],
       p: 2,
       xb: 9,
       kind: "jerky",
       bp: "perch",
-      z: { near: 15, mid: 22, far: 8 },
+      z: {
+        near: 15,
+        mid: 22,
+        far: 8,
+      },
       col: "#8fb14a",
       tier: 1,
     },
     boot: {
       n: "Старый сапог",
       g: "m",
-      kg: [0.5, 0.5],
+      kg: [
+        0.5,
+        0.5,
+      ],
       p: 0,
       xb: 0,
       kind: "junk",
       bp: "drag",
-      z: { near: 12, mid: 3, far: 0 },
+      z: {
+        near: 12,
+        mid: 3,
+        far: 0,
+      },
       col: "#6b4b34",
       tier: 0,
       junk: 1,
@@ -67,60 +95,95 @@
     bream: {
       n: "Лещ",
       g: "m",
-      kg: [0.8, 3],
+      kg: [
+        0.8,
+        3,
+      ],
       p: 3,
       xb: 18,
       kind: "heavy",
       bp: "bream",
-      z: { near: 0, mid: 22, far: 16 },
+      z: {
+        near: 0,
+        mid: 22,
+        far: 16,
+      },
       col: "#b9a37a",
       tier: 1,
     },
     pike: {
       n: "Щука",
       g: "f",
-      kg: [1.5, 7],
+      kg: [
+        1.5,
+        7,
+      ],
       p: 6,
       xb: 35,
       kind: "jerky",
       bp: "pike",
-      z: { near: 0, mid: 10, far: 22 },
+      z: {
+        near: 0,
+        mid: 10,
+        far: 22,
+      },
       col: "#6f8f3a",
       tier: 2,
     },
     zander: {
       n: "Судак",
       g: "m",
-      kg: [1, 5],
+      kg: [
+        1,
+        5,
+      ],
       p: 5,
       xb: 30,
       kind: "jerky",
       bp: "perch",
-      z: { near: 0, mid: 4, far: 16 },
+      z: {
+        near: 0,
+        mid: 4,
+        far: 16,
+      },
       col: "#9aa98a",
       tier: 2,
     },
     catfish: {
       n: "Сом",
       g: "m",
-      kg: [5, 25],
+      kg: [
+        5,
+        25,
+      ],
       p: 12,
       xb: 70,
       kind: "heavy",
       bp: "cat",
-      z: { near: 0, mid: 0, far: 12 },
+      z: {
+        near: 0,
+        mid: 0,
+        far: 12,
+      },
       col: "#4d4a44",
       tier: 2,
     },
     gcarp: {
       n: "Золотой карп",
       g: "m",
-      kg: [2, 6],
+      kg: [
+        2,
+        6,
+      ],
       p: 25,
       xb: 150,
       kind: "heavy",
       bp: "bream",
-      z: { near: 0, mid: 0.6, far: 2.5 },
+      z: {
+        near: 0,
+        mid: 0.6,
+        far: 2.5,
+      },
       col: "#f2b631",
       tier: 2,
       rare: 1,
@@ -128,7 +191,10 @@
     chest: {
       n: "Сундук со дна",
       g: "m",
-      kg: [0, 0],
+      kg: [
+        0,
+        0,
+      ],
       p: 0,
       xb: 0,
       kind: "item",
@@ -141,7 +207,10 @@
     legend: {
       n: "Старый Сом Рябиненя",
       g: "m",
-      kg: [48, 72],
+      kg: [
+        48,
+        72,
+      ],
       p: 250,
       xb: 0,
       kind: "legend",
@@ -153,15 +222,72 @@
     },
   };
 
-  const LAKE = ["roach", "crucian", "perch", "bream", "pike", "zander", "catfish", "gcarp"];
+  const LAKE = [
+    "roach",
+    "crucian",
+    "perch",
+    "bream",
+    "pike",
+    "zander",
+    "catfish",
+    "gcarp",
+  ];
 
   const KIND = {
-    calm: { zone: [0.3, 0.78], spike: 0.45, spikeP: 0.18, drift: 0.04 },
-    jerky: { zone: [0.33, 0.74], spike: 0.95, spikeP: 0.35, drift: 0 },
-    heavy: { zone: [0.32, 0.76], spike: 0.6, spikeP: 0.2, drift: 0.16 },
-    junk: { zone: [0.25, 0.85], spike: 0, spikeP: 0, drift: 0.08 },
-    item: { zone: [0.34, 0.72], spike: 0.8, spikeP: 0.28, drift: 0.1 },
-    legend: { zone: [0.32, 0.76], spike: 0.75, spikeP: 0.24, drift: 0.13 },
+    calm: {
+      zone: [
+        0.3,
+        0.78,
+      ],
+      spike: 0.45,
+      spikeP: 0.18,
+      drift: 0.04,
+    },
+    jerky: {
+      zone: [
+        0.33,
+        0.74,
+      ],
+      spike: 0.95,
+      spikeP: 0.35,
+      drift: 0,
+    },
+    heavy: {
+      zone: [
+        0.32,
+        0.76,
+      ],
+      spike: 0.6,
+      spikeP: 0.2,
+      drift: 0.16,
+    },
+    junk: {
+      zone: [
+        0.25,
+        0.85,
+      ],
+      spike: 0,
+      spikeP: 0,
+      drift: 0.08,
+    },
+    item: {
+      zone: [
+        0.34,
+        0.72,
+      ],
+      spike: 0.8,
+      spikeP: 0.28,
+      drift: 0.1,
+    },
+    legend: {
+      zone: [
+        0.32,
+        0.76,
+      ],
+      spike: 0.75,
+      spikeP: 0.24,
+      drift: 0.13,
+    },
   };
 
   const DIFF = {
@@ -179,32 +305,150 @@
   };
 
   const BP = {
-    small: { dur: 0.22, win: [0.55, 0.8], under: 0.45, ru: "частая мелкая дрожь" },
-    perch: { dur: 0.16, win: [0.6, 0.85], under: 0.65, ru: "пара резких тычков" },
-    pike: { dur: 0.35, win: [0.45, 0.65], under: 0.7, ru: "одно резкое утапливание" },
-    bream: { dur: 0.9, win: [0.8, 1.1], under: 0.3, ru: "поплавок ложится набок" },
-    cat: { dur: 1.3, win: [1.3, 1.7], under: 0.4, ru: "медленно и долго тонет" },
-    drag: { dur: 1.0, win: [0.9, 1.2], under: 0.4, ru: "тяжело ползёт вбок" },
+    small: {
+      dur: 0.22,
+      win: [
+        0.55,
+        0.8,
+      ],
+      under: 0.45,
+      ru: "частая мелкая дрожь",
+    },
+    perch: {
+      dur: 0.16,
+      win: [
+        0.6,
+        0.85,
+      ],
+      under: 0.65,
+      ru: "пара резких тычков",
+    },
+    pike: {
+      dur: 0.35,
+      win: [
+        0.45,
+        0.65,
+      ],
+      under: 0.7,
+      ru: "одно резкое утапливание",
+    },
+    bream: {
+      dur: 0.9,
+      win: [
+        0.8,
+        1.1,
+      ],
+      under: 0.3,
+      ru: "поплавок ложится набок",
+    },
+    cat: {
+      dur: 1.3,
+      win: [
+        1.3,
+        1.7,
+      ],
+      under: 0.4,
+      ru: "медленно и долго тонет",
+    },
+    drag: {
+      dur: 1.0,
+      win: [
+        0.9,
+        1.2,
+      ],
+      under: 0.4,
+      ru: "тяжело ползёт вбок",
+    },
   };
   const ZONE = (d) => (d < 0.38 ? "near" : d < 0.72 ? "mid" : "far");
 
-  const FIGHT = { near: [6, 9], mid: [9, 15], far: [15, 26] };
+  const FIGHT = {
+    near: [
+      6,
+      9,
+    ],
+    mid: [
+      9,
+      15,
+    ],
+    far: [
+      15,
+      26,
+    ],
+  };
 
-  const MAST_XP = [0, 300, 950, 1860, 3000, 4340, 5870, 7590, 9470, 11510];
+  const MAST_XP = [
+    0,
+    300,
+    950,
+    1860,
+    3000,
+    4340,
+    5870,
+    7590,
+    9470,
+    11510,
+  ];
 
   const PERKS = {
-    2: { id: "float", n: "Чуткий поплавок", d: "окно подсечки +0,15 с" },
-    4: { id: "stamina", n: "Выносливость", d: "рыба устаёт на 15% быстрее" },
-    6: { id: "far", n: "Дальний заброс", d: "шкала дальности медленнее у конца" },
-    8: { id: "sense", n: "Рыбье чутьё", d: "места клёва чаще" },
-    10: { id: "master", n: "Мастер", d: "шанс сундука ×1,5" },
+    2: {
+      id: "float",
+      n: "Чуткий поплавок",
+      d: "окно подсечки +0,15 с",
+    },
+    4: {
+      id: "stamina",
+      n: "Выносливость",
+      d: "рыба устаёт на 15% быстрее",
+    },
+    6: {
+      id: "far",
+      n: "Дальний заброс",
+      d: "шкала дальности медленнее у конца",
+    },
+    8: {
+      id: "sense",
+      n: "Рыбье чутьё",
+      d: "места клёва чаще",
+    },
+    10: {
+      id: "master",
+      n: "Мастер",
+      d: "шанс сундука ×1,5",
+    },
   };
 
   const ROD_REQ = [
-    { coins: 100, mast: 1, fish: { any: 10 } },
-    { coins: 300, mast: 3, fish: { perch: 5 } },
-    { coins: 800, mast: 5, fish: { pike: 3, bream: 5 } },
-    { coins: 2000, mast: 8, fish: { catfish: 1, gcarp: 1 } },
+    {
+      coins: 100,
+      mast: 1,
+      fish: {
+        any: 10,
+      },
+    },
+    {
+      coins: 300,
+      mast: 3,
+      fish: {
+        perch: 5,
+      },
+    },
+    {
+      coins: 800,
+      mast: 5,
+      fish: {
+        pike: 3,
+        bream: 5,
+      },
+    },
+    {
+      coins: 2000,
+      mast: 8,
+      fish: {
+        catfish: 1,
+        gcarp: 1,
+      },
+    },
   ];
   const ROD_MAX = 5;
 
@@ -227,7 +471,14 @@
     if (zone === "far" && !o.noLegend && r() < (o.legendP != null ? o.legendP : 0.003) * B)
       return "legend";
     const chestP =
-      ({ far: 0.006, mid: 0.0015 }[zone] || 0) * (o.chestK || 1) * B * H3 * (o.master ? 1.5 : 1);
+      ({
+        far: 0.006,
+        mid: 0.0015,
+      }[zone] || 0) *
+      (o.chestK || 1) *
+      B *
+      H3 *
+      (o.master ? 1.5 : 1);
     if (r() < chestP) return "chest";
     const list = [];
     let sum = 0;
@@ -236,7 +487,10 @@
       let w = f.z[zone] || 0;
       if (f.rare) w *= B * H3;
       if (w > 0) {
-        list.push([id, w]);
+        list.push([
+          id,
+          w,
+        ]);
         sum += w;
       }
     }
@@ -288,11 +542,25 @@
     for (const t of at) {
       if (f.bp === "small") {
         const m = Math.floor(rnd(2, 4));
-        for (let j = 0; j < m; j++) nibs.push([Math.round((t + j * 0.27) * 1000), 180]);
+        for (let j = 0; j < m; j++)
+          nibs.push([
+            Math.round((t + j * 0.27) * 1000),
+            180,
+          ]);
       } else if (f.bp === "perch") {
-        nibs.push([Math.round(t * 1000), 140]);
-        nibs.push([Math.round((t + 0.26) * 1000), 140]);
-      } else nibs.push([Math.round(t * 1000), Math.round(Math.min(0.7, P.dur * 0.6) * 1000)]);
+        nibs.push([
+          Math.round(t * 1000),
+          140,
+        ]);
+        nibs.push([
+          Math.round((t + 0.26) * 1000),
+          140,
+        ]);
+      } else
+        nibs.push([
+          Math.round(t * 1000),
+          Math.round(Math.min(0.7, P.dur * 0.6) * 1000),
+        ]);
     }
     nibs.sort((a, b) => a[0] - b[0]);
     const form = r() < P.under ? "under" : "side";
@@ -324,7 +592,10 @@
           (span[1] - span[0]) * clamp(heavy * 0.7 + (o.jit != null ? o.jit : 0.5) * 0.3, 0, 1);
     const zc = (K.zone[0] + K.zone[1]) / 2,
       zh = ((K.zone[1] - K.zone[0]) / 2) * clamp(1 + (1 - df) * 0.6, 0.7, 1.25);
-    const zone2 = [clamp(zc - zh, 0.12, 0.6) - 0.015 * r, clamp(zc + zh, 0.5, 0.9) + 0.015 * r];
+    const zone2 = [
+      clamp(zc - zh, 0.12, 0.6) - 0.015 * r,
+      clamp(zc + zh, 0.5, 0.9) + 0.015 * r,
+    ];
     return {
       id,
       legend: id === "legend" ? 1 : 0,
@@ -350,7 +621,10 @@
     return l > 0 ? Math.max(GRACE, Math.min(l, LAG_MAX_MS) / 1000 + LAG_READY) : GRACE;
   }
 
-  const GRACE_T = [0.2, 0.85];
+  const GRACE_T = [
+    0.2,
+    0.85,
+  ];
   function graceT(T, h, rd) {
     return clamp(T + (h ? 0.34 * (1 - 0.04 * rd) : -0.3) * DT, GRACE_T[0], GRACE_T[1]);
   }
@@ -389,7 +663,10 @@
       if (S.done) return;
       if (h !== S.held) {
         S.held = h;
-        S.inputs.push([Math.round((S.n * 1000) / 60), h]);
+        S.inputs.push([
+          Math.round((S.n * 1000) / 60),
+          h,
+        ]);
       }
       S.n++;
       const dt = DT;
@@ -404,7 +681,13 @@
           ph = k < 1 / 3 ? 1 : k < 2 / 3 ? 2 : 3;
         if (ph !== S.phase) {
           S.phase = ph;
-          S.zone = ph === 3 ? [base[0] + 0.06, base[1] - 0.06] : base.slice();
+          S.zone =
+            ph === 3
+              ? [
+                  base[0] + 0.06,
+                  base[1] - 0.06,
+                ]
+              : base.slice();
         }
         if (S.phase === 2) spikeP *= 2;
         if (S.phase === 3) spikeP *= 1.5;
@@ -573,18 +856,101 @@
   const SIM = () => window.LGFish2Sim || null;
 
   const FISH0 = {
-    roach: { n: "Плотва", g: "f", kg: [0.1, 0.4], kind: "calm", bp: "small", col: "#c9d3dc" },
-    crucian: { n: "Карась", g: "m", kg: [0.2, 0.8], kind: "calm", bp: "small", col: "#d9b45a" },
-    perch: { n: "Окунь", g: "m", kg: [0.2, 1.2], kind: "jerky", bp: "perch", col: "#8fb14a" },
-    boot: { n: "Старый сапог", g: "m", kg: [0.5, 0.5], kind: "junk", bp: "drag", col: "#6b4b34" },
-    bream: { n: "Лещ", g: "m", kg: [0.8, 3], kind: "heavy", bp: "bream", col: "#b9a37a" },
-    pike: { n: "Щука", g: "f", kg: [1.5, 7], kind: "jerky", bp: "pike", col: "#6f8f3a" },
-    zander: { n: "Судак", g: "m", kg: [1, 5], kind: "jerky", bp: "perch", col: "#9aa98a" },
-    catfish: { n: "Сом", g: "m", kg: [5, 25], kind: "heavy", bp: "cat", col: "#4d4a44" },
+    roach: {
+      n: "Плотва",
+      g: "f",
+      kg: [
+        0.1,
+        0.4,
+      ],
+      kind: "calm",
+      bp: "small",
+      col: "#c9d3dc",
+    },
+    crucian: {
+      n: "Карась",
+      g: "m",
+      kg: [
+        0.2,
+        0.8,
+      ],
+      kind: "calm",
+      bp: "small",
+      col: "#d9b45a",
+    },
+    perch: {
+      n: "Окунь",
+      g: "m",
+      kg: [
+        0.2,
+        1.2,
+      ],
+      kind: "jerky",
+      bp: "perch",
+      col: "#8fb14a",
+    },
+    boot: {
+      n: "Старый сапог",
+      g: "m",
+      kg: [
+        0.5,
+        0.5,
+      ],
+      kind: "junk",
+      bp: "drag",
+      col: "#6b4b34",
+    },
+    bream: {
+      n: "Лещ",
+      g: "m",
+      kg: [
+        0.8,
+        3,
+      ],
+      kind: "heavy",
+      bp: "bream",
+      col: "#b9a37a",
+    },
+    pike: {
+      n: "Щука",
+      g: "f",
+      kg: [
+        1.5,
+        7,
+      ],
+      kind: "jerky",
+      bp: "pike",
+      col: "#6f8f3a",
+    },
+    zander: {
+      n: "Судак",
+      g: "m",
+      kg: [
+        1,
+        5,
+      ],
+      kind: "jerky",
+      bp: "perch",
+      col: "#9aa98a",
+    },
+    catfish: {
+      n: "Сом",
+      g: "m",
+      kg: [
+        5,
+        25,
+      ],
+      kind: "heavy",
+      bp: "cat",
+      col: "#4d4a44",
+    },
     gcarp: {
       n: "Золотой карп",
       g: "m",
-      kg: [2, 6],
+      kg: [
+        2,
+        6,
+      ],
       kind: "heavy",
       bp: "bream",
       col: "#f2b631",
@@ -593,7 +959,10 @@
     chest: {
       n: "Сундук со дна",
       g: "m",
-      kg: [0, 0],
+      kg: [
+        0,
+        0,
+      ],
       kind: "item",
       bp: "drag",
       col: "#a0692e",
@@ -602,7 +971,10 @@
     legend: {
       n: "Старый Сом Рябиненя",
       g: "m",
-      kg: [48, 72],
+      kg: [
+        48,
+        72,
+      ],
       kind: "legend",
       bp: "cat",
       col: "#d9a436",
@@ -617,17 +989,49 @@
       const base =
         t[id] ||
         (F
-          ? { n: F.n || String(id), g: "m", kg: [0, 1], kind: "calm", bp: "small", col: "#c9d3dc" }
+          ? {
+              n: F.n || String(id),
+              g: "m",
+              kg: [
+                0,
+                1,
+              ],
+              kind: "calm",
+              bp: "small",
+              col: "#c9d3dc",
+            }
           : undefined);
-      return F && base ? { ...base, ...F, col: base.col, bp: F.bp || base.bp } : base;
+      return F && base
+        ? {
+            ...base,
+            ...F,
+            col: base.col,
+            bp: F.bp || base.bp,
+          }
+        : base;
     },
   });
   const FISH_IDS = Object.keys(FISH0);
   const ITEMS = {
-    star: { n: "Счастливая звезда", col: "#ffd84d" },
-    sphere: { n: "Сфера заточки", col: "#8a5cd6" },
+    star: {
+      n: "Счастливая звезда",
+      col: "#ffd84d",
+    },
+    sphere: {
+      n: "Сфера заточки",
+      col: "#8a5cd6",
+    },
   };
-  const LAKE = ["roach", "crucian", "perch", "bream", "pike", "zander", "catfish", "gcarp"];
+  const LAKE = [
+    "roach",
+    "crucian",
+    "perch",
+    "bream",
+    "pike",
+    "zander",
+    "catfish",
+    "gcarp",
+  ];
   const ACC = {
     roach: "плотву",
     crucian: "карася",
@@ -640,12 +1044,60 @@
   };
 
   const KIND = {
-    calm: { zone: [0.3, 0.78], spike: 0.45, spikeP: 0.18, drift: 0.04 },
-    jerky: { zone: [0.33, 0.74], spike: 0.95, spikeP: 0.35, drift: 0.0 },
-    heavy: { zone: [0.32, 0.76], spike: 0.6, spikeP: 0.2, drift: 0.16 },
-    junk: { zone: [0.25, 0.85], spike: 0, spikeP: 0, drift: 0.08 },
-    item: { zone: [0.34, 0.72], spike: 0.8, spikeP: 0.28, drift: 0.1 },
-    legend: { zone: [0.32, 0.76], spike: 0.75, spikeP: 0.24, drift: 0.13 },
+    calm: {
+      zone: [
+        0.3,
+        0.78,
+      ],
+      spike: 0.45,
+      spikeP: 0.18,
+      drift: 0.04,
+    },
+    jerky: {
+      zone: [
+        0.33,
+        0.74,
+      ],
+      spike: 0.95,
+      spikeP: 0.35,
+      drift: 0.0,
+    },
+    heavy: {
+      zone: [
+        0.32,
+        0.76,
+      ],
+      spike: 0.6,
+      spikeP: 0.2,
+      drift: 0.16,
+    },
+    junk: {
+      zone: [
+        0.25,
+        0.85,
+      ],
+      spike: 0,
+      spikeP: 0,
+      drift: 0.08,
+    },
+    item: {
+      zone: [
+        0.34,
+        0.72,
+      ],
+      spike: 0.8,
+      spikeP: 0.28,
+      drift: 0.1,
+    },
+    legend: {
+      zone: [
+        0.32,
+        0.76,
+      ],
+      spike: 0.75,
+      spikeP: 0.24,
+      drift: 0.13,
+    },
   };
   const DIFF = {
     roach: 0.7,
@@ -662,56 +1114,194 @@
   };
 
   const BP = {
-    small: { dur: 0.22, win: [0.55, 0.8], ru: "частая мелкая дрожь" },
-    perch: { dur: 0.16, win: [0.6, 0.85], ru: "пара резких тычков" },
-    pike: { dur: 0.35, win: [0.45, 0.65], ru: "одно резкое утапливание" },
-    bream: { dur: 0.9, win: [0.8, 1.1], ru: "поплавок ложится набок" },
-    cat: { dur: 1.3, win: [1.3, 1.7], ru: "медленно и долго тонет" },
-    drag: { dur: 1.0, win: [0.9, 1.2], ru: "тяжело ползёт вбок" },
+    small: {
+      dur: 0.22,
+      win: [
+        0.55,
+        0.8,
+      ],
+      ru: "частая мелкая дрожь",
+    },
+    perch: {
+      dur: 0.16,
+      win: [
+        0.6,
+        0.85,
+      ],
+      ru: "пара резких тычков",
+    },
+    pike: {
+      dur: 0.35,
+      win: [
+        0.45,
+        0.65,
+      ],
+      ru: "одно резкое утапливание",
+    },
+    bream: {
+      dur: 0.9,
+      win: [
+        0.8,
+        1.1,
+      ],
+      ru: "поплавок ложится набок",
+    },
+    cat: {
+      dur: 1.3,
+      win: [
+        1.3,
+        1.7,
+      ],
+      ru: "медленно и долго тонет",
+    },
+    drag: {
+      dur: 1.0,
+      win: [
+        0.9,
+        1.2,
+      ],
+      ru: "тяжело ползёт вбок",
+    },
   };
   const ZONE = (d) => (d < 0.38 ? "near" : d < 0.72 ? "mid" : "far");
-  const ZONE_RU = { near: "близко", mid: "середина", far: "далеко", net: "сети" };
+  const ZONE_RU = {
+    near: "близко",
+    mid: "середина",
+    far: "далеко",
+    net: "сети",
+  };
   const SKILLS = {
-    2: ["Чуткий поплавок", "окно подсечки +0,15 с"],
-    4: ["Выносливость", "рыба устаёт на 15% быстрее"],
-    6: ["Дальний заброс", "шкала дальности медленнее у конца"],
-    8: ["Рыбье чутьё", "места клёва появляются чаще"],
-    10: ["Мастер", "шанс сундука ×1,5"],
+    2: [
+      "Чуткий поплавок",
+      "окно подсечки +0,15 с",
+    ],
+    4: [
+      "Выносливость",
+      "рыба устаёт на 15% быстрее",
+    ],
+    6: [
+      "Дальний заброс",
+      "шкала дальности медленнее у конца",
+    ],
+    8: [
+      "Рыбье чутьё",
+      "места клёва появляются чаще",
+    ],
+    10: [
+      "Мастер",
+      "шанс сундука ×1,5",
+    ],
   };
   const SAY = {
-    hi: ["Заходи, рыбак, показывай улов.", "Клюёт сегодня, а?", "Удочку беречь надо, как бороду."],
-    small: ["На уху сгодится.", "Мелочь, а приятно."],
-    big: ["Добрый улов, не поспоришь!"],
-    boot: ["Ну и лапоть! Даром заберу."],
-    cat: ["Вот это зверь! Родственник мой, небось."],
-    legend: ["Неужто сам Старый Сом?! Я его тридцать лет ловлю!"],
-    fry: ["Жарю с лучком - пальчики оближешь.", "На сковородку его, родимого."],
-    up: ["Новая леска - звон, а не леска!", "Теперь и сома удержишь."],
-    poor: ["Монет маловато, рыбак. Налови ещё."],
+    hi: [
+      "Заходи, рыбак, показывай улов.",
+      "Клюёт сегодня, а?",
+      "Удочку беречь надо, как бороду.",
+    ],
+    small: [
+      "На уху сгодится.",
+      "Мелочь, а приятно.",
+    ],
+    big: [
+      "Добрый улов, не поспоришь!",
+    ],
+    boot: [
+      "Ну и лапоть! Даром заберу.",
+    ],
+    cat: [
+      "Вот это зверь! Родственник мой, небось.",
+    ],
+    legend: [
+      "Неужто сам Старый Сом?! Я его тридцать лет ловлю!",
+    ],
+    fry: [
+      "Жарю с лучком - пальчики оближешь.",
+      "На сковородку его, родимого.",
+    ],
+    up: [
+      "Новая леска - звон, а не леска!",
+      "Теперь и сома удержишь.",
+    ],
+    poor: [
+      "Монет маловато, рыбак. Налови ещё.",
+    ],
     req: [
       "Рано тебе новую удочку - сперва покажи, что умеешь.",
       "Не всё ещё поймал, рыбак. Глянь список.",
       "Удочка подождёт - наловись сперва.",
     ],
-    max: ["Лучше удочки во всём Рябинене нет."],
-    chest: ["Сундук со дна? Чьё ж это добро…"],
-    empty: ["Ведро пустое? Ступай к воде."],
-    gift: ["Хороший подарок. На стене будет красоваться."],
+    max: [
+      "Лучше удочки во всём Рябинене нет.",
+    ],
+    chest: [
+      "Сундук со дна? Чьё ж это добро…",
+    ],
+    empty: [
+      "Ведро пустое? Ступай к воде.",
+    ],
+    gift: [
+      "Хороший подарок. На стене будет красоваться.",
+    ],
   };
 
   const ACH = [
-    ["first", "Первый улов", "поймать первую рыбу"],
-    ["f10", "Десяток", "поймать 10 рыб"],
-    ["f100", "Сотня", "поймать 100 рыб"],
-    ["kg5", "Тяжеловес", "рыба тяжелее 5 кг"],
-    ["kg15", "Богатырь", "рыба тяжелее 15 кг"],
-    ["perf", "Твёрдая рука", "10 идеальных подсечек"],
-    ["boot", "Модник", "выловить старый сапог"],
-    ["chest", "Кладоискатель", "выловить сундук со дна"],
-    ["legend", "Легенда озера", "поймать Старого Сома Рябиненя"],
-    ["all", "Рыбак Рябиненя", "собрать всех рыб озера - титул"],
+    [
+      "first",
+      "Первый улов",
+      "поймать первую рыбу",
+    ],
+    [
+      "f10",
+      "Десяток",
+      "поймать 10 рыб",
+    ],
+    [
+      "f100",
+      "Сотня",
+      "поймать 100 рыб",
+    ],
+    [
+      "kg5",
+      "Тяжеловес",
+      "рыба тяжелее 5 кг",
+    ],
+    [
+      "kg15",
+      "Богатырь",
+      "рыба тяжелее 15 кг",
+    ],
+    [
+      "perf",
+      "Твёрдая рука",
+      "10 идеальных подсечек",
+    ],
+    [
+      "boot",
+      "Модник",
+      "выловить старый сапог",
+    ],
+    [
+      "chest",
+      "Кладоискатель",
+      "выловить сундук со дна",
+    ],
+    [
+      "legend",
+      "Легенда озера",
+      "поймать Старого Сома Рябиненя",
+    ],
+    [
+      "all",
+      "Рыбак Рябиненя",
+      "собрать всех рыб озера - титул",
+    ],
   ];
-  const ACH_N = Object.fromEntries(ACH.map(([id, n]) => [id, n]));
+  const ACH_N = Object.fromEntries(
+    ACH.map(([id, n]) => [
+      id,
+      n,
+    ]),
+  );
 
   let V = null;
   let S = null;
@@ -768,7 +1358,18 @@
     const m = V && V.mast;
     if (m && typeof m === "object") {
       const lv = clamp(Math.floor(+m.lv || 1), 1, 10),
-        T = (SIM() && SIM().MAST_XP) || [0, 300, 950, 1860, 3000, 4340, 5870, 7590, 9470, 11510];
+        T = (SIM() && SIM().MAST_XP) || [
+          0,
+          300,
+          950,
+          1860,
+          3000,
+          4340,
+          5870,
+          7590,
+          9470,
+          11510,
+        ];
       return {
         lv,
         xp: +m.xp || 0,
@@ -776,7 +1377,12 @@
         hi: m.hi != null ? +m.hi : m.next != null ? +m.next : T[lv] != null ? +T[lv] : null,
       };
     }
-    return { lv: clamp(Math.floor(+m || 1), 1, 10), xp: 0, lo: 0, hi: null };
+    return {
+      lv: clamp(Math.floor(+m || 1), 1, 10),
+      xp: 0,
+      lo: 0,
+      hi: null,
+    };
   }
   const mlvl = () => vMast().lv;
 
@@ -784,28 +1390,54 @@
     const out = {},
       c = (V && V.caught) || {},
       r = (V && V.rec) || {};
-    for (const [id, n] of Object.entries(c)) if (+n > 0) out[id] = { n: +n, max: +r[id] || 0 };
+    for (const [id, n] of Object.entries(c))
+      if (+n > 0)
+        out[id] = {
+          n: +n,
+          max: +r[id] || 0,
+        };
     return out;
   }
   const vAch = () => {
     const a = V && V.ach;
     if (Array.isArray(a))
-      return Object.fromEntries(a.map((x) => [typeof x === "string" ? x : x && x.id, 1]));
+      return Object.fromEntries(
+        a.map((x) => [
+          typeof x === "string" ? x : x && x.id,
+          1,
+        ]),
+      );
     return a && typeof a === "object" ? a : {};
   };
   const kgStr = (kg) => (+kg || 0).toFixed(kg >= 10 ? 1 : 2).replace(".", ",");
   const esc = (s) =>
     String(s == null ? "" : s).replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
-  const styleOf = (s) => ({ "42brothers": "42bratuhi", "42bro": "42bratuhi" })[s] || s || "legion";
+  const styleOf = (s) =>
+    ({
+      "42brothers": "42bratuhi",
+      "42bro": "42bratuhi",
+    })[s] ||
+    s ||
+    "legion";
 
   const HOR = 236,
     NEAR = 520;
   const depthY = (d) => NEAR - (NEAR - HOR - 18) * d ** 0.8;
   const depthK = (y) => clamp((y - HOR) / (NEAR - HOR), 0.06, 1);
-  const ROD = { x: 560, y: 150 };
+  const ROD = {
+    x: 560,
+    y: 150,
+  };
 
   const BUTT_X = () => Math.min(760, L1 - 170);
 
@@ -854,13 +1486,21 @@
   }
 
   const retryOk = (op, soft) => soft === "busy" || ((op === "view" || op === "cat") && !!soft);
-  const RETRY_MS = [600, 1400, 2800];
+  const RETRY_MS = [
+    600,
+    1400,
+    2800,
+  ];
   const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
   async function post(op, body) {
     let r = null;
     const t0 = performance.now();
     try {
-      r = await X.api("/api/craftF2", { k: "fish", a: op, ...body });
+      r = await X.api("/api/craftF2", {
+        k: "fish",
+        a: op,
+        ...body,
+      });
     } catch (e) {
       r = null;
     }
@@ -878,7 +1518,11 @@
     return r;
   }
   async function call(op, body = {}) {
-    if (!X || !X.api) return { ok: false, error: "нет связи" };
+    if (!X || !X.api)
+      return {
+        ok: false,
+        error: "нет связи",
+      };
     const x0 = X;
     let r = null,
       soft = "";
@@ -888,26 +1532,65 @@
       if (!soft || !retryOk(op, soft) || k >= RETRY_MS.length) break;
       const ra = r && +r.retryAfter > 0 ? Math.min(3000, +r.retryAfter * 1000) : 0;
       await sleep(Math.max(RETRY_MS[k], ra) + Math.random() * 300);
-      if (X !== x0 || !X || !X.api) return { ok: false, error: "экран закрыт", soft: 1 };
+      if (X !== x0 || !X || !X.api)
+        return {
+          ok: false,
+          error: "экран закрыт",
+          soft: 1,
+        };
     }
-    if (!r) return { ok: false, error: "нет связи", soft: 1 };
+    if (!r)
+      return {
+        ok: false,
+        error: "нет связи",
+        soft: 1,
+      };
 
     if (!r.ok)
-      return { ...r, ok: false, error: r.error || "не вышло", ...(soft ? { soft: 1 } : {}) };
-    if (r.x && typeof r.x === "object" && r.x.op && !r.id) return { ...r.x, ok: true };
-    if (r.data && typeof r.data === "object") return { ...r.data, ok: true };
-    if (!r.id) return { ...r, ok: true };
+      return {
+        ...r,
+        ok: false,
+        error: r.error || "не вышло",
+        ...(soft
+          ? {
+              soft: 1,
+            }
+          : {}),
+      };
+    if (r.x && typeof r.x === "object" && r.x.op && !r.id)
+      return {
+        ...r.x,
+        ok: true,
+      };
+    if (r.data && typeof r.data === "object")
+      return {
+        ...r.data,
+        ok: true,
+      };
+    if (!r.id)
+      return {
+        ...r,
+        ok: true,
+      };
     const early = EARLY.get(r.id);
     if (early) {
       EARLY.delete(r.id);
       return answer(early.x);
     }
     return new Promise((res) => {
-      WAIT.set(r.id, { res, op, t: Date.now() });
+      WAIT.set(r.id, {
+        res,
+        op,
+        t: Date.now(),
+      });
       setTimeout(() => {
         if (WAIT.has(r.id)) {
           WAIT.delete(r.id);
-          res({ ok: false, error: "игра не ответила - попробуй ещё раз", late: 1 });
+          res({
+            ok: false,
+            error: "игра не ответила - попробуй ещё раз",
+            late: 1,
+          });
         }
       }, WAIT_MS);
     });
@@ -916,8 +1599,15 @@
   function answer(x) {
     const data = x.x && typeof x.x === "object" ? x.x : {};
     return x.ok
-      ? { ...data, ok: true }
-      : { ...data, ok: false, error: x.error || data.error || "не вышло" };
+      ? {
+          ...data,
+          ok: true,
+        }
+      : {
+          ...data,
+          ok: false,
+          error: x.error || data.error || "не вышло",
+        };
   }
 
   function result(x) {
@@ -930,11 +1620,17 @@
     } else if (x.id && R) {
       const now = Date.now();
       for (const [k, e] of EARLY) if (now - e.at > 30e3) EARLY.delete(k);
-      EARLY.set(x.id, { x, at: now });
+      EARLY.set(x.id, {
+        x,
+        at: now,
+      });
     }
     if (x.ok && data.v && typeof data.v === "object" && (data.v.on != null || data.v.casts != null))
       setView(data.v);
-    else if (data.stole && S) setView({ stole: data.stole });
+    else if (data.stole && S)
+      setView({
+        stole: data.stole,
+      });
   }
 
   let viewBusy = null,
@@ -997,13 +1693,22 @@
     const s = SIM();
     if (s && typeof s.fightStepper === "function" && F.seed != null) {
       try {
-        const st = s.fightStepper(F.seed, F.params || {}, { lagMs });
-        if (st && typeof st.step === "function") return { sim: st, local: false };
+        const st = s.fightStepper(F.seed, F.params || {}, {
+          lagMs,
+        });
+        if (st && typeof st.step === "function")
+          return {
+            sim: st,
+            local: false,
+          };
       } catch (e) {
         console.warn("[рыбалка] общая модель боя", e);
       }
     }
-    return { sim: localFight(F, lagMs), local: true };
+    return {
+      sim: localFight(F, lagMs),
+      local: true,
+    };
   }
 
   function localFight(F, lagMs) {
@@ -1012,7 +1717,12 @@
       f = FISH[id] || FISH.roach,
       K = KIND[f.kind] || KIND.calm,
       df = +P.df || DIFF[id] || 1;
-    const zone = Array.isArray(P.zone) ? P.zone.slice() : [K.zone[0], K.zone[1]],
+    const zone = Array.isArray(P.zone)
+        ? P.zone.slice()
+        : [
+            K.zone[0],
+            K.zone[1],
+          ],
       base = zone.slice();
     const need = +P.need || 10,
       r = vRod() - 1,
@@ -1052,7 +1762,13 @@
           const ph = o.prog / need < 1 / 3 ? 1 : o.prog / need < 2 / 3 ? 2 : 3;
           if (ph !== o.phase) {
             o.phase = ph;
-            o.zone = ph === 3 ? [base[0] + 0.06, base[1] - 0.06] : base.slice();
+            o.zone =
+              ph === 3
+                ? [
+                    base[0] + 0.06,
+                    base[1] - 0.06,
+                  ]
+                : base.slice();
           }
           if (o.phase === 2) spikeP *= 2;
           if (o.phase === 3) spikeP *= 1.5;
@@ -1172,53 +1888,177 @@
     g.stroke();
   }
 
-  const TREES = Array.from({ length: 110 }, (_, i) => ({
-    x: i * 31 - 1200 + ((i * 53) % 17),
-    h: 30 + ((i * 29) % 34),
-    w: 20 + ((i * 13) % 14),
-    pine: i % 3 !== 0,
-    far: i % 2 === 0,
-  })).sort((a, b) => (b.far ? 1 : 0) - (a.far ? 1 : 0));
-  const SPARK = Array.from({ length: 90 }, (_, i) => ({
-    x: ((i * 127) % 2400) - 750,
-    y: HOR + 10 + ((i * 71) % (NEAR - HOR - 20)),
-    p: i * 0.7,
-  }));
+  const TREES = Array.from(
+    {
+      length: 110,
+    },
+    (_, i) => ({
+      x: i * 31 - 1200 + ((i * 53) % 17),
+      h: 30 + ((i * 29) % 34),
+      w: 20 + ((i * 13) % 14),
+      pine: i % 3 !== 0,
+      far: i % 2 === 0,
+    }),
+  ).sort((a, b) => (b.far ? 1 : 0) - (a.far ? 1 : 0));
+  const SPARK = Array.from(
+    {
+      length: 90,
+    },
+    (_, i) => ({
+      x: ((i * 127) % 2400) - 750,
+      y: HOR + 10 + ((i * 71) % (NEAR - HOR - 20)),
+      p: i * 0.7,
+    }),
+  );
 
   const PADS = [
-    [120, 300],
-    [820, 330],
-    [70, 420],
-    [880, 470],
-    [250, 385],
-    [705, 415],
-  ].map(([x, y], i) => ({ x, y, ph: i * 1.9, jump: 0 }));
+    [
+      120,
+      300,
+    ],
+    [
+      820,
+      330,
+    ],
+    [
+      70,
+      420,
+    ],
+    [
+      880,
+      470,
+    ],
+    [
+      250,
+      385,
+    ],
+    [
+      705,
+      415,
+    ],
+  ].map(([x, y], i) => ({
+    x,
+    y,
+    ph: i * 1.9,
+    jump: 0,
+  }));
   const REEDS = [
-    [30, 520, 1.3],
-    [70, 510, 1.1],
-    [870, 520, 1.3],
-    [910, 505, 1.1],
-    [20, 330, 0.6],
-    [900, 300, 0.55],
-    [330, 525, 0.9],
-    [760, 528, 0.8],
-  ].map(([x, y, s], i) => ({ x, y, s, ph: i * 1.3 }));
+    [
+      30,
+      520,
+      1.3,
+    ],
+    [
+      70,
+      510,
+      1.1,
+    ],
+    [
+      870,
+      520,
+      1.3,
+    ],
+    [
+      910,
+      505,
+      1.1,
+    ],
+    [
+      20,
+      330,
+      0.6,
+    ],
+    [
+      900,
+      300,
+      0.55,
+    ],
+    [
+      330,
+      525,
+      0.9,
+    ],
+    [
+      760,
+      528,
+      0.8,
+    ],
+  ].map(([x, y, s], i) => ({
+    x,
+    y,
+    s,
+    ph: i * 1.3,
+  }));
   const CLOUDS = [
-    { x: 120, y: 70, s: 1.1, v: 5 },
-    { x: 470, y: 42, s: 1.4, v: 4 },
-    { x: 780, y: 96, s: 0.9, v: 6 },
-    { x: 1150, y: 60, s: 1.2, v: 5 },
-    { x: -300, y: 50, s: 1, v: 4.5 },
-    { x: 330, y: 130, s: 0.6, v: 7 },
+    {
+      x: 120,
+      y: 70,
+      s: 1.1,
+      v: 5,
+    },
+    {
+      x: 470,
+      y: 42,
+      s: 1.4,
+      v: 4,
+    },
+    {
+      x: 780,
+      y: 96,
+      s: 0.9,
+      v: 6,
+    },
+    {
+      x: 1150,
+      y: 60,
+      s: 1.2,
+      v: 5,
+    },
+    {
+      x: -300,
+      y: 50,
+      s: 1,
+      v: 4.5,
+    },
+    {
+      x: 330,
+      y: 130,
+      s: 0.6,
+      v: 7,
+    },
   ];
   function cloud(x, y, s) {
     const lobes = [
-      [-46, 6, 30],
-      [-18, -10, 36],
-      [16, -16, 40],
-      [48, -2, 30],
-      [70, 10, 22],
-      [-70, 12, 20],
+      [
+        -46,
+        6,
+        30,
+      ],
+      [
+        -18,
+        -10,
+        36,
+      ],
+      [
+        16,
+        -16,
+        40,
+      ],
+      [
+        48,
+        -2,
+        30,
+      ],
+      [
+        70,
+        10,
+        22,
+      ],
+      [
+        -70,
+        12,
+        20,
+      ],
     ];
     g.save();
     g.translate(x, y);
@@ -1252,7 +2092,15 @@
   function tree2(x, y, t) {
     const dark = t.far;
     if (t.pine) {
-      const cols = dark ? ["#2f6a3d", "#3a7a47"] : ["#356f3f", "#4a8f50"];
+      const cols = dark
+        ? [
+            "#2f6a3d",
+            "#3a7a47",
+          ]
+        : [
+            "#356f3f",
+            "#4a8f50",
+          ];
       for (let i = 0; i < 3; i++) {
         const yy = y - i * t.h * 0.28,
           w = (t.w * (1 - i * 0.22)) / 2;
@@ -1357,7 +2205,10 @@
   }
   function pier() {
     const top = NEAR + 40,
-      VP = { x: W / 2 + 40, y: HOR - 160 };
+      VP = {
+        x: W / 2 + 40,
+        y: HOR - 160,
+      };
     const spread = (x, yy) => VP.x + ((x - VP.x) * (yy - VP.y)) / (top - VP.y);
 
     const xs = [];
@@ -1386,7 +2237,10 @@
       }
 
       g.fillStyle = "#4a3a30";
-      for (const yy of [top + 14, H - 26]) {
+      for (const yy of [
+        top + 14,
+        H - 26,
+      ]) {
         const xm = spread((a + b) / 2, yy);
         g.beginPath();
         g.arc(xm - (10 * (yy - VP.y)) / (top - VP.y), yy, 2.2, 0, Math.PI * 2);
@@ -1408,7 +2262,10 @@
     g.fillStyle = "rgba(255,220,170,.25)";
     g.fillRect(L0, top - 9, L1 - L0, 3);
 
-    for (const x of [Math.max(L0 + 40, 60), Math.min(L1 - 40, 840)]) {
+    for (const x of [
+      Math.max(L0 + 40, 60),
+      Math.min(L1 - 40, 840),
+    ]) {
       g.fillStyle = "#6e4626";
       line(4);
       g.fillRect(x - 12, top - 46, 24, 50);
@@ -1518,7 +2375,10 @@
       g.fill();
       g.stroke();
       g.fillStyle = "#e8b93c";
-      for (const xx of [-20, 14]) {
+      for (const xx of [
+        -20,
+        14,
+      ]) {
         g.fillRect(xx, -30, 6, 50);
         g.strokeRect(xx, -30, 6, 50);
       }
@@ -1626,10 +2486,23 @@
             r: rnd(0, 6),
             vr: rnd(-8, 8),
             t: rnd(0, 0.3),
-            c: ["#ffd84d", "#e0503a", "#3fae5b", "#5aa9e6", "#8a5cd6", "#fff3d9"][i % 6],
+            c: [
+              "#ffd84d",
+              "#e0503a",
+              "#3fae5b",
+              "#5aa9e6",
+              "#8a5cd6",
+              "#fff3d9",
+            ][i % 6],
           });
         for (let i = 0; i < 12; i++)
-          S.splash.push({ x: cx, y: cy + 20, vx: rnd(-140, 140), vy: rnd(-200, -60), t: 0 });
+          S.splash.push({
+            x: cx,
+            y: cy + 20,
+            vx: rnd(-140, 140),
+            vy: rnd(-200, -60),
+            t: 0,
+          });
       }
     } else {
       const q = clamp((t - 1.75) / 0.4, 0, 1),
@@ -1738,11 +2611,19 @@
         g.rotate(e * 5);
         netMesh(0, 0, r, r * (0.4 + 0.6 * (1 - e)), 1);
         g.restore();
-        S._rope = { x, y, sag: -30 };
+        S._rope = {
+          x,
+          y,
+          sag: -30,
+        };
       } else {
         const e = (q - 0.8) / 0.2;
         netMesh(nx, ny, 60 * k + 8, (60 * k + 8) * 0.3, 1 - e * 0.6);
-        S._rope = { x: nx - 40 * k, y: ny, sag: 30 * e };
+        S._rope = {
+          x: nx - 40 * k,
+          y: ny,
+          sag: 30 * e,
+        };
       }
     }
     if (S.net && !S.netA) {
@@ -1750,16 +2631,26 @@
       for (let i = 0; i < 4; i++) {
         const bx = nx + (i - 1.5) * 34 * k * 1.4,
           by = ny + Math.sin(S.clock * 2.2 + i * 1.3) * 2.5 * k + (i % 2) * 4 * k;
-        pts.push([bx, by]);
+        pts.push([
+          bx,
+          by,
+        ]);
       }
       g.strokeStyle = "rgba(250,240,210,.8)";
       g.lineWidth = 1.5;
-      g.setLineDash([4, 4]);
+      g.setLineDash([
+        4,
+        4,
+      ]);
       g.beginPath();
       pts.forEach(([a, b], i) => (i ? g.lineTo(a, b) : g.moveTo(a, b)));
       g.stroke();
       g.setLineDash([]);
-      S._rope = { x: pts[0][0], y: pts[0][1], sag: 34 };
+      S._rope = {
+        x: pts[0][0],
+        y: pts[0][1],
+        sag: 34,
+      };
       for (const [bx, by] of pts) {
         const s = 0.6 + k;
         g.save();
@@ -1797,7 +2688,12 @@
         a = 1 - q * 0.4;
       }
 
-      S._rope = { x, y: y - 48 * s, sag: t < 1.3 ? 14 * (1 - t / 1.3) + 4 : 4, a };
+      S._rope = {
+        x,
+        y: y - 48 * s,
+        sag: t < 1.3 ? 14 * (1 - t / 1.3) + 4 : 4,
+        a,
+      };
       g.save();
       g.globalAlpha = a;
       g.translate(x, y);
@@ -1881,7 +2777,10 @@
     ell(px, py - 20, 10, 4, "#8f6440", 3);
     g.strokeStyle = "#e8d6a6";
     g.lineWidth = 3;
-    for (const yy of [py - 12, py - 6]) {
+    for (const yy of [
+      py - 12,
+      py - 6,
+    ]) {
       g.beginPath();
       g.moveTo(px - 7, yy);
       g.lineTo(px + 7, yy + 2);
@@ -1913,10 +2812,22 @@
     g.stroke();
 
     for (const [lx, ph] of [
-      [-18, 0],
-      [-8, Math.PI],
-      [12, Math.PI],
-      [22, 0],
+      [
+        -18,
+        0,
+      ],
+      [
+        -8,
+        Math.PI,
+      ],
+      [
+        12,
+        Math.PI,
+      ],
+      [
+        22,
+        0,
+      ],
     ]) {
       g.fillStyle = "#e07a1a";
       line(2.5);
@@ -1926,7 +2837,11 @@
     ell(0, -24 + step, 32, 16, "#f08a24", 3.5);
     g.strokeStyle = "#c4621a";
     g.lineWidth = 3;
-    for (const sx of [-14, -4, 6]) {
+    for (const sx of [
+      -14,
+      -4,
+      6,
+    ]) {
       g.beginPath();
       g.moveTo(sx, -38 + step);
       g.lineTo(sx + 3, -28 + step);
@@ -1935,7 +2850,10 @@
 
     const hx = 30 + reachK * 8,
       hy = -40 + step + reachK * 4;
-    for (const ex of [-9, 7]) {
+    for (const ex of [
+      -9,
+      7,
+    ]) {
       g.fillStyle = "#f08a24";
       line(3);
       g.beginPath();
@@ -1949,7 +2867,10 @@
     ell(hx, hy, 16, 14, "#f08a24", 3.5);
     ell(hx + 5, hy + 5, 8, 5, "#ffe2bf", 0);
     const scared = C.st === "flee";
-    for (const ex of [-5, 6]) {
+    for (const ex of [
+      -5,
+      6,
+    ]) {
       if (scared) ell(hx + ex, hy - 3, 3.5, 3.5, "#fff", 2);
       g.fillStyle = INK;
       g.beginPath();
@@ -1962,7 +2883,11 @@
     g.fill();
     g.strokeStyle = INK;
     g.lineWidth = 1.2;
-    for (const d of [-3, 0, 3]) {
+    for (const d of [
+      -3,
+      0,
+      3,
+    ]) {
       g.beginPath();
       g.moveTo(hx + 12, hy + 4);
       g.lineTo(hx + 26, hy + 2 + d * 1.5);
@@ -2004,51 +2929,149 @@
   const STY = {
     legion: {
       n: "Легион",
-      pal: { a: "#c9952e", b: "#8c1f2b", c: "#2f4a8a", l: "#fff3d6" },
-      ui: ["#e8b84a", "#fff3d9"],
-      blank: ["#8a6038", "#7a4a26", "#6a3a24", "#8c1f2b", "#2f4a8a"],
+      pal: {
+        a: "#c9952e",
+        b: "#8c1f2b",
+        c: "#2f4a8a",
+        l: "#fff3d6",
+      },
+      ui: [
+        "#e8b84a",
+        "#fff3d9",
+      ],
+      blank: [
+        "#8a6038",
+        "#7a4a26",
+        "#6a3a24",
+        "#8c1f2b",
+        "#2f4a8a",
+      ],
       glow: "#ffd36a",
     },
     cats: {
       n: "Котики",
-      pal: { a: "#ff8fa3", b: "#f2a64a", c: "#8a5a3c", l: "#fffaf2" },
-      ui: ["#ffb3c1", "#fff6ee"],
-      blank: ["#a8774f", "#c98a5e", "#f2a64a", "#ff8fa3", "#ff8fa3"],
+      pal: {
+        a: "#ff8fa3",
+        b: "#f2a64a",
+        c: "#8a5a3c",
+        l: "#fffaf2",
+      },
+      ui: [
+        "#ffb3c1",
+        "#fff6ee",
+      ],
+      blank: [
+        "#a8774f",
+        "#c98a5e",
+        "#f2a64a",
+        "#ff8fa3",
+        "#ff8fa3",
+      ],
       glow: "#ffc6d3",
     },
     monkeys: {
       n: "Обезьяны",
-      pal: { a: "#ffd23f", b: "#e0302a", c: "#4f8a3a", l: "#fff0c8" },
-      ui: ["#ffd23f", "#fff3cf"],
-      blank: ["#a99a4a", "#c8b04e", "#d6bf52", "#e2c23a", "#ffd23f"],
+      pal: {
+        a: "#ffd23f",
+        b: "#e0302a",
+        c: "#4f8a3a",
+        l: "#fff0c8",
+      },
+      ui: [
+        "#ffd23f",
+        "#fff3cf",
+      ],
+      blank: [
+        "#a99a4a",
+        "#c8b04e",
+        "#d6bf52",
+        "#e2c23a",
+        "#ffd23f",
+      ],
       glow: "#fff27a",
     },
     veggies: {
       n: "Овощи",
-      pal: { a: "#ff7a2f", b: "#e5383b", c: "#5aa83a", l: "#fffbea" },
-      ui: ["#ffa65a", "#fffbea"],
-      blank: ["#7a9a3a", "#5aa83a", "#4f9a32", "#3f8a2a", "#5ec43a"],
+      pal: {
+        a: "#ff7a2f",
+        b: "#e5383b",
+        c: "#5aa83a",
+        l: "#fffbea",
+      },
+      ui: [
+        "#ffa65a",
+        "#fffbea",
+      ],
+      blank: [
+        "#7a9a3a",
+        "#5aa83a",
+        "#4f9a32",
+        "#3f8a2a",
+        "#5ec43a",
+      ],
       glow: "#c8ff6a",
     },
     "42bratuhi": {
       n: "42 Братухи",
-      pal: { a: "#f4c542", b: "#ff4fa3", c: "#7a3fd0", l: "#fff4fb" },
-      ui: ["#ff8cc6", "#fff4fb"],
-      blank: ["#c88aa8", "#e08ab8", "#d4a017", "#f4c542", "#f4c542"],
+      pal: {
+        a: "#f4c542",
+        b: "#ff4fa3",
+        c: "#7a3fd0",
+        l: "#fff4fb",
+      },
+      ui: [
+        "#ff8cc6",
+        "#fff4fb",
+      ],
+      blank: [
+        "#c88aa8",
+        "#e08ab8",
+        "#d4a017",
+        "#f4c542",
+        "#f4c542",
+      ],
       glow: "#ff9ad5",
     },
     cherts: {
       n: "Чертики",
-      pal: { a: "#ff6a2a", b: "#d81e1e", c: "#ffc23d", l: "#ffd9b8" },
-      ui: ["#ff8a4a", "#ffe9d6"],
-      blank: ["#4a3630", "#3a2824", "#2e1f1c", "#261816", "#1e1010"],
+      pal: {
+        a: "#ff6a2a",
+        b: "#d81e1e",
+        c: "#ffc23d",
+        l: "#ffd9b8",
+      },
+      ui: [
+        "#ff8a4a",
+        "#ffe9d6",
+      ],
+      blank: [
+        "#4a3630",
+        "#3a2824",
+        "#2e1f1c",
+        "#261816",
+        "#1e1010",
+      ],
       glow: "#ff6a2a",
     },
     ugabugi: {
       n: "Уга-Буги",
-      pal: { a: "#f2a63b", b: "#c8423a", c: "#6b4423", l: "#efe6d4" },
-      ui: ["#f2a63b", "#f3ead8"],
-      blank: ["#8a6a48", "#d9cdb3", "#e3d8c0", "#ece2cc", "#f2ead6"],
+      pal: {
+        a: "#f2a63b",
+        b: "#c8423a",
+        c: "#6b4423",
+        l: "#efe6d4",
+      },
+      ui: [
+        "#f2a63b",
+        "#f3ead8",
+      ],
+      blank: [
+        "#8a6a48",
+        "#d9cdb3",
+        "#e3d8c0",
+        "#ece2cc",
+        "#f2ead6",
+      ],
       glow: "#ffd27a",
     },
   };
@@ -2069,7 +3092,13 @@
       kind: "paw",
       pad: "#ff8fa3",
     },
-    monkeys: { skin: "#8a5a33", skin2: "#d9a873", sleeve: "#7a4a28", cuff: "#7a4a28", kind: "fur" },
+    monkeys: {
+      skin: "#8a5a33",
+      skin2: "#d9a873",
+      sleeve: "#7a4a28",
+      cuff: "#7a4a28",
+      kind: "fur",
+    },
     veggies: {
       skin: "#5aa83a",
       skin2: "#3f8a2a",
@@ -2084,7 +3113,13 @@
       cuff: "#ffd1ea",
       kind: "bling",
     },
-    cherts: { skin: "#d8402a", skin2: "#9e2618", sleeve: "#2e1f1c", cuff: "#ff6a2a", kind: "claw" },
+    cherts: {
+      skin: "#d8402a",
+      skin2: "#9e2618",
+      sleeve: "#2e1f1c",
+      cuff: "#ff6a2a",
+      kind: "claw",
+    },
     ugabugi: {
       skin: "#e0b27a",
       skin2: "#b9875a",
@@ -2095,12 +3130,18 @@
   };
   function drawHand(c, st, p, d, sl, t0 = 0, sc = 1) {
     const H_ = HANDS[st] || HANDS.legion,
-      n = { x: -d.y, y: d.x };
+      n = {
+        x: -d.y,
+        y: d.x,
+      };
 
     const side = (sl.x - p.x) * n.x + (sl.y - p.y) * n.y > 0 ? 1 : -1,
       nx = n.x * side,
       ny = n.y * side;
-    const L = (u, v) => ({ x: p.x + (d.x * u + nx * v) * sc, y: p.y + (d.y * u + ny * v) * sc });
+    const L = (u, v) => ({
+      x: p.x + (d.x * u + nx * v) * sc,
+      y: p.y + (d.y * u + ny * v) * sc,
+    });
     c.save();
     c.lineJoin = "round";
     c.lineCap = "round";
@@ -2120,7 +3161,12 @@
     });
     const fw = 52,
       far0 = Math.max(60, adl / sc + 30);
-    const sv = [P2(26, -17), P2(far0, -fw), P2(far0, fw), P2(26, 17)];
+    const sv = [
+      P2(26, -17),
+      P2(far0, -fw),
+      P2(far0, fw),
+      P2(26, 17),
+    ];
     c.fillStyle = H_.sleeve;
     c.lineWidth = 4 * sc;
     c.beginPath();
@@ -2131,7 +3177,10 @@
 
     c.strokeStyle = "rgba(0,0,0,.18)";
     c.lineWidth = 3 * sc;
-    for (const f of [60, 95]) {
+    for (const f of [
+      60,
+      95,
+    ]) {
       const u0 = P2(f, -10),
         u1 = P2(f + 14, 8);
       c.beginPath();
@@ -2143,7 +3192,11 @@
     if (H_.kind === "paw") {
       c.strokeStyle = "#ff7f99";
       c.lineWidth = 5 * sc;
-      for (const f of [55, 85, 115]) {
+      for (const f of [
+        55,
+        85,
+        115,
+      ]) {
         const hw = (17 + ((fw - 17) * (f - 26)) / (far0 - 26)) * 0.92,
           u0 = P2(f, -hw),
           u1 = P2(f, hw);
@@ -2184,7 +3237,12 @@
         c.stroke();
       }
     } else {
-      const cf = [P2(20, -19), P2(34, -21), P2(34, 21), P2(20, 19)];
+      const cf = [
+        P2(20, -19),
+        P2(34, -21),
+        P2(34, 21),
+        P2(20, 19),
+      ];
       c.fillStyle = H_.cuff;
       c.lineWidth = 3.5 * sc;
       c.beginPath();
@@ -2243,7 +3301,12 @@
     }
 
     if (pixel) {
-      const q = [L(-20, -8), L(22, -8), L(24, 24), L(-18, 24)];
+      const q = [
+        L(-20, -8),
+        L(22, -8),
+        L(24, 24),
+        L(-18, 24),
+      ];
       c.fillStyle = H_.skin;
       c.lineWidth = 3.5 * sc;
       c.beginPath();
@@ -2269,7 +3332,10 @@
     if (H_.kind === "plate") {
       c.strokeStyle = H_.skin2;
       c.lineWidth = 2 * sc;
-      for (const v of [6, 14]) {
+      for (const v of [
+        6,
+        14,
+      ]) {
         const a = L(-16, v),
           b = L(18, v);
         c.beginPath();
@@ -2277,7 +3343,11 @@
         c.lineTo(b.x, b.y);
         c.stroke();
       }
-      for (const u of [-10, 4, 16]) {
+      for (const u of [
+        -10,
+        4,
+        16,
+      ]) {
         const q = L(u, 20);
         c.fillStyle = "#e9eef3";
         c.beginPath();
@@ -2286,7 +3356,10 @@
       }
     } else if (H_.kind === "glove") {
       c.strokeStyle = "#2f6a1e";
-      c.setLineDash([3 * sc, 3 * sc]);
+      c.setLineDash([
+        3 * sc,
+        3 * sc,
+      ]);
       c.lineWidth = 1.6 * sc;
       const a = L(-18, 12),
         b = L(20, 12);
@@ -2379,16 +3452,46 @@
           : `<path d="M44 9 L44 56 M76 9 L76 56" stroke="#d9a436" stroke-width="4"/><rect x="54" y="22" width="12" height="13" rx="2" fill="#ffd84d" stroke="${ink}" stroke-width="2.4"/><circle cx="60" cy="28.5" r="2" fill="${ink}"/><path d="M84 12 l3 -6 l3 6 l-3 2 z" fill="#fff6a8"/>`);
     } else {
       const F = {
-        roach: [34, 13],
-        crucian: [30, 17],
-        perch: [33, 15],
-        bream: [32, 20],
-        pike: [46, 10],
-        zander: [42, 12],
-        catfish: [46, 13],
-        gcarp: [33, 18],
-        legend: [48, 15],
-      }[id] || [34, 14];
+        roach: [
+          34,
+          13,
+        ],
+        crucian: [
+          30,
+          17,
+        ],
+        perch: [
+          33,
+          15,
+        ],
+        bream: [
+          32,
+          20,
+        ],
+        pike: [
+          46,
+          10,
+        ],
+        zander: [
+          42,
+          12,
+        ],
+        catfish: [
+          46,
+          13,
+        ],
+        gcarp: [
+          33,
+          18,
+        ],
+        legend: [
+          48,
+          15,
+        ],
+      }[id] || [
+        34,
+        14,
+      ];
       const cx = 56,
         cy = 34,
         rx = F[0],
@@ -2435,16 +3538,29 @@
         g += `<path d="M${cx - rx + 2} ${cy + 3} q-10 4 -12 14 M${cx - rx + 4} ${cy + 5} q-4 8 -2 16" stroke="${ink}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
       if (id === "legend" && !dark)
         for (const [x, y] of [
-          [cx - 30, cy - ry - 2],
-          [cx + 30, cy - ry + 2],
-          [cx + 46, cy + 12],
+          [
+            cx - 30,
+            cy - ry - 2,
+          ],
+          [
+            cx + 30,
+            cy - ry + 2,
+          ],
+          [
+            cx + 46,
+            cy + 12,
+          ],
         ])
           g += `<path d="M${x} ${y - 6} L${x + 1.6} ${y - 1.6} L${x + 6} ${y} L${x + 1.6} ${y + 1.6} L${x} ${y + 6} L${x - 1.6} ${y + 1.6} L${x - 6} ${y} L${x - 1.6} ${y - 1.6} Z" fill="#fff6a8" stroke="#b8860b" stroke-width="1.2"/>`;
     }
     return `<svg viewBox="0 0 120 68" aria-hidden="true">${g}</svg>`;
   }
   const RAR = (id) => (FISH[id].epic ? "epic" : FISH[id].rare || id === "catfish" ? "rare" : "");
-  const RAR_RU = { "": "обычная", rare: "редкая", epic: "легенда" };
+  const RAR_RU = {
+    "": "обычная",
+    rare: "редкая",
+    epic: "легенда",
+  };
 
   function drawFishC(c, id, len, tw = 0) {
     const f = FISH[id],
@@ -2576,7 +3692,13 @@
     }
     c.restore();
   }
-  const LV_RU = ["палка", "деревянная", "с катушкой", "лакированная", "легендарная"];
+  const LV_RU = [
+    "палка",
+    "деревянная",
+    "с катушкой",
+    "лакированная",
+    "легендарная",
+  ];
   function shade(hex, a) {
     const n = parseInt(hex.slice(1), 16);
     const r = n >> 16,
@@ -2601,12 +3723,20 @@
       const dx = 2 * (1 - t) * (M.x - B.x) + 2 * t * (T.x - M.x),
         dy = 2 * (1 - t) * (M.y - B.y) + 2 * t * (T.y - M.y),
         L = Math.hypot(dx, dy) || 1;
-      return { x: -dy / L, y: dx / L, tx: dx / L, ty: dy / L };
+      return {
+        x: -dy / L,
+        y: dx / L,
+        tx: dx / L,
+        ty: dy / L,
+      };
     };
     const at = (t, off) => {
       const p = qp(t),
         n = nrm(t);
-      return { x: p.x + n.x * off, y: p.y + n.y * off };
+      return {
+        x: p.x + n.x * off,
+        y: p.y + n.y * off,
+      };
     };
     const G = 0.27,
       N = pix ? 12 : 30;
@@ -2687,7 +3817,10 @@
       }
     }
     if (st === "ugabugi" && lv >= 2)
-      for (const t of [0.5, 0.74]) {
+      for (const t of [
+        0.5,
+        0.74,
+      ]) {
         const p = qp(t);
         dot(p.x, p.y, W(t) * 0.75, bc, 2.5 * k);
       }
@@ -2706,7 +3839,11 @@
 
     if (lv >= 4) {
       if (st === "legion" || st === "42bratuhi")
-        for (const t of [0.42, 0.62, 0.82]) {
+        for (const t of [
+          0.42,
+          0.62,
+          0.82,
+        ]) {
           const p = qp(t),
             n = nrm(t),
             w = W(t) / 2 + 1.5 * k;
@@ -2748,7 +3885,16 @@
         c.stroke();
       }
       if (st === "veggies")
-        for (const t of lv >= 5 ? [0.4, 0.58, 0.76] : [0.45, 0.7]) {
+        for (const t of lv >= 5
+          ? [
+              0.4,
+              0.58,
+              0.76,
+            ]
+          : [
+              0.45,
+              0.7,
+            ]) {
           const p = at(t, -W(t) / 2),
             n = nrm(t);
           c.save();
@@ -2781,13 +3927,34 @@
     }
 
     const GR = {
-      legion: [P.b, shade(P.b, -0.3)],
-      cats: [P.a, "#fffaf2"],
-      monkeys: ["#e2c89a", "#a87a48"],
-      veggies: [P.a, shade(P.a, -0.2)],
-      "42bratuhi": [P.b, "#ffa8d4"],
-      cherts: ["#1e1414", P.b],
-      ugabugi: ["#8a5a33", "#5a3a1e"],
+      legion: [
+        P.b,
+        shade(P.b, -0.3),
+      ],
+      cats: [
+        P.a,
+        "#fffaf2",
+      ],
+      monkeys: [
+        "#e2c89a",
+        "#a87a48",
+      ],
+      veggies: [
+        P.a,
+        shade(P.a, -0.2),
+      ],
+      "42bratuhi": [
+        P.b,
+        "#ffa8d4",
+      ],
+      cherts: [
+        "#1e1414",
+        P.b,
+      ],
+      ugabugi: [
+        "#8a5a33",
+        "#5a3a1e",
+      ],
     }[st];
     if (lv === 1) {
       seg(0, G, 8, (t, i) => (i % 3 === 1 ? shade(bc, -0.2) : bc), W);
@@ -2810,7 +3977,10 @@
     } else {
       seg(0, G, st === "monkeys" ? 14 : 10, (t, i) => (i % 2 ? GR[1] : GR[0]), W);
       if (lv >= 3 && st !== "veggies") {
-        for (const t of [0.02, G - 0.02]) {
+        for (const t of [
+          0.02,
+          G - 0.02,
+        ]) {
           const p = qp(t),
             n = nrm(t),
             w = W(t) / 2 + 1.5 * k;
@@ -2870,7 +4040,10 @@
       if (lv >= 4) dot(q.x, q.y, 2 * k, P.b);
     }
     if (st === "cherts" && lv >= 4)
-      for (const s of [1, -1]) {
+      for (const s of [
+        1,
+        -1,
+      ]) {
         const p = at(G, s * (W(G) / 2 + 1)),
           n = nrm(G);
         c.fillStyle = "#e8dccb";
@@ -2910,7 +4083,10 @@
       c.fillStyle = P.a;
       c.strokeStyle = ink;
       c.lineWidth = 2 * k;
-      for (const s of [-1, 1]) {
+      for (const s of [
+        -1,
+        1,
+      ]) {
         c.beginPath();
         c.moveTo(p.x, p.y);
         c.lineTo(p.x + s * 9 * k, p.y - 5 * k);
@@ -2939,7 +4115,13 @@
       c.restore();
     }
 
-    const R = [0, 2, 4, 5, 6][lv - 1],
+    const R = [
+        0,
+        2,
+        4,
+        5,
+        6,
+      ][lv - 1],
       rings = [];
     const rc = lv === 2 ? "#8a5a33" : lv === 5 ? P.a : lv === 4 ? "#eef3f6" : "#c9cfd4";
     for (let j = 0; j < R; j++) {
@@ -2970,7 +4152,11 @@
       c.strokeStyle = ink;
       c.lineWidth = 2.5 * k;
       c.beginPath();
-      for (const s of [-1, 0, 1]) {
+      for (const s of [
+        -1,
+        0,
+        1,
+      ]) {
         c.moveTo(p.x, p.y);
         c.lineTo(p.x + n.tx * 9 * k + n.x * s * 5 * k, p.y + n.ty * 9 * k + n.y * s * 5 * k);
       }
@@ -2987,7 +4173,10 @@
         p = qp(rt),
         n = nrm(rt),
         rr2 = (o.reelR || 14) * k * (lv <= 2 ? 0.85 : 1);
-      reel = { x: p.x + sd * n.x * (W(rt) / 2 + rr2), y: p.y + sd * n.y * (W(rt) / 2 + rr2) };
+      reel = {
+        x: p.x + sd * n.x * (W(rt) / 2 + rr2),
+        y: p.y + sd * n.y * (W(rt) / 2 + rr2),
+      };
       c.strokeStyle = ink;
       c.lineWidth = 5 * k;
       c.beginPath();
@@ -3020,7 +4209,11 @@
       } else if (st === "cats") {
         c.strokeStyle = shade(P.a, -0.35);
         c.lineWidth = 1.6 * k;
-        for (const a of [0.3, 1.4, 2.5]) {
+        for (const a of [
+          0.3,
+          1.4,
+          2.5,
+        ]) {
           c.beginPath();
           c.ellipse(reel.x, reel.y, rr2 * 0.9, rr2 * 0.4, a, 0, Math.PI * 2);
           c.stroke();
@@ -3033,7 +4226,11 @@
         c.stroke();
       } else if (st === "ugabugi") {
         c.fillStyle = "#6d6a60";
-        for (const a of [0.5, 2.3, 4])
+        for (const a of [
+          0.5,
+          2.3,
+          4,
+        ])
           dot(
             reel.x + Math.cos(a) * rr2 * 0.55,
             reel.y + Math.sin(a) * rr2 * 0.55,
@@ -3146,10 +4343,23 @@
   }
 
   function miniRod(c, st, lv, x, y, w, t, h = 28, k = 0.42 * (w / 150)) {
-    const B = { x: x + 12, y: y + h },
-      T = { x: x + w - 10, y: y - h * 0.6 },
-      M = { x: (B.x + T.x) / 2 + 8, y: (B.y + T.y) / 2 + h * 0.35 };
-    drawRod(c, st, lv, B, M, T, { t, k, ra: t * 3 });
+    const B = {
+        x: x + 12,
+        y: y + h,
+      },
+      T = {
+        x: x + w - 10,
+        y: y - h * 0.6,
+      },
+      M = {
+        x: (B.x + T.x) / 2 + 8,
+        y: (B.y + T.y) / 2 + h * 0.35,
+      };
+    drawRod(c, st, lv, B, M, T, {
+      t,
+      k,
+      ra: t * 3,
+    });
   }
   function drawRodPreview() {
     const cnv = $("rodP"),
@@ -3244,7 +4454,10 @@
     x.stroke();
     E(32, 37, 20, 15, "#7b8a6a");
     E(32, 44, 13, 5, "#a9b597", 0);
-    for (const ex of [24, 40]) {
+    for (const ex of [
+      24,
+      40,
+    ]) {
       E(ex, 33, 3.2, 3.2, "#fff", 1.8);
       x.fillStyle = INK;
       x.beginPath();
@@ -3280,7 +4493,13 @@
   }
 
   const gq = (k, x0, y0, x1, y1) => {
-    if (S && S._geo) (S._geo[k] = S._geo[k] || []).push([x0, y0, x1, y1]);
+    if (S && S._geo)
+      (S._geo[k] = S._geo[k] || []).push([
+        x0,
+        y0,
+        x1,
+        y1,
+      ]);
   };
 
   function freeX(y, w, y2) {
@@ -3296,20 +4515,33 @@
     const D = S.dockR;
     if (D && D[1] < ys2 + 8 && D[3] > ys - 8) r = Math.min(r, toS(D[0]) - 10);
 
-    for (const k of ["gauge", "plate"])
+    for (const k of [
+      "gauge",
+      "plate",
+    ])
       for (const q of (S._geoPrev || {})[k] || [])
         if (q[1] < y2 + 6 && q[3] > y - 6) r = Math.min(r, q[0] - 10);
 
     const c0 = (L0 + L1) / 2;
     if (r - l >= 240) {
       const half = Math.min(w, r - l) / 2;
-      return { cx: clamp(c0, l + half, r - half), room: r - l, l, r };
+      return {
+        cx: clamp(c0, l + half, r - half),
+        room: r - l,
+        l,
+        r,
+      };
     }
     const L = L0 + 10,
       Rr = L1 - 10,
       room = Math.max(60, Rr - L),
       half = Math.min(w, room) / 2;
-    return { cx: clamp(c0, L + half, Rr - half), room, l: L, r: Rr };
+    return {
+      cx: clamp(c0, L + half, Rr - half),
+      room,
+      l: L,
+      r: Rr,
+    };
   }
 
   function drawBucket() {
@@ -3374,7 +4606,10 @@
     g.fill();
     g.strokeStyle = INK;
     g.lineWidth = 2.5;
-    for (const yy of [top + 26, H - 26]) {
+    for (const yy of [
+      top + 26,
+      H - 26,
+    ]) {
       const f = (yy - top) / (H - 10 - top),
         xl = bk + 70 + 10 * f,
         xr = bk + 150 - 10 * f;
@@ -3384,8 +4619,14 @@
       g.stroke();
     }
     for (const [xx, yy] of [
-      [bk + 76, top + 12],
-      [bk + 144, top + 12],
+      [
+        bk + 76,
+        top + 12,
+      ],
+      [
+        bk + 144,
+        top + 12,
+      ],
     ]) {
       g.fillStyle = "#d7dee4";
       g.beginPath();
@@ -3416,12 +4657,36 @@
       g.ellipse(bcx, top, orx - 2, ory - 1, 0, 0, Math.PI * 2);
       g.clip();
       const SLOTS = [
-        [-16, -0.45, 1],
-        [14, 0.45, -1],
-        [-2, -0.08, -1],
-        [26, 0.85, 1],
-        [-28, -0.9, -1],
-        [6, 0.22, 1],
+        [
+          -16,
+          -0.45,
+          1,
+        ],
+        [
+          14,
+          0.45,
+          -1,
+        ],
+        [
+          -2,
+          -0.08,
+          -1,
+        ],
+        [
+          26,
+          0.85,
+          1,
+        ],
+        [
+          -28,
+          -0.9,
+          -1,
+        ],
+        [
+          6,
+          0.22,
+          1,
+        ],
       ];
       for (let i = nFish - 1; i >= 0; i--) {
         const it = fishIn[i],
@@ -3639,14 +4904,26 @@
 
     if (S.st === "aim")
       for (const [d, t] of [
-        [0.38, "близко"],
-        [0.72, "середина"],
-        [1, "далеко ✨"],
+        [
+          0.38,
+          "близко",
+        ],
+        [
+          0.72,
+          "середина",
+        ],
+        [
+          1,
+          "далеко ✨",
+        ],
       ]) {
         const y = depthY(d);
         g.strokeStyle = "rgba(255,255,255,.55)";
         g.lineWidth = 2;
-        g.setLineDash([12, 10]);
+        g.setLineDash([
+          12,
+          10,
+        ]);
         g.beginPath();
         g.moveTo(Math.max(L0 + 20, 60), y);
         g.lineTo(Math.min(L1 - 100, 820), y);
@@ -3709,8 +4986,15 @@
       g.stroke();
     }
 
-    let tip = { x: ROD.x, y: ROD.y };
-    if (S.st === "aim") tip = { x: ROD.x + 120 * S.power, y: ROD.y - 90 * S.power };
+    let tip = {
+      x: ROD.x,
+      y: ROD.y,
+    };
+    if (S.st === "aim")
+      tip = {
+        x: ROD.x + 120 * S.power,
+        y: ROD.y - 90 * S.power,
+      };
     if (S.st === "fight") {
       const bend = clamp(S.Td, 0, 1);
       tip = {
@@ -3722,8 +5006,15 @@
         y: ROD.y + 120 * bend,
       };
     }
-    if (S.st === "bite") tip = { x: ROD.x, y: ROD.y + 14 };
-    const butt = { x: BUTT_X(), y: H + 20 },
+    if (S.st === "bite")
+      tip = {
+        x: ROD.x,
+        y: ROD.y + 14,
+      };
+    const butt = {
+        x: BUTT_X(),
+        y: H + 20,
+      },
       mid = {
         x: (butt.x + tip.x) / 2 + 30,
         y: (butt.y + tip.y) / 2 + (S.st === "fight" ? 50 * S.T : 10),
@@ -3878,7 +5169,12 @@
         side: 1,
         reelR: 20,
       });
-    S.drawn = S.rodOk ? { style: S.style, rod: vRod() } : null;
+    S.drawn = S.rodOk
+      ? {
+          style: S.style,
+          rod: vRod(),
+        }
+      : null;
 
     if (S.rodOk) {
       const qB = (t) => ({
@@ -3888,13 +5184,41 @@
 
       const nar = innerWidth <= 700 || innerHeight <= 480;
       for (const [t, sl] of [
-        [0.36, nar ? { x: butt.x - 70, y: H + 220 } : { x: butt.x - 300, y: H + 120 }],
-        [0.12, { x: butt.x + 220, y: H + 60 }],
+        [
+          0.36,
+          nar
+            ? {
+                x: butt.x - 70,
+                y: H + 220,
+              }
+            : {
+                x: butt.x - 300,
+                y: H + 120,
+              },
+        ],
+        [
+          0.12,
+          {
+            x: butt.x + 220,
+            y: H + 60,
+          },
+        ],
       ]) {
         const a = qB(t),
           b = qB(t + 0.01),
           L = Math.hypot(b.x - a.x, b.y - a.y) || 1;
-        drawHand(g, S.style, a, { x: (b.x - a.x) / L, y: (b.y - a.y) / L }, sl, S.clock, 1.55);
+        drawHand(
+          g,
+          S.style,
+          a,
+          {
+            x: (b.x - a.x) / L,
+            y: (b.y - a.y) / L,
+          },
+          sl,
+          S.clock,
+          1.55,
+        );
         gq("hand", a.x - 50, a.y - 50, a.x + 50, a.y + 50);
       }
     }
@@ -3933,9 +5257,18 @@
       g.fillRect(x, y, w, h);
 
       const zs = [
-        [0, 0.38],
-        [0.38, 0.72],
-        [0.72, 1],
+        [
+          0,
+          0.38,
+        ],
+        [
+          0.38,
+          0.72,
+        ],
+        [
+          0.72,
+          1,
+        ],
       ];
       zs.forEach(([a0, a1], i) => {
         if (i !== cur) {
@@ -3950,7 +5283,10 @@
       g.fillRect(x, y + 2, w, h * 0.25);
       g.strokeStyle = "rgba(43,33,33,.55)";
       g.lineWidth = 1.5;
-      for (const v of [0.38, 0.72]) {
+      for (const v of [
+        0.38,
+        0.72,
+      ]) {
         g.beginPath();
         g.moveTo(x + w * v, y);
         g.lineTo(x + w * v, y + h);
@@ -3962,7 +5298,11 @@
       g.textAlign = "center";
       g.textBaseline = "middle";
       g.lineJoin = "round";
-      ["близко", "середина", "далеко ✨"].forEach((t, i) => {
+      [
+        "близко",
+        "середина",
+        "далеко ✨",
+      ].forEach((t, i) => {
         const cx = x + (w * (zs[i][0] + zs[i][1])) / 2;
         g.lineWidth = 3;
         g.strokeStyle = "rgba(30,22,22,.9)";
@@ -4131,7 +5471,10 @@
       g.fill();
       g.strokeStyle = "rgba(255,255,255,.85)";
       g.lineWidth = 2;
-      for (const v of [lo, hi]) {
+      for (const v of [
+        lo,
+        hi,
+      ]) {
         g.beginPath();
         g.moveTo(x - w / 2, Y(v));
         g.lineTo(x + w / 2, Y(v));
@@ -4237,7 +5580,14 @@
             "#f08a24",
           );
         else if (state === "ok" && prev && prev !== "ready")
-          pop(["Отлично!", "Так держать!", "Хорошо!"][Math.floor(Math.random() * 3)], "#2c9a48");
+          pop(
+            [
+              "Отлично!",
+              "Так держать!",
+              "Хорошо!",
+            ][Math.floor(Math.random() * 3)],
+            "#2c9a48",
+          );
       }
       const kk = S.prog / S.fish.need;
       if (kk >= 0.5 && !S.m50) {
@@ -4298,7 +5648,15 @@
   const HTML =
     '<canvas data-i="cv" aria-label="Озеро Рябиненя - рыбалка"></canvas>\n<button class="ui gbtn exit" data-i="exit" title="Выйти из рыбалки"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 7 10 16l9 9" fill="none" stroke="#2b2121" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Выйти</span></button>\n<div class="ui top"><span class="chip" data-i="casts">Забросов: 30 / 30</span><span class="chip" data-i="coins"><i class="f2coin"></i> 0</span></div>\n<div class="ui dock">\n  <button class="gbtn rbtn" data-i="bBook" title="Книга рыб"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7c4-2 8-2 11 1 3-3 7-3 11-1v18c-4-2-8-2-11 1-3-3-7-3-11-1z" fill="#c8553d" stroke="#2b2121" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 8v18" stroke="#2b2121" stroke-width="2.5"/><path d="M8 13q2.5-2 5 0-2.5 2-5 0z" fill="#fff3d9" stroke="#2b2121" stroke-width="1.5"/></svg>Книга<span class="bd" data-i="bdBook"></span></button>\n  <button class="gbtn rbtn" data-i="bNet" title="Сети"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9h24l-4 16H8z" fill="#e7c98c" stroke="#2b2121" stroke-width="2.5" stroke-linejoin="round"/><path d="M7 14h18M8 19h16M12 9l-2 16M20 9l2 16M16 9v16" stroke="#2b2121" stroke-width="1.6"/></svg><span data-i="netL">Сети</span></button>\n  <button class="gbtn rbtn" data-i="bBag" title="Рыбак Сом: улов и удочка"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 11h18l-2 16H9z" fill="#9aa7b0" stroke="#2b2121" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="16" cy="11" rx="9" ry="3" fill="#7d8a93" stroke="#2b2121" stroke-width="2.5"/><path d="M11 9q5-6 10 0" fill="none" stroke="#2b2121" stroke-width="2.5"/></svg>Сом<span class="bd" data-i="bdBag"></span></button>\n</div>\n<button class="ui gbtn tool" data-i="bTool" title="Для проверки" hidden>⚙</button>\n<div class="ui hint" data-i="hint">Зажми (мышь, палец или пробел) - <b>заброс</b>. Отпусти, когда шкала дальности на нужной отметке.</div>\n<div class="ui res" data-i="res"></div>\n<div class="ui ann" data-i="ann"></div>\n<div class="ui toast" data-i="toast"></div>\n<div class="ui modal" data-i="mBag"><div class="win"><button class="gbtn x" data-close>✕</button>\n  <div class="som"><canvas data-i="somP" width="128" height="128" aria-label="Рыбак Сом"></canvas><div><h2>Рыбак Сом</h2><div class="say" data-i="say">Заходи, рыбак, показывай улов.</div></div></div>\n  <div class="tabs"><button class="tab on" data-tab="tBag">Улов</button><button class="tab" data-tab="tRod">Удочка</button></div>\n  <div class="pane on" data-i="tBag"><ul class="bag" data-i="bag"></ul><div class="row"><button class="gbtn wbtn acc" data-i="sell" disabled>Продать улов</button><span class="muted" data-i="sellv"></span></div><p class="muted">Нажми на рыбу - пожарить (жареная - в сумку героя, это еда), подарить трофеем или продать отдельно. Легенду «Продать улов» не трогает.</p></div>\n  <div class="pane" data-i="tRod"><canvas data-i="rodP" width="840" height="170" style="width:100%;height:auto;max-width:420px"></canvas><div data-i="rodInfo"></div><div data-i="rodReq" class="rodReq"></div><div class="row" style="margin-top:8px"><button class="gbtn wbtn acc" data-i="up">Улучшить</button><span class="muted" data-i="upv"></span></div><p class="muted">Без наживок: одна удочка, 5 уровней. Каждый уровень - зелёная зона шире на 3%, леска прочнее.</p></div>\n  <div class="gift" data-i="gift"><h2>Подарить трофеем</h2><p class="muted" style="margin:0">Трофей повесят на стену дома в гильдейском районе (в игре - потом). Кому?</p><div class="row" data-i="friends"></div><div class="row"><button class="gbtn wbtn" data-i="giftNo">Отмена</button></div></div>\n</div></div>\n<div class="ui modal" data-i="mBook"><div class="win wide"><button class="gbtn x" data-close>✕</button><h2>Книга рыбака</h2>\n  <div class="tabs"><button class="tab on" data-tab="tFish">Рыбы</button><button class="tab" data-tab="tAch">Достижения</button><button class="tab" data-tab="tWeek">Рыбак недели</button></div>\n  <div class="pane on" data-i="tFish"><div class="titleL" data-i="titleL"></div><div data-i="mast"></div><div class="book" data-i="book"></div><h3>Журнал</h3><ol class="log" data-i="log"></ol></div>\n  <div class="pane" data-i="tAch"><ul class="ach" data-i="ach"></ul></div>\n  <div class="pane" data-i="tWeek"><p class="muted" style="margin-top:0">Канал за эту неделю, по общему весу улова (сапог и сундук не в счёт).</p><table class="week" data-i="week"></table><p class="muted">Награда недели - черновик (например, сундук и титул «Рыбак недели» на 7 дней).</p></div>\n</div></div>\n<div class="ui modal" data-i="mNet"><div class="win"><button class="gbtn x" data-close>✕</button><h2>Сети</h2><p>Поставить сети и уйти: без мини-игры, через <span data-i="netH">час</span> - мелкая рыба (плотва, карась). Сундуков в сетях не бывает.</p><div class="row"><button class="gbtn wbtn acc" data-i="net">Поставить сети</button><span class="muted" data-i="netv"></span></div></div></div>\n<div class="ui modal" data-i="mTool"><div class="win"><button class="gbtn x" data-close>✕</button><h2>Для проверки (тестеры)</h2><p class="muted">Только вид: улов, забросы и монеты решает игра.</p><div class="row"><button class="gbtn wbtn acc" data-i="tRods">Витрина удочек</button><button class="gbtn wbtn" data-i="tAnn">Показать объявление</button></div></div></div>\n<div class="ui modal" data-i="mRods"><div class="win rods"><button class="gbtn x" data-close>✕</button><h2>Витрина удочек: 7 стилей × 5 уровней</h2><canvas data-i="rodsC" width="1800" height="1460" style="width:100%;height:auto;display:block"></canvas><p class="muted">Палитры - как у гербов гильдий.</p></div></div>';
 
-  const F2_GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const F2_GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const f2Gw = (el) => {
     let s = "";
     try {
@@ -4445,7 +5803,18 @@
       k = depthK(y);
     const hot = !!(S.hot && Math.abs(d - S.hot.d) <= HOT_D);
     const x = hot ? S.hot.x + rnd(-12, 12) * k : W / 2 + rnd(-140, 140) * k;
-    S.bob = { x0: ROD.x, y0: ROD.y, x, y, k, t: 0, dur: 0.5 + d * 0.6, d, zone, hot };
+    S.bob = {
+      x0: ROD.x,
+      y0: ROD.y,
+      x,
+      y,
+      k,
+      t: 0,
+      dur: 0.5 + d * 0.6,
+      d,
+      zone,
+      hot,
+    };
     S.st = "fly";
     S.fish = null;
     S.pend = null;
@@ -4461,13 +5830,20 @@
     hint(`Заброс: <b>${ZONE_RU[zone]}</b>. Ждём поклёвку…`);
     const mine = S.bob;
 
-    call("cast", { force: +d.toFixed(3) }).then((r) => {
+    call("cast", {
+      force: +d.toFixed(3),
+    }).then((r) => {
       if (!S || S.bob !== mine) return;
       if (!r || !r.ok) {
         S.castErr = (r && r.error) || "не вышло";
         return;
       }
-      S.cast = { castId: r.castId, zone: r.zone, hot: r.hot, t0: S.clock };
+      S.cast = {
+        castId: r.castId,
+        zone: r.zone,
+        hot: r.hot,
+        t0: S.clock,
+      };
       if (r.hot && !S.bob.hot) S.bob.hot = true;
       if (r.back) toast("Прошлый заброс потерялся из-за связи - он возвращён");
       if (r.zone && ZONE_RU[r.zone]) S.bob.zone = r.zone;
@@ -4479,7 +5855,9 @@
   }
 
   function arm() {
-    S.pend = { bp: (S.pend && S.pend.bp) || "small" };
+    S.pend = {
+      bp: (S.pend && S.pend.bp) || "small",
+    };
     S.st = "wait";
     S.nib = 0;
     S.nibA = null;
@@ -4519,7 +5897,10 @@
       if (S.st !== "wait") return;
       if (S.pend) S.pend.bp = bp;
       const dur = Math.max(0.05, (+e.dur || 200) / 1000);
-      S.nibA = { t0: S.t, dur };
+      S.nibA = {
+        t0: S.t,
+        dur,
+      };
       S.nib = dur;
       ripple(S.bob.x, S.bob.y, 0.5);
     } else if (e.k === "bite") {
@@ -4528,7 +5909,9 @@
         return;
       }
       if (S.st !== "wait") return;
-      S.pend = { bp };
+      S.pend = {
+        bp,
+      };
       S.biteForm = e.form === "under" ? "under" : "own";
 
       S.bfight =
@@ -4596,7 +5979,11 @@
         dx = 14 * q;
       }
     }
-    return { dip, tilt, dx };
+    return {
+      dip,
+      tilt,
+      dx,
+    };
   }
 
   function hook() {
@@ -4617,7 +6004,11 @@
         useModel(F, m, bf.params, []);
       }
     }
-    F.hookP = call("hook", { castId: c.castId, t: hookT, rtt: rtt() }).then((r) => {
+    F.hookP = call("hook", {
+      castId: c.castId,
+      t: hookT,
+      rtt: rtt(),
+    }).then((r) => {
       if (!S || S.fish !== F) return r;
       if (!r || !r.ok || !r.fight) {
         flop((r && r.error) || "Сорвалась");
@@ -4631,7 +6022,10 @@
       }
       F.perfect = !!r.perfect;
       if (r.perfect || +r.fight.seed !== +F.early.seed) {
-        const fp = { seed: r.fight.seed, params: r.fight.params || F.early.params },
+        const fp = {
+            seed: r.fight.seed,
+            params: r.fight.params || F.early.params,
+          },
           m = makeFight(fp, 0);
         if (!m.local) useModel(F, m, fp.params, F.steps.slice());
       }
@@ -4644,7 +6038,11 @@
   }
 
   function startFight() {
-    const f = { ...FISH.roach, n: "Рыба", col: "#c9d3dc" };
+    const f = {
+      ...FISH.roach,
+      n: "Рыба",
+      col: "#c9d3dc",
+    };
     const K = KIND.calm;
     S.fish = {
       id: null,
@@ -4688,7 +6086,10 @@
     F.id = P.legend ? "legend" : null;
     F.top = 1 + 0.02 * Math.max(0, (+P.rod || vRod()) - 1);
     if (P.legend) {
-      F.f = { ...F.f, col: FISH.legend.col };
+      F.f = {
+        ...F.f,
+        col: FISH.legend.col,
+      };
       if (!F.legPop) {
         F.legPop = 1;
         popLater("Это что-то огромное!", "#b8860b", 1);
@@ -4722,7 +6123,11 @@
     F.legend = !!P.legend;
     F.id = P.legend ? "legend" : null;
     F.top = 1 + 0.02 * Math.max(0, (+P.rod || vRod()) - 1);
-    if (P.legend) F.f = { ...F.f, col: FISH.legend.col };
+    if (P.legend)
+      F.f = {
+        ...F.f,
+        col: FISH.legend.col,
+      };
     const steps = F.pre;
     F.pre = null;
     F.steps = steps.slice();
@@ -4733,7 +6138,10 @@
         const h = !!steps[n];
         if (h !== F.heldLast) {
           F.heldLast = h;
-          F.inputs.push([Math.round(n * STEP * 1000), h ? 1 : 0]);
+          F.inputs.push([
+            Math.round(n * STEP * 1000),
+            h ? 1 : 0,
+          ]);
         }
         o = m.sim.step(STEP, h);
       }
@@ -4784,7 +6192,10 @@
       }
       if (F.local && S.held !== F.heldLast) {
         F.heldLast = S.held;
-        F.inputs.push([Math.round(F.ms - STEP * 1000), S.held ? 1 : 0]);
+        F.inputs.push([
+          Math.round(F.ms - STEP * 1000),
+          S.held ? 1 : 0,
+        ]);
       }
       const prevWarn = S.warnT,
         sim = F.m.sim;
@@ -4844,7 +6255,11 @@
         castId: c && c.castId,
         inputs,
         rtt: rtt(),
-        ...(F.sa ? { sa: F.sa } : {}),
+        ...(F.sa
+          ? {
+              sa: F.sa,
+            }
+          : {}),
       }).then((r) => {
         if (!S || S.fish !== F) return;
         if (!r || !r.ok) {
@@ -4895,11 +6310,22 @@
       `${ZONE_RU[S.bob.zone] || ""}: ${r.n || f.n}${type === "fish" || type === "legend" ? " · " + kgStr(kg) + " кг" : ""}${S.fish.perfect ? " (идеальная подсечка)" : ""}`,
     );
     for (let i = 0; i < 14; i++)
-      S.splash.push({ x: S.bob.x, y: S.bob.y, vx: rnd(-90, 90), vy: rnd(-160, -40), t: 0 });
+      S.splash.push({
+        x: S.bob.x,
+        y: S.bob.y,
+        vx: rnd(-90, 90),
+        vy: rnd(-160, -40),
+        t: 0,
+      });
     S.catchA = {
       t: 0,
       id,
-      it: { id, type, n: r.n || f.n, kg },
+      it: {
+        id,
+        type,
+        n: r.n || f.n,
+        kg,
+      },
       rec: !!r.record,
       x0: S.bob.x,
       y0: S.bob.y,
@@ -4916,7 +6342,11 @@
           : "<b>Есть!</b> Улов - в ведро.",
     );
     if (r.lvUp) {
-      const ls = Array.isArray(r.lvUp) ? r.lvUp : [r.lvUp];
+      const ls = Array.isArray(r.lvUp)
+        ? r.lvUp
+        : [
+            r.lvUp,
+          ];
       for (const l of ls) {
         popLater(`Мастерство: ур. ${l}!`, "#2f6fc1", 1);
         if (SKILLS[l]) popLater(`Умение: ${SKILLS[l][0]}`, "#2f6fc1", 1);
@@ -4947,7 +6377,12 @@
     ui();
   }
   function show(ok, big, small) {
-    S.res = { big, small, col: ok ? "#e8a915" : "#ee5a36", t: 0 };
+    S.res = {
+      big,
+      small,
+      col: ok ? "#e8a915" : "#ee5a36",
+      t: 0,
+    };
   }
   function toast(t) {
     const el = $("toast");
@@ -4996,7 +6431,12 @@
     while (L.children.length > 30) L.lastChild.remove();
   }
   function ripple(x, y, s) {
-    S.ripples.push({ x, y, t: 0, s });
+    S.ripples.push({
+      x,
+      y,
+      t: 0,
+      s,
+    });
     for (const p of PADS)
       if (Math.hypot(p.x - x, (p.y - y) * 2.5) < 150 * depthK(p.y) + 40 * s)
         p.jump = Math.min(1, p.jump + 0.6 * s);
@@ -5017,12 +6457,19 @@
     });
   }
   function popLater(text, col, big) {
-    S.popQ.push([text, col, big]);
+    S.popQ.push([
+      text,
+      col,
+      big,
+    ]);
   }
 
   function setView(v) {
     if (!v || typeof v !== "object") return;
-    V = { ...(V || {}), ...v };
+    V = {
+      ...(V || {}),
+      ...v,
+    };
     if (!S) return;
     const first = !S.viewed && (v.on != null || v.casts != null);
     if (first) S.viewed = true;
@@ -5036,7 +6483,10 @@
     const n = V.net;
     if (n && (n.until || n.ready)) {
       if (!S.net) {
-        S.net = { t: 0, dur: 1 };
+        S.net = {
+          t: 0,
+          dur: 1,
+        };
       }
       S.netUntil = +n.until || 0;
       S.netReady = !!n.ready || (S.netUntil && Date.now() >= S.netUntil);
@@ -5068,7 +6518,13 @@
       cu = c && typeof c === "object" ? +c.until : +c;
     if (cu && cu > Date.now() && S.catUntil !== cu && !S.cat) {
       S.catUntil = cu;
-      S.cat = { st: "come", t: 0, x: L0 - 70, x0: L0 - 70, until: cu };
+      S.cat = {
+        st: "come",
+        t: 0,
+        x: L0 - 70,
+        x0: L0 - 70,
+        until: cu,
+      };
     }
     if (v.stole) {
       pop(`Кот утащил ${ACC[v.stole.id] || "рыбу"}!`, "#e0503a", 1);
@@ -5085,7 +6541,12 @@
     ui();
   }
 
-  const MODALS = { bBag: "mBag", bBook: "mBook", bNet: "mNet", bTool: "mTool" };
+  const MODALS = {
+    bBag: "mBag",
+    bBook: "mBook",
+    bNet: "mNet",
+    bTool: "mTool",
+  };
   function closeAll() {
     if (!R) return;
     for (const m of R.querySelectorAll(".modal.on")) m.classList.remove("on");
@@ -5160,8 +6621,13 @@
       if (S.net) return;
       act("netSet", {}, "Сети поставлены").then((r) => {
         if (r && r.ok) {
-          S.netA = { t: 0 };
-          S.net = S.net || { t: 0, dur: 1 };
+          S.netA = {
+            t: 0,
+          };
+          S.net = S.net || {
+            t: 0,
+            dur: 1,
+          };
           log("Сети поставлены");
           closeAll();
         }
@@ -5187,7 +6653,9 @@
       b.textContent = "Продать улов";
       act(
         "sell",
-        { all: 1 },
+        {
+          all: 1,
+        },
         (r) =>
           `Продано: +${r.coins != null ? r.coins : sold.reduce((a, x) => a + priceOf(x), 0)} монет`,
         () =>
@@ -5222,7 +6690,9 @@
       if (a === "fry")
         act(
           "fry",
-          { i: ref },
+          {
+            i: ref,
+          },
           (r) => `${r.n || (r.it && r.it.n) || "Жареная рыба"} - в сумке героя`,
           "fry",
         ).then((r) => {
@@ -5234,7 +6704,11 @@
       else if (a === "sell")
         act(
           "sell",
-          { items: [ref] },
+          {
+            items: [
+              ref,
+            ],
+          },
           (r) => `Продано: +${r.coins != null ? r.coins : priceOf(x)} монет`,
           x.type === "legend"
             ? "legend"
@@ -5253,7 +6727,14 @@
         S.giftN = x.n || FISH[x.id].n;
         giftForm();
       } else if (a === "open")
-        act("chest", { i: ref }, null, "chest").then((r) => {
+        act(
+          "chest",
+          {
+            i: ref,
+          },
+          null,
+          "chest",
+        ).then((r) => {
           if (!r || !r.ok) return;
           if (r.coins) {
             toast(`В сундуке: ${r.coins} монет`);
@@ -5306,7 +6787,10 @@
     });
     $("tAnn").onclick = () => {
       closeAll();
-      ann({ n: (X && X.login && X.login()) || "Рыбак", kg: 64.3 });
+      ann({
+        n: (X && X.login && X.login()) || "Рыбак",
+        kg: 64.3,
+      });
     };
     $("tRods").onclick = () => {
       closeAll();
@@ -5328,7 +6812,15 @@
     $("gift").classList.add("on");
   }
   function sendGift(to) {
-    act("gift", { i: S.giftI, to }, `Трофей отправлен: ${to}`, "gift").then((r) => {
+    act(
+      "gift",
+      {
+        i: S.giftI,
+        to,
+      },
+      `Трофей отправлен: ${to}`,
+      "gift",
+    ).then((r) => {
       if (r && r.ok) {
         S.sel = -1;
         $("gift").classList.remove("on");
@@ -5348,7 +6840,10 @@
       }));
       S.net = null;
       S.netReady = false;
-      S.netPull = { t: 0, got };
+      S.netPull = {
+        t: 0,
+        got,
+      };
       closeAll();
     });
   }
@@ -5368,11 +6863,30 @@
     if (q && typeof q === "object") {
       const out = [],
         book = vBook();
-      if (q.coins) out.push({ t: "Монеты", have: +(V.coins || 0), need: +q.coins, coins: true });
-      if (q.mast > 1) out.push({ t: "Мастерство", have: mlvl(), need: +q.mast, lv: true });
+      if (q.coins)
+        out.push({
+          t: "Монеты",
+          have: +(V.coins || 0),
+          need: +q.coins,
+          coins: true,
+        });
+      if (q.mast > 1)
+        out.push({
+          t: "Мастерство",
+          have: mlvl(),
+          need: +q.mast,
+          lv: true,
+        });
       for (const [id, n] of Object.entries(q.fish || {}))
         out.push({
-          t: id === "any" ? "Поймано рыб" : (FISH[id] || { n: id }).n,
+          t:
+            id === "any"
+              ? "Поймано рыб"
+              : (
+                  FISH[id] || {
+                    n: id,
+                  }
+                ).n,
           have:
             id === "any"
               ? Object.entries(book)
@@ -5394,7 +6908,9 @@
     S.cat.t = 0;
     pop("Брысь!", "#e0503a", 1);
     log("Кота шуганули");
-    call("cat", { shoo: 1 }).then((r) => {
+    call("cat", {
+      shoo: 1,
+    }).then((r) => {
       if (r && r.ok && !r.shoo) toast("Не успел - кот уже убежал");
       refresh();
     });
@@ -5451,7 +6967,11 @@
     try {
       const I = window.LGInventory;
       if (I && I.art)
-        return `<span class="fico">${I.art({ id: "fried_" + id, slot: "food", rarity: "common" })}</span>`;
+        return `<span class="fico">${I.art({
+          id: "fried_" + id,
+          slot: "food",
+          rarity: "common",
+        })}</span>`;
     } catch (e) {}
     return "";
   }
@@ -5793,7 +7313,14 @@
   const rectOf = (el) => {
     if (!el || !el.getClientRects().length) return null;
     const r = el.getBoundingClientRect();
-    return r.width && r.height ? [r.left, r.top, r.right, r.bottom] : null;
+    return r.width && r.height
+      ? [
+          r.left,
+          r.top,
+          r.right,
+          r.bottom,
+        ]
+      : null;
   };
   function placeHint() {
     const h = $("hint"),
@@ -5850,7 +7377,15 @@
       toX = winB ? Math.round((winB[0] + winB[2]) / 2) : cx,
       toY = winB ? Math.round(winB[3] - 64) : toTop,
       toW = winB ? Math.round(winB[2] - winB[0] - 24) : w;
-    const k = [hTop, cx, w, vw, toY, toX, toW].join(":");
+    const k = [
+      hTop,
+      cx,
+      w,
+      vw,
+      toY,
+      toX,
+      toW,
+    ].join(":");
     if (k !== hintK) {
       hintK = k;
       h.style.top = hTop + "px";
@@ -5944,7 +7479,13 @@
       const h = X.hero && X.hero(),
         b = h && h.cr && h.cr.fish && h.cr.fish.f2;
       if (b && typeof b === "object" && b.rod != null) {
-        V = { on: b.on, casts: b.casts, max: b.max, nextAt: b.nextAt, rod: b.rod };
+        V = {
+          on: b.on,
+          casts: b.casts,
+          max: b.max,
+          nextAt: b.nextAt,
+          rod: b.rod,
+        };
         S.rodOk = true;
       }
     } catch (e) {
@@ -5961,7 +7502,9 @@
     cv = $("cv");
     g = cv.getContext("2d");
     cv.addEventListener("pointerdown", onPointerDown);
-    cv.addEventListener("touchstart", onTouchStart, { passive: false });
+    cv.addEventListener("touchstart", onTouchStart, {
+      passive: false,
+    });
     document.documentElement.classList.add("f2-on");
     document.addEventListener("selectstart", onSelStart, true);
     document.addEventListener("selectionchange", onSelChange);
@@ -6039,7 +7582,11 @@
     cv = null;
     g = null;
     S = null;
-    for (const [, w] of WAIT) w.res({ ok: false, error: "экран закрыт" });
+    for (const [, w] of WAIT)
+      w.res({
+        ok: false,
+        error: "экран закрыт",
+      });
     WAIT.clear();
     const cb = shutCb;
     shutCb = null;

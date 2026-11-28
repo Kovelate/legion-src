@@ -1,65 +1,455 @@
 (typeof self !== "undefined" ? self : this).LG_GAME_DATA = {
   v: "5af2cf33b2e4",
   classes: [
-    { id: "legionary", name: "Легионер", order: 1, color: "#d9534f" },
-    { id: "archer", name: "Лучник", order: 2, color: "#5cb85c" },
-    { id: "mage", name: "Маг", order: 3, color: "#5bc0de", hpBase: -12 },
-    { id: "priest", name: "Жрец", order: 4, color: "#f0ad4e" },
-    { id: "rogue", name: "Разбойник", order: 5, color: "#b9a7d6", beta: "classes", hpBase: 10 },
-    { id: "necromancer", name: "Некромант", order: 6, color: "#9b7fe0", beta: "classes" },
-    { id: "paladin", name: "Паладин", order: 7, color: "#f3d36b", beta: "classes" },
+    {
+      id: "legionary",
+      name: "Легионер",
+      order: 1,
+      color: "#d9534f",
+    },
+    {
+      id: "archer",
+      name: "Лучник",
+      order: 2,
+      color: "#5cb85c",
+    },
+    {
+      id: "mage",
+      name: "Маг",
+      order: 3,
+      color: "#5bc0de",
+      hpBase: -12,
+    },
+    {
+      id: "priest",
+      name: "Жрец",
+      order: 4,
+      color: "#f0ad4e",
+    },
+    {
+      id: "rogue",
+      name: "Разбойник",
+      order: 5,
+      color: "#b9a7d6",
+      beta: "classes",
+      hpBase: 10,
+    },
+    {
+      id: "necromancer",
+      name: "Некромант",
+      order: 6,
+      color: "#9b7fe0",
+      beta: "classes",
+    },
+    {
+      id: "paladin",
+      name: "Паладин",
+      order: 7,
+      color: "#f3d36b",
+      beta: "classes",
+    },
   ],
   levels: [
-    { level: 1, xp: 0, hp: 20, atk: 1, mag: 1, def: 0 },
-    { level: 2, xp: 40, hp: 25, atk: 1, mag: 1, def: 0 },
-    { level: 3, xp: 140, hp: 30, atk: 2, mag: 2, def: 1 },
-    { level: 4, xp: 320, hp: 35, atk: 2, mag: 2, def: 1 },
-    { level: 5, xp: 600, hp: 40, atk: 3, mag: 3, def: 1 },
-    { level: 6, xp: 1000, hp: 45, atk: 3, mag: 3, def: 1 },
-    { level: 7, xp: 1540, hp: 50, atk: 3, mag: 3, def: 2 },
-    { level: 8, xp: 2240, hp: 55, atk: 4, mag: 4, def: 2 },
-    { level: 9, xp: 3120, hp: 60, atk: 4, mag: 4, def: 2 },
-    { level: 10, xp: 4200, hp: 65, atk: 5, mag: 5, def: 2 },
-    { level: 11, xp: 5500, hp: 70, atk: 5, mag: 5, def: 3 },
-    { level: 12, xp: 7040, hp: 75, atk: 5, mag: 5, def: 3 },
-    { level: 13, xp: 8840, hp: 80, atk: 6, mag: 6, def: 3 },
-    { level: 14, xp: 10920, hp: 85, atk: 6, mag: 6, def: 3 },
-    { level: 15, xp: 13300, hp: 90, atk: 7, mag: 7, def: 4 },
-    { level: 16, xp: 16000, hp: 95, atk: 7, mag: 7, def: 4 },
-    { level: 17, xp: 19040, hp: 100, atk: 7, mag: 7, def: 4 },
-    { level: 18, xp: 22440, hp: 105, atk: 8, mag: 8, def: 4 },
-    { level: 19, xp: 26220, hp: 110, atk: 8, mag: 8, def: 5 },
-    { level: 20, xp: 30400, hp: 115, atk: 9, mag: 9, def: 5 },
-    { level: 21, xp: 35000, hp: 120, atk: 9, mag: 9, def: 5 },
-    { level: 22, xp: 40040, hp: 125, atk: 9, mag: 9, def: 5 },
-    { level: 23, xp: 45540, hp: 130, atk: 10, mag: 10, def: 6 },
-    { level: 24, xp: 51520, hp: 135, atk: 10, mag: 10, def: 6 },
-    { level: 25, xp: 58000, hp: 140, atk: 11, mag: 11, def: 6 },
-    { level: 26, xp: 65000, hp: 145, atk: 11, mag: 11, def: 6 },
-    { level: 27, xp: 72540, hp: 150, atk: 11, mag: 11, def: 7 },
-    { level: 28, xp: 80640, hp: 155, atk: 12, mag: 12, def: 7 },
-    { level: 29, xp: 89320, hp: 160, atk: 12, mag: 12, def: 7 },
-    { level: 30, xp: 98600, hp: 165, atk: 13, mag: 13, def: 7 },
-    { level: 31, xp: 108500, hp: 170, atk: 13, mag: 13, def: 8 },
-    { level: 32, xp: 119040, hp: 175, atk: 13, mag: 13, def: 8 },
-    { level: 33, xp: 130240, hp: 180, atk: 14, mag: 14, def: 8 },
-    { level: 34, xp: 142120, hp: 185, atk: 14, mag: 14, def: 8 },
-    { level: 35, xp: 154700, hp: 190, atk: 15, mag: 15, def: 9 },
-    { level: 36, xp: 168000, hp: 195, atk: 15, mag: 15, def: 9 },
-    { level: 37, xp: 182040, hp: 200, atk: 15, mag: 15, def: 9 },
-    { level: 38, xp: 196840, hp: 205, atk: 16, mag: 16, def: 9 },
-    { level: 39, xp: 212420, hp: 210, atk: 16, mag: 16, def: 10 },
-    { level: 40, xp: 228800, hp: 215, atk: 17, mag: 17, def: 10 },
-    { level: 41, xp: 246000, hp: 220, atk: 17, mag: 17, def: 10 },
-    { level: 42, xp: 264040, hp: 225, atk: 17, mag: 17, def: 10 },
-    { level: 43, xp: 282940, hp: 230, atk: 18, mag: 18, def: 11 },
-    { level: 44, xp: 302720, hp: 235, atk: 18, mag: 18, def: 11 },
-    { level: 45, xp: 323400, hp: 240, atk: 19, mag: 19, def: 11 },
-    { level: 46, xp: 345000, hp: 245, atk: 19, mag: 19, def: 11 },
-    { level: 47, xp: 367540, hp: 250, atk: 19, mag: 19, def: 12 },
-    { level: 48, xp: 391040, hp: 255, atk: 20, mag: 20, def: 12 },
-    { level: 49, xp: 415520, hp: 260, atk: 20, mag: 20, def: 12 },
-    { level: 50, xp: 441000, hp: 265, atk: 21, mag: 21, def: 12 },
+    {
+      level: 1,
+      xp: 0,
+      hp: 20,
+      atk: 1,
+      mag: 1,
+      def: 0,
+    },
+    {
+      level: 2,
+      xp: 40,
+      hp: 25,
+      atk: 1,
+      mag: 1,
+      def: 0,
+    },
+    {
+      level: 3,
+      xp: 140,
+      hp: 30,
+      atk: 2,
+      mag: 2,
+      def: 1,
+    },
+    {
+      level: 4,
+      xp: 320,
+      hp: 35,
+      atk: 2,
+      mag: 2,
+      def: 1,
+    },
+    {
+      level: 5,
+      xp: 600,
+      hp: 40,
+      atk: 3,
+      mag: 3,
+      def: 1,
+    },
+    {
+      level: 6,
+      xp: 1000,
+      hp: 45,
+      atk: 3,
+      mag: 3,
+      def: 1,
+    },
+    {
+      level: 7,
+      xp: 1540,
+      hp: 50,
+      atk: 3,
+      mag: 3,
+      def: 2,
+    },
+    {
+      level: 8,
+      xp: 2240,
+      hp: 55,
+      atk: 4,
+      mag: 4,
+      def: 2,
+    },
+    {
+      level: 9,
+      xp: 3120,
+      hp: 60,
+      atk: 4,
+      mag: 4,
+      def: 2,
+    },
+    {
+      level: 10,
+      xp: 4200,
+      hp: 65,
+      atk: 5,
+      mag: 5,
+      def: 2,
+    },
+    {
+      level: 11,
+      xp: 5500,
+      hp: 70,
+      atk: 5,
+      mag: 5,
+      def: 3,
+    },
+    {
+      level: 12,
+      xp: 7040,
+      hp: 75,
+      atk: 5,
+      mag: 5,
+      def: 3,
+    },
+    {
+      level: 13,
+      xp: 8840,
+      hp: 80,
+      atk: 6,
+      mag: 6,
+      def: 3,
+    },
+    {
+      level: 14,
+      xp: 10920,
+      hp: 85,
+      atk: 6,
+      mag: 6,
+      def: 3,
+    },
+    {
+      level: 15,
+      xp: 13300,
+      hp: 90,
+      atk: 7,
+      mag: 7,
+      def: 4,
+    },
+    {
+      level: 16,
+      xp: 16000,
+      hp: 95,
+      atk: 7,
+      mag: 7,
+      def: 4,
+    },
+    {
+      level: 17,
+      xp: 19040,
+      hp: 100,
+      atk: 7,
+      mag: 7,
+      def: 4,
+    },
+    {
+      level: 18,
+      xp: 22440,
+      hp: 105,
+      atk: 8,
+      mag: 8,
+      def: 4,
+    },
+    {
+      level: 19,
+      xp: 26220,
+      hp: 110,
+      atk: 8,
+      mag: 8,
+      def: 5,
+    },
+    {
+      level: 20,
+      xp: 30400,
+      hp: 115,
+      atk: 9,
+      mag: 9,
+      def: 5,
+    },
+    {
+      level: 21,
+      xp: 35000,
+      hp: 120,
+      atk: 9,
+      mag: 9,
+      def: 5,
+    },
+    {
+      level: 22,
+      xp: 40040,
+      hp: 125,
+      atk: 9,
+      mag: 9,
+      def: 5,
+    },
+    {
+      level: 23,
+      xp: 45540,
+      hp: 130,
+      atk: 10,
+      mag: 10,
+      def: 6,
+    },
+    {
+      level: 24,
+      xp: 51520,
+      hp: 135,
+      atk: 10,
+      mag: 10,
+      def: 6,
+    },
+    {
+      level: 25,
+      xp: 58000,
+      hp: 140,
+      atk: 11,
+      mag: 11,
+      def: 6,
+    },
+    {
+      level: 26,
+      xp: 65000,
+      hp: 145,
+      atk: 11,
+      mag: 11,
+      def: 6,
+    },
+    {
+      level: 27,
+      xp: 72540,
+      hp: 150,
+      atk: 11,
+      mag: 11,
+      def: 7,
+    },
+    {
+      level: 28,
+      xp: 80640,
+      hp: 155,
+      atk: 12,
+      mag: 12,
+      def: 7,
+    },
+    {
+      level: 29,
+      xp: 89320,
+      hp: 160,
+      atk: 12,
+      mag: 12,
+      def: 7,
+    },
+    {
+      level: 30,
+      xp: 98600,
+      hp: 165,
+      atk: 13,
+      mag: 13,
+      def: 7,
+    },
+    {
+      level: 31,
+      xp: 108500,
+      hp: 170,
+      atk: 13,
+      mag: 13,
+      def: 8,
+    },
+    {
+      level: 32,
+      xp: 119040,
+      hp: 175,
+      atk: 13,
+      mag: 13,
+      def: 8,
+    },
+    {
+      level: 33,
+      xp: 130240,
+      hp: 180,
+      atk: 14,
+      mag: 14,
+      def: 8,
+    },
+    {
+      level: 34,
+      xp: 142120,
+      hp: 185,
+      atk: 14,
+      mag: 14,
+      def: 8,
+    },
+    {
+      level: 35,
+      xp: 154700,
+      hp: 190,
+      atk: 15,
+      mag: 15,
+      def: 9,
+    },
+    {
+      level: 36,
+      xp: 168000,
+      hp: 195,
+      atk: 15,
+      mag: 15,
+      def: 9,
+    },
+    {
+      level: 37,
+      xp: 182040,
+      hp: 200,
+      atk: 15,
+      mag: 15,
+      def: 9,
+    },
+    {
+      level: 38,
+      xp: 196840,
+      hp: 205,
+      atk: 16,
+      mag: 16,
+      def: 9,
+    },
+    {
+      level: 39,
+      xp: 212420,
+      hp: 210,
+      atk: 16,
+      mag: 16,
+      def: 10,
+    },
+    {
+      level: 40,
+      xp: 228800,
+      hp: 215,
+      atk: 17,
+      mag: 17,
+      def: 10,
+    },
+    {
+      level: 41,
+      xp: 246000,
+      hp: 220,
+      atk: 17,
+      mag: 17,
+      def: 10,
+    },
+    {
+      level: 42,
+      xp: 264040,
+      hp: 225,
+      atk: 17,
+      mag: 17,
+      def: 10,
+    },
+    {
+      level: 43,
+      xp: 282940,
+      hp: 230,
+      atk: 18,
+      mag: 18,
+      def: 11,
+    },
+    {
+      level: 44,
+      xp: 302720,
+      hp: 235,
+      atk: 18,
+      mag: 18,
+      def: 11,
+    },
+    {
+      level: 45,
+      xp: 323400,
+      hp: 240,
+      atk: 19,
+      mag: 19,
+      def: 11,
+    },
+    {
+      level: 46,
+      xp: 345000,
+      hp: 245,
+      atk: 19,
+      mag: 19,
+      def: 11,
+    },
+    {
+      level: 47,
+      xp: 367540,
+      hp: 250,
+      atk: 19,
+      mag: 19,
+      def: 12,
+    },
+    {
+      level: 48,
+      xp: 391040,
+      hp: 255,
+      atk: 20,
+      mag: 20,
+      def: 12,
+    },
+    {
+      level: 49,
+      xp: 415520,
+      hp: 260,
+      atk: 20,
+      mag: 20,
+      def: 12,
+    },
+    {
+      level: 50,
+      xp: 441000,
+      hp: 265,
+      atk: 21,
+      mag: 21,
+      def: 12,
+    },
   ],
   res: {
     stone: "Камень",
@@ -129,9 +519,32 @@
     runestone: "Рунный камень",
   },
   xstats: {
-    keys: ["crit", "critDmg", "dodge", "pierce", "healPow", "luck", "resist"],
-    base: { crit: 8, critDmg: 50, dodge: 0, pierce: 0, healPow: 0, luck: 0, resist: 0 },
-    cap: { crit: 50, critDmg: 200, dodge: 35, pierce: 75, healPow: 100, luck: 100 },
+    keys: [
+      "crit",
+      "critDmg",
+      "dodge",
+      "pierce",
+      "healPow",
+      "luck",
+      "resist",
+    ],
+    base: {
+      crit: 8,
+      critDmg: 50,
+      dodge: 0,
+      pierce: 0,
+      healPow: 0,
+      luck: 0,
+      resist: 0,
+    },
+    cap: {
+      crit: 50,
+      critDmg: 200,
+      dodge: 35,
+      pierce: 75,
+      healPow: 100,
+      luck: 100,
+    },
     label: {
       crit: "Шанс крита",
       critDmg: "Сила крита",
@@ -142,24 +555,107 @@
       resist: "Сопротивление",
     },
     enchK: 0.25,
-    fromFx: { crit: 1, critDmg: 1, dodge: 1, pierce: 0.5, healPow: 1, luck: 1, resist: 0.5 },
+    fromFx: {
+      crit: 1,
+      critDmg: 1,
+      dodge: 1,
+      pierce: 0.5,
+      healPow: 1,
+      luck: 1,
+      resist: 0.5,
+    },
   },
   enchant: {
     max: 15,
     sealMin: 5,
-    chance: [0, 100, 95, 90, 80, 70, 60, 50, 40, 32, 25, 20, 16, 12, 9, 6],
-    bonus: [0, 4, 9, 15, 22, 31, 42, 56, 74, 97, 125, 160, 200, 250, 310, 400],
-    price: [0, 0.5, 0.5, 1, 1, 1.5, 2, 2.5, 3, 3.5, 4, 5, 6, 7, 8, 10],
+    chance: [
+      0,
+      100,
+      95,
+      90,
+      80,
+      70,
+      60,
+      50,
+      40,
+      32,
+      25,
+      20,
+      16,
+      12,
+      9,
+      6,
+    ],
+    bonus: [
+      0,
+      4,
+      9,
+      15,
+      22,
+      31,
+      42,
+      56,
+      74,
+      97,
+      125,
+      160,
+      200,
+      250,
+      310,
+      400,
+    ],
+    price: [
+      0,
+      0.5,
+      0.5,
+      1,
+      1,
+      1.5,
+      2,
+      2.5,
+      3,
+      3.5,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+    ],
     priceMin: 0,
     star: 25,
     loud: 7,
     craftN: 3,
     craftCost: 500,
-    coins: { star: 100, sphere: 300 },
-    points: { star: 1500, sphere: 4000 },
-    slots: ["weapon", "shield", "armor", "helmet", "trinket"],
+    coins: {
+      star: 100,
+      sphere: 300,
+    },
+    points: {
+      star: 1500,
+      sphere: 4000,
+    },
+    slots: [
+      "weapon",
+      "shield",
+      "armor",
+      "helmet",
+      "trinket",
+    ],
   },
-  repair: { on: true, base: [4, 10, 25, 50, 70], enPct: 5, min: 1, low: 30 },
+  repair: {
+    on: true,
+    base: [
+      4,
+      10,
+      25,
+      50,
+      70,
+    ],
+    enPct: 5,
+    min: 1,
+    low: 30,
+  },
   auction: {
     on: true,
     feePct: 1,
@@ -167,7 +663,11 @@
     com: 5,
     maxPrice: 99990000,
     maxLots: 10,
-    hours: [24, 48, 72],
+    hours: [
+      24,
+      48,
+      72,
+    ],
   },
 };
 
@@ -183,7 +683,14 @@
     items: [],
     levels: [],
     res: {},
-    xstats: { keys: [], base: {}, cap: {}, label: {}, enchK: 0.25, fromFx: {} },
+    xstats: {
+      keys: [],
+      base: {},
+      cap: {},
+      label: {},
+      enchK: 0.25,
+      fromFx: {},
+    },
     enchant: null,
     repair: null,
     auction: null,
@@ -197,16 +704,45 @@
   }
 
   const RARITY_LIST = [
-    { id: "common", name: "Обычное", color: "#c9ccd6", value: 200 },
-    { id: "uncommon", name: "Необычное", color: "#4cc95a", value: 3000 },
-    { id: "rare", name: "Редкое", color: "#4aa3ff", value: 10000 },
-    { id: "epic", name: "Эпическое", color: "#b06bff", value: 40000 },
-    { id: "legendary", name: "Легендарное", color: "#ffb83d", value: 200000 },
+    {
+      id: "common",
+      name: "Обычное",
+      color: "#c9ccd6",
+      value: 200,
+    },
+    {
+      id: "uncommon",
+      name: "Необычное",
+      color: "#4cc95a",
+      value: 3000,
+    },
+    {
+      id: "rare",
+      name: "Редкое",
+      color: "#4aa3ff",
+      value: 10000,
+    },
+    {
+      id: "epic",
+      name: "Эпическое",
+      color: "#b06bff",
+      value: 40000,
+    },
+    {
+      id: "legendary",
+      name: "Легендарное",
+      color: "#ffb83d",
+      value: 200000,
+    },
   ];
   const RARITIES = RARITY_LIST.map((r) => r.id);
   const RARITY = {};
   RARITY_LIST.forEach((r, i) => {
-    RARITY[r.id] = Object.freeze({ ...r, low: r.name.toLowerCase(), rank: i });
+    RARITY[r.id] = Object.freeze({
+      ...r,
+      low: r.name.toLowerCase(),
+      rank: i,
+    });
   });
   const rarityOf = (id) => RARITY[id] || RARITY.common;
   const map = (list, f) => {
@@ -216,23 +752,70 @@
   };
 
   const SLOT_LIST = [
-    { id: "weapon", name: "Оружие", wear: true },
-    { id: "armor", name: "Доспех", wear: true },
-    { id: "shield", name: "Щит", wear: true },
-    { id: "helmet", name: "Шлем", wear: true },
-    { id: "trinket", name: "Амулет", wear: true },
-    { id: "potion", name: "Зелье", use: true },
-    { id: "food", name: "Еда", use: true },
-    { id: "scroll", name: "Свиток", use: true },
-    { id: "relic", name: "Особая вещь" },
-    { id: "material", name: "Материал заточки" },
+    {
+      id: "weapon",
+      name: "Оружие",
+      wear: true,
+    },
+    {
+      id: "armor",
+      name: "Доспех",
+      wear: true,
+    },
+    {
+      id: "shield",
+      name: "Щит",
+      wear: true,
+    },
+    {
+      id: "helmet",
+      name: "Шлем",
+      wear: true,
+    },
+    {
+      id: "trinket",
+      name: "Амулет",
+      wear: true,
+    },
+    {
+      id: "potion",
+      name: "Зелье",
+      use: true,
+    },
+    {
+      id: "food",
+      name: "Еда",
+      use: true,
+    },
+    {
+      id: "scroll",
+      name: "Свиток",
+      use: true,
+    },
+    {
+      id: "relic",
+      name: "Особая вещь",
+    },
+    {
+      id: "material",
+      name: "Материал заточки",
+    },
   ];
   const SLOT = {};
-  for (const s of SLOT_LIST) SLOT[s.id] = Object.freeze({ ...s, low: s.name.toLowerCase() });
+  for (const s of SLOT_LIST)
+    SLOT[s.id] = Object.freeze({
+      ...s,
+      low: s.name.toLowerCase(),
+    });
   const SLOTS = SLOT_LIST.map((s) => s.id);
   const WEAR_SLOTS = SLOT_LIST.filter((s) => s.wear).map((s) => s.id);
   const USE_SLOTS = SLOT_LIST.filter((s) => s.use).map((s) => s.id);
-  const STAT_KEYS = ["hp", "atk", "mag", "def"];
+  const STAT_KEYS = [
+    "hp",
+    "atk",
+    "mag",
+    "def",
+  ];
 
   const CLASS_META = {
     legionary: {
@@ -243,11 +826,41 @@
       shield: true,
       gen: "легионера",
     },
-    archer: { gear: "light", kind: "ranged", main: "atk", group: "phys", gen: "лучника" },
-    mage: { gear: "cloth", kind: "magic", main: "mag", group: "mage", gen: "мага" },
-    priest: { gear: "cloth", kind: "heal", main: "mag", group: "heal", gen: "жреца" },
-    rogue: { gear: "light", kind: "melee", main: "atk", group: "phys", gen: "разбойника" },
-    necromancer: { gear: "cloth", kind: "magic", main: "mag", group: "mage", gen: "некроманта" },
+    archer: {
+      gear: "light",
+      kind: "ranged",
+      main: "atk",
+      group: "phys",
+      gen: "лучника",
+    },
+    mage: {
+      gear: "cloth",
+      kind: "magic",
+      main: "mag",
+      group: "mage",
+      gen: "мага",
+    },
+    priest: {
+      gear: "cloth",
+      kind: "heal",
+      main: "mag",
+      group: "heal",
+      gen: "жреца",
+    },
+    rogue: {
+      gear: "light",
+      kind: "melee",
+      main: "atk",
+      group: "phys",
+      gen: "разбойника",
+    },
+    necromancer: {
+      gear: "cloth",
+      kind: "magic",
+      main: "mag",
+      group: "mage",
+      gen: "некроманта",
+    },
     paladin: {
       gear: "heavy",
       kind: "melee",
@@ -266,8 +879,18 @@
     group: "recruit",
     gen: "новобранца",
   });
-  const KIND_WORD = { melee: "удар", ranged: "выстрел", magic: "магия", heal: "лечить" };
-  const GROUPS = { phys: "Физ. урон и танки", mage: "Маги", heal: "Лекари", recruit: "Новобранцы" };
+  const KIND_WORD = {
+    melee: "удар",
+    ranged: "выстрел",
+    magic: "магия",
+    heal: "лечить",
+  };
+  const GROUPS = {
+    phys: "Физ. урон и танки",
+    mage: "Маги",
+    heal: "Лекари",
+    recruit: "Новобранцы",
+  };
 
   let clsCache = null,
     clsFrom = null;
@@ -299,7 +922,12 @@
     const L = classes();
     if (byIdFrom !== L) {
       byIdFrom = L;
-      byId = new Map(L.map((c) => [c.id, c]));
+      byId = new Map(
+        L.map((c) => [
+          c.id,
+          c,
+        ]),
+      );
     }
     return (id !== "recruit" && byId.get(id)) || null;
   };
@@ -311,7 +939,9 @@
       .map((c) => c.id);
 
   const roleNames = () => {
-    const o = { recruit: RECRUIT.name };
+    const o = {
+      recruit: RECRUIT.name,
+    };
     for (const c of classes()) o[c.id] = c.name;
     return o;
   };
@@ -323,9 +953,18 @@
     role === "recruit" ? "recruit" : (CLASS_META[role] || {}).group || "phys";
   const shieldOk = (role) => !!(CLASS_META[role] && CLASS_META[role].shield);
 
-  const GEAR_TYPES = { heavy: "тяжёлое", light: "лёгкое", cloth: "ткань", any: "для всех" };
+  const GEAR_TYPES = {
+    heavy: "тяжёлое",
+    light: "лёгкое",
+    cloth: "ткань",
+    any: "для всех",
+  };
 
-  const GEAR_PEN = { armor: 25, helmet: 10, shield: 15 };
+  const GEAR_PEN = {
+    armor: 25,
+    helmet: 10,
+    shield: 15,
+  };
   const GEAR_PEN_CAP = 50;
 
   const gearClasses = (g) =>
@@ -355,8 +994,14 @@
 
   function itemClasses(it) {
     if (!it) return null;
-    if ((it.slot === "weapon" || it.slot === "trinket") && it.role) return [it.role];
-    if (isOffhand(it)) return [it.role];
+    if ((it.slot === "weapon" || it.slot === "trinket") && it.role)
+      return [
+        it.role,
+      ];
+    if (isOffhand(it))
+      return [
+        it.role,
+      ];
     if (it.slot === "shield")
       return it.gear === "cloth"
         ? gearClasses("cloth")
@@ -370,7 +1015,10 @@
       GEAR_TYPES[it.gear]
     )
       return gearClasses(it.gear);
-    if ((it.slot === "armor" || it.slot === "helmet") && it.role) return [it.role];
+    if ((it.slot === "armor" || it.slot === "helmet") && it.role)
+      return [
+        it.role,
+      ];
     return null;
   }
 
@@ -396,7 +1044,13 @@
   function gearPenalty(role, items) {
     const want = classGear(role),
       stat = mainStat(role);
-    if (!want) return { pct: 0, parts: [], stat: "atk", want: null };
+    if (!want)
+      return {
+        pct: 0,
+        parts: [],
+        stat: "atk",
+        want: null,
+      };
     const parts = [];
     for (const it of Array.isArray(items) ? items : []) {
       if (!it || !GEAR_PEN[it.slot]) continue;
@@ -410,7 +1064,13 @@
               ? want !== "cloth"
               : !shieldOk(role)
           : g !== "any" && g !== want;
-      if (bad) parts.push({ it, slot: it.slot, gear: g, pct: GEAR_PEN[it.slot] });
+      if (bad)
+        parts.push({
+          it,
+          slot: it.slot,
+          gear: g,
+          pct: GEAR_PEN[it.slot],
+        });
     }
     return {
       pct: Math.min(
@@ -491,7 +1151,12 @@
     const list = items();
     if (itemsFrom !== list) {
       itemsFrom = list;
-      itemsIdx = new Map(list.map((d) => [d.id, d]));
+      itemsIdx = new Map(
+        list.map((d) => [
+          d.id,
+          d,
+        ]),
+      );
     }
     return itemsIdx.get(id) || null;
   }

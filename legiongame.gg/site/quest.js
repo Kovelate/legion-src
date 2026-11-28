@@ -49,12 +49,33 @@
     Math.max(0, Math.ceil(((+until || 0) + delayS(q) * 1000 - now()) / 1000));
   const plural = window.LGSiteUi.plural;
   const SKN = () => (window.QBattleCrowd && window.QBattleCrowd.SK) || {};
-  const ZONE_COL = ["#c9a36a", "#d07a5a", "#6f9fd8", "#79c98f"];
-  const SIDE_RU = { L: "левое крыло", R: "правое крыло", F: "дальнее крыло" },
-    SIDE_CMD = { L: "лево", R: "право", F: "вдали" };
+  const ZONE_COL = [
+    "#c9a36a",
+    "#d07a5a",
+    "#6f9fd8",
+    "#79c98f",
+  ];
+  const SIDE_RU = {
+      L: "левое крыло",
+      R: "правое крыло",
+      F: "дальнее крыло",
+    },
+    SIDE_CMD = {
+      L: "лево",
+      R: "право",
+      F: "вдали",
+    };
 
   const GD = window.LGGameData,
-    BASE_CMD = Object.fromEntries([...GD.classIds(), "recruit"].map((r) => [r, GD.baseCmd(r)]));
+    BASE_CMD = Object.fromEntries(
+      [
+        ...GD.classIds(),
+        "recruit",
+      ].map((r) => [
+        r,
+        GD.baseCmd(r),
+      ]),
+    );
   const KIND_RU = {
     battle: "Бой",
     trap: "Ловушка",
@@ -86,7 +107,15 @@
       gift: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/>',
     })[k] || "";
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     let s = "";
     try {
@@ -156,66 +185,152 @@
     const c = CUR,
       n = NEW;
     if (!c || !c.on || !n || !n.on) return c;
-    const v = { ...c };
+    const v = {
+      ...c,
+    };
     if (c.b && n.b && c.b.id === n.b.id) {
-      v.b = { ...c.b };
+      v.b = {
+        ...c.b,
+      };
       if (n.b.round === c.b.round) {
         v.b.turn = n.b.turn;
         v.b.tg = n.b.tg;
       }
       if (c.b.tele && n.b.tele && c.b.tele.word === n.b.tele.word)
-        v.b.tele = { ...c.b.tele, ok: n.b.tele.ok };
+        v.b.tele = {
+          ...c.b.tele,
+          ok: n.b.tele.ok,
+        };
     }
     if (c.tr && n.tr && c.tr.name === n.tr.name && !c.tr.res)
       v.tr = {
         ...c.tr,
         acted: n.tr.acted,
         ...(c.tr.rd2 && n.tr.rd2
-          ? { rd2: { ...c.tr.rd2, left: n.tr.rd2.left, my: n.tr.rd2.my } }
+          ? {
+              rd2: {
+                ...c.tr.rd2,
+                left: n.tr.rd2.left,
+                my: n.tr.rd2.my,
+              },
+            }
           : {}),
       };
-    if (c.bg && n.bg && c.bg.round === n.bg.round) v.bg = { ...c.bg, acted: n.bg.acted };
+    if (c.bg && n.bg && c.bg.round === n.bg.round)
+      v.bg = {
+        ...c.bg,
+        acted: n.bg.acted,
+      };
     if (c.lair && c.lair.is && n.lair && n.lair.is) {
-      const is = { ...c.lair.is };
-      if (c.lair.is.pick && n.lair.is.pick) is.pick = { ...c.lair.is.pick, my: n.lair.is.pick.my };
-      if (c.lair.is.at && n.lair.is.at) is.at = { ...c.lair.is.at, my: n.lair.is.at.my };
-      v.lair = { ...c.lair, is };
+      const is = {
+        ...c.lair.is,
+      };
+      if (c.lair.is.pick && n.lair.is.pick)
+        is.pick = {
+          ...c.lair.is.pick,
+          my: n.lair.is.pick.my,
+        };
+      if (c.lair.is.at && n.lair.is.at)
+        is.at = {
+          ...c.lair.is.at,
+          my: n.lair.is.at.my,
+        };
+      v.lair = {
+        ...c.lair,
+        is,
+      };
     }
 
     if (c.lair && n.lair) {
       const lw = {};
-      for (const k of ["tele", "spell", "mass"]) {
+      for (const k of [
+        "tele",
+        "spell",
+        "mass",
+      ]) {
         const a = c.lair[k],
           b = n.lair[k];
         if (a && a.hid && b && !b.hid && b.id && a.id === b.id)
-          lw[k] = { ...a, ...(k === "tele" ? { word: b.word } : { words: b.words }), hid: 0 };
+          lw[k] = {
+            ...a,
+            ...(k === "tele"
+              ? {
+                  word: b.word,
+                }
+              : {
+                  words: b.words,
+                }),
+            hid: 0,
+          };
       }
-      if (lw.tele || lw.spell || lw.mass) v.lair = { ...(v.lair || c.lair), ...lw };
+      if (lw.tele || lw.spell || lw.mass)
+        v.lair = {
+          ...(v.lair || c.lair),
+          ...lw,
+        };
     }
-    if (c.vote && n.vote && c.vote.id === n.vote.id) v.vote = { ...c.vote, my: n.vote.my };
+    if (c.vote && n.vote && c.vote.id === n.vote.id)
+      v.vote = {
+        ...c.vote,
+        my: n.vote.my,
+      };
     if (c.dgn && n.dgn && c.dgn.vote && n.dgn.vote && c.dgn.vote.id === n.dgn.vote.id)
-      v.dgn = { ...c.dgn, vote: { ...c.dgn.vote, my: n.dgn.vote.my } };
-    if (c.loot && n.loot && c.loot.name === n.loot.name) v.loot = { ...c.loot, my: n.loot.my };
+      v.dgn = {
+        ...c.dgn,
+        vote: {
+          ...c.dgn.vote,
+          my: n.dgn.vote.my,
+        },
+      };
+    if (c.loot && n.loot && c.loot.name === n.loot.name)
+      v.loot = {
+        ...c.loot,
+        my: n.loot.my,
+      };
     if (c.pz && n && n.pz && n.pz.id === c.pz.id && n.pz.st === c.pz.st)
-      v.pz = { ...c.pz, my: n.pz.my };
+      v.pz = {
+        ...c.pz,
+        my: n.pz.my,
+      };
     if (c.ev && c.ev.gob) v.ev = gobView(c.ev, n);
     else if (c.ev && c.ev.hw) v.ev = hwView(c.ev, n);
     else if (c.ev && n.ev && c.ev.look === n.ev.look)
-      v.ev = { ...c.ev, my: n.ev.my, used: n.ev.used, said: n.ev.said };
+      v.ev = {
+        ...c.ev,
+        my: n.ev.my,
+        used: n.ev.used,
+        said: n.ev.said,
+      };
 
     if (PV && Date.now() - PV.t < 15000)
-      for (const k of ["vote", "dgn"]) {
+      for (const k of [
+        "vote",
+        "dgn",
+      ]) {
         const V = k === "dgn" ? v.dgn && v.dgn.vote : v.vote;
         if (V && V.id === PV.vid && !V.done && V.my !== PV.n) {
-          if (k === "dgn") v.dgn = { ...v.dgn, vote: { ...V, my: PV.n } };
-          else v.vote = { ...V, my: PV.n };
+          if (k === "dgn")
+            v.dgn = {
+              ...v.dgn,
+              vote: {
+                ...V,
+                my: PV.n,
+              },
+            };
+          else
+            v.vote = {
+              ...V,
+              my: PV.n,
+            };
         }
       }
     return v;
   }
 
   function hwView(e, n) {
-    const o = { ...e },
+    const o = {
+        ...e,
+      },
       ne = n && n.ev && n.ev.hw && n.ev.id === e.id ? n.ev : null;
     if (ne) o.my = ne.my;
     if (e.look === "skeldance" && e.st === "show") {
@@ -235,13 +350,26 @@
   function gobView(e, n) {
     const ne = n && n.ev && n.ev.gob && n.ev.id === e.id ? n.ev : null;
     if (!ne || !ne.me) return e;
-    const me = (e.me || ["", 0, "", "", 0, 0, 0]).slice();
+    const me = (
+      e.me || [
+        "",
+        0,
+        "",
+        "",
+        0,
+        0,
+        0,
+      ]
+    ).slice();
     me[0] = ne.me[0];
     if (ne.g === e.g) {
       me[1] = ne.me[1];
       me[2] = ne.me[2];
     }
-    return { ...e, me };
+    return {
+      ...e,
+      me,
+    };
   }
 
   function lates(q) {
@@ -269,7 +397,11 @@
       el.style.bottom = Math.max(80, Math.ceil(window.innerHeight - sr.top + 10)) + "px";
   }
 
-  const NC = { id: new Map(), w: new Map(), n: 0 };
+  const NC = {
+    id: new Map(),
+    w: new Map(),
+    n: 0,
+  };
   function ncWord(word, cls) {
     const w = String(word || "").trim();
     if (!w) return "";
@@ -323,13 +455,21 @@
     });
   }
 
-  for (const ev of ["contextmenu", "copy", "cut", "dragstart", "selectstart"])
+  for (const ev of [
+    "contextmenu",
+    "copy",
+    "cut",
+    "dragstart",
+    "selectstart",
+  ])
     document.addEventListener(
       ev,
       (e) => {
         if (e.target && e.target.closest && e.target.closest(".q-nc, .q-ncw")) e.preventDefault();
       },
-      { capture: true },
+      {
+        capture: true,
+      },
     );
 
   function meIn(b) {
@@ -358,8 +498,14 @@
 
   function deadIn(v) {
     if (!v) return null;
-    if (v.bg && v.bg.st !== "end" && v.bg.in && !(v.bg.my > 0)) return { rev: false };
-    if (v.b && v.b.st !== "end" && meIn(v.b).st === "dead") return { rev: !v.b.gb };
+    if (v.bg && v.bg.st !== "end" && v.bg.in && !(v.bg.my > 0))
+      return {
+        rev: false,
+      };
+    if (v.b && v.b.st !== "end" && meIn(v.b).st === "dead")
+      return {
+        rev: !v.b.gb,
+      };
     return null;
   }
   const deadHtml = (d) =>
@@ -722,14 +868,34 @@
     const pp = partyOf(v),
       pb =
         pp === "in"
-          ? ["in", "в отряде"]
+          ? [
+              "in",
+              "в отряде",
+            ]
           : pp === "q"
-            ? ["q", "вступишь на остановке"]
+            ? [
+                "q",
+                "вступишь на остановке",
+              ]
             : pp === "ghost"
-              ? ["gh", "призрак"]
-              : ["out", "не в отряде"];
+              ? [
+                  "gh",
+                  "призрак",
+                ]
+              : [
+                  "out",
+                  "не в отряде",
+                ];
     const top =
-      `<div class="q-top"><div><h2>${esc(v.b ? `Бой · ${v.b.title || v.t}` : v.lair ? `Логово ${bn().g}` : v.tr ? `${v.tr.icon || ""} ${v.tr.name}` : `${KIND_RU[v.k] || "Поход"}${v.t ? " · " + v.t : ""}`)} <span class="q-pt ${pb[0]}" role="status">${pb[1]}</span></h2><p class="muted">${esc([v.ter, v.roll && v.roll.n ? `бросок ${v.roll.by}: ${v.roll.n}` : "", v.n ? `отряд ${v.n}` : ""].filter(Boolean).join(" · "))}</p>${v.dg ? `<p class="q-dg">⚠ ${esc(v.dg)}</p>` : ""}${lwHtml(v, "q-dg")}${wkHtml(v, "q-dg")}</div>` +
+      `<div class="q-top"><div><h2>${esc(v.b ? `Бой · ${v.b.title || v.t}` : v.lair ? `Логово ${bn().g}` : v.tr ? `${v.tr.icon || ""} ${v.tr.name}` : `${KIND_RU[v.k] || "Поход"}${v.t ? " · " + v.t : ""}`)} <span class="q-pt ${pb[0]}" role="status">${pb[1]}</span></h2><p class="muted">${esc(
+        [
+          v.ter,
+          v.roll && v.roll.n ? `бросок ${v.roll.by}: ${v.roll.n}` : "",
+          v.n ? `отряд ${v.n}` : "",
+        ]
+          .filter(Boolean)
+          .join(" · "),
+      )}</p>${v.dg ? `<p class="q-dg">⚠ ${esc(v.dg)}</p>` : ""}${lwHtml(v, "q-dg")}${wkHtml(v, "q-dg")}</div>` +
       `<div class="q-sync"><button type="button" class="q-dl" aria-expanded="false">${svgI("clock")}как на стриме · ${delayS(v)} с</button><div class="q-dlp" hidden><p>Сайт показывает бой с задержкой твоего стрима. Обгоняет стрим — прибавь, отстаёт — убавь.</p><div class="q-dlb"><button type="button" data-adj="-1" aria-label="Меньше на секунду">−</button><b>${delayS(v)} с</b><button type="button" data-adj="1" aria-label="Больше на секунду">+</button><button type="button" data-adj="0">как у стримера</button></div></div></div></div>`;
 
     const h0 = X.hero(),
@@ -739,12 +905,18 @@
           : "";
 
     if (tw) {
-      const rest = tabHtml({ ...v, town: null });
+      const rest = tabHtml({
+        ...v,
+        town: null,
+      });
       return rest.startsWith(top) ? top + tw + rest.slice(top.length) : tw + rest;
     }
 
     if (v.loot && (v.b || v.bg || v.lair)) {
-      const rest = tabHtml({ ...v, loot: null });
+      const rest = tabHtml({
+        ...v,
+        loot: null,
+      });
       return rest.startsWith(top) ? top + lootHtml(v) + rest.slice(top.length) : lootHtml(v) + rest;
     }
 
@@ -843,7 +1015,10 @@
                 dx = c[0] - mid[0],
                 dy = c[1] - mid[1],
                 l = Math.hypot(dx, dy) || 1;
-              return schemeMark(k, c.map(Math.round), t, [dx / l, dy / l]);
+              return schemeMark(k, c.map(Math.round), t, [
+                dx / l,
+                dy / l,
+              ]);
             })
             .join("")
         : "";
@@ -854,7 +1029,10 @@
         return `<g class="za ${cls(n)}"><text x="${cx}" y="${cy}" dy="0.35em">${n}</text>${n === my ? `<text class="you" x="${cx}" y="${cy + 70}">ты</text>` : ""}</g>`;
       })
       .join("");
-    const nb = (Z.a.find((a) => a[0] === my) || [0, []])[1],
+    const nb = (Z.a.find((a) => a[0] === my) || [
+        0,
+        [],
+      ])[1],
       cand = Z.a
         .map((a) => a[0])
         .filter((n) => !gone.has(n) && n !== my && (M.any || !my || nb.includes(n)));
@@ -868,7 +1046,19 @@
         : net.size
           ? '<p class="muted"><span class="q-lg net"></span> сеть - пропустишь ход · <span class="q-lg bad"></span> град - урон</p>'
           : "") + (sc && sc.arena && sc.cap ? `<p class="q-mcap">${esc(sc.cap)}</p>` : "");
-    const art = `<svg${SA && SA.dark ? ' class="q-dark"' : ""} viewBox="${x0} ${y0} ${w} ${hgt}" role="img" aria-label="Арена: площадки ${Z.a.map((a) => a[0]).join(", ")}${bad.size ? `; опасно: ${[...bad].join(", ")}` : ""}${safe.size ? `; безопасно: ${[...safe].join(", ")}` : ""}${my ? `; ты на площадке ${my}` : ""}">${polys}${marks}${nums}</svg>${my ? "" : '<p class="muted">Где ты - видно на стриме</p>'}`;
+    const art = `<svg${SA && SA.dark ? ' class="q-dark"' : ""} viewBox="${x0} ${y0} ${w} ${hgt}" role="img" aria-label="Арена: площадки ${Z.a.map((a) => a[0]).join(", ")}${
+      bad.size
+        ? `; опасно: ${[
+            ...bad,
+          ].join(", ")}`
+        : ""
+    }${
+      safe.size
+        ? `; безопасно: ${[
+            ...safe,
+          ].join(", ")}`
+        : ""
+    }${my ? `; ты на площадке ${my}` : ""}">${polys}${marks}${nums}</svg>${my ? "" : '<p class="muted">Где ты - видно на стриме</p>'}`;
     if (SCH) {
       SCH.h += `<div class="q-arena">${art}${legend}</div>`;
       return btns;
@@ -878,7 +1068,11 @@
 
   function wingsHtml(g) {
     const W = g.wings,
-      NM = ["Левое крыло", "Центр", "Правое крыло"],
+      NM = [
+        "Левое крыло",
+        "Центр",
+        "Правое крыло",
+      ],
       my = g.area ? W.z.findIndex((z) => z.includes(g.area)) : -1;
     let h = W.z
       .map((z, i) => {
@@ -886,7 +1080,15 @@
         return `<p>${i === my ? '<b class="urge">ты здесь</b> · ' : ""}<b>${NM[i] || ""}</b> (площадки ${z.join(", ")}): ${W.got[i] || 0} из ${W.need[i] || 0}${ok ? ` ${svgI("check", "ok")}` : ""}</p>`;
       })
       .join("");
-    if (g.zn && my >= 0) h += zonesHtml(g, { id: "M32", zones: W.z[my] }, true);
+    if (g.zn && my >= 0)
+      h += zonesHtml(
+        g,
+        {
+          id: "M32",
+          zones: W.z[my],
+        },
+        true,
+      );
     return h;
   }
 
@@ -921,7 +1123,10 @@
     const hw8 = hunt.some((a) => a[0] === "ворота");
     if (hunt.length)
       bc += `<div class="q-hunt">${hunt.map((a) => `<p><b>${esc(a[0])}</b> · ${Math.round(a[2] * 100)}%</p>${hpBar(a[2])}`).join("")}<p class="muted">${hw8 ? "Стены Престольграда - у ворот, катапульты и стрелков своё здоровье" : "Охотники - у каждого своё здоровье"}: «удар ${hunt.map((a) => esc(a[0])).join(" / ")}» (или выстрел, магия). Без имени - ${hw8 ? "по воротам. Разбитая цель больше не бьёт" : "по старшему егерю. Выбывший охотник больше не бьёт"}</p></div>`;
-    if (hunt.length) g = Object.assign({}, g, { adds });
+    if (hunt.length)
+      g = Object.assign({}, g, {
+        adds,
+      });
     if (adds.length)
       bc += `<p class="muted">Приспешники: ${g.adds.map((a) => `${esc(a[0])} ${a[1]} (${Math.round(a[2] * 100)}%)`).join(", ")} - пиши «удар ${esc(g.adds[0][0])} N»: ${g.adds[0][0] === "волк" ? "пока живы, стая кусает бойцов каждый ход" : "пока живы, урон по боссу вдвое меньше"}</p>`;
     bc += "</section>";
@@ -955,7 +1160,16 @@
 
       if (g.zn && M.fam === "position") h += zonesHtml(g, M, false, sc);
       else if (sc && sc.arena && g.zn)
-        h += zonesHtml(g, { id: M.id, zones: sc.arena.bad || [], nets: sc.arena.net }, true, sc);
+        h += zonesHtml(
+          g,
+          {
+            id: M.id,
+            zones: sc.arena.bad || [],
+            nets: sc.arena.net,
+          },
+          true,
+          sc,
+        );
       else if (sc && sc.svg) {
         const f = schemeFig(sc);
         if (SCH) SCH.h += f;
@@ -976,7 +1190,15 @@
         (g.bite.length > 1 ? "и " : "у ") +
         g.bite.join(" и ") +
         "</p>";
-      const z = zonesHtml(g, { id: "HVB2", zones: g.bite }, true, schemeFor(g, null, "HVB2"));
+      const z = zonesHtml(
+        g,
+        {
+          id: "HVB2",
+          zones: g.bite,
+        },
+        true,
+        schemeFor(g, null, "HVB2"),
+      );
       h += (SCH ? "" : z) + "</section>";
     } else if (sb && sb.svg) {
       const f = schemeFig(sb);
@@ -1050,7 +1272,20 @@
                 : b.st === "intro"
                   ? "Бой начинается…"
                   : "Удары!";
-    let h = `<div class="q-stage ${b.st}"><b>${stage}</b><span>раунд ${b.round}${b.gb ? "" : ` из ${b.maxR}`}${b.cr && b.cr.fr.length > 1 ? ` · враги ${b.cr.fr.map((s) => ({ L: "слева", R: "справа", F: "вдали" })[s]).join(", ")}` : ""}</span></div>`;
+    let h = `<div class="q-stage ${b.st}"><b>${stage}</b><span>раунд ${b.round}${b.gb ? "" : ` из ${b.maxR}`}${
+      b.cr && b.cr.fr.length > 1
+        ? ` · враги ${b.cr.fr
+            .map(
+              (s) =>
+                ({
+                  L: "слева",
+                  R: "справа",
+                  F: "вдали",
+                })[s],
+            )
+            .join(", ")}`
+        : ""
+    }</span></div>`;
     const qa = qaOn(),
       D = deadIn(v);
     if (qa) h += qaBattle(v, b, m);
@@ -1102,7 +1337,18 @@
         );
       }
       rows.push(
-        `<li><b>${esc(cmdFor(b, m))}</b><span>${multi(b) && m.side ? "твоя сторона — " + ({ L: "слева", R: "справа", F: "вдали" }[m.side]) : "обычный ход"}</span></li>`,
+        `<li><b>${esc(cmdFor(b, m))}</b><span>${
+          multi(b) && m.side
+            ? "твоя сторона — " +
+              (
+                {
+                  L: "слева",
+                  R: "справа",
+                  F: "вдали",
+                }[m.side]
+              )
+            : "обычный ход"
+        }</span></li>`,
       );
       h += `<section class="q-card"><div class="q-ch"><b>Что писать в чат</b><span class="muted">${b.st === "party" ? "сейчас ход отряда" : "в следующий ход отряда"}</span></div><ul class="q-cmds">${rows.join("")}</ul></section>`;
     }
@@ -1115,12 +1361,20 @@
     '<path d="M5 19l9-9M14 5l5 5M5 5l14 14M10 14l-5 5M19 5l-5 5"/>',
     '<path d="M3 20h18M12 4L4 20M12 4l8 16M12 4v16"/>',
   ];
-  const ROW_CMD = ["вперёд", "строй", "тыл"];
+  const ROW_CMD = [
+    "вперёд",
+    "строй",
+    "тыл",
+  ];
   function rowsHtml(b, m) {
     const V = b.v2,
       me = X.login(),
       my = V.rows && V.rows[me] != null ? +V.rows[me] : 1,
-      cnt = V.cnt || [0, 0, 0],
+      cnt = V.cnt || [
+        0,
+        0,
+        0,
+      ],
       full = cnt[2] >= (V.backMax || 0) && my !== 2;
     const moved = (V.moved || []).includes(me),
       can = qaOn() && X.say,
@@ -1137,21 +1391,53 @@
     return (
       `<section class="q-card q-rows"><div class="q-ch"><b>Ряды</b><span class="muted">${far ? "бьют издалека - ряд не спасает" : "враги ближнего боя"} · монстры ${V.lv} ур.</span></div>` +
       `${moved ? `<p class="q-urge">⛺ Тыл занят - игра поставила тебя в строй: в тылу не больше половины отряда, места первыми у новичков</p>` : ""}` +
-      `<ul class="q-cmds">${[0, 1, 2].map(row).join("")}</ul>${can ? "" : '<p class="muted">Пиши в чат: вперёд, строй или тыл</p>'}</section>`
+      `<ul class="q-cmds">${[
+        0,
+        1,
+        2,
+      ]
+        .map(row)
+        .join(
+          "",
+        )}</ul>${can ? "" : '<p class="muted">Пиши в чат: вперёд, строй или тыл</p>'}</section>`
     );
   }
   const resHtml = (b) =>
-    `<section class="q-card"><p class="q-big">${{ win: "Победа!", away: b.gb ? "Босс ушёл" : "Враги сбежали", lose: "Отряд разбит", retreat: "Отступление" }[b.res.how] || "Бой окончен"}</p>${b.res.xp ? `<p>+${b.res.xp} опыта${b.res.coins ? ` · ~${X.money(b.res.coins)}` : ""}</p>` : ""}</section>`;
+    `<section class="q-card"><p class="q-big">${
+      {
+        win: "Победа!",
+        away: b.gb ? "Босс ушёл" : "Враги сбежали",
+        lose: "Отряд разбит",
+        retreat: "Отступление",
+      }[b.res.how] || "Бой окончен"
+    }</p>${b.res.xp ? `<p>+${b.res.xp} опыта${b.res.coins ? ` · ~${X.money(b.res.coins)}` : ""}</p>` : ""}</section>`;
   const heroBig = (mood) => dd(mood || "stern");
 
   function castHtml(b, r, sk) {
     const fx =
       sk && window.QBattleCrowd && window.QBattleCrowd.fxSvg
-        ? window.QBattleCrowd.fxSvg(r.sk, { x: 92, y: 70 }, { x: 250, y: 92 }, 0.15, {
-            targets: [{ x: 250, y: 92 }],
-            rnd: 0.5,
-            amt: r.heal || 12,
-          })
+        ? window.QBattleCrowd.fxSvg(
+            r.sk,
+            {
+              x: 92,
+              y: 70,
+            },
+            {
+              x: 250,
+              y: 92,
+            },
+            0.15,
+            {
+              targets: [
+                {
+                  x: 250,
+                  y: 92,
+                },
+              ],
+              rnd: 0.5,
+              amt: r.heal || 12,
+            },
+          )
         : "";
     const fo = r.e ? b.foes.find((f) => f[4] === r.e) : null,
       art = fo ? foeSvg(fo[1], fo[2], false) : "";
@@ -1163,10 +1449,38 @@
   function islesHtml(v) {
     const I = v.lair.is,
       my = (I.at && I.at.my) || (I.pick && I.pick.my) || 0,
-      cnt = (I.at && I.at.cnt) || (I.pick && I.pick.cnt) || [0, 0, 0, 0],
+      cnt = (I.at && I.at.cnt) ||
+        (I.pick && I.pick.cnt) || [
+          0,
+          0,
+          0,
+          0,
+        ],
       gone = new Set(I.gone || []);
-    const P = { 1: [80, 70], 2: [86, 196], 3: [190, 130], 4: [292, 120] };
-    const isl = [1, 2, 3, 4]
+    const P = {
+      1: [
+        80,
+        70,
+      ],
+      2: [
+        86,
+        196,
+      ],
+      3: [
+        190,
+        130,
+      ],
+      4: [
+        292,
+        120,
+      ],
+    };
+    const isl = [
+      1,
+      2,
+      3,
+      4,
+    ]
       .map((n) => {
         const [x, y] = P[n],
           g = gone.has(n),
@@ -1177,7 +1491,16 @@
       .join("");
     const nb = my && I.nb[my] ? I.nb[my].filter((n) => !gone.has(n)) : [];
     let h = `<div class="q-stage">${I.pick ? `<b>Выбор острова · <span data-until="${I.pick.until}"></span> с</b><span>пиши номер острова: 1–4</span>` : I.doom ? `<b>Какой остров уничтожить? · <span data-until="${I.doom.until}"></span> с</b><span>чат голосует</span>` : `<b>Фаза ${v.lair.phase || 3} · острова</b><span>держись своего острова</span>`}</div>`;
-    const isv = `<section class="q-card q-isles"><svg viewBox="0 0 360 250" role="img" aria-label="Острова: ${[1, 2, 3, 4].map((n) => `${n} — ${gone.has(n) ? "уничтожен" : cnt[n - 1]}`).join(", ")}${my ? `; ты на острове ${my}` : ""}">${isl}</svg>${my && !gone.has(my) ? `<div class="q-ime" style="left:${((P[my][0] / 360) * 100).toFixed(1)}%;top:${(((P[my][1] - 40) / 250) * 100).toFixed(1)}%">${heroBig("stern")}</div>` : ""}</section>`;
+    const isv = `<section class="q-card q-isles"><svg viewBox="0 0 360 250" role="img" aria-label="Острова: ${[
+      1,
+      2,
+      3,
+      4,
+    ]
+      .map((n) => `${n} — ${gone.has(n) ? "уничтожен" : cnt[n - 1]}`)
+      .join(
+        ", ",
+      )}${my ? `; ты на острове ${my}` : ""}">${isl}</svg>${my && !gone.has(my) ? `<div class="q-ime" style="left:${((P[my][0] / 360) * 100).toFixed(1)}%;top:${(((P[my][1] - 40) / 250) * 100).toFixed(1)}%">${heroBig("stern")}</div>` : ""}</section>`;
     if (SCH) SCH.h += isv;
     else h += isv;
     if (I.pick)
@@ -1248,7 +1571,11 @@
       `<span class="n">${i + 1}</span><span class="q">${it.qty > 0 ? "×" + it.qty : "нет"}</span>${it.curio ? '<span class="cu" aria-hidden="true">★</span>' : ""}<span class="gi">${art(it)}</span>` +
       `<b>${esc(it.name)}</b><i>${X.money(it.price)}</i></button></li>`;
     const SHF = window.QShelf,
-      rows = SHF ? SHF.rows(S.items.length) : [S.items.map((_, i) => i)];
+      rows = SHF
+        ? SHF.rows(S.items.length)
+        : [
+            S.items.map((_, i) => i),
+          ];
     const shelves = rows
       .map(
         (r, k) =>
@@ -1302,12 +1629,17 @@
     const sel = shSel ? +shSel.split(":")[1] : -1;
     buyBar(el, v, sel >= 0 ? sel : -1);
     if (shSel) {
-      const b = [...box.querySelectorAll(".q-shi.on")][0];
+      const b = [
+        ...box.querySelectorAll(".q-shi.on"),
+      ][0];
       if (b && X.tipFor && X.tipFor() !== b) show(b);
     }
   }
 
-  const BUY = { i: -1, at: 0 };
+  const BUY = {
+    i: -1,
+    at: 0,
+  };
   function buyBar(el, v, i) {
     const box = el.querySelector(".q-buy");
     if (!box) return;
@@ -1326,7 +1658,10 @@
       b.onclick = () => {
         if (BUY.i === i && Date.now() - BUY.at < 4000) {
           BUY.i = -1;
-          sayLine(`купить ${i + 1}`, { sure: true, btn: 1 });
+          sayLine(`купить ${i + 1}`, {
+            sure: true,
+            btn: 1,
+          });
           buyBar(el, v, i);
           return;
         }
@@ -1343,7 +1678,13 @@
   }
 
   const shMenuOk = () => !!(qaOn() && X.say && window.LGInventory && window.LGInventory.menu);
-  const SHM = { lp: 0, at: 0, p0: null, v: null, eat: false };
+  const SHM = {
+    lp: 0,
+    at: 0,
+    p0: null,
+    v: null,
+    eat: false,
+  };
   function shMenuBind(el, v, box, show) {
     SHM.v = v;
     const btnOf = (e) => e.target.closest && e.target.closest("[data-qsh]");
@@ -1356,7 +1697,12 @@
         el,
         v,
         +b.dataset.qsh,
-        e.clientX || e.clientY ? { x: e.clientX, y: e.clientY } : b,
+        e.clientX || e.clientY
+          ? {
+              x: e.clientX,
+              y: e.clientY,
+            }
+          : b,
         show,
       );
     });
@@ -1375,7 +1721,11 @@
         if (!b) return;
         stop();
         const i = +b.dataset.qsh;
-        SHM.p0 = { x: e.clientX, y: e.clientY, id: e.pointerId };
+        SHM.p0 = {
+          x: e.clientX,
+          y: e.clientY,
+          id: e.pointerId,
+        };
         SHM.lp = setTimeout(() => {
           SHM.lp = 0;
           SHM.p0 = null;
@@ -1390,7 +1740,9 @@
           shMenu(el, SHM.v || v, i, nb, show);
         }, 500);
       },
-      { passive: true },
+      {
+        passive: true,
+      },
     );
     box.addEventListener(
       "pointermove",
@@ -1398,7 +1750,9 @@
         const p = SHM.p0;
         if (p && e.pointerId === p.id && Math.hypot(e.clientX - p.x, e.clientY - p.y) > 10) stop();
       },
-      { passive: true },
+      {
+        passive: true,
+      },
     );
     box.addEventListener("pointerup", stop);
     box.addEventListener("pointercancel", stop);
@@ -1424,8 +1778,16 @@
     if (!it || !L) return;
     const b = el.querySelector(`[data-qsh="${i}"]`),
       rows = [];
-    if (it.qty > 0) rows.push({ t: `Купить №${i + 1} · ${X.moneyText(it.price)}`, v: "buy" });
-    if (X.goodTip) rows.push({ t: "Что даёт", v: "tip" });
+    if (it.qty > 0)
+      rows.push({
+        t: `Купить №${i + 1} · ${X.moneyText(it.price)}`,
+        v: "buy",
+      });
+    if (X.goodTip)
+      rows.push({
+        t: "Что даёт",
+        v: "tip",
+      });
     if (!rows.length) return;
     L.menu(at, rows, {
       title: `${i + 1}. ${it.name}${it.qty > 0 ? "" : " - раскупили"}`,
@@ -1451,8 +1813,14 @@
     const m = L.menu(
       at,
       [
-        { t: `Да, купить за ${X.moneyText(it.price)}`, v: "yes" },
-        { t: "Отмена", v: "no" },
+        {
+          t: `Да, купить за ${X.moneyText(it.price)}`,
+          v: "yes",
+        },
+        {
+          t: "Отмена",
+          v: "no",
+        },
       ],
       {
         title: `Точно купить «${it.name}»?${poor ? " Похоже, монет не хватит" : ""}`,
@@ -1463,7 +1831,10 @@
             buyAsk(el, v, i, at, t0);
             return;
           }
-          sayLine(`купить ${i + 1}`, { sure: true, btn: 1 });
+          sayLine(`купить ${i + 1}`, {
+            sure: true,
+            btn: 1,
+          });
         },
       },
     );
@@ -1480,7 +1851,10 @@
         document.querySelectorAll(".q-shi.on").forEach((x) => x.classList.remove("on"));
       }
     },
-    { capture: true, passive: true },
+    {
+      capture: true,
+      passive: true,
+    },
   );
 
   function evHtml(v) {
@@ -1530,7 +1904,11 @@
     };
     const now =
       C.ph === "pick"
-        ? `Шаг ${C.step + 1} из ${C.n}: ${[1, 2, 3]
+        ? `Шаг ${C.step + 1} из ${C.n}: ${[
+            1,
+            2,
+            3,
+          ]
             .slice(0, k)
             .map((d) => (C.bad.includes(d) ? `<s>${d}</s>` : `<b>${d}</b>`))
             .join(" · ")} - первый, кто напишет номер, прыгает`
@@ -1551,7 +1929,12 @@
           ? "Напиши номер - иначе сундук мимо тебя"
           : "";
     return (
-      `<section class="q-card q-cx"><ol class="q-steps" aria-label="Шаги переправы">${Array.from({ length: C.n }, (_, i) => cell(i)).join("")}</ol><p class="q-big">${now}</p>${my ? `<p>${my}</p>` : ""}` +
+      `<section class="q-card q-cx"><ol class="q-steps" aria-label="Шаги переправы">${Array.from(
+        {
+          length: C.n,
+        },
+        (_, i) => cell(i),
+      ).join("")}</ol><p class="q-big">${now}</p>${my ? `<p>${my}</p>` : ""}` +
       `<p class="muted">Подсказок нет · упали: ${C.fellN || 0} · «обойти»: ${C.bv || 0} из ${C.need || 1}${me.bv ? " (и ты)" : ""}</p></section>`
     );
   }
@@ -1643,7 +2026,13 @@
     const D = window.MDDoodle;
     let L = null;
     try {
-      L = D && D.location && g.room ? D.location("dungeon", { esc, room: g.room }) : null;
+      L =
+        D && D.location && g.room
+          ? D.location("dungeon", {
+              esc,
+              room: g.room,
+            })
+          : null;
     } catch (e) {
       L = null;
     }
@@ -1651,7 +2040,11 @@
     el.className = "q-dgc";
     if (!L || typeof L.scene !== "function") {
       el.innerHTML = `<div class="q-dgn">🏰 ${esc(g.name || "Данж")}<br><small>${esc(g.rn || "")}</small></div>`;
-      return { el, L: null, W: 1920 };
+      return {
+        el,
+        L: null,
+        W: 1920,
+      };
     }
     const W = L.width || 1920,
       sky = (/\.fr-skybg\{background:([^}]+)\}/.exec(L.css || "") || [])[1] || "#0c0914";
@@ -1695,7 +2088,11 @@
           `<span class="q-dgk" data-k="${esc(p.key)}" hidden style="left:clamp(46px, ${((p.x / W) * 100).toFixed(3)}%, calc(100% - 46px));top:max(32px, ${((p.y / 1080) * 100).toFixed(3)}%);--c:${(L.colors || {})[p.key] || "#ffcf4a"}"><b></b><i></i></span>`,
       )
       .join("");
-    return { el, L, W };
+    return {
+      el,
+      L,
+      W,
+    };
   }
 
   function dgFit(view) {
@@ -1871,13 +2268,18 @@
         cancelAnimationFrame(DG.raf);
         dgCam(DG.x + dx);
       },
-      { passive: false },
+      {
+        passive: false,
+      },
     );
     if (!DG.kb) {
       DG.kb = 1;
       document.addEventListener("keydown", (e) => {
         if (!e.target.closest || !e.target.closest("[data-dgv]")) return;
-        const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+        const k = {
+          ArrowLeft: -1,
+          ArrowRight: 1,
+        }[e.key];
         if (k) {
           e.preventDefault();
           dgPan(k);
@@ -1930,8 +2332,16 @@
   async function castVote(vid, n) {
     if (!X.vote || !vid || !n) return;
     const was = PV;
-    PV = { vid, n, t: Date.now() };
-    const hi = qaOn() ? histAdd(`голос ${n}`, "wait", { btn: 1 }) : null;
+    PV = {
+      vid,
+      n,
+      t: Date.now(),
+    };
+    const hi = qaOn()
+      ? histAdd(`голос ${n}`, "wait", {
+          btn: 1,
+        })
+      : null;
     keyTab = "";
     paint();
     const r = await X.vote(vid, n);
@@ -1961,7 +2371,10 @@
       q = P.lines.map((_, i) => i);
       for (let i = q.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [q[i], q[j]] = [q[j], q[i]];
+        [q[i], q[j]] = [
+          q[j],
+          q[i],
+        ];
       }
       if (q.length > 1 && q[q.length - 1] === DG.last) q.unshift(q.pop());
       DG.said[id] = q;
@@ -2000,13 +2413,30 @@
     }, 4000);
   }
 
-  const LT_RAR = { legendary: ["🌟", "Легендарная добыча"], epic: ["🎁", "Эпическая добыча"] };
+  const LT_RAR = {
+    legendary: [
+      "🌟",
+      "Легендарная добыча",
+    ],
+    epic: [
+      "🎁",
+      "Эпическая добыча",
+    ],
+  };
   function lootHtml(v) {
     const L = v.loot,
       I = L.info || {},
-      R = LT_RAR[L.rar] || ["🎁", "Делёж вещи"],
+      R = LT_RAR[L.rar] || [
+        "🎁",
+        "Делёж вещи",
+      ],
       qa = qaOn() && !!X.say;
-    const cnt = new Map((L.top || []).map(([l, , n]) => [l, n])),
+    const cnt = new Map(
+        (L.top || []).map(([l, , n]) => [
+          l,
+          n,
+        ]),
+      ),
       nl = Array.isArray(L.nl) ? L.nl : [];
     const inL = new Set(nl.map((c) => c[0])),
       nom = (L.top || []).filter(([l]) => !inL.has(l));
@@ -2015,7 +2445,10 @@
         ? "случайному"
         : L.my
           ? (nl.find((c) => c[0] === L.my) ||
-              (L.top || []).find((c) => c[0] === L.my) || [L.my, L.my])[1]
+              (L.top || []).find((c) => c[0] === L.my) || [
+                L.my,
+                L.my,
+              ])[1]
           : "";
     const lg = (l) => String(l).replace(/^test:/, "");
     const chip = (l, nm, i) => {
@@ -2053,10 +2486,17 @@
 
   const QA = {
     pend: null,
-    sel: { t: "", lead: false, s: "" },
+    sel: {
+      t: "",
+      lead: false,
+      s: "",
+    },
     sum: null,
     ok: null,
-    n: { bet: 20, don: 50 },
+    n: {
+      bet: 20,
+      don: 50,
+    },
     dig: "",
     bound: false,
   };
@@ -2103,10 +2543,22 @@
   const ROLE_HEAL = Object.fromEntries(
     GD.classes()
       .filter((c) => c.kind === "heal")
-      .map((c) => [c.id, 1]),
+      .map((c) => [
+        c.id,
+        1,
+      ]),
   );
-  const SIDE_BTN = { L: "⬅ слева", R: "справа ➡", F: "⬆ вдали" };
-  const STAT_RU = { atk: "сила", mag: "магия", def: "защита", hp: "здоровье" },
+  const SIDE_BTN = {
+    L: "⬅ слева",
+    R: "справа ➡",
+    F: "⬆ вдали",
+  };
+  const STAT_RU = {
+      atk: "сила",
+      mag: "магия",
+      def: "защита",
+      hp: "здоровье",
+    },
     stRu = (k) => STAT_RU[k] || k;
   const pct = (x) => Math.round(Math.max(0, Math.min(1, +x || 0)) * 100);
   const nmOf = (b, l) => {
@@ -2116,14 +2568,28 @@
   };
   async function qaSend(p, label, k) {
     if (qaBusy()) return;
-    const hi = qaOn() ? histAdd(label, "wait", { btn: 1 }) : null;
-    QA.pend = { label, at: Date.now(), k: k || p.k, id: "", sig: qaSig(p), hi };
+    const hi = qaOn()
+      ? histAdd(label, "wait", {
+          btn: 1,
+        })
+      : null;
+    QA.pend = {
+      label,
+      at: Date.now(),
+      k: k || p.k,
+      id: "",
+      sig: qaSig(p),
+      hi,
+    };
     keyTab = "";
     paint();
     const r = await X.act(p);
     if (!r || r.ok === false) {
       QA.pend = null;
-      QA.bad = { sig: qaSig(p), at: Date.now() };
+      QA.bad = {
+        sig: qaSig(p),
+        at: Date.now(),
+      };
       if (hi) histSet(hi, "no", (r && r.error) || "не вышло");
       keyTab = "";
       paint();
@@ -2163,12 +2629,25 @@
           : r.error || "игра не приняла",
       );
     if (P0 && P0.sig) {
-      if (r.ok && k !== "b") QA.okb = { sig: P0.sig, at: Date.now() };
-      else if (!r.ok) QA.bad = { sig: P0.sig, at: Date.now() };
+      if (r.ok && k !== "b")
+        QA.okb = {
+          sig: P0.sig,
+          at: Date.now(),
+        };
+      else if (!r.ok)
+        QA.bad = {
+          sig: P0.sig,
+          at: Date.now(),
+        };
     }
     if (!r.ok) {
       if (X.toast) X.toast(r.error || "Игра не приняла действие", true);
-    } else if (k !== "b") QA.ok = { k, t: (r.x && r.x.t) || "готово", at: Date.now() };
+    } else if (k !== "b")
+      QA.ok = {
+        k,
+        t: (r.x && r.x.t) || "готово",
+        at: Date.now(),
+      };
 
     if (r.ok && (k === "join" || k === "leave"))
       QA.me = {
@@ -2209,7 +2688,13 @@
         b = v2 && v2.closest("[data-qa]");
       if (v1) v1.innerHTML = X.money(n);
       if (v2) v2.innerHTML = X.money(n);
-      if (b) b.dataset.qa = JSON.stringify({ k: "ev", a: "bet", n, _l: "ставка " + n });
+      if (b)
+        b.dataset.qa = JSON.stringify({
+          k: "ev",
+          a: "bet",
+          n,
+          _l: "ставка " + n,
+        });
       box.querySelectorAll('[data-qsel^="bet|"]').forEach((c) => {
         const on = +c.dataset.qsel.split("|")[1] === n;
         c.classList.toggle("on", on);
@@ -2233,7 +2718,13 @@
         if (lv.disabled) return;
         if (QA.leave && Date.now() - QA.leave < 4000) {
           QA.leave = 0;
-          qaSend({ k: "leave" }, "покинуть отряд", "leave");
+          qaSend(
+            {
+              k: "leave",
+            },
+            "покинуть отряд",
+            "leave",
+          );
           return;
         }
         QA.leave = Date.now();
@@ -2314,8 +2805,19 @@
           r: b.mine.r,
           parts:
             QA.sum && QA.sum.id === b.id && QA.sum.r === b.mine.r
-              ? [...QA.sum.parts.filter((p) => p.k !== b.mine.k), { k: b.mine.k, t }]
-              : [{ k: b.mine.k, t }],
+              ? [
+                  ...QA.sum.parts.filter((p) => p.k !== b.mine.k),
+                  {
+                    k: b.mine.k,
+                    t,
+                  },
+                ]
+              : [
+                  {
+                    k: b.mine.k,
+                    t,
+                  },
+                ],
         };
     }
     return QA.sum && QA.sum.id === b.id ? QA.sum : null;
@@ -2324,7 +2826,13 @@
     if (!b.turn) return "";
     const tg = b.tg || [],
       who = tg[0] === "lead" ? "вожак" : tg[0] ? nmOf(b, tg[0]) : "",
-      sd = tg[1] ? { L: "слева", R: "справа", F: "вдали" }[tg[1]] : "";
+      sd = tg[1]
+        ? {
+            L: "слева",
+            R: "справа",
+            F: "вдали",
+          }[tg[1]]
+        : "";
     return `${svgI("check", "ok")} ход принят: <b>${esc(turnRu(b.turn))}</b>${who ? ` → ${esc(who)}` : ""}${sd ? ` · ${sd}` : ""}`;
   };
 
@@ -2356,19 +2864,52 @@
       else {
         const base = BASE_CMD[role] || "удар",
           heal = !!ROLE_HEAL[role],
-          fronts = b.cr && b.cr.fr && b.cr.fr.length > 1 ? b.cr.fr : b.two ? ["L", "R"] : [];
+          fronts =
+            b.cr && b.cr.fr && b.cr.fr.length > 1
+              ? b.cr.fr
+              : b.two
+                ? [
+                    "L",
+                    "R",
+                  ]
+                : [];
         const leadOn =
           !gb && b.foes.some((f) => f[2] && f[3] > 0) && (base === "удар" || base === "выстрел");
 
         const lead = QA.sel.lead && leadOn,
-          leadSides = [...new Set(b.foes.filter((f) => f[2] && f[3] > 0).map((f) => f[0]))];
+          leadSides = [
+            ...new Set(b.foes.filter((f) => f[2] && f[3] > 0).map((f) => f[0])),
+          ];
         const fr2 = lead ? fronts.filter((s) => leadSides.includes(s)) : fronts;
         const tgt = QA.sel.t,
           side = fr2.length > 1 && fr2.includes(QA.sel.s) ? QA.sel.s : "";
-        const pick = (o) => ({ ...o, ...(side && o.a !== "heal" ? { s: side } : {}) });
+        const pick = (o) => ({
+          ...o,
+          ...(side && o.a !== "heal"
+            ? {
+                s: side,
+              }
+            : {}),
+        });
         const mainP = heal
-          ? { k: "b", a: "base", ...(tgt ? { t: tgt } : {}) }
-          : pick({ k: "b", a: "base", ...(QA.sel.lead && leadOn ? { t: "lead" } : {}) });
+          ? {
+              k: "b",
+              a: "base",
+              ...(tgt
+                ? {
+                    t: tgt,
+                  }
+                : {}),
+            }
+          : pick({
+              k: "b",
+              a: "base",
+              ...(QA.sel.lead && leadOn
+                ? {
+                    t: "lead",
+                  }
+                : {}),
+            });
         const mainL = `${base}${heal && tgt ? ` → ${nmOf(b, tgt)}` : QA.sel.lead && leadOn ? " → вожак" : ""}${side && !heal ? ` · ${SIDE_BTN[side]}` : ""}`;
 
         const T = b.turn,
@@ -2384,7 +2925,10 @@
             );
         rows.push(
           qaBtn(
-            { ...mainP, _l: mainL },
+            {
+              ...mainP,
+              _l: mainL,
+            },
             `${heal ? "✚" : base === "выстрел" ? "🏹" : base === "магия" ? "✨" : "⚔️"} ${esc(mainL)}`,
             `main big${tOk("base") ? " ok" : ""}`,
             !!T,
@@ -2393,7 +2937,11 @@
         if (role === "priest")
           rows.push(
             qaBtn(
-              pick({ k: "b", a: "melee", _l: "удар" }),
+              pick({
+                k: "b",
+                a: "melee",
+                _l: "удар",
+              }),
               "⚔️ удар",
               tOk("melee") ? "ok" : "",
               !!T,
@@ -2403,7 +2951,11 @@
         if (role === "priest")
           rows.push(
             qaBtn(
-              pick({ k: "b", a: "magic", _l: "магия" }),
+              pick({
+                k: "b",
+                a: "magic",
+                _l: "магия",
+              }),
               "✨ магия",
               tOk("magic") ? "ok" : "",
               !!T,
@@ -2413,11 +2965,27 @@
           const s = skName(w),
             hk = kind === "heal",
             o = hk
-              ? { k: "b", a: "sk", w, ...(tgt ? { t: tgt } : {}) }
-              : pick({ k: "b", a: "sk", w });
+              ? {
+                  k: "b",
+                  a: "sk",
+                  w,
+                  ...(tgt
+                    ? {
+                        t: tgt,
+                      }
+                    : {}),
+                }
+              : pick({
+                  k: "b",
+                  a: "sk",
+                  w,
+                });
           rows.push(
             qaBtn(
-              { ...o, _l: w + (hk && tgt ? ` → ${nmOf(b, tgt)}` : "") },
+              {
+                ...o,
+                _l: w + (hk && tgt ? ` → ${nmOf(b, tgt)}` : ""),
+              },
               `${s ? s.icon + " " : ""}${esc(w)}${cd ? `<small>через ${cd} ${plural(cd, "ход", "хода", "ходов")}</small>` : "<small>готово</small>"}`,
               cd ? "cd" : tOk(w) ? "sk ok" : "sk",
               !!cd || !!T,
@@ -2430,7 +2998,25 @@
         if (healAny) {
           const me = X.login(),
             al = (b.low || []).filter((x) => x[0] !== me).slice(0, 6);
-          body += `<div class="qa-sel" role="group" aria-label="Кого лечить"><span>Кого лечить:</span>${[["", "самого раненого"], [me, "себя"], ...al.map((x) => [x[0], `${x[1]} · ${pct(x[2])}%`])].map(([l, t]) => `<button type="button" class="qa-c${tgt === l ? " on" : ""}" data-qsel="t|${esc(l)}" aria-pressed="${tgt === l}">${esc(t)}</button>`).join("")}</div>`;
+          body += `<div class="qa-sel" role="group" aria-label="Кого лечить"><span>Кого лечить:</span>${[
+            [
+              "",
+              "самого раненого",
+            ],
+            [
+              me,
+              "себя",
+            ],
+            ...al.map((x) => [
+              x[0],
+              `${x[1]} · ${pct(x[2])}%`,
+            ]),
+          ]
+            .map(
+              ([l, t]) =>
+                `<button type="button" class="qa-c${tgt === l ? " on" : ""}" data-qsel="t|${esc(l)}" aria-pressed="${tgt === l}">${esc(t)}</button>`,
+            )
+            .join("")}</div>`;
         }
         if (leadOn)
           body += `<div class="qa-sel" role="group" aria-label="Цель удара"><span>Цель:</span><button type="button" class="qa-c${!QA.sel.lead ? " on" : ""}" data-qsel="lead|0" aria-pressed="${!QA.sel.lead}">рядовые</button><button type="button" class="qa-c${QA.sel.lead ? " on" : ""}" data-qsel="lead|1" aria-pressed="${QA.sel.lead}">вожак</button></div>`;
@@ -2481,27 +3067,55 @@
         continue;
       const f = food.get(it.id);
       if (f) f.n++;
-      else food.set(it.id, { it, n: 1 });
+      else
+        food.set(it.id, {
+          it,
+          n: 1,
+        });
     }
     const eatCd = h.eatUntil && h.eatUntil > X.now() ? h.eatUntil : 0;
     const eff = (e) =>
-      [e.heal ? `+${e.heal} ❤` : "", e.buff ? `${stRu(e.buff.stat)} +${e.buff.add}` : ""]
+      [
+        e.heal ? `+${e.heal} ❤` : "",
+        e.buff ? `${stRu(e.buff.stat)} +${e.buff.add}` : "",
+      ]
         .filter(Boolean)
         .join(" · ");
-    const fl = [...food.values()]
+    const fl = [
+      ...food.values(),
+    ]
       .slice(0, 6)
       .map(
         ({ it, n }) =>
-          `<li><span class="qa-fi">${qaArt(it)}</span><span class="qa-fn"><b>${esc(it.name)}${n > 1 ? ` ×${n}` : ""}</b><small>${esc(eff(it.effect))}</small></span>${h.ghost ? "" : `<button type="button" class="qa-b sm" data-qa="${qaData({ k: "eat", uid: it.uid })}"${eatCd ? " disabled" : ""}>${it.slot === "potion" || it.drink ? "Выпить" : "Съесть"}</button>`}</li>`,
+          `<li><span class="qa-fi">${qaArt(it)}</span><span class="qa-fn"><b>${esc(it.name)}${n > 1 ? ` ×${n}` : ""}</b><small>${esc(eff(it.effect))}</small></span>${
+            h.ghost
+              ? ""
+              : `<button type="button" class="qa-b sm" data-qa="${qaData({
+                  k: "eat",
+                  uid: it.uid,
+                })}"${eatCd ? " disabled" : ""}>${it.slot === "potion" || it.drink ? "Выпить" : "Съесть"}</button>`
+          }</li>`,
       )
       .join("");
-    QA.rtEnd = Math.min(...[eatCd || Infinity, ...bf.map((x) => +x[3])]);
+    QA.rtEnd = Math.min(
+      ...[
+        eatCd || Infinity,
+        ...bf.map((x) => +x[3]),
+      ],
+    );
 
     const items = h.items || [],
       worn = items.filter((it) => it.on).slice(0, 8),
       bag = items.filter((it) => !it.on).slice(0, 40);
     const cell = (it, eat) =>
-      `<li${it.rarity ? ` data-r="${esc(it.rarity)}"` : ""}>${eat && !h.ghost ? `<button type="button" class="q-bi" data-qa="${qaData({ k: "eat", uid: it.uid })}"${eatCd ? " disabled" : ""} aria-label="${esc((it.slot === "potion" || it.drink ? "Выпить: " : "Съесть: ") + it.name)}">` : `<span class="q-bi" role="img" aria-label="${esc(it.name)}">`}${qaArt(it)}${it.n > 1 ? `<i>×${+it.n}</i>` : ""}${eat && !h.ghost ? "</button>" : "</span>"}</li>`;
+      `<li${it.rarity ? ` data-r="${esc(it.rarity)}"` : ""}>${
+        eat && !h.ghost
+          ? `<button type="button" class="q-bi" data-qa="${qaData({
+              k: "eat",
+              uid: it.uid,
+            })}"${eatCd ? " disabled" : ""} aria-label="${esc((it.slot === "potion" || it.drink ? "Выпить: " : "Съесть: ") + it.name)}">`
+          : `<span class="q-bi" role="img" aria-label="${esc(it.name)}">`
+      }${qaArt(it)}${it.n > 1 ? `<i>×${+it.n}</i>` : ""}${eat && !h.ghost ? "</button>" : "</span>"}</li>`;
     const isFood = (it) =>
       !it.wearable &&
       (it.slot === "food" || it.slot === "potion") &&
@@ -2547,14 +3161,24 @@
     let row = "";
     if (p === "in") {
       if (v.cm === false) return "";
-      row = qaBtn({ k: "leave", _l: "покинуть отряд" }, "Покинуть отряд", "warn");
+      row = qaBtn(
+        {
+          k: "leave",
+          _l: "покинуть отряд",
+        },
+        "Покинуть отряд",
+        "warn",
+      );
     } else if (p === "ghost")
       row = said ? "" : '<p class="muted">Твой герой - призрак: в поход - после воскрешения.</p>';
     else if (p === "q")
       row = said ? "" : '<p class="muted">Ты в очереди: вступишь, когда отряд остановится.</p>';
     else
       row = qaBtn(
-        { k: "join", _l: "вступить в поход" },
+        {
+          k: "join",
+          _l: "вступить в поход",
+        },
         v.cm === false ? "Встать в очередь в отряд" : "Вступить в поход",
         "main",
       );
@@ -2574,31 +3198,140 @@
     else if (E.look === "traveler")
       rows =
         E.st === "vote"
-          ? `<div class="qa-row">${qaBtn({ k: "ev", a: "help", _l: "помочь" }, "🤝 Помочь", E.my === "help" ? "main on" : "main", E.my === "help")}${qaBtn({ k: "ev", a: "rob", _l: "обобрать" }, "💰 Обобрать", E.my === "rob" ? "warn on" : "warn", E.my === "rob")}</div>${E.my ? `<p class="qa-st ok">${svgI("check", "ok")} твой выбор: ${E.my === "help" ? "помочь" : "обобрать"} - можно передумать</p>` : ""}`
+          ? `<div class="qa-row">${qaBtn(
+              {
+                k: "ev",
+                a: "help",
+                _l: "помочь",
+              },
+              "🤝 Помочь",
+              E.my === "help" ? "main on" : "main",
+              E.my === "help",
+            )}${qaBtn(
+              {
+                k: "ev",
+                a: "rob",
+                _l: "обобрать",
+              },
+              "💰 Обобрать",
+              E.my === "rob" ? "warn on" : "warn",
+              E.my === "rob",
+            )}</div>${E.my ? `<p class="qa-st ok">${svgI("check", "ok")} твой выбор: ${E.my === "help" ? "помочь" : "обобрать"} - можно передумать</p>` : ""}`
           : "";
     else if (E.look === "dice") {
       const h = X.hero() || {},
         mx = Math.max(5, Math.min(200, +E.purse || 200, h.money != null ? +h.money || 5 : 200));
       const bet = (QA.n.bet = Math.max(5, Math.min(mx, Math.round(+QA.n.bet || 30))));
-      const chips = [10, 30, 50, 100].filter((n) => n < mx).concat([mx]);
+      const chips = [
+        10,
+        30,
+        50,
+        100,
+      ]
+        .filter((n) => n < mx)
+        .concat([
+          mx,
+        ]);
       rows =
         (E.st === "on"
           ? `<div class="qa-bet"><label class="qa-bl"><span>Ставка</span><input type="range" class="qa-rng" data-qbet min="5" max="${mx}" step="5" value="${bet}" aria-label="Ставка в костях"${E.used >= 3 ? " disabled" : ""}><b data-qbetv>${X.money(bet)}</b></label>` +
             `<div class="qa-sel" role="group" aria-label="Быстрая ставка">${chips.map((n) => `<button type="button" class="qa-c${n === bet ? " on" : ""}" data-qsel="bet|${n}" aria-pressed="${n === bet}">${n === mx && n !== 10 && n !== 30 && n !== 50 && n !== 100 ? "макс" : n}</button>`).join("")}</div></div>` +
-            `<div class="qa-row">${qaBtn({ k: "ev", a: "bet", n: bet, _l: "ставка " + bet }, `🎲 Играть · <span data-qbetb>${X.money(bet)}</span>`, "main big", E.used >= 3)}</div><p class="muted">Твой d20 против бродяги · игр ${E.used} из 3</p>`
+            `<div class="qa-row">${qaBtn(
+              {
+                k: "ev",
+                a: "bet",
+                n: bet,
+                _l: "ставка " + bet,
+              },
+              `🎲 Играть · <span data-qbetb>${X.money(bet)}</span>`,
+              "main big",
+              E.used >= 3,
+            )}</div><p class="muted">Твой d20 против бродяги · игр ${E.used} из 3</p>`
           : '<p class="muted">Бродяга больше не играет.</p>') +
         (E.gm && E.gm.length
           ? `<ul class="q-dice" aria-label="Твои игры">${E.gm.map(([me, him, r, n]) => `<li class="${r}"><span>🎲${me} против 🎲${him}</span><b>${r === "win" ? `выиграл ${X.money(n)}` : r === "tie" ? "ничья - ставка вернулась" : `проиграл ${X.money(n)}`}</b></li>`).join("")}</ul>`
           : "");
     } else if (E.look === "well")
-      rows = `<div class="qa-row">${qaBtn({ k: "ev", a: "coin", _l: "монета" }, `🪙 Бросить монету · ${X.money(10)}`, "main", E.filled || E.used >= 3)}</div><p class="muted">Брошено тобой ${E.used} из 3${E.filled ? " · колодец полон" : ""}</p>`;
+      rows = `<div class="qa-row">${qaBtn(
+        {
+          k: "ev",
+          a: "coin",
+          _l: "монета",
+        },
+        `🪙 Бросить монету · ${X.money(10)}`,
+        "main",
+        E.filled || E.used >= 3,
+      )}</div><p class="muted">Брошено тобой ${E.used} из 3${E.filled ? " · колодец полон" : ""}</p>`;
     else if (E.look === "priest") {
       const P = E.prices || {};
       rows =
-        `<div class="qa-sel" role="group" aria-label="Дар"><span>Дар в чашу:</span>${[20, 50, 100, 500].map((n) => `<button type="button" class="qa-c${QA.n.don === n ? " on" : ""}" data-qsel="don|${n}" aria-pressed="${QA.n.don === n}">${X.money(n)}</button>`).join("")}</div>` +
-        `<div class="qa-row">${qaBtn({ k: "ev", a: "donate", n: QA.n.don, _l: `пожертвовать ${QA.n.don}` }, "🕯 Пожертвовать", "main")}${qaBtn({ k: "ev", a: "heal", _l: "исцелить" }, `✚ Исцелить · ${X.money(P.heal || 0)}`, "", !!(E.done && E.done.heal))}${E.cursed ? qaBtn({ k: "ev", a: "cleanse", _l: "очистить" }, `✨ Очистить · ${X.money(P.cleanse || 0)}`, "", !!(E.done && E.done.cleanse)) : ""}${qaBtn({ k: "ev", a: "bless", _l: "благословить" }, `🙏 Благословить · ${X.money(P.bless || 0)}`, "", !!(E.done && E.done.bless))}</div>` +
+        `<div class="qa-sel" role="group" aria-label="Дар"><span>Дар в чашу:</span>${[
+          20,
+          50,
+          100,
+          500,
+        ]
+          .map(
+            (n) =>
+              `<button type="button" class="qa-c${QA.n.don === n ? " on" : ""}" data-qsel="don|${n}" aria-pressed="${QA.n.don === n}">${X.money(n)}</button>`,
+          )
+          .join("")}</div>` +
+        `<div class="qa-row">${qaBtn(
+          {
+            k: "ev",
+            a: "donate",
+            n: QA.n.don,
+            _l: `пожертвовать ${QA.n.don}`,
+          },
+          "🕯 Пожертвовать",
+          "main",
+        )}${qaBtn(
+          {
+            k: "ev",
+            a: "heal",
+            _l: "исцелить",
+          },
+          `✚ Исцелить · ${X.money(P.heal || 0)}`,
+          "",
+          !!(E.done && E.done.heal),
+        )}${
+          E.cursed
+            ? qaBtn(
+                {
+                  k: "ev",
+                  a: "cleanse",
+                  _l: "очистить",
+                },
+                `✨ Очистить · ${X.money(P.cleanse || 0)}`,
+                "",
+                !!(E.done && E.done.cleanse),
+              )
+            : ""
+        }${qaBtn(
+          {
+            k: "ev",
+            a: "bless",
+            _l: "благословить",
+          },
+          `🙏 Благословить · ${X.money(P.bless || 0)}`,
+          "",
+          !!(E.done && E.done.bless),
+        )}</div>` +
         ((E.ghosts || []).length
-          ? `<div class="qa-sel" role="group" aria-label="Воскресить"><span>Воскресить · ${X.money(P.revive || 0)}:</span>${E.ghosts.map((g) => qaBtn({ k: "ev", a: "revive", t: g[0], _l: `воскресить ${g[1]}` }, esc(g[1]), "qa-c")).join("")}</div>`
+          ? `<div class="qa-sel" role="group" aria-label="Воскресить"><span>Воскресить · ${X.money(P.revive || 0)}:</span>${E.ghosts
+              .map((g) =>
+                qaBtn(
+                  {
+                    k: "ev",
+                    a: "revive",
+                    t: g[0],
+                    _l: `воскресить ${g[1]}`,
+                  },
+                  esc(g[1]),
+                  "qa-c",
+                ),
+              )
+              .join("")}</div>`
           : "") +
         '<p class="muted">Обряд проводится, когда в чаше хватает монет.</p>';
     }
@@ -2610,7 +3343,24 @@
     );
   }
 
-  const HW_STEP = { l: ["влево", "л"], r: ["вправо", "п"], j: ["прыг", "в"], c: ["хлоп", "х"] };
+  const HW_STEP = {
+    l: [
+      "влево",
+      "л",
+    ],
+    r: [
+      "вправо",
+      "п",
+    ],
+    j: [
+      "прыг",
+      "в",
+    ],
+    c: [
+      "хлоп",
+      "х",
+    ],
+  };
   const HW_SVG = {
     l: '<path d="M20 12H5M11 5l-7 7 7 7"/>',
     r: '<path d="M4 12h15M13 5l7 7-7 7"/>',
@@ -2621,17 +3371,50 @@
     HW_SVG[k] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${HW_SVG[k]}</svg>` : "?";
 
   const HW_ING = {
-    mushroom: ["🍄", "мухомор"],
-    eye: ["👁", "глаз"],
-    wing: ["🦇", "крыло"],
-    pumpkin: ["🎃", "тыква"],
-    tooth: ["🦷", "зуб"],
-    web: ["🕸", "паутина"],
-    bone: ["🦴", "кость"],
-    frog: ["🐸", "лягушка"],
-    candle: ["🕯", "свеча"],
-    herb: ["🌿", "полынь"],
-    tail: ["🐀", "хвост"],
+    mushroom: [
+      "🍄",
+      "мухомор",
+    ],
+    eye: [
+      "👁",
+      "глаз",
+    ],
+    wing: [
+      "🦇",
+      "крыло",
+    ],
+    pumpkin: [
+      "🎃",
+      "тыква",
+    ],
+    tooth: [
+      "🦷",
+      "зуб",
+    ],
+    web: [
+      "🕸",
+      "паутина",
+    ],
+    bone: [
+      "🦴",
+      "кость",
+    ],
+    frog: [
+      "🐸",
+      "лягушка",
+    ],
+    candle: [
+      "🕯",
+      "свеча",
+    ],
+    herb: [
+      "🌿",
+      "полынь",
+    ],
+    tail: [
+      "🐀",
+      "хвост",
+    ],
   };
   const HW_ST = {
     vote: "чат решает",
@@ -2645,7 +3428,10 @@
     input: "повтори цепочку",
     done: "итог",
   };
-  const HWC = { id: "", ch: [] };
+  const HWC = {
+    id: "",
+    ch: [],
+  };
 
   const hwBtn = (label, line, cls, dis) =>
     `<button type="button" class="qa-b ${cls || ""}${lineSt(line)}" data-qpb="${esc(line)}" data-qpbc=""${dis ? " disabled" : ""}>${label}</button>`;
@@ -2686,7 +3472,10 @@
       body += how + `<p class="muted">${can ? where : "Участвует только отряд Изнанки"}</p>`;
     let rows = "";
     if (E.look === "trick") {
-      const V = E.vt || { sweet: 0, trick: 0 },
+      const V = E.vt || {
+          sweet: 0,
+          trick: 0,
+        },
         n = Math.max(1, V.sweet + V.trick);
       rows += `<div class="q-hwv"><div class="s"><i style="width:${Math.round((V.sweet / n) * 100)}%"></i><span>🍬 сладость · ${V.sweet}</span></div><div class="t"><i style="width:${Math.round((V.trick / n) * 100)}%"></i><span>👻 гадость · ${V.trick}</span></div></div>`;
       if (!done)
@@ -2750,13 +3539,29 @@
         sq = E.sq || [],
         seq = E.seq || [];
       if (E.st === "show")
-        rows += `<div class="q-hwd" aria-live="polite">${Array.from({ length: L }, (_, i) => hwCell(sq[i] && sq[i][0], sq[i] ? (i === sq.length - 1 ? "on now" : "on") : "")).join("")}</div>${sq.length ? `<p class="q-big q-hwl">Запомни: <b>${esc(hwWords(sq.map((x) => x[0])))}</b>${sq.length < L ? " …" : ""}</p>` : ""}`;
+        rows += `<div class="q-hwd" aria-live="polite">${Array.from(
+          {
+            length: L,
+          },
+          (_, i) => hwCell(sq[i] && sq[i][0], sq[i] ? (i === sq.length - 1 ? "on now" : "on") : ""),
+        ).join(
+          "",
+        )}</div>${sq.length ? `<p class="q-big q-hwl">Запомни: <b>${esc(hwWords(sq.map((x) => x[0])))}</b>${sq.length < L ? " …" : ""}</p>` : ""}`;
       else if (E.st === "input") {
         const build = !my && qa && can;
 
         if (!my)
           rows += `<p class="q-hwl">Все ${L} па по порядку - одним сообщением, через пробел. Буквами можно: <b>л</b> - влево, <b>п</b> - вправо, <b>в</b> - прыг, <b>х</b> - хлоп</p>`;
-        rows += `${build ? "" : `<div class="q-hwd">${Array.from({ length: L }, () => hwCell("", "")).join("")}</div>`}<p class="muted">Верно: <b>${+E.okN || 0}</b> · мимо: <b>${+E.badN || 0}</b></p>`;
+        rows += `${
+          build
+            ? ""
+            : `<div class="q-hwd">${Array.from(
+                {
+                  length: L,
+                },
+                () => hwCell("", ""),
+              ).join("")}</div>`
+        }<p class="muted">Верно: <b>${+E.okN || 0}</b> · мимо: <b>${+E.badN || 0}</b></p>`;
         if (my)
           rows +=
             my === "ok"
@@ -2766,7 +3571,12 @@
           const ch = HWC.ch,
             line = ch.map((k) => HW_STEP[k][0]).join(" ");
           rows +=
-            `<div class="q-hwc" aria-live="polite"><span class="muted">Твоя цепочка · ${ch.length} из ${L}</span><div class="q-hwd">${Array.from({ length: L }, (_, i) => hwCell(ch[i] || "", ch[i] ? "on" : "")).join("")}</div></div>` +
+            `<div class="q-hwc" aria-live="polite"><span class="muted">Твоя цепочка · ${ch.length} из ${L}</span><div class="q-hwd">${Array.from(
+              {
+                length: L,
+              },
+              (_, i) => hwCell(ch[i] || "", ch[i] ? "on" : ""),
+            ).join("")}</div></div>` +
             `<div class="qa-row q-hwb">${Object.entries(HW_STEP)
               .map(
                 ([k, [nm, ab]]) =>
@@ -2792,7 +3602,11 @@
     );
   }
 
-  const PZ_ST = { show: "смотри на стрим", answer: "отвечай", done: "итог" };
+  const PZ_ST = {
+    show: "смотри на стрим",
+    answer: "отвечай",
+    done: "итог",
+  };
   const PZ_RUNE = {
     R: '<path d="M9 20V4h5a4 4 0 0 1 0 8H9l7 8"/>',
     T: '<path d="M9 3v18M9 7l6 4-6 4"/>',
@@ -2866,7 +3680,12 @@
     } else if (P.kind === "letter")
       rows += `<p class="q-pzl"><b>${esc(String(P.letter || "").toUpperCase())}</b></p><p>Слов: <b>${+P.got || 0}</b> из ${+P.goal || 0}${M.words ? ` · твоих: <b>${M.words}</b>` : ""}</p>${(P.words || []).length ? `<p class="q-pzw">${P.words.map((w) => `<span>${esc(w)}</span>`).join("")}</p>` : ""}`;
     else if (P.kind === "scales") {
-      const S = P.sums || [0, 0, 0, 0];
+      const S = P.sums || [
+        0,
+        0,
+        0,
+        0,
+      ];
       rows += `<p class="q-big">Левая плита должна быть ${esc(P.rt || "")}</p><p class="q-pzsc"><span>лево <b>${S[0]}</b><small>${S[2]} чел.</small></span><span>право <b>${S[1]}</b><small>${S[3]} чел.</small></span></p><p class="muted">Вес героя: легионер и паладин - 3, новобранец, лучник, разбойник - 2, маг, жрец, некромант - 1</p>`;
       if (qa && can && !done)
         rows += `<div class="qa-row q-pzn">${(P.bt || []).map((b) => hwBtn(esc(b[0]), b[1], (M.ans === "l" && b[1] === "лево") || (M.ans === "r" && b[1] === "право") ? "on big" : b[1] === "сойти" ? "big" : "main big")).join("")}</div>`;
@@ -2891,9 +3710,18 @@
   }
 
   const GOB_GN = {
-    shell: ["🥤", "Напёрстки"],
-    coin: ["🪙", "Орёл или решка"],
-    hilo: ["🃏", "Больше или меньше"],
+    shell: [
+      "🥤",
+      "Напёрстки",
+    ],
+    coin: [
+      "🪙",
+      "Орёл или решка",
+    ],
+    hilo: [
+      "🃏",
+      "Больше или меньше",
+    ],
   };
   const GOB_ST = {
     ask: "сыграем?",
@@ -2920,7 +3748,15 @@
     const E = v.ev,
       qa = qaOn() && !!X.say,
       can = v.party === "in",
-      me = E.me || ["", 0, "", "", 0, 0, 0],
+      me = E.me || [
+        "",
+        0,
+        "",
+        "",
+        0,
+        0,
+        0,
+      ],
       done = E.st === "done";
     const tm = !done && E.until ? ` · <span data-until="${E.until}"></span> с` : "";
     const h = `<div class="q-stage"><b>${esc(E.icon)} ${esc(E.name)}${tm}</b><span>${E.g ? `игра ${E.g} из 3 · ` : ""}${esc(GOB_ST[E.st] || "")}</span></div>`;
@@ -2929,7 +3765,10 @@
       rows += `<p class="q-big q-hwh">${esc(E.how)}</p><p class="muted">${can ? (qa ? "Кнопки ниже = команды чата, чат тоже работает" : "Пиши в чат") : "Играет только отряд - можно смотреть"}</p>`;
     const R = E.round;
     if (E.st === "ask") {
-      const V = E.votes || { yes: 0, no: 0 },
+      const V = E.votes || {
+          yes: 0,
+          no: 0,
+        },
         n = Math.max(1, V.yes + V.no);
       rows += `<div class="q-hwv"><div class="s"><i style="width:${Math.round((V.yes / n) * 100)}%"></i><span>👍 да · ${V.yes}</span></div><div class="t"><i style="width:${Math.round((V.no / n) * 100)}%"></i><span>👎 нет · ${V.no}</span></div></div>`;
       if (me[0])
@@ -2945,11 +3784,42 @@
         const hm = X.hero() || {},
           have = hm.money != null ? Math.max(0, Math.floor(+hm.money || 0)) : E.cap,
           mx = Math.min(E.cap, have);
-        const sums = [10, 30, 50, 100]
+        const sums = [
+          10,
+          30,
+          50,
+          100,
+        ]
           .filter((n) => n >= E.min && n < mx)
-          .concat(mx >= E.min ? [mx] : []);
+          .concat(
+            mx >= E.min
+              ? [
+                  mx,
+                ]
+              : [],
+          );
         rows += sums.length
-          ? `<div class="qa-row q-gfb" role="group" aria-label="Ставка">${sums.map((n) => hwBtn(`🪙 ${X.money(n)}${n === mx && ![10, 30, 50, 100].includes(n) ? "<small>максимум</small>" : ""}`, `ставка ${n}`, n === 30 ? "main" : "")).join("")}</div><p class="muted">Другая сумма - строкой: «ставка N» (от ${X.money(E.min)} до ${X.money(E.cap)})</p>`
+          ? `<div class="qa-row q-gfb" role="group" aria-label="Ставка">${sums
+              .map((n) =>
+                hwBtn(
+                  `🪙 ${X.money(n)}${
+                    n === mx &&
+                    ![
+                      10,
+                      30,
+                      50,
+                      100,
+                    ].includes(n)
+                      ? "<small>максимум</small>"
+                      : ""
+                  }`,
+                  `ставка ${n}`,
+                  n === 30 ? "main" : "",
+                ),
+              )
+              .join(
+                "",
+              )}</div><p class="muted">Другая сумма - строкой: «ставка N» (от ${X.money(E.min)} до ${X.money(E.cap)})</p>`
           : `<p class="muted">В кошельке меньше ${X.money(E.min)} - можно только смотреть</p>`;
       }
     } else if (E.st === "shuffle") {
@@ -3013,21 +3883,75 @@
         ? ""
         : `<div class="q-ncw"><span>Напечатай в строке внизу:</span>${wd(T.word, "big")}</div>`;
     else if (T.type === "ropes")
-      rows = `<div class="qa-row">${Array.from({ length: T.n || 0 }, (_, i) => qaBtn({ k: "tr", a: "rope", n: i + 1, _l: `резать ${i + 1}` }, `✂ ${i + 1}`)).join("")}</div>`;
+      rows = `<div class="qa-row">${Array.from(
+        {
+          length: T.n || 0,
+        },
+        (_, i) =>
+          qaBtn(
+            {
+              k: "tr",
+              a: "rope",
+              n: i + 1,
+              _l: `резать ${i + 1}`,
+            },
+            `✂ ${i + 1}`,
+          ),
+      ).join("")}</div>`;
     else if (T.type === "ceiling")
       rows = T.acted
         ? SCH
-          ? qaBtn({ k: "tr", a: "hold" }, "🙌 Держу!", "ok big", true)
+          ? qaBtn(
+              {
+                k: "tr",
+                a: "hold",
+              },
+              "🙌 Держу!",
+              "ok big",
+              true,
+            )
           : ""
-        : qaBtn({ k: "tr", a: "hold", _l: "держу" }, "🙌 Держу!", "urge big");
+        : qaBtn(
+            {
+              k: "tr",
+              a: "hold",
+              _l: "держу",
+            },
+            "🙌 Держу!",
+            "urge big",
+          );
     else if (T.type === "bait")
       rows = T.taker
         ? '<p class="muted">Сундук уже открывают.</p>'
-        : qaBtn({ k: "tr", a: "take", _l: "взять" }, "🧰 Взять", "main big");
+        : qaBtn(
+            {
+              k: "tr",
+              a: "take",
+              _l: "взять",
+            },
+            "🧰 Взять",
+            "main big",
+          );
     else if (T.type === "share")
       rows = T.acted
         ? ""
-        : `<div class="qa-row">${qaBtn({ k: "tr", a: "eq", _l: "поровну" }, "🤝 Поровну", "main")}${qaBtn({ k: "tr", a: "me", _l: "себе" }, "💰 Себе", "warn")}</div><p class="muted">Решение одно - передумать нельзя</p>`;
+        : `<div class="qa-row">${qaBtn(
+            {
+              k: "tr",
+              a: "eq",
+              _l: "поровну",
+            },
+            "🤝 Поровну",
+            "main",
+          )}${qaBtn(
+            {
+              k: "tr",
+              a: "me",
+              _l: "себе",
+            },
+            "💰 Себе",
+            "warn",
+          )}</div><p class="muted">Решение одно - передумать нельзя</p>`;
     else if (T.type === "code" && T.rd2) rows = qaRune2(T);
     else if ((T.type === "code" || T.type === "plates") && !(T.type === "plates" && T.acted)) {
       const max = T.type === "code" ? T.max || 9 : 9,
@@ -3035,8 +3959,26 @@
         d = QA.dig;
       rows =
         `<div class="qa-dig" aria-live="polite"><b>${d ? esc(d.split("").join(" ")) : "…"}</b><span class="muted">${need ? `${need} разных цифр 1–${max}` : "путь - цифры плит по порядку"}</span></div>` +
-        `<div class="qa-pad">${Array.from({ length: max }, (_, i) => `<button type="button" class="qa-c" data-qdig="${i + 1}"${need && (d.length >= need || d.includes(String(i + 1))) ? " disabled" : ""}>${i + 1}</button>`).join("")}<button type="button" class="qa-c" data-qdig="<" aria-label="Стереть">⌫</button></div>` +
-        `<div class="qa-row">${qaBtn({ k: "tr", a: T.type === "code" ? "code" : "path", s: "#dig", _l: `${T.type === "code" ? "код" : "путь"} ${d}` }, T.type === "code" ? "Ввести код" : "Пройти", "main", need ? d.length !== need : d.length < 2)}</div>`;
+        `<div class="qa-pad">${Array.from(
+          {
+            length: max,
+          },
+          (_, i) =>
+            `<button type="button" class="qa-c" data-qdig="${i + 1}"${need && (d.length >= need || d.includes(String(i + 1))) ? " disabled" : ""}>${i + 1}</button>`,
+        ).join(
+          "",
+        )}<button type="button" class="qa-c" data-qdig="<" aria-label="Стереть">⌫</button></div>` +
+        `<div class="qa-row">${qaBtn(
+          {
+            k: "tr",
+            a: T.type === "code" ? "code" : "path",
+            s: "#dig",
+            _l: `${T.type === "code" ? "код" : "путь"} ${d}`,
+          },
+          T.type === "code" ? "Ввести код" : "Пройти",
+          "main",
+          need ? d.length !== need : d.length < 2,
+        )}</div>`;
 
       if (T.type === "code" && T.best && T.best.length)
         rows = `<div class="q-code"><div>${rows}</div><aside class="q-best" aria-label="Лучшие попытки"><b>Лучшие попытки</b><ol>${T.best
@@ -3057,9 +3999,28 @@
     const R = T.rd2,
       mx = +T.per || 3;
     if (R.ph === "vote") {
-      const V = R.vote || { take: 0, next: 0 };
+      const V = R.vote || {
+        take: 0,
+        next: 0,
+      };
       return (
-        `<div class="qa-row">${qaBtn({ k: "tr", a: "keep", _l: "забрать" }, `💰 Забрать${R.my === "take" ? " ✓" : ""}`, R.my === "take" ? "ok" : "main")}${qaBtn({ k: "tr", a: "next", _l: "дальше" }, `🚪 Дальше · награда ×2${R.my === "next" ? " ✓" : ""}`, R.my === "next" ? "ok" : "warn")}</div>` +
+        `<div class="qa-row">${qaBtn(
+          {
+            k: "tr",
+            a: "keep",
+            _l: "забрать",
+          },
+          `💰 Забрать${R.my === "take" ? " ✓" : ""}`,
+          R.my === "take" ? "ok" : "main",
+        )}${qaBtn(
+          {
+            k: "tr",
+            a: "next",
+            _l: "дальше",
+          },
+          `🚪 Дальше · награда ×2${R.my === "next" ? " ✓" : ""}`,
+          R.my === "next" ? "ok" : "warn",
+        )}</div>` +
         `<p class="muted">Забрать: ${V.take} · дальше: ${V.next} · голос можно сменить. Вторая дверь - вдвое больше рун, попытки те же (у тебя ${R.left} из ${mx}); не откроем - потеряем всё</p>`
       );
     }
@@ -3078,8 +4039,26 @@
       left <= 0
         ? '<p class="muted">Попытки кончились - смотри, как справится отряд.</p>'
         : `<div class="qa-dig${need > 8 ? " long" : ""}" aria-live="polite"><b>${d ? esc(d) : "…"}</b><span class="muted">${d.length} из ${need} · цифры 1–${max}</span></div>` +
-          `<div class="qa-pad">${Array.from({ length: max }, (_, i) => `<button type="button" class="qa-c" data-qdig="${i + 1}"${d.length >= need ? " disabled" : ""}>${i + 1}</button>`).join("")}<button type="button" class="qa-c" data-qdig="<" aria-label="Стереть">⌫</button></div>` +
-          `<div class="qa-row">${qaBtn({ k: "tr", a: "code", s: "#dig", _l: `код ${d}` }, "Ввести код", "main", d.length !== need)}</div>`;
+          `<div class="qa-pad">${Array.from(
+            {
+              length: max,
+            },
+            (_, i) =>
+              `<button type="button" class="qa-c" data-qdig="${i + 1}"${d.length >= need ? " disabled" : ""}>${i + 1}</button>`,
+          ).join(
+            "",
+          )}<button type="button" class="qa-c" data-qdig="<" aria-label="Стереть">⌫</button></div>` +
+          `<div class="qa-row">${qaBtn(
+            {
+              k: "tr",
+              a: "code",
+              s: "#dig",
+              _l: `код ${d}`,
+            },
+            "Ввести код",
+            "main",
+            d.length !== need,
+          )}</div>`;
     if (T.best && T.best.length)
       rows = `<div class="q-code"><div>${rows}</div><aside class="q-best${need > 8 ? " long" : ""}" aria-label="Лучшие попытки"><b>Лучшие попытки</b><ol>${T.best
         .map(
@@ -3110,7 +4089,10 @@
     const B = QB();
     if (!B) return "";
     try {
-      return B.foe(type, 170, 225, 1, { boss: !!boss, flip: !!flip });
+      return B.foe(type, 170, 225, 1, {
+        boss: !!boss,
+        flip: !!flip,
+      });
     } catch (e) {
       return "";
     }
@@ -3136,7 +4118,9 @@
           [
             `<svg xmlns="http://www.w3.org/2000/svg" width="340" height="240" viewBox="0 0 340 240" overflow="visible">${g}</svg>`,
           ],
-          { type: "image/svg+xml" },
+          {
+            type: "image/svg+xml",
+          },
         ),
       );
     } catch (e) {
@@ -3182,7 +4166,15 @@
     return `<figure class="ql-sc q-msch"><svg viewBox="0 0 ${SKW} ${SKH}" role="img" aria-label="${esc(r.label || r.cap || "Схема механики")}">${r.svg}</svg>${r.cap ? `<figcaption><span>${esc(r.cap)}</span></figcaption>` : ""}</figure>`;
   }
 
-  function schemeMark(kind, c, t, d = [1, 0]) {
+  function schemeMark(
+    kind,
+    c,
+    t,
+    d = [
+      1,
+      0,
+    ],
+  ) {
     const [x, y] = c,
       T = (s) => (s ? `<text class="zt" x="${x + 74}" y="${y - 46}">${esc(s)}</text>` : "");
     if (kind === "trap")
@@ -3250,33 +4242,101 @@
   window.LGQuestSchemes = {
     add: schemeAdd,
     has: (id) => MSCH.has(String(id)),
-    ids: () => [...MSCH.keys()],
+    ids: () => [
+      ...MSCH.keys(),
+    ],
     of: schemeFor,
     fig: schemeFig,
   };
 
   const SK_POS = {
-    1: [18, 40],
-    2: [70, 40],
-    3: [18, 96],
-    4: [70, 96],
-    5: [246, 40],
-    6: [298, 40],
-    7: [246, 96],
-    8: [298, 96],
-    10: [180, 68],
-    9: [180, 132],
+    1: [
+      18,
+      40,
+    ],
+    2: [
+      70,
+      40,
+    ],
+    3: [
+      18,
+      96,
+    ],
+    4: [
+      70,
+      96,
+    ],
+    5: [
+      246,
+      40,
+    ],
+    6: [
+      298,
+      40,
+    ],
+    7: [
+      246,
+      96,
+    ],
+    8: [
+      298,
+      96,
+    ],
+    10: [
+      180,
+      68,
+    ],
+    9: [
+      180,
+      132,
+    ],
   };
   const SK_LOOK = {
-    bad: ["#5a1a1a", "#ff5a4a", "удар"],
-    coin: ["#4a3a10", "#ffd84a", "монеты + удар"],
-    gold: ["#4a3a10", "#ffd84a", "монеты + 2 хода в золоте"],
-    safe: ["#173a24", "#5ad08a", "безопасно"],
-    chest: ["#3a2a14", "#d6aa3e", "сундучок"],
-    pull: ["#4a2010", "#ff8a3a", "тянет первыми"],
-    bank: ["#1c2a3a", "#7ab8ff", ""],
-    lock: ["#3a3010", "#ffd84a", "плита-замок"],
-    none: ["#1a1418", "#5a4a52", ""],
+    bad: [
+      "#5a1a1a",
+      "#ff5a4a",
+      "удар",
+    ],
+    coin: [
+      "#4a3a10",
+      "#ffd84a",
+      "монеты + удар",
+    ],
+    gold: [
+      "#4a3a10",
+      "#ffd84a",
+      "монеты + 2 хода в золоте",
+    ],
+    safe: [
+      "#173a24",
+      "#5ad08a",
+      "безопасно",
+    ],
+    chest: [
+      "#3a2a14",
+      "#d6aa3e",
+      "сундучок",
+    ],
+    pull: [
+      "#4a2010",
+      "#ff8a3a",
+      "тянет первыми",
+    ],
+    bank: [
+      "#1c2a3a",
+      "#7ab8ff",
+      "",
+    ],
+    lock: [
+      "#3a3010",
+      "#ffd84a",
+      "плита-замок",
+    ],
+    none: [
+      "#1a1418",
+      "#5a4a52",
+      "",
+    ],
   };
   const skMoney = (n) => {
     n = Math.max(0, Math.floor(+n || 0));
@@ -3316,10 +4376,25 @@
       '<g><rect x="158" y="2" width="44" height="26" rx="6" fill="#3a2a14" stroke="#d6aa3e" stroke-width="2"/><rect x="158" y="2" width="44" height="9" rx="4" fill="#d6aa3e"/><text x="180" y="40" text-anchor="middle" font-size="10" fill="#c9bfb8">сундук</text></g>';
     const banks =
       '<text x="66" y="156" text-anchor="middle" font-size="11" fill="#c9bfb8">левый берег</text><text x="294" y="156" text-anchor="middle" font-size="11" fill="#c9bfb8">правый берег</text><text x="180" y="112" text-anchor="middle" font-size="10" fill="#c9bfb8">мост - за оба</text>';
-    return `<svg class="q-skf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Поле Кургана-Сундука: берега 1-4 и 5-8, мост 10, плита-замок 9${my ? "; ты на площадке " + my : ""}" style="width:100%;max-width:420px;height:auto;display:block;margin:6px auto">${chest}${banks}${[1, 2, 3, 4, 5, 6, 7, 8, 10, 9].map(box).join("")}</svg>`;
+    return `<svg class="q-skf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Поле Кургана-Сундука: берега 1-4 и 5-8, мост 10, плита-замок 9${my ? "; ты на площадке " + my : ""}" style="width:100%;max-width:420px;height:auto;display:block;margin:6px auto">${chest}${banks}${[
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      9,
+    ]
+      .map(box)
+      .join("")}</svg>`;
   }
   const skLegend = (kinds) =>
-    `<p class="muted q-skl">${[...new Set(kinds)]
+    `<p class="muted q-skl">${[
+      ...new Set(kinds),
+    ]
       .filter((k) => SK_LOOK[k] && SK_LOOK[k][2])
       .map(
         (k) =>
@@ -3328,7 +4403,23 @@
       .join(" · ")}</p>`;
   const skAll = (kind, ex = []) =>
     Object.fromEntries(
-      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((n) => !ex.includes(n)).map((n) => [n, kind]),
+      [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+      ]
+        .filter((n) => !ex.includes(n))
+        .map((n) => [
+          n,
+          kind,
+        ]),
     );
   const skZ = (zones, kind) => {
     const z = skAll("safe");
@@ -3384,7 +4475,10 @@
     HSK13: (g, M, sk) =>
       skKey(sk, "Ключ повёрнут", "Повернёте - пасть захлопнется навсегда (победа)"),
     HSK8: (g, M) => ({
-      z: Object.assign(skAll("none"), { 9: "pull", 10: "pull" }),
+      z: Object.assign(skAll("none"), {
+        9: "pull",
+        10: "pull",
+      }),
       cap: "Жадный вдох",
       say: `Пиши слово с экрана${M.word ? ` «${M.word}»` : ""}. Не удержались - первыми затянет мост 10 и плиту 9`,
       extra: M.need != null ? skBar(M.got || 0, M.need, `Слово: ${M.got || 0} из ${M.need}`) : "",
@@ -3405,7 +4499,9 @@
       };
     },
     HSK11: (g, M) => ({
-      z: Object.assign(skAll("none"), { 9: "lock" }),
+      z: Object.assign(skAll("none"), {
+        9: "lock",
+      }),
       cap: "Котик в пасти",
       say: `Скиньтесь монетами из кошелька: «монета» (50 бронзы) или «монета N» (до 3 серебра). Или «пинок» с плиты-замка 9${M.tgn && M.tgn.length ? ` - спасти ${M.tgn[0]}` : ""}. Монеты сундук не вернёт`,
       extra:
@@ -3414,8 +4510,20 @@
           : "",
     }),
     HSK12: (g, M, sk) => ({
-      z: Object.assign(skAll("bank"), { 9: "none" }),
-      t: { 1: "Л", 2: "Л", 3: "Л", 4: "Л", 5: "П", 6: "П", 7: "П", 8: "П", 10: "Л+П" },
+      z: Object.assign(skAll("bank"), {
+        9: "none",
+      }),
+      t: {
+        1: "Л",
+        2: "Л",
+        3: "Л",
+        4: "Л",
+        5: "П",
+        6: "П",
+        7: "П",
+        8: "П",
+        10: "Л+П",
+      },
       cap: "Выкуп",
       say: "Пиши «плачу» со своего берега (мост - за оба). Откупился один берег - укусят другой; никто - оба",
       extra:
@@ -3425,11 +4533,15 @@
   };
 
   function skKey(sk, cap, win) {
-    const z = Object.assign(skAll("bank"), { 9: "lock" }),
+    const z = Object.assign(skAll("bank"), {
+        9: "lock",
+      }),
       per = sk.per || 0;
     return {
       z,
-      t: { 9: "9 🗝" },
+      t: {
+        9: "9 🗝",
+      },
       cap,
       say: `Пиши «ключ»: нужно по ${per} с каждого берега (мост - за оба) и хоть один на плите 9. ${win}`,
       extra:
@@ -3460,7 +4572,11 @@
         const g = c.g;
         if (!g || !g.sk) return null;
         const S0 = SK_SCHEMES[id](g, c.M || {}, g.sk || {});
-        return { html: skHtml(g, c.M), cap: S0.say, label: S0.cap };
+        return {
+          html: skHtml(g, c.M),
+          cap: S0.say,
+          label: S0.cap,
+        };
       });
 
   {
@@ -3479,21 +4595,48 @@
       (c) => {
         const bad = (c.M && c.M.zones) || [];
         return {
-          arena: { bad, safe: others(c, bad), marks: bad.map((n) => [n, kind, mark]) },
+          arena: {
+            bad,
+            safe: others(c, bad),
+            marks: bad.map((n) => [
+              n,
+              kind,
+              mark,
+            ]),
+          },
           legend: legend(LG.bad("опасно"), LG.safe(safeT)),
           cap,
         };
       };
-    const party = (x0 = 24, x1 = 150, n = 7) => skParty({ n: 8 }, x0, x1, SKG - 2, 0.85, n);
+    const party = (x0 = 24, x1 = 150, n = 7) =>
+      skParty(
+        {
+          n: 8,
+        },
+        x0,
+        x1,
+        SKG - 2,
+        0.85,
+        n,
+      );
     const ME = (c, t) => (c.me ? " Цель - ты: " + t : "");
 
     schemeAdd("HVB1", () => ({
       svg:
         skGround() +
         party() +
-        skHunter(250, SKG - 2, 1.5, { fl: -1, aim: true }) +
-        skHunter(305, SKG - 2, 1.7, { fl: -1, aim: true }) +
-        skHunter(360, SKG - 2, 1.5, { fl: -1, aim: true }) +
+        skHunter(250, SKG - 2, 1.5, {
+          fl: -1,
+          aim: true,
+        }) +
+        skHunter(305, SKG - 2, 1.7, {
+          fl: -1,
+          aim: true,
+        }) +
+        skHunter(360, SKG - 2, 1.5, {
+          fl: -1,
+          aim: true,
+        }) +
         `<path class="sk-l sk-dash" d="M244 150Q180 120 120 168M300 140Q200 110 90 160"/><path class="sk-arrow" d="M352 150L170 176M170 176l12-8M170 176l12 6"/><ellipse class="sk-trap" cx="70" cy="200" rx="18" ry="5"/>` +
         skT(240, 214, "траппер", "sk-tm") +
         skT(305, 226, "егерь", "sk-tm") +
@@ -3504,7 +4647,14 @@
     schemeAdd("HVB2", (c) => {
       const bad = (c.g && c.g.bite) || [];
       return {
-        arena: { bad, safe: [], marks: bad.map((n) => [n, "teeth"]) },
+        arena: {
+          bad,
+          safe: [],
+          marks: bad.map((n) => [
+            n,
+            "teeth",
+          ]),
+        },
         legend: legend(LG.bad("укус")),
         cap: "Волк кусает красную площадку - ранены те, кто там стоит",
       };
@@ -3514,7 +4664,15 @@
       const net = (c.M && c.M.nets) || [],
         bad = (c.M && c.M.zones) || [];
       return {
-        arena: { bad, net, safe: [], marks: bad.map((n) => [n, "bolt"]) },
+        arena: {
+          bad,
+          net,
+          safe: [],
+          marks: bad.map((n) => [
+            n,
+            "bolt",
+          ]),
+        },
         legend: legend(LG.net("сеть - пропустишь ход"), LG.bad("град - урон")),
         cap: "Безопасной площадки нет: выбирай - сеть (ход пропустишь) или красная (урон)",
       };
@@ -3527,7 +4685,9 @@
       svg:
         skGround() +
         party(24, 170, 8) +
-        skHunter(320, SKG - 2, 1.7, { fl: -1 }) +
+        skHunter(320, SKG - 2, 1.7, {
+          fl: -1,
+        }) +
         '<path class="sk-s" d="M210 40h150a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12h-58l-14 18-4-18h-74a12 12 0 0 1-12-12v-34a12 12 0 0 1 12-12z"/>' +
         skT(285, 76, "склонитесь!", "sk-t") +
         '<g class="sk-no" transform="translate(96 74)"><path class="sk-s" d="M-40 -26h80a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-50l-12 14-2-14h-18a10 10 0 0 1-10-10v-26a10 10 0 0 1 10-10z"/><path class="sk-x" d="M-24 -20l48 36M24 -20l-24 18-24 18"/></g>',
@@ -3544,7 +4704,14 @@
         party(20, 130, 6) +
         '<rect class="sk-s" x="220" y="70" width="140" height="110" rx="4"/>' +
         skWolf(292, 176, 0.9, -1) +
-        [236, 258, 280, 302, 324, 346]
+        [
+          236,
+          258,
+          280,
+          302,
+          324,
+          346,
+        ]
           .map((x) => `<path class="sk-l" d="M${x} 72V178"/>`)
           .join("") +
         '<path class="sk-log" d="M214 186h152" style="stroke-width:7"/>' +
@@ -3556,10 +4723,16 @@
       svg:
         skGround() +
         party(24, 150, 7) +
-        [250, 305, 360]
+        [
+          250,
+          305,
+          360,
+        ]
           .map(
             (x, i) =>
-              skHunter(x, SKG - 2, 1.5, { fl: -1 }) +
+              skHunter(x, SKG - 2, 1.5, {
+                fl: -1,
+              }) +
               `<g transform="translate(${x} ${SKG - 84})"><path class="sk-l" d="M0 -14a14 14 0 1 1 -13 9"/><path class="sk-a" d="M-13 -5l-5-8h10z"/></g>`,
           )
           .join("") +
@@ -3571,7 +4744,13 @@
     }));
     schemeAdd("HV9", (c) => {
       const T = c.tgn.slice(0, 3);
-      let s = skGround() + skHunter(352, SKG - 2, 1.8, { fl: -1, aim: true }) + party(20, 90, 5);
+      let s =
+        skGround() +
+        skHunter(352, SKG - 2, 1.8, {
+          fl: -1,
+          aim: true,
+        }) +
+        party(20, 90, 5);
       T.forEach((nm, i) => {
         const x = 130 + i * 70;
         s +=
@@ -3646,8 +4825,11 @@
         svg:
           skGround() +
           skWolf(200, 150, 0.9, 1, "sk-wolf sk-dim") +
-          Array.from({ length: N }, (_, i) =>
-            skTorch(30 + i * 48 + (i % 2) * 6, SKG - (i % 2) * 8, i < k),
+          Array.from(
+            {
+              length: N,
+            },
+            (_, i) => skTorch(30 + i * 48 + (i % 2) * 6, SKG - (i % 2) * 8, i < k),
           ).join("") +
           skCount(c.got, c.need, 200, 226, 220, "факел"),
         cap: "Все «факел» - зажжёте: волк пропустит укус; нет - укусит сильнее",
@@ -3657,7 +4839,14 @@
 
     schemeAdd("HV13", (c) => {
       const eyes = c.opts.map((o) => +(/(\d+)\s*$/.exec(String(o)) || [])[1]).filter(Boolean),
-        E = eyes.length ? eyes : [0, 0, 0, 0],
+        E = eyes.length
+          ? eyes
+          : [
+              0,
+              0,
+              0,
+              0,
+            ],
         k = E.length;
       return {
         svg:
@@ -3715,9 +4904,18 @@
         A = c.zn ? c.zn.a : [],
         nb = new Set();
       for (const n of bad) for (const x of (A.find((a) => a[0] === n) || [])[1] || []) nb.add(x);
-      const safe = [...nb].filter((n) => !bad.includes(n) && live(c).includes(n));
+      const safe = [
+        ...nb,
+      ].filter((n) => !bad.includes(n) && live(c).includes(n));
       return {
-        arena: { bad, safe, marks: bad.map((n) => [n, "leap"]) },
+        arena: {
+          bad,
+          safe,
+          marks: bad.map((n) => [
+            n,
+            "leap",
+          ]),
+        },
         legend: legend(LG.bad("прыгнет волк"), LG.safe("соседние - сюда")),
         cap: "Волк прыгнет на красную площадку - «прыжок N» на соседнюю (зелёные)",
       };
@@ -3739,7 +4937,17 @@
       W = cv.width,
       H = cv.height,
       me = X.login();
-    const fronts = b.cr && b.cr.fr && b.cr.fr.length ? b.cr.fr : b.two ? ["L", "R"] : ["R"],
+    const fronts =
+        b.cr && b.cr.fr && b.cr.fr.length
+          ? b.cr.fr
+          : b.two
+            ? [
+                "L",
+                "R",
+              ]
+            : [
+                "R",
+              ],
       cam = (b.cr && b.cr.cam) || 1,
       ter = "";
     const heroes = b.form.map((p) => ({
@@ -3896,7 +5104,10 @@
         rx = Math.max(26, 60 * s),
         ry = Math.max(16, 40 * s);
       g.save();
-      g.setLineDash([7, 5]);
+      g.setLineDash([
+        7,
+        5,
+      ]);
       g.lineWidth = 3;
       g.strokeStyle = "#ffd34d";
       g.fillStyle = "rgba(255,211,77,.16)";
@@ -3972,7 +5183,14 @@
     };
     try {
       img.src = URL.createObjectURL(
-        new Blob([open + svg.slice(m[0].length)], { type: "image/svg+xml" }),
+        new Blob(
+          [
+            open + svg.slice(m[0].length),
+          ],
+          {
+            type: "image/svg+xml",
+          },
+        ),
       );
     } catch (e) {
       return null;
@@ -3988,7 +5206,10 @@
   };
   const qbData = () => {
     const h = X.hero() || {};
-    return { hero: h, items: h.items || [] };
+    return {
+      hero: h,
+      items: h.items || [],
+    };
   };
   function qbag(el, v) {
     if (!qbOn() || !v || !v.on || qaOn()) {
@@ -4033,10 +5254,15 @@
           cardTip: X.cardTip ? (c, it) => X.cardTip(c, it) : null,
           tipHide: X.tipHide ? () => X.tipHide() : null,
           say: X.toast ? (t) => X.toast(t, true) : null,
-          labels: { empty: "Еды и зелий нет - купи в лавке похода или в городе" },
+          labels: {
+            empty: "Еды и зелий нет - купи в лавке похода или в городе",
+          },
         },
       });
-      QBG = { host, inv };
+      QBG = {
+        host,
+        inv,
+      };
     }
     const w = el.querySelector(".q-wrap");
     if (w && QBG.host.parentNode !== w) w.appendChild(QBG.host);
@@ -4056,7 +5282,11 @@
     SAY_HIST = 8;
 
   const SAY_TH = 30,
-    TH = { list: null, i: -1, draft: "" };
+    TH = {
+      list: null,
+      i: -1,
+      draft: "",
+    };
   const thKey = () => {
     let c = "";
     try {
@@ -4109,11 +5339,22 @@
     return true;
   }
 
-  const LF = { el: null, q: "", t: 0, seq: 0, list: [], i: -1, vid: 0 };
+  const LF = {
+    el: null,
+    q: "",
+    t: 0,
+    seq: 0,
+    list: [],
+    i: -1,
+    vid: 0,
+  };
   function lfPick(login) {
     const inp = LF.el && LF.el.querySelector("input");
     if (!login) return;
-    sayLine(String(login).replace(/^test:/, ""), { sure: true, btn: 1 }).then((ok) => {
+    sayLine(String(login).replace(/^test:/, ""), {
+      sure: true,
+      btn: 1,
+    }).then((ok) => {
       if (ok && inp) {
         inp.value = "";
         lfShow([]);
@@ -4376,7 +5617,12 @@
       at: Date.now(),
       id: "",
       msg: "",
-      ...(o.btn ? { btn: 1, pb: 1 } : {}),
+      ...(o.btn
+        ? {
+            btn: 1,
+            pb: 1,
+          }
+        : {}),
     };
     SAY.hist.push(it);
     if (SAY.hist.length > SAY_HIST) SAY.hist.shift();
@@ -4411,7 +5657,10 @@
     return true;
   }
 
-  const PBA = { k: "", at: 0 };
+  const PBA = {
+    k: "",
+    at: 0,
+  };
 
   function pbWarn(x) {
     if (x.x && x.x.k === "flee") return "Точно бежать? Враг может ударить в спину - получишь урон";
@@ -4440,12 +5689,29 @@
     return "";
   }
   const GROUPS = [
-    ["", ""],
-    ["tg", "Помочь своим"],
-    ["act", ""],
-    ["esc", "Уйти из боя"],
+    [
+      "",
+      "",
+    ],
+    [
+      "tg",
+      "Помочь своим",
+    ],
+    [
+      "act",
+      "",
+    ],
+    [
+      "esc",
+      "Уйти из боя",
+    ],
   ];
-  const PB_ATK = new Set(["удар", "выстрел", "магия", "лечить"]);
+  const PB_ATK = new Set([
+    "удар",
+    "выстрел",
+    "магия",
+    "лечить",
+  ]);
   function pbHtml(v) {
     if (!v.pb || !v.pb.b || !v.pb.b.length || !qaOn() || !X.say) return "";
 
@@ -4454,12 +5720,21 @@
     const r0 = (X.hero() && X.hero().role) || "recruit",
       role = r0 === "legion" ? "legionary" : r0;
     const arm = (t) => PBA.k === t && Date.now() - PBA.at < 4000;
-    const inB = !v.b || ["on", "reserve"].includes(meIn(v.b).st);
+    const inB =
+      !v.b ||
+      [
+        "on",
+        "reserve",
+      ].includes(meIn(v.b).st);
     const roleOk = (x) => !(x.x && x.x.role && !String(x.x.role).split(",").includes(role));
     let list = v.pb.b.filter(
       (x) =>
         roleOk(x) &&
-        (inB || !["esc", "tg"].includes(x.g || "")) &&
+        (inB ||
+          ![
+            "esc",
+            "tg",
+          ].includes(x.g || "")) &&
         !(v.loot && x.x && x.x.k === "loot"),
     );
 
@@ -4468,7 +5743,11 @@
       list = v.pb.b.filter(
         (x) =>
           (roleOk(x) || atk(x)) &&
-          (inB || !["esc", "tg"].includes(x.g || "")) &&
+          (inB ||
+            ![
+              "esc",
+              "tg",
+            ].includes(x.g || "")) &&
           !(v.loot && x.x && x.x.k === "loot"),
       );
 
@@ -4519,7 +5798,10 @@
       return;
     }
     PBA.k = "";
-    sayLine(t, { sure: true, btn: 1 });
+    sayLine(t, {
+      sure: true,
+      btn: 1,
+    });
     keyTab = "";
     paint();
   }
@@ -4553,7 +5835,14 @@
 
   function histAdd(line, st, o = {}) {
     SAY.sent = true;
-    const it = { line, st, at: Date.now(), id: "", msg: "", ...o };
+    const it = {
+      line,
+      st,
+      at: Date.now(),
+      id: "",
+      msg: "",
+      ...o,
+    };
     SAY.hist.push(it);
     if (SAY.hist.length > SAY_HIST) SAY.hist.shift();
     sayPaint();
@@ -4582,7 +5871,12 @@
     return "";
   }
   function sayNote(t) {
-    const it = { line: "", st: "note", at: Date.now(), msg: t };
+    const it = {
+      line: "",
+      st: "note",
+      at: Date.now(),
+      msg: t,
+    };
     SAY.hist.push(it);
     if (SAY.hist.length > SAY_HIST) SAY.hist.shift();
     sayPaint();
@@ -4649,7 +5943,10 @@
     bag: null,
     inv: null,
     invTry: 0,
-    lv: { at: 0, hp: 0 },
+    lv: {
+      at: 0,
+      hp: 0,
+    },
     tk: "",
   };
   const QL_SKEL =
@@ -4675,12 +5972,24 @@
     const pp = partyOf(v),
       pb =
         pp === "in"
-          ? ["in", "в отряде"]
+          ? [
+              "in",
+              "в отряде",
+            ]
           : pp === "q"
-            ? ["q", "вступишь на остановке"]
+            ? [
+                "q",
+                "вступишь на остановке",
+              ]
             : pp === "ghost"
-              ? ["gh", "призрак"]
-              : ["out", "не в отряде"];
+              ? [
+                  "gh",
+                  "призрак",
+                ]
+              : [
+                  "out",
+                  "не в отряде",
+                ];
     const sub = [
       v.n ? `Всего в отряде: ${v.n}` : "",
       v.ter,
@@ -4704,10 +6013,15 @@
     if (sq) {
       if (pp === "in" && v.cm !== false) {
         const arm = QA.leave && Date.now() - QA.leave < 4000;
-        pbtn = `<button type="button" class="qa-b ${arm ? "urge" : "warn"} ql-pb${qaSt({ k: "leave" })}" data-qleave${qaBusy() ? " disabled" : ""}>${arm ? "точно покинуть?" : "покинуть отряд?"}</button>`;
+        pbtn = `<button type="button" class="qa-b ${arm ? "urge" : "warn"} ql-pb${qaSt({
+          k: "leave",
+        })}" data-qleave${qaBusy() ? " disabled" : ""}>${arm ? "точно покинуть?" : "покинуть отряд?"}</button>`;
       } else if (pp !== "in" && pp !== "q" && pp !== "ghost")
         pbtn = qaBtn(
-          { k: "join", _l: "вступить в поход" },
+          {
+            k: "join",
+            _l: "вступить в поход",
+          },
           "вступить в поход?",
           "main ql-pb",
           false,
@@ -4793,8 +6107,14 @@
       `<div class="ql-lh"><b>Журнал</b>${
         tabs
           ? `<div class="ql-lt" role="tablist">${[
-              ["b", "Бой"],
-              ["j", "Мой"],
+              [
+                "b",
+                "Бой",
+              ],
+              [
+                "j",
+                "Мой",
+              ],
             ]
               .map(
                 ([k, l]) =>
@@ -4810,17 +6130,29 @@
     const mx = (h.stats && h.stats.hp) || 0;
     let now0 = h.ghost ? 0 : Math.max(0, Math.min(mx, h.hpNow ?? mx));
     if (v && v.b && v.b.hp != null && v.b.hp >= 0 && mx) now0 = Math.round(v.b.hp * mx);
-    return [now0, mx];
+    return [
+      now0,
+      mx,
+    ];
   };
 
   function layHero(v) {
     const h = X.hero();
-    if (!h) return { hn: '<p class="muted">Герой загружается…</p>', hv: "" };
+    if (!h)
+      return {
+        hn: '<p class="muted">Герой загружается…</p>',
+        hv: "",
+      };
     const [hp, mx] = hpOf(h, v),
       k = mx ? hp / mx : 0,
       bf = (h.bf || []).filter((x) => +x[3] > X.now()),
       eatCd = h.eatUntil && h.eatUntil > X.now() ? h.eatUntil : 0;
-    QA.rtEnd = Math.min(...[eatCd || Infinity, ...bf.map((x) => +x[3])]);
+    QA.rtEnd = Math.min(
+      ...[
+        eatCd || Infinity,
+        ...bf.map((x) => +x[3]),
+      ],
+    );
     const hn = `<div class="q-ch"><b>${esc(h.name || X.login())}</b><span class="muted">${h.ghost ? "призрак" : `${esc(X.role(h.role))}${h.level ? ` · ур. ${+h.level}` : ""}`}</span></div>`;
     const hv =
       `<div class="ql-hp">${h.ghost ? '<p class="muted">Призрак - здоровье после воскрешения</p>' : `${hpBar(k)}<p>Здоровье <b>${hp}/${mx}</b></p>`}</div>` +
@@ -4828,15 +6160,33 @@
         ? `<ul class="qa-bf" aria-label="Баффы">${bf.map((x) => `<li><b>${esc(x[0] || x[1])}</b><span>${esc(stRu(x[1]))} +${+x[2]}</span><i data-rt="${+x[3]}"></i></li>`).join("")}</ul>`
         : "") +
       (eatCd ? `<p class="muted ql-eat">Еда и зелья - через <i data-rt="${eatCd}"></i></p>` : "");
-    return { hn, hv };
+    return {
+      hn,
+      hv,
+    };
   }
 
   const SLOT5 = [
-    ["helmet", "шлем"],
-    ["weapon", "оружие"],
-    ["armor", "доспех"],
-    ["trinket", "амулет"],
-    ["shield", "щит"],
+    [
+      "helmet",
+      "шлем",
+    ],
+    [
+      "weapon",
+      "оружие",
+    ],
+    [
+      "armor",
+      "доспех",
+    ],
+    [
+      "trinket",
+      "амулет",
+    ],
+    [
+      "shield",
+      "щит",
+    ],
   ];
   function layDollF(v) {
     const h = X.hero();
@@ -4859,7 +6209,14 @@
       !it.effect.revive;
     const cell = (it) => {
       const eat = isFood(it) && !h.ghost;
-      return `<li${it.rarity ? ` data-r="${esc(it.rarity)}"` : ""}>${eat ? `<button type="button" class="q-bi" data-qa="${qaData({ k: "eat", uid: it.uid })}"${eatCd ? " disabled" : ""} aria-label="${esc((it.slot === "potion" || it.drink ? "Выпить: " : "Съесть: ") + it.name)}">` : `<span class="q-bi" role="img" aria-label="${esc(it.name)}">`}${qaArt(it)}${eat ? "</button>" : "</span>"}</li>`;
+      return `<li${it.rarity ? ` data-r="${esc(it.rarity)}"` : ""}>${
+        eat
+          ? `<button type="button" class="q-bi" data-qa="${qaData({
+              k: "eat",
+              uid: it.uid,
+            })}"${eatCd ? " disabled" : ""} aria-label="${esc((it.slot === "potion" || it.drink ? "Выпить: " : "Съесть: ") + it.name)}">`
+          : `<span class="q-bi" role="img" aria-label="${esc(it.name)}">`
+      }${qaArt(it)}${eat ? "</button>" : "</span>"}</li>`;
     };
     return bag.length
       ? `<ul class="q-bag">${bag.map(cell).join("")}</ul>`
@@ -4871,7 +6228,9 @@
     return `<div class="q-ch"><b>Сумка</b><span class="muted">${h.sg ? `${h.sg.used} / ${h.sg.cap}` : `${n} ${plural(n, "вещь", "вещи", "вещей")}`}${h.money != null && X.money ? ` · ${X.money(h.money)}` : ""}</span></div>`;
   }
   function layParts(v) {
-    SCH = { h: "" };
+    SCH = {
+      h: "",
+    };
     let act;
     try {
       act = layAct(v);
@@ -4933,11 +6292,17 @@
             .trim(),
         k1 && turnRu(b.turn),
       ],
-      [k2, "слово принято", "слово врага"],
+      [
+        k2,
+        "слово принято",
+        "слово врага",
+      ],
     ]) {
       if (!k || QL.tk.includes(k)) continue;
       QL.tk = (QL.tk + "|" + k).slice(-400);
-      const it = [...SAY.hist]
+      const it = [
+        ...SAY.hist,
+      ]
         .reverse()
         .find((x) => x.st !== "note" && x.st !== "no" && Date.now() - x.at < 20000);
       if (it) {
@@ -4945,7 +6310,10 @@
         it.msg = msg;
         it.at2 = Date.now();
         sayPaint();
-      } else histAdd(line, "ok", { msg: msg + " · из чата" });
+      } else
+        histAdd(line, "ok", {
+          msg: msg + " · из чата",
+        });
     }
   }
   function layPaint(el, v) {
@@ -5089,12 +6457,36 @@
         skGround() +
         P +
         [
-          [90, 110, 46],
-          [170, 96, 54],
-          [250, 112, 50],
-          [320, 100, 40],
-          [130, 140, 36],
-          [280, 150, 34],
+          [
+            90,
+            110,
+            46,
+          ],
+          [
+            170,
+            96,
+            54,
+          ],
+          [
+            250,
+            112,
+            50,
+          ],
+          [
+            320,
+            100,
+            40,
+          ],
+          [
+            130,
+            140,
+            36,
+          ],
+          [
+            280,
+            150,
+            34,
+          ],
         ]
           .map(([x, y, r]) => `<circle class="sk-gas" cx="${x}" cy="${y}" r="${r}"/>`)
           .join("") +
@@ -5117,7 +6509,9 @@
       return (
         skGround() +
         `<rect class="sk-s" x="40" y="14" width="320" height="14" rx="4"/>${Array.from(
-          { length: n },
+          {
+            length: n,
+          },
           (_, i) => {
             const x = 50 + w * (i + 1);
             return `<path class="sk-rope" d="M${x} 28C${x - 6} 70 ${x + 6} 100 ${x} 130"/><circle class="sk-a" cx="${x}" cy="146" r="13"/>${skT(x, 151, String(i + 1), "sk-t sk-on")}`;
@@ -5149,13 +6543,27 @@
         skGround() +
         `<path class="sk-s" d="M0 0H400V24L370 40 340 22 300 46 260 20 220 42 180 18 140 44 100 22 60 40 30 20 0 34Z"/><path class="sk-gold" d="M120 196Q200 96 280 196Z"/><circle class="sk-gold" cx="170" cy="170" r="7"/><circle class="sk-gold" cx="226" cy="160" r="6"/>` +
         skParty(v, 40, 110, SKG - 2, 0.8, 5) +
-        skParty({ n: 3 }, 310, 370, SKG - 2, 0.8, 3)
+        skParty(
+          {
+            n: 3,
+          },
+          310,
+          370,
+          SKG - 2,
+          0.8,
+          3,
+        )
       );
     if (ty === "code") {
       const L = Math.max(3, Math.min(6, +T.len || 4));
       return (
         skGround() +
-        `<path class="sk-s" d="M130 196V80Q200 10 270 80V196Z"/><path class="sk-l" d="M200 40V196"/>${Array.from({ length: L }, (_, i) => `<circle class="sk-rune" cx="${200 - (L - 1) * 14 + i * 28}" cy="120" r="11"/>`).join("")}` +
+        `<path class="sk-s" d="M130 196V80Q200 10 270 80V196Z"/><path class="sk-l" d="M200 40V196"/>${Array.from(
+          {
+            length: L,
+          },
+          (_, i) => `<circle class="sk-rune" cx="${200 - (L - 1) * 14 + i * 28}" cy="120" r="11"/>`,
+        ).join("")}` +
         skParty(v, 20, 110, SKG - 2, 0.8, 5) +
         skT(200, 160, "руны: 1–" + (+T.max || 9), "sk-tm")
       );
@@ -5199,7 +6607,16 @@
         skGround() +
         `<path class="sk-s" d="M90 196V70Q200 0 310 70V196Z"/><rect class="sk-m" x="150" y="140" width="100" height="40" rx="6"/><rect class="sk-gold" x="176" y="114" width="48" height="28" rx="4"/>` +
         skParty(v, 30, 80, SKG - 2, 0.8, 4) +
-        skParty({ n: 3 }, 320, 370, SKG - 2, 0.8, 3) +
+        skParty(
+          {
+            n: 3,
+          },
+          320,
+          370,
+          SKG - 2,
+          0.8,
+          3,
+        ) +
         skT(200, 60, "поровну или себе?", "sk-tm")
       );
     if (/брев|маятн/i.test(nm))
@@ -5211,7 +6628,16 @@
     if (/стрел/i.test(nm))
       return (
         skGround() +
-        `<rect class="sk-s" x="0" y="40" width="40" height="156"/><rect class="sk-s" x="360" y="40" width="40" height="156"/>${[80, 120, 160].map((y) => `<path class="sk-arrow" d="M44 ${y}H120M120 ${y}l-10-6M120 ${y}l-10 6"/><path class="sk-arrow" d="M356 ${y + 14}H280M280 ${y + 14}l10-6M280 ${y + 14}l10 6"/>`).join("")}` +
+        `<rect class="sk-s" x="0" y="40" width="40" height="156"/><rect class="sk-s" x="360" y="40" width="40" height="156"/>${[
+          80,
+          120,
+          160,
+        ]
+          .map(
+            (y) =>
+              `<path class="sk-arrow" d="M44 ${y}H120M120 ${y}l-10-6M120 ${y}l-10 6"/><path class="sk-arrow" d="M356 ${y + 14}H280M280 ${y + 14}l10-6M280 ${y + 14}l10 6"/>`,
+          )
+          .join("")}` +
         P
       );
     if (/валун/i.test(nm))
@@ -5301,7 +6727,11 @@
     if (lk === "skeldance")
       return (
         skGround() +
-        [220, 280, 340]
+        [
+          220,
+          280,
+          340,
+        ]
           .map(
             (x) =>
               `<circle class="sk-a" cx="${x}" cy="110" r="14"/><path class="sk-l" d="M${x} 124v40M${x - 16} 138h32M${x} 164l-12 30M${x} 164l12 30"/>`,
@@ -5334,7 +6764,11 @@
       P0 = skParty(v, 30, 150, SKG - 2, 0.85, 7);
     let x = "";
     if (k === "cups")
-      x = [230, 290, 350]
+      x = [
+        230,
+        290,
+        350,
+      ]
         .map(
           (cx, i) =>
             `<path class="${P.res && P.res.ans === String(i + 1) ? "sk-gas" : "sk-gold"}" d="M${cx - 18} 132h36q0 28-18 32q-18-4-18-32z"/><path class="sk-l" d="M${cx} 164v20M${cx - 12} 190h24"/>${skT(cx, 126, String(i + 1), "sk-tm")}`,
@@ -5364,7 +6798,10 @@
   }
   function skRoute(v) {
     const V = v.vote && !v.vote.done ? v.vote : null,
-      S = [70, 150];
+      S = [
+        70,
+        150,
+      ];
     let s = skGround(SKG + 12) + `<path class="sk-road" d="M0 175Q40 160 ${S[0]} ${S[1]}"/>`;
     if (V) {
       const n = V.opts.length;
@@ -5402,7 +6839,13 @@
       n = Math.min(6, (S.items || []).length);
     return (
       skGround() +
-      `<path class="sk-awn" d="M70 40H330L345 70H55Z"/><path class="sk-l" d="M80 70V196M320 70V196"/><rect class="sk-s" x="70" y="132" width="260" height="22" rx="4"/>${Array.from({ length: n }, (_, i) => `<rect class="sk-m" x="${92 + i * 40}" y="108" width="28" height="24" rx="4"/>${skT(106 + i * 40, 126, String(i + 1), "sk-tm")}`).join("")}${skFig(200, 104, 0.9, "sk-p sk-npc")}` +
+      `<path class="sk-awn" d="M70 40H330L345 70H55Z"/><path class="sk-l" d="M80 70V196M320 70V196"/><rect class="sk-s" x="70" y="132" width="260" height="22" rx="4"/>${Array.from(
+        {
+          length: n,
+        },
+        (_, i) =>
+          `<rect class="sk-m" x="${92 + i * 40}" y="108" width="28" height="24" rx="4"/>${skT(106 + i * 40, 126, String(i + 1), "sk-tm")}`,
+      ).join("")}${skFig(200, 104, 0.9, "sk-p sk-npc")}` +
       skParty(v, 90, 310, SKG - 2, 0.8, 9)
     );
   }
@@ -5414,7 +6857,16 @@
     );
   }
   function bossArt(g) {
-    return `<figure class="ql-sc"><svg viewBox="0 0 ${SKW} ${SKH}" role="img" aria-label="Бой с боссом: отряд против ${esc((g && g.name) || "босса")}">${skGround()}<path class="sk-d" d="M250 196V96Q250 40 300 40T350 96V196Z"/><circle class="sk-eye" cx="288" cy="78" r="5"/><circle class="sk-eye" cx="312" cy="78" r="5"/>${skParty({ n: 10 }, 30, 220, SKG - 2, 0.85, 10)}</svg><figcaption class="muted">Где ты - видно на стриме</figcaption></figure>`;
+    return `<figure class="ql-sc"><svg viewBox="0 0 ${SKW} ${SKH}" role="img" aria-label="Бой с боссом: отряд против ${esc((g && g.name) || "босса")}">${skGround()}<path class="sk-d" d="M250 196V96Q250 40 300 40T350 96V196Z"/><circle class="sk-eye" cx="288" cy="78" r="5"/><circle class="sk-eye" cx="312" cy="78" r="5"/>${skParty(
+      {
+        n: 10,
+      },
+      30,
+      220,
+      SKG - 2,
+      0.85,
+      10,
+    )}</svg><figcaption class="muted">Где ты - видно на стриме</figcaption></figure>`;
   }
   function schemeHtml(v) {
     let art = "",
@@ -5447,7 +6899,12 @@
     } else if (v.k === "town") {
       art =
         skGround() +
-        [60, 150, 240, 320]
+        [
+          60,
+          150,
+          240,
+          320,
+        ]
           .map(
             (x, i) =>
               `<rect class="sk-s" x="${x}" y="${120 - (i % 2) * 20}" width="60" height="${76 + (i % 2) * 20}"/><path class="sk-m" d="M${x - 6} ${120 - (i % 2) * 20}L${x + 30} ${84 - (i % 2) * 20} ${x + 66} ${120 - (i % 2) * 20}Z"/>`,

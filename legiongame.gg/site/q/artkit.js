@@ -2,7 +2,10 @@
   const W = 1920,
     H = 1080,
     INK = "#2a2236",
-    CAM = { x: 1500, y: 830 };
+    CAM = {
+      x: 1500,
+      y: 830,
+    };
   const f1 = (v) => Math.round(v * 10) / 10;
   const O = (w = 3) =>
     `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
@@ -37,7 +40,13 @@
         p1 = g(i),
         p2 = g(i + 1),
         p3 = g(i + 2);
-      d += ` C${P([p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6])} ${P([p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6])} ${P(p2)}`;
+      d += ` C${P([
+        p1[0] + (p2[0] - p0[0]) / 6,
+        p1[1] + (p2[1] - p0[1]) / 6,
+      ])} ${P([
+        p2[0] - (p3[0] - p1[0]) / 6,
+        p2[1] - (p3[1] - p1[1]) / 6,
+      ])} ${P(p2)}`;
     }
     return d + (closed ? " Z" : "");
   }
@@ -59,7 +68,10 @@
         const f = (a, b, c, d) =>
           0.5 *
           (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
-        out.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+        out.push([
+          f(p0[0], p1[0], p2[0], p3[0]),
+          f(p0[1], p1[1], p2[1], p3[1]),
+        ]);
       }
     }
     out.push(pts[n - 1]);
@@ -72,14 +84,25 @@
     for (let i = 0; i < n; i++) {
       const a = a0 + (i / n) * Math.PI * 2,
         k = 1 - jit + r() * jit * 2;
-      pts.push([x + Math.cos(a) * rx * k, y + Math.sin(a) * ry * k]);
+      pts.push([
+        x + Math.cos(a) * rx * k,
+        y + Math.sin(a) * ry * k,
+      ]);
     }
     return pts;
   }
 
   let OBJ = [],
     CID = 0;
-  const add = (fam, x, y, rad, ol, body) => OBJ.push({ fam, x, y, rad, ol, body });
+  const add = (fam, x, y, rad, ol, body) =>
+    OBJ.push({
+      fam,
+      x,
+      y,
+      rad,
+      ol,
+      body,
+    });
   function renderObjs(ow = 5.2) {
     const skip = window.QArt && window.QArt.skip;
     if (skip) OBJ = OBJ.filter((o) => !skip(o));
@@ -105,10 +128,15 @@
       if (!groups.has(k)) groups.set(k, []);
       groups.get(k).push(o);
     });
-    const list = [...groups.values()]
+    const list = [
+      ...groups.values(),
+    ]
       .map((g) => {
         g.sort((a, b) => a.y - b.y);
-        return { key: g[g.length - 1].y, g };
+        return {
+          key: g[g.length - 1].y,
+          g,
+        };
       })
       .sort((a, b) => a.key - b.key);
 
@@ -123,17 +151,53 @@
   }
 
   const LEAF = {
-    green: ["#3f7a44", "#5a9a4e", "#8cc47a"],
-    deep: ["#2f6a42", "#468a4e", "#78b46a"],
-    olive: ["#5f7f34", "#7f9f44", "#b0c86a"],
-    autumn: ["#b8642a", "#de8f36", "#f4c25a"],
-    red: ["#9a3a2a", "#c45a36", "#ea8a5a"],
-    gold: ["#b89a2a", "#d8bc3e", "#f2de76"],
+    green: [
+      "#3f7a44",
+      "#5a9a4e",
+      "#8cc47a",
+    ],
+    deep: [
+      "#2f6a42",
+      "#468a4e",
+      "#78b46a",
+    ],
+    olive: [
+      "#5f7f34",
+      "#7f9f44",
+      "#b0c86a",
+    ],
+    autumn: [
+      "#b8642a",
+      "#de8f36",
+      "#f4c25a",
+    ],
+    red: [
+      "#9a3a2a",
+      "#c45a36",
+      "#ea8a5a",
+    ],
+    gold: [
+      "#b89a2a",
+      "#d8bc3e",
+      "#f2de76",
+    ],
   };
   const NEEDLE = {
-    pine: ["#2c5f44", "#3e7a52", "#5f9a68"],
-    blue: ["#2a5658", "#3c706c", "#5e9488"],
-    dark: ["#24483a", "#335e4a", "#4f7c60"],
+    pine: [
+      "#2c5f44",
+      "#3e7a52",
+      "#5f9a68",
+    ],
+    blue: [
+      "#2a5658",
+      "#3c706c",
+      "#5e9488",
+    ],
+    dark: [
+      "#24483a",
+      "#335e4a",
+      "#4f7c60",
+    ],
   };
   function trunk(x, y, s, h, w = 2.6) {
     const d = `M${f1(x - w * s)} ${f1(y)} L${f1(x - w * 0.7 * s)} ${f1(y - h * s)} L${f1(x + w * 0.7 * s)} ${f1(y - h * s)} L${f1(x + w * s)} ${f1(y)} Z`;
@@ -146,7 +210,13 @@
   function treeRound(r, x, y, s, pal) {
     const t = trunk(x, y, s, 13),
       cy = y - 22 * s,
-      lobes = [[x, cy, 11.5 * s]],
+      lobes = [
+        [
+          x,
+          cy,
+          11.5 * s,
+        ],
+      ],
       n = 2 + Math.floor(r() * 3);
     for (let i = 0; i < n; i++) {
       const a = Math.PI * (0.9 + r() * 1.2) + (i % 2 ? 0 : Math.PI * 0.6);
@@ -202,7 +272,14 @@
       body = `<path d="${d}" fill="#f4f1ec"/>`;
     for (let k = 3; k < h / s - 2; k += 4 + r() * 3)
       body += `<path d="M${f1(x - 2 * s)} ${f1(y - k * s)} h${f1(2.2 * s)}" stroke="${INK}" stroke-width="${f1(1.4 * s)}"/>`;
-    const pal = r() < 0.3 ? LEAF.gold : ["#6a9a3e", "#8cb84e", "#c4dc7a"];
+    const pal =
+      r() < 0.3
+        ? LEAF.gold
+        : [
+            "#6a9a3e",
+            "#8cb84e",
+            "#c4dc7a",
+          ];
     for (let i = 0; i < 3; i++) {
       const cx = x + (i - 1) * 5.5 * s,
         cy = y - h - 2 * s + (i === 1 ? -6 * s : 0),
@@ -231,7 +308,13 @@
     const grow = (x0, y0, a, len, w, depth) => {
       const x1 = x0 + Math.cos(a) * len,
         y1 = y0 + Math.sin(a) * len;
-      segs.push([x0, y0, x1, y1, w]);
+      segs.push([
+        x0,
+        y0,
+        x1,
+        y1,
+        w,
+      ]);
       if (depth <= 0) return;
       const nb = depth > 1 ? 2 : 1 + (r() < 0.5 ? 1 : 0);
       for (let i = 0; i < nb; i++)
@@ -280,55 +363,146 @@
     add("tree", x, y, 7 * s, ol, body);
   }
   function anyTree(r, x, y, s, kind) {
-    const k = kind || pick(r, ["round", "round", "pine", "pine", "birch", "poplar", "round"]);
+    const k =
+      kind ||
+      pick(r, [
+        "round",
+        "round",
+        "pine",
+        "pine",
+        "birch",
+        "poplar",
+        "round",
+      ]);
     if (k === "pine")
       return treePine(
         r,
         x,
         y,
         s,
-        pick(r, [NEEDLE.pine, NEEDLE.pine, NEEDLE.blue, NEEDLE.dark]),
+        pick(r, [
+          NEEDLE.pine,
+          NEEDLE.pine,
+          NEEDLE.blue,
+          NEEDLE.dark,
+        ]),
         r() < 0.4,
       );
     if (k === "birch") return treeBirch(r, x, y, s);
-    if (k === "poplar") return treePoplar(r, x, y, s, pick(r, [LEAF.green, LEAF.olive, LEAF.deep]));
+    if (k === "poplar")
+      return treePoplar(
+        r,
+        x,
+        y,
+        s,
+        pick(r, [
+          LEAF.green,
+          LEAF.olive,
+          LEAF.deep,
+        ]),
+      );
     if (k === "autumn")
-      return treeRound(r, x, y, s, pick(r, [LEAF.autumn, LEAF.red, LEAF.gold, LEAF.autumn]));
+      return treeRound(
+        r,
+        x,
+        y,
+        s,
+        pick(r, [
+          LEAF.autumn,
+          LEAF.red,
+          LEAF.gold,
+          LEAF.autumn,
+        ]),
+      );
     return treeRound(
       r,
       x,
       y,
       s,
       r() < 0.08
-        ? pick(r, [LEAF.autumn, LEAF.gold])
-        : pick(r, [LEAF.green, LEAF.green, LEAF.deep, LEAF.olive]),
+        ? pick(r, [
+            LEAF.autumn,
+            LEAF.gold,
+          ])
+        : pick(r, [
+            LEAF.green,
+            LEAF.green,
+            LEAF.deep,
+            LEAF.olive,
+          ]),
     );
   }
 
   const ROCKP = {
-    violet: { b: "#8f8a9a", d: "#6c6680", l: "#aaa5b6", snow: "#f4f1ff" },
-    slate: { b: "#7f8a98", d: "#5f6a7c", l: "#9aa6b4", snow: "#f4f6ff" },
-    brown: { b: "#a08a70", d: "#7c6652", l: "#bca688", snow: "#f6f1e8" },
-    ochre: { b: "#b49a6a", d: "#8c744c", l: "#cdb486", snow: "#fbf4e2" },
-    far: { b: "#a8aec4", d: "#8a90aa", l: "#bec4d6", snow: "#f8f8ff" },
-    doom: { b: "#4a3a44", d: "#2e2430", l: "#6a5460", snow: "#ff7a3a" },
+    violet: {
+      b: "#8f8a9a",
+      d: "#6c6680",
+      l: "#aaa5b6",
+      snow: "#f4f1ff",
+    },
+    slate: {
+      b: "#7f8a98",
+      d: "#5f6a7c",
+      l: "#9aa6b4",
+      snow: "#f4f6ff",
+    },
+    brown: {
+      b: "#a08a70",
+      d: "#7c6652",
+      l: "#bca688",
+      snow: "#f6f1e8",
+    },
+    ochre: {
+      b: "#b49a6a",
+      d: "#8c744c",
+      l: "#cdb486",
+      snow: "#fbf4e2",
+    },
+    far: {
+      b: "#a8aec4",
+      d: "#8a90aa",
+      l: "#bec4d6",
+      snow: "#f8f8ff",
+    },
+    doom: {
+      b: "#4a3a44",
+      d: "#2e2430",
+      l: "#6a5460",
+      snow: "#ff7a3a",
+    },
   };
   function mountain(r, x, y, s, pal, opt = {}) {
     const bw = 46 * s * (0.8 + r() * 0.5),
       h = 62 * s * (0.75 + r() * 0.55);
-    const peaks = [[x + (r() - 0.5) * bw * 0.35, y - h]];
+    const peaks = [
+      [
+        x + (r() - 0.5) * bw * 0.35,
+        y - h,
+      ],
+    ];
     const nsub = opt.single ? 0 : r() < 0.3 ? 0 : r() < 0.7 ? 1 : 2;
     for (let i = 0; i < nsub; i++) {
       const side = i === 0 ? (r() < 0.5 ? -1 : 1) : -Math.sign(peaks[1][0] - peaks[0][0]) || 1;
-      peaks.push([peaks[0][0] + side * bw * (0.38 + r() * 0.18), y - h * (0.48 + r() * 0.3)]);
+      peaks.push([
+        peaks[0][0] + side * bw * (0.38 + r() * 0.18),
+        y - h * (0.48 + r() * 0.3),
+      ]);
     }
     peaks.sort((a, b) => a[0] - b[0]);
     const jag = (a, b) => {
       const mx = (a[0] + b[0]) / 2,
         my = (a[1] + b[1]) / 2;
-      return [mx + (r() - 0.5) * 7 * s, my + (r() - 0.3) * 6 * s];
+      return [
+        mx + (r() - 0.5) * 7 * s,
+        my + (r() - 0.3) * 6 * s,
+      ];
     };
-    const prof = [[x - bw, y]],
+    const prof = [
+        [
+          x - bw,
+          y,
+        ],
+      ],
       idx = [];
     peaks.forEach((p, i) => {
       if (i > 0) {
@@ -343,13 +517,24 @@
       idx.push(prof.length);
       prof.push(p);
     });
-    prof.push(jag(prof[prof.length - 1], [x + bw, y]), [x + bw, y]);
+    prof.push(
+      jag(prof[prof.length - 1], [
+        x + bw,
+        y,
+      ]),
+      [
+        x + bw,
+        y,
+      ],
+    );
     const d = poly(prof);
     let body = `<path d="${d}" fill="${pal.b}"/>`;
 
     idx.forEach((pi) => {
       const p = prof[pi],
-        sh = [p];
+        sh = [
+          p,
+        ];
       let j = pi + 1;
       while (j < prof.length) {
         sh.push(prof[j]);
@@ -361,7 +546,16 @@
         j++;
       }
       const last = sh[sh.length - 1];
-      sh.push([last[0], y], [p[0] + bw * 0.12, y]);
+      sh.push(
+        [
+          last[0],
+          y,
+        ],
+        [
+          p[0] + bw * 0.12,
+          y,
+        ],
+      );
       body += `<path d="${poly(sh)}" fill="${pal.d}"/>`;
     });
 
@@ -384,16 +578,25 @@
         const L = prof[pi - 1],
           R = prof[pi + 1],
           fr = 0.28 + r() * 0.12,
-          along = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+          along = (a, b, t) => [
+            a[0] + (b[0] - a[0]) * t,
+            a[1] + (b[1] - a[1]) * t,
+          ];
         const lp = along(p, L, Math.min(0.85, (fr * hh) / Math.max(1, L[1] - p[1]))),
           rp = along(p, R, Math.min(0.85, (fr * hh) / Math.max(1, R[1] - p[1])));
-        const pts = [p, rp],
+        const pts = [
+            p,
+            rp,
+          ],
           teeth = 3;
         for (let k = 1; k < teeth; k++) {
           const t = k / teeth,
             bx = rp[0] + (lp[0] - rp[0]) * t,
             by = rp[1] + (lp[1] - rp[1]) * t;
-          pts.push([bx, by + (k % 2 ? -5 * s : 4 * s)]);
+          pts.push([
+            bx,
+            by + (k % 2 ? -5 * s : 4 * s),
+          ]);
         }
         pts.push(lp);
         body += `<path d="${poly(pts)}" fill="${pal.snow}" stroke="${INK}" stroke-width="${f1(1.5)}" stroke-linejoin="round"/>`;
@@ -409,31 +612,91 @@
       tw = bw * (0.55 + r() * 0.2),
       tx = x + (r() - 0.5) * 8 * s;
     const pts = [
-      [x - bw, y],
-      [x - bw * 0.85, y - h * 0.45],
-      [tx - tw, y - h * 0.8],
-      [tx - tw * 0.7, y - h],
-      [tx + tw * 0.1, y - h - 3 * s],
-      [tx + tw * 0.8, y - h * 0.97],
-      [tx + tw, y - h * 0.75],
-      [x + bw * 0.9, y - h * 0.35],
-      [x + bw, y],
+      [
+        x - bw,
+        y,
+      ],
+      [
+        x - bw * 0.85,
+        y - h * 0.45,
+      ],
+      [
+        tx - tw,
+        y - h * 0.8,
+      ],
+      [
+        tx - tw * 0.7,
+        y - h,
+      ],
+      [
+        tx + tw * 0.1,
+        y - h - 3 * s,
+      ],
+      [
+        tx + tw * 0.8,
+        y - h * 0.97,
+      ],
+      [
+        tx + tw,
+        y - h * 0.75,
+      ],
+      [
+        x + bw * 0.9,
+        y - h * 0.35,
+      ],
+      [
+        x + bw,
+        y,
+      ],
     ];
     const d = poly(pts);
     let body = `<path d="${d}" fill="${pal.b}"/><path d="${poly([
-      [tx + tw * 0.1, y - h - 3 * s],
-      [tx + tw * 0.8, y - h * 0.97],
-      [tx + tw, y - h * 0.75],
-      [x + bw * 0.9, y - h * 0.35],
-      [x + bw, y],
-      [tx + tw * 0.25, y],
+      [
+        tx + tw * 0.1,
+        y - h - 3 * s,
+      ],
+      [
+        tx + tw * 0.8,
+        y - h * 0.97,
+      ],
+      [
+        tx + tw,
+        y - h * 0.75,
+      ],
+      [
+        x + bw * 0.9,
+        y - h * 0.35,
+      ],
+      [
+        x + bw,
+        y,
+      ],
+      [
+        tx + tw * 0.25,
+        y,
+      ],
     ])}" fill="${pal.d}"/>`;
     body += `<path d="${poly([
-      [tx - tw * 0.7, y - h],
-      [tx + tw * 0.1, y - h - 3 * s],
-      [tx + tw * 0.8, y - h * 0.97],
-      [tx + tw * 0.5, y - h * 0.86],
-      [tx - tw * 0.5, y - h * 0.88],
+      [
+        tx - tw * 0.7,
+        y - h,
+      ],
+      [
+        tx + tw * 0.1,
+        y - h - 3 * s,
+      ],
+      [
+        tx + tw * 0.8,
+        y - h * 0.97,
+      ],
+      [
+        tx + tw * 0.5,
+        y - h * 0.86,
+      ],
+      [
+        tx - tw * 0.5,
+        y - h * 0.88,
+      ],
     ])}" fill="${pal.l}"/>`;
     for (let k = 1; k < 4; k++) {
       const yy = y - (h * k) / 4.2;
@@ -444,7 +707,17 @@
     add("mnt", x, y, bw, `<path d="${d}"/>`, body);
   }
 
-  function hill(r, x, y, s, pal = ["#7f9a52", "#9ab06a", "#c4d48e"]) {
+  function hill(
+    r,
+    x,
+    y,
+    s,
+    pal = [
+      "#7f9a52",
+      "#9ab06a",
+      "#c4d48e",
+    ],
+  ) {
     const bw = 42 * s * (0.8 + r() * 0.5),
       h = 30 * s * (0.75 + r() * 0.6),
       sk = (r() - 0.5) * bw * 0.5;
@@ -458,17 +731,46 @@
     add("hill", x, y, bw * 0.9, `<path d="${d}"/>`, body);
   }
 
-  function rock(r, x, y, s, pal = pick(r, [ROCKP.violet, ROCKP.brown, ROCKP.slate])) {
+  function rock(
+    r,
+    x,
+    y,
+    s,
+    pal = pick(r, [
+      ROCKP.violet,
+      ROCKP.brown,
+      ROCKP.slate,
+    ]),
+  ) {
     const n = 6,
       pts = [];
     for (let i = 0; i < n; i++) {
       const a = Math.PI + (i / (n - 1)) * Math.PI,
         k = 0.75 + r() * 0.45;
-      pts.push([x + Math.cos(a) * 11 * s * k, y + Math.min(0, Math.sin(a)) * 10 * s * k]);
+      pts.push([
+        x + Math.cos(a) * 11 * s * k,
+        y + Math.min(0, Math.sin(a)) * 10 * s * k,
+      ]);
     }
     const d = poly(pts),
-      top = [pts[1], pts[2], pts[3], [x + 2 * s, y - 3 * s]];
-    const body = `<path d="${d}" fill="${pal.b}"/><path d="${poly([pts[3], pts[4], pts[5], [x + 2 * s, y]])}" fill="${pal.d}"/><path d="${poly(top)}" fill="${pal.l}"/>`;
+      top = [
+        pts[1],
+        pts[2],
+        pts[3],
+        [
+          x + 2 * s,
+          y - 3 * s,
+        ],
+      ];
+    const body = `<path d="${d}" fill="${pal.b}"/><path d="${poly([
+      pts[3],
+      pts[4],
+      pts[5],
+      [
+        x + 2 * s,
+        y,
+      ],
+    ])}" fill="${pal.d}"/><path d="${poly(top)}" fill="${pal.l}"/>`;
     add("rock", x, y, 9 * s, `<path d="${d}"/>`, body);
   }
 
@@ -517,13 +819,25 @@
     const w = (40 + r() * 30) * s,
       h = (18 + r() * 14) * s,
       pts = [
-        [x - w / 2, y],
-        [x - w / 2, y - h],
+        [
+          x - w / 2,
+          y,
+        ],
+        [
+          x - w / 2,
+          y - h,
+        ],
       ];
     const steps = 4 + Math.floor(r() * 3);
     for (let i = 1; i <= steps; i++)
-      pts.push([x - w / 2 + (w * i) / steps, y - h * (0.35 + r() * 0.65)]);
-    pts.push([x + w / 2, y]);
+      pts.push([
+        x - w / 2 + (w * i) / steps,
+        y - h * (0.35 + r() * 0.65),
+      ]);
+    pts.push([
+      x + w / 2,
+      y,
+    ]);
     let g = `<path d="${poly(pts)}" fill="#cfc2a8" ${O(2.4)}/>`;
     for (let yy = y - 6 * s; yy > y - h + 4; yy -= 7 * s)
       g += `<path d="M${f1(x - w / 2 + 3)} ${f1(yy)} H${f1(x + w / 2 - 3)}" stroke="${INK}" stroke-width="1.1" opacity=".22"/>`;
@@ -574,15 +888,26 @@
   const tent = (x, y, c) =>
     `<g transform="translate(${x} ${y})"><path d="M-16 0 L0 -26 L16 0 Z" fill="${c}" ${O(2.4)}/><path d="M0 -26 L16 0 H6 Z" fill="#000" opacity=".15"/><path d="M0 -26 V0" stroke="#fff4d6" stroke-width="2"/><path d="M0 -26 V-34 l7 2 -7 3" fill="#ffc94d" ${O(1.4)}/></g>`;
 
-  const WATER = { b: "#6fa8d8", d: "#5a90c4", l: "#bfe0f4" },
-    MURK = { b: "#7a9a7a", d: "#647f64", l: "#b4c8a4" };
+  const WATER = {
+      b: "#6fa8d8",
+      d: "#5a90c4",
+      l: "#bfe0f4",
+    },
+    MURK = {
+      b: "#7a9a7a",
+      d: "#647f64",
+      l: "#b4c8a4",
+    };
   function lake(r, x, y, rx, ry, W_ = WATER) {
     const pts = blob(r, x, y, rx, ry, 11, 0.18),
       d = smooth(pts, true),
       id = "ql" + CID++;
     let g = `<path d="${smooth(blob(r, x, y + 3, rx + 7, ry + 5, 11, 0.12), true)}" fill="#d8c88a" opacity=".7"/>`;
     g += `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="${W_.b}" ${O(3)}/><g clip-path="url(#${id})"><path d="${smooth(
-      pts.map(([px, py]) => [x + (px - x) * 0.92, y + (py - y) * 0.92 - ry * 0.18]),
+      pts.map(([px, py]) => [
+        x + (px - x) * 0.92,
+        y + (py - y) * 0.92 - ry * 0.18,
+      ]),
       true,
     )}" fill="none" stroke="${W_.d}" stroke-width="${f1(ry * 0.25)}" opacity=".5"/></g>`;
     for (let i = 0; i < 2 + Math.floor(rx / 30); i++) {
@@ -597,7 +922,10 @@
           ly = y + Math.sin(a) * ry * 0.5;
         g += `<path d="M${f1(lx)} ${f1(ly)} m-5 0 a5 3 0 1 0 10 0 l-5 0 Z" fill="#5f9a4e" stroke="${INK}" stroke-width="1"/>`;
       }
-    return { svg: g, pts };
+    return {
+      svg: g,
+      pts,
+    };
   }
 
   function riverSvg(cl, w0, w1, r, W_ = WATER) {
@@ -615,26 +943,47 @@
         t = i / (n - 1);
       const w = (w0 + (w1 - w0) * t) * (1 + 0.14 * Math.sin(t * 9 + ph));
       ws.push(w);
-      L.push([cl[i][0] - ((dy / len) * w) / 2, cl[i][1] + ((dx / len) * w) / 2]);
-      R.push([cl[i][0] + ((dy / len) * w) / 2, cl[i][1] - ((dx / len) * w) / 2]);
+      L.push([
+        cl[i][0] - ((dy / len) * w) / 2,
+        cl[i][1] + ((dx / len) * w) / 2,
+      ]);
+      R.push([
+        cl[i][0] + ((dy / len) * w) / 2,
+        cl[i][1] - ((dx / len) * w) / 2,
+      ]);
     }
     const thin = (a, k = 4) => a.filter((_, i) => i % k === 0 || i === a.length - 1);
-    const d = smooth([...thin(L), ...thin(R).reverse()], true),
+    const d = smooth(
+        [
+          ...thin(L),
+          ...thin(R).reverse(),
+        ],
+        true,
+      ),
       cd = smooth(thin(cl, 3));
     const g =
       `<path d="${smooth(
         [
-          ...thin(L).map(([x, y]) => [x, y + 3]),
+          ...thin(L).map(([x, y]) => [
+            x,
+            y + 3,
+          ]),
           ...thin(R)
             .reverse()
-            .map(([x, y]) => [x, y + 3]),
+            .map(([x, y]) => [
+              x,
+              y + 3,
+            ]),
         ],
         true,
       )}" fill="#c8b878" opacity=".6"/>` +
       `<path d="${d}" fill="${W_.b}" ${O(3)}/>` +
       `<path d="${cd}" fill="none" stroke="${W_.d}" stroke-width="${f1(Math.min(w0, w1) * 0.35)}" stroke-linecap="round" opacity=".45"/>` +
       `<path d="${cd}" fill="none" stroke="${W_.l}" stroke-width="2.6" stroke-dasharray="12 30" stroke-linecap="round" opacity=".9"><animate attributeName="stroke-dashoffset" values="0;-42" dur="${(1.8 + r() * 1.2).toFixed(1)}s" repeatCount="indefinite"/></path>`;
-    return { svg: g, ws };
+    return {
+      svg: g,
+      ws,
+    };
   }
 
   function walk(key, x, s, xmin, xmax, o = {}) {
@@ -645,10 +994,18 @@
       hi = Math.min(xmax, x + R);
     const sp = 52 * Math.max(0.5, s),
       bob = -5 * s;
-    const T = [0],
-      X = [0],
-      Y = [0],
-      F = [flip];
+    const T = [
+        0,
+      ],
+      X = [
+        0,
+      ],
+      Y = [
+        0,
+      ],
+      F = [
+        flip,
+      ];
     const add = (dt, dx, dy, f) => {
       T.push(T[T.length - 1] + dt);
       X.push(dx);

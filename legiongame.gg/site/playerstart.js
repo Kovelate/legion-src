@@ -4,7 +4,14 @@
   const esc = (s) =>
     String(s == null ? "" : s).replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
   const ls = {
     get(k) {
@@ -35,7 +42,10 @@
       t: "Победи в первом бою",
       how: "В бою пиши команду своего класса: «удар», «выстрел», «магия» или «лечить».",
     },
-    level: { t: "Дорасти до 5 уровня", how: "Опыт дают бои и походы на стриме." },
+    level: {
+      t: "Дорасти до 5 уровня",
+      how: "Опыт дают бои и походы на стриме.",
+    },
     mine: {
       t: "Копни камень в шахте",
       how: "Шахта работает и без стрима: вкладка «Город» → Шахта.",
@@ -73,7 +83,15 @@
   const gcKey = () => "lgPs:gc:" + chan() + ":" + login();
   const money = (n) => (H && typeof H.money === "function" ? H.money(n) : esc(n) + " мед.");
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     let s = "";
     try {
@@ -164,7 +182,11 @@
     try {
       window.dispatchEvent(
         new CustomEvent("lg:guildCall", {
-          detail: { channel: chan(), login: login(), handled: false },
+          detail: {
+            channel: chan(),
+            login: login(),
+            handled: false,
+          },
         }),
       );
     } catch (e) {}
@@ -251,7 +273,10 @@
         ls.get(gcKey()),
         !!(window.LGGuilds && window.LGGuilds.pick),
       ]),
-      qk = JSON.stringify([!!q.on, q.party || null]);
+      qk = JSON.stringify([
+        !!q.on,
+        q.party || null,
+      ]);
     if (!box) {
       box = document.createElement("section");
       box.className = "ps-box ps-in gw-tok gw-dk";
@@ -298,7 +323,10 @@
     }
     if (t.hasAttribute("data-ps-guild")) {
       try {
-        window.LGGuilds.pick({ channel: chan(), from: "playerStart" });
+        window.LGGuilds.pick({
+          channel: chan(),
+          from: "playerStart",
+        });
       } catch (x) {}
     }
   }
@@ -315,7 +343,9 @@
             obs.takeRecords();
           }
         });
-        obs.observe(tab, { childList: true });
+        obs.observe(tab, {
+          childList: true,
+        });
         if (WIDE) {
           const f = () => {
             if (box) place();
@@ -337,6 +367,9 @@
       }
     },
 
-    state: () => ({ on: !!box, data: ps() }),
+    state: () => ({
+      on: !!box,
+      data: ps(),
+    }),
   };
 })();

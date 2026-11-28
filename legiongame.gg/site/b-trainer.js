@@ -21,7 +21,9 @@
       return `<div class="cy-sk sk-wrap">${window.LGSkills.html(
         h,
         C.X.skx(() => rerenderUi("trainer")),
-        { tree: true },
+        {
+          tree: true,
+        },
       )}</div>`;
     }
     function trainerAfter(h) {
@@ -32,6 +34,9 @@
         );
     }
 
-    return { body: (h) => trainerBody(h), after: (h) => trainerAfter(h) };
+    return {
+      body: (h) => trainerBody(h),
+      after: (h) => trainerAfter(h),
+    };
   };
 })();

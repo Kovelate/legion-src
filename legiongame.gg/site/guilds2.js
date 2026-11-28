@@ -7,7 +7,14 @@
   const esc = (s) =>
     String(s == null ? "" : s).replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
 
   const ROLE = {
@@ -18,15 +25,32 @@
     officer: "руководство",
     member: "новичок",
   };
-  const ORD = { leader: 0, lead: 1, officer: 1, trusted: 2, novice: 3, member: 3 };
+  const ORD = {
+    leader: 0,
+    lead: 1,
+    officer: 1,
+    trusted: 2,
+    novice: 3,
+    member: 3,
+  };
   const POW = {
     accept: "принимать заявки",
     invite: "приглашать по нику",
     kick: "исключать участников",
     open: "открывать и закрывать гильдию",
   };
-  const KIND = { hunt: "🐺", caravan: "🐫", fort: "🏕", rival: "⚔" };
-  const OUT = { win: "Победа", lose: "Поражение", draw: "Ничья", failed: "Сорвано" };
+  const KIND = {
+    hunt: "🐺",
+    caravan: "🐫",
+    fort: "🏕",
+    rival: "⚔",
+  };
+  const OUT = {
+    win: "Победа",
+    lose: "Поражение",
+    draw: "Ничья",
+    failed: "Сорвано",
+  };
   const money = (n) => `${Math.round(+n || 0).toLocaleString("ru-RU")} бронзы`;
   const dt = (ms) => {
     try {
@@ -42,7 +66,10 @@
   };
   const tm = (ms) => {
     try {
-      return new Date(+ms).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+      return new Date(+ms).toLocaleTimeString("ru-RU", {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
     } catch {
       return "";
     }
@@ -60,7 +87,15 @@
     }
   };
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     const s = String(style());
     return GST.includes(s) ? s : "legion";
@@ -107,7 +142,12 @@
     }
     return `<span class="gl-ico gl-ico-fb" aria-hidden="true" data-fb="${ICO_FB[name] || ""}" style="font-size:${Math.round(n * 0.8)}px"></span>`;
   };
-  const ROLE_ICO = { leader: "crown", lead: "lead", trusted: "trusted", novice: "novice" };
+  const ROLE_ICO = {
+    leader: "crown",
+    lead: "lead",
+    trusted: "trusted",
+    novice: "novice",
+  };
   const left = (at) => {
     const m = Math.max(1, Math.ceil((+at - Date.now()) / 60e3));
     return m < 60
@@ -121,12 +161,28 @@
     return b % 100 === 0 ? `${(b / 100).toLocaleString("ru-RU")} серебра` : money(b);
   };
   const TIERS = [
-    ["leader", "Глава"],
-    ["lead", "Руководство"],
-    ["trusted", "Доверенные лица"],
-    ["novice", "Новички"],
+    [
+      "leader",
+      "Глава",
+    ],
+    [
+      "lead",
+      "Руководство",
+    ],
+    [
+      "trusted",
+      "Доверенные лица",
+    ],
+    [
+      "novice",
+      "Новички",
+    ],
   ];
-  const tierOf = (r) => ({ officer: "lead", member: "novice" })[r] || r;
+  const tierOf = (r) =>
+    ({
+      officer: "lead",
+      member: "novice",
+    })[r] || r;
   async function j(r) {
     try {
       const x = await r.json();
@@ -134,7 +190,10 @@
         ? window.LGSiteUi && window.LGSiteUi.withCode
           ? window.LGSiteUi.withCode(x)
           : x
-        : { ok: false, error: "нет ответа" };
+        : {
+            ok: false,
+            error: "нет ответа",
+          };
     } catch {
       return {
         ok: false,
@@ -142,9 +201,17 @@
       };
     }
   }
-  const NET = { ok: false, error: "нет связи" };
+  const NET = {
+    ok: false,
+    error: "нет связи",
+  };
 
-  const BACKOFF = [5e3, 10e3, 30e3, 60e3];
+  const BACKOFF = [
+    5e3,
+    10e3,
+    30e3,
+    60e3,
+  ];
   function backoff(o) {
     const x = o || {},
       steps = x.steps || BACKOFF,
@@ -179,7 +246,9 @@
   });
   const get = (p) => {
     if (BK.wait() > 0) return Promise.resolve(waitRes());
-    return fetch(base() + "/api/guilds" + p, { credentials: "same-origin" }).then(
+    return fetch(base() + "/api/guilds" + p, {
+      credentials: "same-origin",
+    }).then(
       (r) => {
         if (bad(r.status)) BK.fail();
         else BK.ok();
@@ -195,7 +264,9 @@
     fetch(base() + "/api/guilds" + p, {
       method: "POST",
       credentials: "same-origin",
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": "application/json",
+      },
       body: JSON.stringify(b),
     }).then(
       (r) => {
@@ -216,7 +287,11 @@
     levels: () => get("/levels"),
     skills: () => get("/gskills"),
     feed: () => get("/feed"),
-    mark: (guild, kind) => post("/mark", { guild, kind }),
+    mark: (guild, kind) =>
+      post("/mark", {
+        guild,
+        kind,
+      }),
     pick: () => get("/pick"),
     recruits: () => get("/recruits"),
     store: () => get("/store"),
@@ -271,7 +346,10 @@
       },
     );
     if (MEMO.size > 200) MEMO.clear();
-    MEMO.set(key, { at: Date.now(), p });
+    MEMO.set(key, {
+      at: Date.now(),
+      p,
+    });
     return p;
   }
 
@@ -291,7 +369,11 @@
         idxPL = null;
         if (r && r.ok && r.lite) {
           const was = IDX && IDX.ok ? IDX : null;
-          IDX = { ...r, guilds: (was && was.guilds) || [], limit: was ? was.limit : r.limit };
+          IDX = {
+            ...r,
+            guilds: (was && was.guilds) || [],
+            limit: was ? was.limit : r.limit,
+          };
           idxAt = Date.now();
           paintEntry();
           return IDX;
@@ -547,16 +629,25 @@
     const g = knownGid();
     if (!g || W || BK.wait() > 0) return;
     if (WARM && WARM.gid === g && Date.now() - WARM.at < WARM_MS) return;
-    WARM = { gid: g, at: Date.now(), p: api.guild(g) };
+    WARM = {
+      gid: g,
+      at: Date.now(),
+      p: api.guild(g),
+    };
   }
-  for (const ev of ["pointerover", "pointerdown"])
+  for (const ev of [
+    "pointerover",
+    "pointerdown",
+  ])
     document.addEventListener(
       ev,
       (e) => {
         const t = e.target && e.target.closest ? e.target.closest('[data-gu="guild"]') : null;
         if (t) warm();
       },
-      { passive: true },
+      {
+        passive: true,
+      },
     );
   async function open(o) {
     const x = o || {};
@@ -608,7 +699,10 @@
       await showGuild(m.guild, false, String(m.guild) === known ? pre : null, swr);
       if (fight && W && W.guild && W.guild.me) {
         if (W.sumP) await W.sumP;
-        if (W) openWin("war", { seg: x.view });
+        if (W)
+          openWin("war", {
+            seg: x.view,
+          });
       }
       if (gath && W && W.guild && W.guild.me) {
         if (W.sumP) await W.sumP;
@@ -652,9 +746,18 @@
   }
 
   const BTN = {
-    join: ["Вступить", "join"],
-    apply: ["Подать заявку", "apply"],
-    cancel: ["Отозвать заявку", "cancel"],
+    join: [
+      "Вступить",
+      "join",
+    ],
+    apply: [
+      "Подать заявку",
+      "apply",
+    ],
+    cancel: [
+      "Отозвать заявку",
+      "cancel",
+    ],
   };
   function rowHtml(g, lim) {
     const b = BTN[g.action];
@@ -696,7 +799,10 @@
     const r = W.data,
       m = r.mine || {},
       inG = m.member,
-      cr = m.create || { cost: 1000, level: 2 };
+      cr = m.create || {
+        cost: 1000,
+        level: 2,
+      };
     const inv = (m.invites || [])
       .map(
         (v) =>
@@ -745,14 +851,23 @@
     if (!inG && !m.banned && r.path) void pickFill();
   }
 
-  const MARK_RU = { ally: "союзник", enemy: "враг" };
+  const MARK_RU = {
+    ally: "союзник",
+    enemy: "враг",
+  };
   const markTag = (gid) => {
     const k = W && W.marks && W.marks.get(String(gid));
     return k ? ` · <b class="gl-mk k-${esc(k)}">${MARK_RU[k] || ""}</b>` : "";
   };
   async function marksLoad() {
     const x = await api.feed();
-    if (W && x && x.ok) W.marks = new Map((x.marks || []).map((m) => [String(m.other), m.kind]));
+    if (W && x && x.ok)
+      W.marks = new Map(
+        (x.marks || []).map((m) => [
+          String(m.other),
+          m.kind,
+        ]),
+      );
     return W && W.marks;
   }
   async function markFill(g) {
@@ -776,9 +891,18 @@
     box.innerHTML =
       `<span>Метка для нашей гильдии:</span>` +
       [
-        ["ally", "Союзник"],
-        ["enemy", "Враг"],
-        ["", "Без метки"],
+        [
+          "ally",
+          "Союзник",
+        ],
+        [
+          "enemy",
+          "Враг",
+        ],
+        [
+          "",
+          "Без метки",
+        ],
       ]
         .map(
           ([v, t]) =>
@@ -809,10 +933,20 @@
       x = await api.pick();
     const ul = S && S === W && W.body.querySelector(".gl-pickl");
     if (!ul) return;
-    const all = new Map(((W.data && W.data.guilds) || []).map((g) => [String(g.id), g]));
+    const all = new Map(
+      ((W.data && W.data.guilds) || []).map((g) => [
+        String(g.id),
+        g,
+      ]),
+    );
     const rows =
       x && x.ok
-        ? (x.guilds || []).map((g) => ({ p: g, g: all.get(String(g.id)) })).filter((v) => v.g)
+        ? (x.guilds || [])
+            .map((g) => ({
+              p: g,
+              g: all.get(String(g.id)),
+            }))
+            .filter((v) => v.g)
         : [];
     ul.innerHTML = rows.length
       ? rows
@@ -830,7 +964,13 @@
     if (!quiet && !swr) busy("Открываю гильдию…");
     const r = await (pre || api.guild(gid));
     if (!W) return;
-    if (r && r.ok && r.me) LAST = { gid: String(gid), r, data: W.data, at: Date.now() };
+    if (r && r.ok && r.me)
+      LAST = {
+        gid: String(gid),
+        r,
+        data: W.data,
+        at: Date.now(),
+      };
 
     const sumFresh = () => !!(swr && (W.sumP || (W.sumAt && Date.now() - W.sumAt < 5e3)));
     if (swr && r && r.ok && W.guild && JSON.stringify(r) === JSON.stringify(W.guild)) {
@@ -871,7 +1011,13 @@
       from = lv >= 2 ? st[lv - 2] || 0 : 0,
       to = lv - 1 < st.length ? st[lv - 1] : null;
     const pct = to == null ? 1 : Math.max(0, Math.min(1, (xp - from) / Math.max(1, to - from)));
-    return { lv, xp, to, pct, top: to == null && lv >= max };
+    return {
+      lv,
+      xp,
+      to,
+      pct,
+      top: to == null && lv >= max,
+    };
   }
   const num = (n) => Math.round(+n || 0).toLocaleString("ru-RU");
   const plural = (n, a, b, c) => {
@@ -888,7 +1034,11 @@
     );
   }
 
-  const TICO = { main: "main", mem: "members", set: "manage" };
+  const TICO = {
+    main: "main",
+    mem: "members",
+    set: "manage",
+  };
   const hallOn = () => {
     try {
       const H = window.LGGuildHall;
@@ -900,9 +1050,19 @@
   const reqN = (r) => (r.requests ? r.requests.filter((x) => x.kind === "apply").length : 0);
   function guildTabs(r) {
     return [
-      ["main", "Главная"],
-      ["mem", "Состав", reqN(r)],
-      ["set", "Управление"],
+      [
+        "main",
+        "Главная",
+      ],
+      [
+        "mem",
+        "Состав",
+        reqN(r),
+      ],
+      [
+        "set",
+        "Управление",
+      ],
     ];
   }
   function paintGuild() {
@@ -1022,7 +1182,14 @@
       const b = e.target && e.target.closest && e.target.closest("[data-rinv]");
       if (!b || !W || !W.guild) return;
       e.stopPropagation();
-      act({ op: "invite", guild: String(W.guild.guild.id), login: b.dataset.rinv }, b).then((r) => {
+      act(
+        {
+          op: "invite",
+          guild: String(W.guild.guild.id),
+          login: b.dataset.rinv,
+        },
+        b,
+      ).then((r) => {
         if (r && r.ok) {
           b.disabled = true;
           b.textContent = "Позвали";
@@ -1031,7 +1198,10 @@
     });
   }
 
-  const GST_SEC = { all: "Общий", lead: "Руководство" };
+  const GST_SEC = {
+    all: "Общий",
+    lead: "Руководство",
+  };
   function gstHtml(x, open) {
     const items = x.items || [],
       bag = x.bag || [];
@@ -1096,7 +1266,13 @@
       const b = e.target && e.target.closest && e.target.closest('[data-gst="take"]');
       if (!b) return;
       e.stopPropagation();
-      void run({ op: "take", k: b.dataset.k }, b);
+      void run(
+        {
+          op: "take",
+          k: b.dataset.k,
+        },
+        b,
+      );
     };
     box.onsubmit = (e) => {
       const f = e.target;
@@ -1105,7 +1281,11 @@
       e.stopPropagation();
       const fd = new FormData(f);
       void run(
-        { op: "put", uid: String(fd.get("uid") || ""), sec: String(fd.get("sec") || "all") },
+        {
+          op: "put",
+          uid: String(fd.get("uid") || ""),
+          sec: String(fd.get("sec") || "all"),
+        },
         f.querySelector("button"),
       );
     };
@@ -1125,11 +1305,26 @@
   }
 
   const TOPS = [
-    ["contrib", "Вклад"],
-    ["mine", "Шахта"],
-    ["fish", "Рыбалка"],
-    ["questdmg", "Урон в походе"],
-    ["questheal", "Лечение в походе"],
+    [
+      "contrib",
+      "Вклад",
+    ],
+    [
+      "mine",
+      "Шахта",
+    ],
+    [
+      "fish",
+      "Рыбалка",
+    ],
+    [
+      "questdmg",
+      "Урон в походе",
+    ],
+    [
+      "questheal",
+      "Лечение в походе",
+    ],
   ];
   const podArt = (pl) => {
     let v = "";
@@ -1193,7 +1388,10 @@
       S.body.querySelector(".gl-topcap").textContent = r.note || "";
       const tpl = `style="--tc:${n}"`;
       const R = r.rows || [],
-        c0 = C[0] || { k: "", name: "" };
+        c0 = C[0] || {
+          k: "",
+          name: "",
+        };
       const mine = (x) => (me && String(x.tid) === String(me.tid) ? " me" : "");
       const ped = (x, pl) =>
         x
@@ -1273,11 +1471,20 @@
       el.addEventListener("click", (e) => {
         const b = e.target.closest("[data-ok]");
         if (b)
-          fin(b.dataset.ok ? { v: b.dataset.ok, reason: String(ta.value || "").trim() } : null);
+          fin(
+            b.dataset.ok
+              ? {
+                  v: b.dataset.ok,
+                  reason: String(ta.value || "").trim(),
+                }
+              : null,
+          );
         else if (e.target === el) fin(null);
       });
       try {
-        ta.focus({ preventScroll: true });
+        ta.focus({
+          preventScroll: true,
+        });
       } catch (x) {
         console.warn("[гильдии] фокус окна", x);
       }
@@ -1337,12 +1544,34 @@
         text: "Гильдия станет «Гильдия #номер» без тега, глава получит запись в журнал. Открытые жалобы на название закроются.",
         bad: true,
         choices: [
-          ["0", "Сбросить"],
-          ["7", "Сбросить и запретить на 7 дней"],
-          ["30", "Сбросить и запретить на 30 дней"],
+          [
+            "0",
+            "Сбросить",
+          ],
+          [
+            "7",
+            "Сбросить и запретить на 7 дней",
+          ],
+          [
+            "30",
+            "Сбросить и запретить на 30 дней",
+          ],
         ],
       });
-      if (a && (await modAct({ op: "nameReset", guild: g, days: +a.v, reason: a.reason }, t)).ok)
+      if (
+        a &&
+        (
+          await modAct(
+            {
+              op: "nameReset",
+              guild: g,
+              days: +a.v,
+              reason: a.reason,
+            },
+            t,
+          )
+        ).ok
+      )
         await modRefresh(g);
       return;
     }
@@ -1353,7 +1582,19 @@
         text: "Глава получит уведомление: 24 часа на смену названия (бесплатно и без ожидания). Не сменит - название сбросится само, как кнопкой «Сбросить название».",
         btn: "Отправить",
       });
-      if (a && (await modAct({ op: "nameNotice", guild: g, reason: a.reason }, t)).ok)
+      if (
+        a &&
+        (
+          await modAct(
+            {
+              op: "nameNotice",
+              guild: g,
+              reason: a.reason,
+            },
+            t,
+          )
+        ).ok
+      )
         await modRefresh(g);
       return;
     }
@@ -1361,30 +1602,88 @@
       const a = await askText({
         title: `Запретить переименовывать «${n}»?`,
         choices: [
-          ["1", "1 день"],
-          ["7", "7 дней"],
-          ["30", "30 дней"],
-          ["0", "Снять запрет"],
+          [
+            "1",
+            "1 день",
+          ],
+          [
+            "7",
+            "7 дней",
+          ],
+          [
+            "30",
+            "30 дней",
+          ],
+          [
+            "0",
+            "Снять запрет",
+          ],
         ],
       });
-      if (a && (await modAct({ op: "nameLock", guild: g, days: +a.v, reason: a.reason }, t)).ok)
+      if (
+        a &&
+        (
+          await modAct(
+            {
+              op: "nameLock",
+              guild: g,
+              days: +a.v,
+              reason: a.reason,
+            },
+            t,
+          )
+        ).ok
+      )
         await modRefresh(g);
       return;
     }
     if (d.gm === "del") {
-      if ((await modAct({ op: "chatDel", msg: d.msg }, t)).ok) await modRefresh();
+      if (
+        (
+          await modAct(
+            {
+              op: "chatDel",
+              msg: d.msg,
+            },
+            t,
+          )
+        ).ok
+      )
+        await modRefresh();
       return;
     }
     if (d.gm === "mute") {
       const a = await askText({
         title: `Запретить ${n} писать во всех чатах гильдий альянса?`,
         choices: [
-          ["60", "1 час"],
-          ["1440", "1 день"],
-          ["10080", "7 дней"],
+          [
+            "60",
+            "1 час",
+          ],
+          [
+            "1440",
+            "1 день",
+          ],
+          [
+            "10080",
+            "7 дней",
+          ],
         ],
       });
-      if (a && (await modAct({ op: "chatMute", who: d.who, min: +a.v, reason: a.reason }, t)).ok)
+      if (
+        a &&
+        (
+          await modAct(
+            {
+              op: "chatMute",
+              who: d.who,
+              min: +a.v,
+              reason: a.reason,
+            },
+            t,
+          )
+        ).ok
+      )
         await modRefresh();
       return;
     }
@@ -1395,18 +1694,49 @@
         bad: true,
         btn: "Забанить",
       });
-      if (a && (await modAct({ op: "chatBan", who: d.who, reason: a.reason }, t)).ok)
+      if (
+        a &&
+        (
+          await modAct(
+            {
+              op: "chatBan",
+              who: d.who,
+              reason: a.reason,
+            },
+            t,
+          )
+        ).ok
+      )
         await modRefresh();
       return;
     }
     if (d.gm === "unmute") {
-      if ((await modAct({ op: "chatUnmute", who: d.who }, t)).ok) await modRefresh();
+      if (
+        (
+          await modAct(
+            {
+              op: "chatUnmute",
+              who: d.who,
+            },
+            t,
+          )
+        ).ok
+      )
+        await modRefresh();
       return;
     }
     if (d.gm === "done" || d.gm === "reopen") {
       if (
-        (await modAct({ op: "reportDone", id: d.id, status: d.gm === "done" ? "done" : "new" }, t))
-          .ok
+        (
+          await modAct(
+            {
+              op: "reportDone",
+              id: d.id,
+              status: d.gm === "done" ? "done" : "new",
+            },
+            t,
+          )
+        ).ok
       )
         await modRefresh();
     }
@@ -1420,10 +1750,22 @@
     else if (g && W.guild) await showGuild(g, true);
   }
   const MOD_TABS = [
-    ["new", "Жалобы"],
-    ["done", "Рассмотренные"],
-    ["bans", "Запреты"],
-    ["log", "Журнал"],
+    [
+      "new",
+      "Жалобы",
+    ],
+    [
+      "done",
+      "Рассмотренные",
+    ],
+    [
+      "bans",
+      "Запреты",
+    ],
+    [
+      "log",
+      "Журнал",
+    ],
   ];
   const LOG_RU = {
     gnamereset: "сбросил название",
@@ -1448,7 +1790,9 @@
       `<h2 id="glTitle">Модерация гильдий</h2><div class="gl-tabs" role="tablist">${MOD_TABS.map(([k, t]) => `<button type="button" role="tab" aria-selected="${W.modF === k}" data-gm="mtab" data-f="${k}">${t}</button>`).join("")}</div>` +
       '<div class="gl-btns"><button type="button" class="gl-btn ghost" data-gmback="1">← К списку гильдий</button></div><div class="gl-pane gl-modp"><p class="gl-note">Загружаю…</p></div>';
     W.body.innerHTML = head;
-    const q = { f: W.modF === "done" ? "done" : "new" };
+    const q = {
+      f: W.modF === "done" ? "done" : "new",
+    };
     if (more && W.modLast) q.before = W.modLast;
     const r = await api.modinfo(q);
     const pane = W && W.modF && W.body.querySelector(".gl-modp");
@@ -1552,7 +1896,12 @@
     W.modChat = gid;
   }
 
-  const LOG_OUT = { win: "победа", lose: "поражение", draw: "ничья", failed: "сорвано" };
+  const LOG_OUT = {
+    win: "победа",
+    lose: "поражение",
+    draw: "ничья",
+    failed: "сорвано",
+  };
   const LOG_ICO = {
     gmute: "🔇",
     gunmute: "🔈",
@@ -1678,11 +2027,25 @@
     }
   }
 
-  const LOG_HIDE = new Set(["xp"]);
+  const LOG_HIDE = new Set([
+    "xp",
+  ]);
   const LOG_CATS = [
-    ["fight", "Бои", "war"],
-    ["guild", "Гильдия", "main"],
-    ["mem", "Участники", "members"],
+    [
+      "fight",
+      "Бои",
+      "war",
+    ],
+    [
+      "guild",
+      "Гильдия",
+      "main",
+    ],
+    [
+      "mem",
+      "Участники",
+      "members",
+    ],
   ];
   const LOG_ICO2 = {
     cmlobby: "📯",
@@ -1792,14 +2155,20 @@
     if (k === dayKey(now)) return "Сегодня";
     if (k === dayKey(now - 864e5)) return "Вчера";
     try {
-      return new Date(+ms).toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+      return new Date(+ms).toLocaleDateString("ru-RU", {
+        day: "numeric",
+        month: "long",
+      });
     } catch {
       return "";
     }
   }
   const hm = (ms) => {
     try {
-      return new Date(+ms).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+      return new Date(+ms).toLocaleTimeString("ru-RU", {
+        hour: "2-digit",
+        minute: "2-digit",
+      });
     } catch {
       return "";
     }
@@ -1822,7 +2191,14 @@
     if (!out && L.q)
       out = `<p class="gl-note">По запросу «${esc(L.q)}» ничего не нашлось. Ищи по нику, событию (вступил, рейд, вылазка) или названию.</p>`;
     if (!out)
-      out = `<p class="gl-note">${({ fight: "Боёв пока не было: здесь появятся мини-сражения, вылазки, рейды и сборы на элитных.", guild: "Событий гильдии пока нет: здесь появятся новые уровни, смена названия и набора.", mem: "Пока пусто: здесь видно, кто вступил, вышел, кого исключили и повысили." })[L.cat] || "В журнале пока пусто."}</p>`;
+      out = `<p class="gl-note">${
+        ({
+          fight:
+            "Боёв пока не было: здесь появятся мини-сражения, вылазки, рейды и сборы на элитных.",
+          guild: "Событий гильдии пока нет: здесь появятся новые уровни, смена названия и набора.",
+          mem: "Пока пусто: здесь видно, кто вступил, вышел, кого исключили и повысили.",
+        })[L.cat] || "В журнале пока пусто."
+      }</p>`;
 
     return (
       out +
@@ -1836,11 +2212,21 @@
   async function logTab(pane, more) {
     const gid = W.guild && String(W.guild.guild.id);
     if (!more || !W.log || W.log.gid !== gid) {
-      W.log = { gid, cat: W.logCat || "fight", q: W.logQ || "", rows: [], more: false, busy: true };
+      W.log = {
+        gid,
+        cat: W.logCat || "fight",
+        q: W.logQ || "",
+        rows: [],
+        more: false,
+        busy: true,
+      };
 
       const was = W.logC && W.logC[logKey(gid, W.log)];
       if (was) {
-        pane.innerHTML = logHtml({ ...was, busy: true });
+        pane.innerHTML = logHtml({
+          ...was,
+          busy: true,
+        });
         pane.scrollTop = 0;
       } else if (pane.firstChild) pane.classList.add("gl-wait");
       else pane.innerHTML = '<p class="gl-note">Открываю журнал…</p>';
@@ -1859,7 +2245,12 @@
     }
     L.rows = more ? L.rows.concat(r.log || []) : r.log || [];
     L.more = !!r.more;
-    (W.logC || (W.logC = {}))[logKey(gid, L)] = { cat: L.cat, q: L.q, rows: L.rows, more: L.more };
+    (W.logC || (W.logC = {}))[logKey(gid, L)] = {
+      cat: L.cat,
+      q: L.q,
+      rows: L.rows,
+      more: L.more,
+    };
     const top = more ? p.scrollTop : 0;
     p.classList.remove("gl-wait");
     p.innerHTML = logHtml(L);
@@ -1928,12 +2319,17 @@
   }
 
   const SUM_GAP = 90e3;
-  const xget = (p) => fetch(base() + p, { credentials: "same-origin" }).then((x) => x.json());
+  const xget = (p) =>
+    fetch(base() + p, {
+      credentials: "same-origin",
+    }).then((x) => x.json());
   const xpost = (p, b) =>
     fetch(base() + p, {
       method: "POST",
       credentials: "same-origin",
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": "application/json",
+      },
       body: JSON.stringify(b),
     })
       .then(
@@ -1963,7 +2359,9 @@
 
   async function cmView() {
     try {
-      const r = await xpost("/api/citymon/act", { op: "elist" });
+      const r = await xpost("/api/citymon/act", {
+        op: "elist",
+      });
       if (!W) return;
       W.cmOk = !!(r && r.ok && r.guild);
       W.cmList = W.cmOk ? (r.list || []).filter((L) => L.st === "open") : [];
@@ -1982,7 +2380,13 @@
       const r = await xget("/api/dailies");
       if (W) {
         W.dl = r && r.ok ? r : null;
-        W.gq = r && r.ok && r.gq ? { guild: r.gq.guild || [], mine: r.gq.mine || [] } : null;
+        W.gq =
+          r && r.ok && r.gq
+            ? {
+                guild: r.gq.guild || [],
+                mine: r.gq.mine || [],
+              }
+            : null;
       }
     } catch (e) {}
   }
@@ -1999,11 +2403,21 @@
       W.runOk,
       W.runView && W.runView.plan,
       W.raidOk,
-      R && [R.st, R.plan && R.plan.at, R.joined, R.me],
+      R && [
+        R.st,
+        R.plan && R.plan.at,
+        R.joined,
+        R.me,
+      ],
       W.cmOk,
       W.cmList,
       W.cmMine,
-      E && [E.entry, E.signed, E.count, E.canSign],
+      E && [
+        E.entry,
+        E.signed,
+        E.count,
+        E.canSign,
+      ],
       W.gq,
       giftCnt(),
     ]);
@@ -2030,7 +2444,17 @@
     if (!force && Date.now() - (main ? W.sumMainAt || 0 : W.sumAt || 0) < SUM_GAP)
       return Promise.resolve();
     const was = W.sumAt ? sumKey() : "";
-    const jobs = [runView(), raidView(), cmView(), ...(main ? [warView(), gqView()] : [])];
+    const jobs = [
+      runView(),
+      raidView(),
+      cmView(),
+      ...(main
+        ? [
+            warView(),
+            gqView(),
+          ]
+        : []),
+    ];
     const S = W;
     S.sumP = Promise.all(jobs.map((p) => p.catch((e) => console.warn("[гильдии] сводка", e)))).then(
       () => {
@@ -2113,7 +2537,9 @@
     cmLoad()
       .then(() =>
         W && (inWin || W.tab === "cm") && el.isConnected
-          ? window.LGCityMon.lobbies(el, { open: true })
+          ? window.LGCityMon.lobbies(el, {
+              open: true,
+            })
           : null,
       )
       .then((n) => {
@@ -2132,10 +2558,17 @@
       const l = String((x && x.login) || "").toLowerCase(),
         h = x && x.hero;
       if (!l || !h) continue;
-      const k = JSON.stringify([h.look || null, h.gear || null]),
+      const k = JSON.stringify([
+          h.look || null,
+          h.gear || null,
+        ]),
         was = FIGS.get(l);
       if (!was || was.k !== k) {
-        FIGS.set(l, { k, look: h.look || null, gear: h.gear || null });
+        FIGS.set(l, {
+          k,
+          look: h.look || null,
+          gear: h.gear || null,
+        });
         for (const st of GST) FIGC.delete(st + "|" + l);
       }
     }
@@ -2155,7 +2588,12 @@
             seed,
             "stern",
             false,
-            { alive: true, armed: true, gear: f.gear || {}, who: l },
+            {
+              alive: true,
+              armed: true,
+              gear: f.gear || {},
+              who: l,
+            },
             f.look || null,
           ) || "",
         ).replace(
@@ -2195,11 +2633,15 @@
         )
         .join("") +
       Array.from(
-        { length: Math.max(0, o.max - o.members.length) },
+        {
+          length: Math.max(0, o.max - o.members.length),
+        },
         (_, i) =>
           `<li class="empty"><span class="gl-hf gl-hf0" aria-hidden="true">+</span><small>${o.members.length + i < o.min ? "нужен" : "свободно"}</small></li>`,
       ).join("");
-    const lead = o.members.find((m) => m.login === o.leader) || { name: o.leader };
+    const lead = o.members.find((m) => m.login === o.leader) || {
+      name: o.leader,
+    };
     return (
       `<article class="gl-gc${o.mine ? " mine" : ""}" data-gc="${esc(o.key)}"${o.hint ? ` title="${esc(o.hint)}"` : ""}><div class="gl-gc-pic${o.elite ? " elite" : ""}">${o.pic}</div>` +
       `<div class="gl-gc-main"><small class="gl-gc-k">${esc(o.kind)}</small><h4>${esc(o.title)}${o.sub ? ` <span>${esc(o.sub)}</span>` : ""}</h4>` +
@@ -2210,13 +2652,18 @@
   }
   async function gatherFill(pane) {
     if (!pane.querySelector(".gl-gcs")) pane.innerHTML = '<p class="gl-note">Смотрю сборы…</p>';
-    const cm = await xpost("/api/citymon/act", { op: "elist" });
+    const cm = await xpost("/api/citymon/act", {
+      op: "elist",
+    });
     if (!W || !pane.isConnected) return;
     const myLogin = String((W.guild.me && W.guild.me.login) || "").toLowerCase(),
       cards = [];
     const list = cm && cm.ok && cm.guild ? (cm.list || []).filter((L) => L.st === "open") : [];
     for (const L of list) {
-      const mem = L.members.map((m) => ({ ...m, me: String(m.login).toLowerCase() === myLogin }));
+      const mem = L.members.map((m) => ({
+        ...m,
+        me: String(m.login).toLowerCase() === myLogin,
+      }));
       cards.push(
         gatherCard({
           key: L.id,
@@ -2252,7 +2699,14 @@
       b.disabled = true;
       const r = await xpost(
         "/api/citymon/act",
-        b.dataset.cm === "ejoin" ? { op: "ejoin", id: b.dataset.id } : { op: b.dataset.cm },
+        b.dataset.cm === "ejoin"
+          ? {
+              op: "ejoin",
+              id: b.dataset.id,
+            }
+          : {
+              op: b.dataset.cm,
+            },
       );
       if (!r || !r.ok) {
         toast((r && r.error) || "не вышло", true);
@@ -2289,7 +2743,10 @@
       const P = r.point,
         D = r.donate || {},
         U = r.up,
-        M = r.marks || { own: 1, common: 5 };
+        M = r.marks || {
+          own: 1,
+          common: 5,
+        };
       const left = Math.max(0, (D.max || 0) - (D.mine || 0));
       const pc = (x) => Math.max(0, Math.min(1, x.have / Math.max(1, x.need)));
       const side = (cls, lab, x, hint) =>
@@ -2318,7 +2775,12 @@
               : `<small>ставит глава или руководство · ${u.hours} ч</small>`;
         return (
           `<li class="gl-gsk${u.lv ? "" : " zero"}${mine ? " busy" : ""}${full ? " full" : ""}"><span class="gl-upi gl-upi-art" aria-hidden="true">${gi("sk_" + u.id, 76) && window.LGGuildIcons && window.LGGuildIcons.svg("sk_" + u.id, gst(), 76) ? window.LGGuildIcons.svg("sk_" + u.id, gst(), 76) : esc(u.ico || "⭐")}</span>` +
-          `<div class="gl-upm"><div class="gl-uph"><b>${esc(u.name)}</b><span class="gl-uplv">${u.lv ? `ур. ${u.lv} из ${u.max}` : "не открыт"}</span></div><span class="gl-uppips" aria-hidden="true">${Array.from({ length: u.max }, (_, i) => `<i${i < u.lv ? ' class="on"' : ""}></i>`).join("")}</span>` +
+          `<div class="gl-upm"><div class="gl-uph"><b>${esc(u.name)}</b><span class="gl-uplv">${u.lv ? `ур. ${u.lv} из ${u.max}` : "не открыт"}</span></div><span class="gl-uppips" aria-hidden="true">${Array.from(
+            {
+              length: u.max,
+            },
+            (_, i) => `<i${i < u.lv ? ' class="on"' : ""}></i>`,
+          ).join("")}</span>` +
           `<p>${esc(u.desc)}</p><p class="gl-upfx"><span>Сейчас: <b>${esc(u.now)}</b></span>${full ? "" : `<span>Дальше: <b>${esc(u.next)}</b></span>`}</p></div><div class="gl-upa">${btn}</div></li>`
         );
       };
@@ -2333,7 +2795,14 @@
       const was = pane._gs,
         from = b.getBoundingClientRect();
       const r = await api.act(
-        b.dataset.gdon ? { op: "gdonate" } : { op: "gskillUp", id: b.dataset.gskill },
+        b.dataset.gdon
+          ? {
+              op: "gdonate",
+            }
+          : {
+              op: "gskillUp",
+              id: b.dataset.gskill,
+            },
       );
       if (!r || !r.ok) {
         toast((r && r.error) || "не вышло", true);
@@ -2388,13 +2857,18 @@
         const dx = tx - x0,
           dy = ty - y0,
           up = 46 + 30 * Math.random();
-        const fr = Array.from({ length: 9 }, (_, j) => {
-          const t = j / 8;
-          return {
-            transform: `translate(${(dx * t).toFixed(1)}px, ${(dy * t - Math.sin(t * Math.PI) * up).toFixed(1)}px) scale(${(1.1 - 0.4 * t).toFixed(2)}) rotate(${Math.round(t * 540)}deg)`,
-            opacity: j === 0 ? 0 : j === 8 ? 0.3 : 1,
-          };
-        });
+        const fr = Array.from(
+          {
+            length: 9,
+          },
+          (_, j) => {
+            const t = j / 8;
+            return {
+              transform: `translate(${(dx * t).toFixed(1)}px, ${(dy * t - Math.sin(t * Math.PI) * up).toFixed(1)}px) scale(${(1.1 - 0.4 * t).toFixed(2)}) rotate(${Math.round(t * 540)}deg)`,
+              opacity: j === 0 ? 0 : j === 8 ? 0.3 : 1,
+            };
+          },
+        );
         o.animate(fr, {
           duration: FLY,
           delay: k * GAP,
@@ -2407,8 +2881,21 @@
           if (!pane.isConnected || !fill.isConnected) return;
           fill.style.transform = `scaleX(${Math.max(p1, 0.015).toFixed(3)})`;
           fill.parentNode.animate(
-            [{ transform: "scaleY(1)" }, { transform: "scaleY(1.35)" }, { transform: "scaleY(1)" }],
-            { duration: 240, iterations: 2 },
+            [
+              {
+                transform: "scaleY(1)",
+              },
+              {
+                transform: "scaleY(1.35)",
+              },
+              {
+                transform: "scaleY(1)",
+              },
+            ],
+            {
+              duration: 240,
+              iterations: 2,
+            },
           );
           if (!star) {
             setTimeout(() => {
@@ -2434,7 +2921,10 @@
                 d = 54 + 46 * Math.random();
               o.animate(
                 [
-                  { transform: "translate(0, 0) scale(.4)", opacity: 0 },
+                  {
+                    transform: "translate(0, 0) scale(.4)",
+                    opacity: 0,
+                  },
                   {
                     transform: `translate(${(Math.cos(a) * d * 0.5).toFixed(1)}px, ${(Math.sin(a) * d * 0.5).toFixed(1)}px) scale(1.2)`,
                     opacity: 1,
@@ -2445,7 +2935,12 @@
                     opacity: 0,
                   },
                 ],
-                { duration: 900, delay: 120 + k * 12, easing: "ease-out", fill: "both" },
+                {
+                  duration: 900,
+                  delay: 120 + k * 12,
+                  easing: "ease-out",
+                  fill: "both",
+                },
               ).onfinish = () => o.remove();
             }
             toast(r.msg || "Гильдия получила Звезду гильдии!");
@@ -2548,7 +3043,12 @@
       };
     return null;
   }
-  const HICO = { raid: "war", war: "war", cm: "gather", run: "run" };
+  const HICO = {
+    raid: "war",
+    war: "war",
+    cm: "gather",
+    run: "run",
+  };
   function heroHtml() {
     const h = heroPick();
     if (!h) return "";
@@ -2566,12 +3066,30 @@
   };
 
   const GB = [
-    ["war", "Бой"],
-    ["skills", "Навыки гильдии"],
-    ["gift", "Подарок"],
-    ["hall", "Здание гильдии"],
-    ["log", "Журнал"],
-    ["tasks", "Задания"],
+    [
+      "war",
+      "Бой",
+    ],
+    [
+      "skills",
+      "Навыки гильдии",
+    ],
+    [
+      "gift",
+      "Подарок",
+    ],
+    [
+      "hall",
+      "Здание гильдии",
+    ],
+    [
+      "log",
+      "Журнал",
+    ],
+    [
+      "tasks",
+      "Задания",
+    ],
   ];
   let giP = null;
   function giLoad() {
@@ -2612,22 +3130,44 @@
   function gbBadge(k) {
     if (k === "war") {
       const h = heroPick();
-      if (h && (h.k === "raid" || h.k === "war")) return ["!", true];
+      if (h && (h.k === "raid" || h.k === "war"))
+        return [
+          "!",
+          true,
+        ];
       const n = gatherN();
-      return n ? [String(n), true] : null;
+      return n
+        ? [
+            String(n),
+            true,
+          ]
+        : null;
     }
     if (k === "gift") {
       const n = giftCnt();
-      return n ? [String(n), true] : null;
+      return n
+        ? [
+            String(n),
+            true,
+          ]
+        : null;
     }
     if (k === "skills") {
-      return W.gsFree > 0 && can(W.guild, "profile") ? [String(W.gsFree), true] : null;
+      return W.gsFree > 0 && can(W.guild, "profile")
+        ? [
+            String(W.gsFree),
+            true,
+          ]
+        : null;
     }
     if (k === "tasks") {
       const Q = W.gq,
         mine = Q ? Q.mine : [];
       return Q && mine.length
-        ? [`${mine.filter((x) => x.done).length}/${mine.length}`, false]
+        ? [
+            `${mine.filter((x) => x.done).length}/${mine.length}`,
+            false,
+          ]
         : null;
     }
     return null;
@@ -2665,15 +3205,36 @@
     return (
       d
         ? [
-            [d, "дн"],
-            [h, "ч"],
-            [m, "мин"],
-            [sc, "с"],
+            [
+              d,
+              "дн",
+            ],
+            [
+              h,
+              "ч",
+            ],
+            [
+              m,
+              "мин",
+            ],
+            [
+              sc,
+              "с",
+            ],
           ]
         : [
-            [h, "ч"],
-            [m, "мин"],
-            [sc, "с"],
+            [
+              h,
+              "ч",
+            ],
+            [
+              m,
+              "мин",
+            ],
+            [
+              sc,
+              "с",
+            ],
           ]
     )
       .map(([v, u]) => `<span><b>${p2(v)}</b><small>${u}</small></span>`)
@@ -2733,7 +3294,13 @@
     if (P) {
       const at = new Date(+P.at);
       return (
-        `<div class="gl-runb">${head}${about}<p class="gl-runw">${esc(at.toLocaleDateString("ru-RU", { day: "numeric", month: "long", weekday: "short" }))} в <b>${p2(at.getHours())}:${p2(at.getMinutes())}</b></p><div class="gl-rcd" data-at="${+P.at}" role="timer" aria-label="До вылазки">${cdSeg(P.at)}</div><p class="gl-runn gl-runm">${P.place ? `«${esc(P.place)}» · ` : ""}назначил ${esc(P.by || "")} · пойдут: <b>${num(P.will)}</b></p>` +
+        `<div class="gl-runb">${head}${about}<p class="gl-runw">${esc(
+          at.toLocaleDateString("ru-RU", {
+            day: "numeric",
+            month: "long",
+            weekday: "short",
+          }),
+        )} в <b>${p2(at.getHours())}:${p2(at.getMinutes())}</b></p><div class="gl-rcd" data-at="${+P.at}" role="timer" aria-label="До вылазки">${cdSeg(P.at)}</div><p class="gl-runn gl-runm">${P.place ? `«${esc(P.place)}» · ` : ""}назначил ${esc(P.by || "")} · пойдут: <b>${num(P.will)}</b></p>` +
         `<div class="gl-runbtns"><button type="button" class="gl-btn${P.iWill ? " on" : ""}" data-run="will" data-on="${P.iWill ? "0" : "1"}">${P.iWill ? "✓ Я пойду" : "Я пойду"}</button>${tools}</div></div>`
       );
     }
@@ -2796,7 +3363,15 @@
     if (t) t.disabled = true;
     const r = await xpost(
       "/api/guildrun/act",
-      body || (k === "will" ? { op: "will", on: t.dataset.on === "1" } : { op: k }),
+      body ||
+        (k === "will"
+          ? {
+              op: "will",
+              on: t.dataset.on === "1",
+            }
+          : {
+              op: k,
+            }),
     );
     if (!W) return;
     if (!r || !r.ok) {
@@ -2854,11 +3429,18 @@
       if (e.target === el || e.target.closest(".gl-subx")) off();
     });
     try {
-      el.querySelector(".gl-subx").focus({ preventScroll: true });
+      el.querySelector(".gl-subx").focus({
+        preventScroll: true,
+      });
     } catch (x) {
       console.warn("[гильдии] фокус окна", x);
     }
-    const S = { k, el, body: el.querySelector(".gl-subb"), close: off };
+    const S = {
+      k,
+      el,
+      body: el.querySelector(".gl-subb"),
+      close: off,
+    };
     W.sub = S;
     return S;
   }
@@ -2887,7 +3469,9 @@
       return;
     }
     if (k === "gather" || k === "cm") {
-      openWin("war", { seg: "cm" });
+      openWin("war", {
+        seg: "cm",
+      });
       return;
     }
     if (k === "hall") {
@@ -2959,7 +3543,20 @@
   }
 
   function warWin(S) {
-    const segs = [["cm", "Сборы"], ...(W.raidOk ? [["raid", "Рейд"]] : [])];
+    const segs = [
+      [
+        "cm",
+        "Сборы",
+      ],
+      ...(W.raidOk
+        ? [
+            [
+              "raid",
+              "Рейд",
+            ],
+          ]
+        : []),
+    ];
     if (!segs.some((x) => x[0] === S.seg)) S.seg = "cm";
     S.body.innerHTML =
       (segs.length > 1
@@ -2978,7 +3575,12 @@
   function raidHtml() {
     const R = W.raidView;
     if (!R || !R.plan) return '<p class="gl-note">Рейд гильдии не назначен.</p>';
-    const ST = { plan: "назначен", open: "вход открыт", fight: "идёт бой", done: "закончился" };
+    const ST = {
+      plan: "назначен",
+      open: "вход открыт",
+      fight: "идёт бой",
+      done: "закончился",
+    };
     return (
       `<div class="gl-card${R.st === "open" || R.st === "fight" ? " hot" : ""}"><p class="gl-lbl">${ico("war", 18)}Рейд: ${esc(R.plan.name || "босс гильдии")}</p>` +
       `<p class="gl-cs">${esc(ST[R.st] || R.st || "")}${R.plan.at ? ` · начало ${esc(dt(R.plan.at))}` : ""} · вошли ${(R.joined || []).length}${R.rules && R.rules.min ? ` из ${R.rules.min}` : ""}</p>` +
@@ -3066,7 +3668,10 @@
     try {
       const v = JSON.parse(localStorage.getItem(seenKey()) || "null");
       return v && Number.isFinite(+v.lv) && Number.isFinite(+v.xp)
-        ? { lv: +v.lv, xp: +v.xp }
+        ? {
+            lv: +v.lv,
+            xp: +v.xp,
+          }
         : null;
     } catch (e) {
       return null;
@@ -3074,7 +3679,13 @@
   }
   function seenSet(x) {
     try {
-      localStorage.setItem(seenKey(), JSON.stringify({ lv: x.lv, xp: x.xp }));
+      localStorage.setItem(
+        seenKey(),
+        JSON.stringify({
+          lv: x.lv,
+          xp: x.xp,
+        }),
+      );
     } catch (e) {}
   }
 
@@ -3101,7 +3712,11 @@
     };
     const gifts = (q && q.gift) || [];
 
-    const CH = { 1: "деревянный", 2: "серебряный", 3: "золотой" };
+    const CH = {
+      1: "деревянный",
+      2: "серебряный",
+      3: "золотой",
+    };
 
     const MK = W.gsMarks,
       znak = (n) =>
@@ -3152,7 +3767,11 @@
   function giftFill(S, got) {
     const L = giftList() || [],
       n = L.length;
-    const CH = { 1: "Деревянный сундук", 2: "Серебряный сундук", 3: "Золотой сундук" };
+    const CH = {
+      1: "Деревянный сундук",
+      2: "Серебряный сундук",
+      3: "Золотой сундук",
+    };
     const keep = (c) => {
       const d = Math.floor((+c.left || 0) / 864e5),
         h = Math.ceil(((+c.left || 0) % 864e5) / 3600e3);
@@ -3186,7 +3805,10 @@
       const was = xpNow();
       const li = btn.closest("li"),
         src = S.k === "tasks" && li ? li.getBoundingClientRect() : null;
-      const r = await xpost("/api/dailies/act", { op: "gift", i });
+      const r = await xpost("/api/dailies/act", {
+        op: "gift",
+        i,
+      });
       if (!W) return;
       if (!r || !r.ok) {
         toast((r && r.error) || "не вышло", true);
@@ -3194,7 +3816,12 @@
         return;
       }
       W.dl = r;
-      W.gq = r.gq ? { guild: r.gq.guild || [], mine: r.gq.mine || [] } : W.gq;
+      W.gq = r.gq
+        ? {
+            guild: r.gq.guild || [],
+            mine: r.gq.mine || [],
+          }
+        : W.gq;
       const got = r.got || [],
         coins = got.reduce((s, x) => s + (+x.coins || 0), 0);
       const msg = `Из ${got.length > 1 ? got.length + " сундуков" : "сундука"}: ${money(coins)}`;
@@ -3219,7 +3846,12 @@
   }
   const xpNow = () => {
     const L = lvlOf(W.guild);
-    return { lv: L.lv, xp: L.xp, to: L.to, pct: L.pct };
+    return {
+      lv: L.lv,
+      xp: L.xp,
+      to: L.to,
+      pct: L.pct,
+    };
   };
 
   function xpFly(root, src, a, b) {
@@ -3267,14 +3899,19 @@
         nx = -dy / len,
         ny = dx / len,
         amp = (k % 2 ? 1 : -1) * (18 + 14 * Math.random());
-      const fr = Array.from({ length: 9 }, (_, j) => {
-        const t = j / 8,
-          w = Math.sin(t * Math.PI * 2) * amp * (1 - t);
-        return {
-          transform: `translate(${(dx * t + nx * w).toFixed(1)}px, ${(dy * t + ny * w).toFixed(1)}px) scale(${(1.15 - 0.55 * t).toFixed(2)})`,
-          opacity: j === 0 ? 0 : j === 8 ? 0.2 : 1,
-        };
-      });
+      const fr = Array.from(
+        {
+          length: 9,
+        },
+        (_, j) => {
+          const t = j / 8,
+            w = Math.sin(t * Math.PI * 2) * amp * (1 - t);
+          return {
+            transform: `translate(${(dx * t + nx * w).toFixed(1)}px, ${(dy * t + ny * w).toFixed(1)}px) scale(${(1.15 - 0.55 * t).toFixed(2)})`,
+            opacity: j === 0 ? 0 : j === 8 ? 0.2 : 1,
+          };
+        },
+      );
       const an = o.animate(fr, {
         duration: FLY,
         delay: k * GAP,
@@ -3287,8 +3924,21 @@
       if (!box.isConnected) return;
       xpAnim(root, a, b);
       bar.animate(
-        [{ transform: "scale(1)" }, { transform: "scale(1.04, 1.5)" }, { transform: "scale(1)" }],
-        { duration: 260, iterations: 3 },
+        [
+          {
+            transform: "scale(1)",
+          },
+          {
+            transform: "scale(1.04, 1.5)",
+          },
+          {
+            transform: "scale(1)",
+          },
+        ],
+        {
+          duration: 260,
+          iterations: 3,
+        },
       );
       const gain = b.lv > a.lv ? 0 : b.xp - a.xp;
       if (gain > 0) {
@@ -3298,12 +3948,29 @@
         box.appendChild(f);
         f.animate(
           [
-            { transform: "translateY(6px)", opacity: 0 },
-            { transform: "translateY(-10px)", opacity: 1, offset: 0.25 },
-            { transform: "translateY(-14px)", opacity: 1, offset: 0.75 },
-            { transform: "translateY(-26px)", opacity: 0 },
+            {
+              transform: "translateY(6px)",
+              opacity: 0,
+            },
+            {
+              transform: "translateY(-10px)",
+              opacity: 1,
+              offset: 0.25,
+            },
+            {
+              transform: "translateY(-14px)",
+              opacity: 1,
+              offset: 0.75,
+            },
+            {
+              transform: "translateY(-26px)",
+              opacity: 0,
+            },
           ],
-          { duration: 1500, fill: "both" },
+          {
+            duration: 1500,
+            fill: "both",
+          },
         ).onfinish = () => f.remove();
       }
     }, FLY + 40);
@@ -3378,25 +4045,41 @@
     if (!r.memMenu || !r.me) return [];
     const self = String(m.tid) === String(r.me.tid),
       nk = String(m.login || "").toLowerCase(),
-      out = [["prof", "Профиль"]];
+      out = [
+        [
+          "prof",
+          "Профиль",
+        ],
+      ];
     if (self || !nk) return out;
     try {
       if (window.LGMail && window.LGMail.on && window.LGMail.on())
-        out.push(["mail", "Написать письмо"]);
+        out.push([
+          "mail",
+          "Написать письмо",
+        ]);
     } catch (e) {
       console.warn("[гильдии] почта", e);
     }
     try {
       if (window.LGCityMon && window.LGCityMon.menuItems)
         for (const [k, t, off] of window.LGCityMon.menuItems(nk))
-          if (k === "cmp-inv" && !off) out.push([k, t]);
+          if (k === "cmp-inv" && !off)
+            out.push([
+              k,
+              t,
+            ]);
     } catch (e) {
       console.warn("[гильдии] группа", e);
     }
     try {
       if (window.LGFriends && window.LGFriends.menuItems)
         for (const [k, t, off] of window.LGFriends.menuItems(nk))
-          if ((k === "fr-add" || k === "fr-acc") && !off) out.push([k, t]);
+          if ((k === "fr-add" || k === "fr-acc") && !off)
+            out.push([
+              k,
+              t,
+            ]);
     } catch (e) {
       console.warn("[гильдии] друзья", e);
     }
@@ -3411,19 +4094,50 @@
       lead = role === "leader",
       mr = rk(m.role),
       out = [];
-    if (lead && mr >= 2) out.push(["up-lead", "Повысить: в руководство"]);
-    if (can(r, "role") && mr === 3) out.push(["up-trusted", "Повысить: доверенным"]);
-    if (lead && mr === 1) out.push(["down-trusted", "Понизить: в доверенные"]);
+    if (lead && mr >= 2)
+      out.push([
+        "up-lead",
+        "Повысить: в руководство",
+      ]);
+    if (can(r, "role") && mr === 3)
+      out.push([
+        "up-trusted",
+        "Повысить: доверенным",
+      ]);
+    if (lead && mr === 1)
+      out.push([
+        "down-trusted",
+        "Понизить: в доверенные",
+      ]);
     if (can(r, "role") && mr === 2 && (lead || rk(role) < 2))
-      out.push(["down-novice", "Понизить: в новички"]);
-    if (lead && m.role !== "leader") out.push(["transfer", "Передать главу", 1]);
-    if (can(r, "kick") && rk(role) < mr) out.push(["kick", "Исключить из гильдии", 1]);
+      out.push([
+        "down-novice",
+        "Понизить: в новички",
+      ]);
+    if (lead && m.role !== "leader")
+      out.push([
+        "transfer",
+        "Передать главу",
+        1,
+      ]);
+    if (can(r, "kick") && rk(role) < mr)
+      out.push([
+        "kick",
+        "Исключить из гильдии",
+        1,
+      ]);
 
     if (can(r, "mute") && rk(role) < mr)
       out.push(
         m.mutedUntil && +m.mutedUntil > Date.now()
-          ? ["gunmute", "Разрешить писать в чат гильдии"]
-          : ["gmute", "Запретить писать в чат гильдии…"],
+          ? [
+              "gunmute",
+              "Разрешить писать в чат гильдии",
+            ]
+          : [
+              "gmute",
+              "Запретить писать в чат гильдии…",
+            ],
       );
     return out;
   }
@@ -3466,11 +4180,26 @@
         : `<li class="p${pos} empty"><span class="gl-hf gl-hf0" aria-hidden="true"></span><small>место в руководстве</small></li>`;
 
     return `<ul class="gl-wedge" aria-label="Руководство гильдии">${[
-      [leads[2], 2],
-      [leads[0], 1],
-      [boss, 0],
-      [leads[1], 1],
-      [leads[3], 2],
+      [
+        leads[2],
+        2,
+      ],
+      [
+        leads[0],
+        1,
+      ],
+      [
+        boss,
+        0,
+      ],
+      [
+        leads[1],
+        1,
+      ],
+      [
+        leads[3],
+        2,
+      ],
     ]
       .map(([m, pos]) => slot(m, pos, pos ? "руководство" : "глава"))
       .join("")}</ul>`;
@@ -3484,20 +4213,66 @@
     legendary: "легендарная",
   };
   const HSLOTS = [
-    ["helmet", "Шлем", "s0"],
-    ["weapon", "Оружие", "s2"],
-    ["shield", "Щит", "s1"],
-    ["armor", "Доспех", "s4"],
-    ["trinket", "Амулет", "s3"],
+    [
+      "helmet",
+      "Шлем",
+      "s0",
+    ],
+    [
+      "weapon",
+      "Оружие",
+      "s2",
+    ],
+    [
+      "shield",
+      "Щит",
+      "s1",
+    ],
+    [
+      "armor",
+      "Доспех",
+      "s4",
+    ],
+    [
+      "trinket",
+      "Амулет",
+      "s3",
+    ],
   ];
   const HSTAT = [
-    ["power", "Сила", "#e0a12a"],
-    ["hp", "Здоровье", "#d9534f"],
-    ["atk", "Атака", "#e07a2a"],
-    ["mag", "Магия", "#7a5ad6"],
-    ["def", "Броня", "#4a8fd6"],
+    [
+      "power",
+      "Сила",
+      "#e0a12a",
+    ],
+    [
+      "hp",
+      "Здоровье",
+      "#d9534f",
+    ],
+    [
+      "atk",
+      "Атака",
+      "#e07a2a",
+    ],
+    [
+      "mag",
+      "Магия",
+      "#7a5ad6",
+    ],
+    [
+      "def",
+      "Броня",
+      "#4a8fd6",
+    ],
   ];
-  const SLOT_FB = { helmet: "⛑", weapon: "⚔", shield: "🛡", armor: "🥋", trinket: "📿" };
+  const SLOT_FB = {
+    helmet: "⛑",
+    weapon: "⚔",
+    shield: "🛡",
+    armor: "🥋",
+    trinket: "📿",
+  };
   const itArt = (it) => {
     let v = "";
     try {
@@ -3513,7 +4288,14 @@
       .filter(([, v]) => +v)
       .map(
         ([k, v]) =>
-          `+${num(v)} ${({ hp: "здоровье", atk: "атака", mag: "магия", def: "броня" })[k] || k}`,
+          `+${num(v)} ${
+            ({
+              hp: "здоровье",
+              atk: "атака",
+              mag: "магия",
+              def: "броня",
+            })[k] || k
+          }`,
       )
       .join(", ");
 
@@ -3545,21 +4327,44 @@
     tokens:
       '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L27 9.5 L27 22.5 L16 29 L5 22.5 L5 9.5 Z" fill="#7a5ad6" stroke="#2a1a4a" stroke-width="2" stroke-linejoin="round"/><path d="M16 7 L23.5 11.5 L23.5 20.5 L16 25 L8.5 20.5 L8.5 11.5 Z" fill="#9a7cf0"/><path d="M16 10 L17.8 14.2 L22.2 14.6 L18.8 17.4 L19.9 21.8 L16 19.4 L12.1 21.8 L13.2 17.4 L9.8 14.6 L14.2 14.2 Z" fill="#ffe27a" stroke="#2a1a4a" stroke-width="1.4" stroke-linejoin="round"/></svg>',
   };
-  const RW_FB = { potion: "🧪", star: "⭐", sphere: "🔮", seal: "🔖" };
+  const RW_FB = {
+    potion: "🧪",
+    star: "⭐",
+    sphere: "🔮",
+    seal: "🔖",
+  };
 
   const RW_POT = {
-    potion_small: ["Малое зелье здоровья", 10],
-    potion_hp: ["Большое зелье здоровья", 25],
+    potion_small: [
+      "Малое зелье здоровья",
+      10,
+    ],
+    potion_hp: [
+      "Большое зелье здоровья",
+      25,
+    ],
   };
   const RW_IT = {
     potion: (id) => ({
       id: RW_POT[id] ? id : "potion_small",
       slot: "potion",
       rarity: "common",
-      effect: { heal: (RW_POT[id] || RW_POT.potion_small)[1] },
+      effect: {
+        heal: (RW_POT[id] || RW_POT.potion_small)[1],
+      },
     }),
-    star: () => ({ id: "enchant_star", slot: "material", mat: "star", rarity: "uncommon" }),
-    sphere: () => ({ id: "enchant_sphere", slot: "material", mat: "sphere", rarity: "rare" }),
+    star: () => ({
+      id: "enchant_star",
+      slot: "material",
+      mat: "star",
+      rarity: "uncommon",
+    }),
+    sphere: () => ({
+      id: "enchant_sphere",
+      slot: "material",
+      mat: "sphere",
+      rarity: "rare",
+    }),
     seal: (n) => ({
       id: "aurus_seal_" + n,
       slot: "material",
@@ -3606,7 +4411,9 @@
       (q(x.potions)
         ? rwChip(
             "potion",
-            (RW_POT[x.potionId] || ["Зелье лечения"])[0],
+            (RW_POT[x.potionId] || [
+              "Зелье лечения",
+            ])[0],
             `×${q(x.potions)}`,
             pcs(q(x.potions)),
             x.potionId,
@@ -3692,7 +4499,11 @@
       return;
     }
     api.levels().then((r) => {
-      if (W && r && r.ok) W.lvlRw = { lv: lvNow, r };
+      if (W && r && r.ok)
+        W.lvlRw = {
+          lv: lvNow,
+          r,
+        };
       paint(r);
     });
   }
@@ -3715,7 +4526,9 @@
       .map((x) => (x && Object.hasOwn(NEWS_ROW, x.k) ? NEWS_ROW[x.k](x) : ""))
       .join("");
     if (!rows) {
-      void api.act({ op: "newsSeen" });
+      void api.act({
+        op: "newsSeen",
+      });
       return;
     }
     const el = document.createElement("div");
@@ -3728,14 +4541,18 @@
         if (W && W.layer === off) W.layer = prev || null;
         itTipOff();
         el.remove();
-        void api.act({ op: "newsSeen" });
+        void api.act({
+          op: "newsSeen",
+        });
       };
     W.layer = off;
     el.addEventListener("click", (e) => {
       if (e.target === el || e.target.closest("[data-yes]")) off();
     });
     try {
-      el.querySelector("[data-yes]").focus({ preventScroll: true });
+      el.querySelector("[data-yes]").focus({
+        preventScroll: true,
+      });
     } catch (e) {
       console.warn("[гильдии] фокус новостей", e);
     }
@@ -3750,11 +4567,18 @@
     const br = T.branches
       .map((B) => {
         const pts = B.nodes.reduce((x, n) => x + (+rk[n.id] || 0), 0);
-        const ns = [...B.nodes]
+        const ns = [
+          ...B.nodes,
+        ]
           .sort((x, y) => (x.req || 0) - (y.req || 0))
           .map((n) => {
             const r = +rk[n.id] || 0;
-            return `<li class="${r ? "has" : ""}${r >= n.max ? " max" : ""}" title="${esc(n.name)}: ранг ${r} из ${n.max}"><span>${esc(n.name)}</span><span class="gl-skr" aria-label="ранг ${r} из ${n.max}">${Array.from({ length: n.max }, (_, i) => `<i${i < r ? ' class="f"' : ""}></i>`).join("")}</span></li>`;
+            return `<li class="${r ? "has" : ""}${r >= n.max ? " max" : ""}" title="${esc(n.name)}: ранг ${r} из ${n.max}"><span>${esc(n.name)}</span><span class="gl-skr" aria-label="ранг ${r} из ${n.max}">${Array.from(
+              {
+                length: n.max,
+              },
+              (_, i) => `<i${i < r ? ' class="f"' : ""}></i>`,
+            ).join("")}</span></li>`;
           })
           .join("");
         return `<section class="gl-skb${pts ? " on" : ""}" aria-label="Ветка ${esc(B.name)}"><h4>${B.icon ? `<span aria-hidden="true">${esc(B.icon)}</span>` : ""}${esc(B.name)}<b>${pts}</b></h4><ul>${ns}</ul></section>`;
@@ -3763,7 +4587,11 @@
     return `<p class="gl-cs">Дерево «${esc(T.name)}» · вложено очков: <b>${spent}</b>${spent ? "" : " - навыки не выбраны"}</p><div class="gl-skt">${br}</div>`;
   }
 
-  const BRC = ["#ff8a4a", "#5ab8ff", "#8fdc5a"];
+  const BRC = [
+    "#ff8a4a",
+    "#5ab8ff",
+    "#8fdc5a",
+  ];
   const abOf = (h, slot) => (h.ab && h.ab[slot]) || null;
 
   function slotsHtml(h) {
@@ -3781,7 +4609,11 @@
     const rk = sk.t || {},
       CX = 500,
       CY = 440,
-      ANG = [-90, 180, 0],
+      ANG = [
+        -90,
+        180,
+        0,
+      ],
       lv = Math.floor(+h.level || 1);
     const slotIn = (slot, bi) => {
       const a = abOf(h, slot);
@@ -3796,9 +4628,18 @@
         px = -uy,
         py = ux,
         col = BRC[bi];
-      const tiers = [...new Set(B.nodes.map((n) => n.req || 0))].sort((x, y) => x - y),
+      const tiers = [
+          ...new Set(B.nodes.map((n) => n.req || 0)),
+        ].sort((x, y) => x - y),
         pts = B.nodes.reduce((x, n) => x + (+rk[n.id] || 0), 0);
-      let prev = [{ x: CX, y: CY, off: 0, on: true }];
+      let prev = [
+        {
+          x: CX,
+          y: CY,
+          off: 0,
+          on: true,
+        },
+      ];
       tiers.forEach((rq, ti) => {
         const L = B.nodes.filter((n) => (n.req || 0) === rq),
           R = 96 + ti * 58,
@@ -3813,14 +4654,29 @@
           for (const q of par)
             lines += `<line x1="${q.x.toFixed(1)}" y1="${q.y.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"${r && q.on ? ` class="on" style="--bc:${col}"` : ""}/>`;
           nodes += `<g class="tn${r ? " on" : ""}${r >= n.max ? " max" : ""}" style="--bc:${col}" tabindex="0" data-tipt="${esc(n.name)}" data-tipd="Ветка «${esc(B.name)}» · ранг ${r} из ${n.max}${rq ? ` · открывается с ${rq} очков в ветке` : ""}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="21"/><text x="${x.toFixed(1)}" y="${(y + 5).toFixed(1)}" text-anchor="middle">${r}/${n.max}</text></g>`;
-          cur.push({ x, y, off, on: r > 0 });
+          cur.push({
+            x,
+            y,
+            off,
+            on: r > 0,
+          });
         });
         prev = cur;
       });
 
       [
-        [slotIn("ab", bi), 5, -40, "Способность"],
-        [slotIn("ult", bi), 15, 40, "Ульта"],
+        [
+          slotIn("ab", bi),
+          5,
+          -40,
+          "Способность",
+        ],
+        [
+          slotIn("ult", bi),
+          15,
+          40,
+          "Ульта",
+        ],
       ].forEach(([ab, need, off, cap]) => {
         if (!ab) return;
         const R = 96 + tiers.length * 58 + 6,
@@ -3833,8 +4689,16 @@
       });
       const lb =
         bi === 0
-          ? [CX + 104, CY - 96 - tiers.length * 58 + 12, "start"]
-          : [CX + ux * (96 + tiers.length * 58 + 6), CY - 92, "middle"];
+          ? [
+              CX + 104,
+              CY - 96 - tiers.length * 58 + 12,
+              "start",
+            ]
+          : [
+              CX + ux * (96 + tiers.length * 58 + 6),
+              CY - 92,
+              "middle",
+            ];
       nodes += `<text class="tbl" style="--bc:${col}" x="${lb[0].toFixed(1)}" y="${lb[1].toFixed(1)}" text-anchor="${lb[2]}">${esc(B.name)} · ${pts}</text>`;
     });
     const hub = `<g class="th"><circle cx="${CX}" cy="${CY}" r="38"/><text x="${CX}" y="${CY + 2}" text-anchor="middle">${lv}</text><text class="s" x="${CX}" y="${CY + 19}" text-anchor="middle">уровень</text></g>`;
@@ -3912,7 +4776,10 @@
         ? `<button type="button" class="gl-gt" style="grid-area:${area}" data-r="${esc(it.rarity || "common")}" data-it="${sl}" aria-label="${esc(ru)}: ${esc(it.name)}, ${esc(itStats(it))}">${itArt(it)}${it.en > 0 ? `<i>+${+it.en}</i>` : ""}</button>`
         : `<span class="gl-gt empty" style="grid-area:${area}">${esc(ru)}<br>пусто</span>`;
     };
-    const st = { power: h.power, ...(h.st || {}) };
+    const st = {
+      power: h.power,
+      ...(h.st || {}),
+    };
     const role = /^[a-z]{1,20}$/.test(String(h.role || "")) ? h.role : "recruit";
     const main = () => {
       S.body.innerHTML =
@@ -4022,7 +4889,9 @@
         else if (e.target.closest("[data-yes]")) done(true);
       });
       try {
-        el.querySelector("[data-no]").focus({ preventScroll: true });
+        el.querySelector("[data-no]").focus({
+          preventScroll: true,
+        });
       } catch (x) {
         console.warn("[гильдии] фокус подтверждения", x);
       }
@@ -4046,9 +4915,28 @@
     };
 
     const SEC = [
-      ["lead", "Руководство", ["leader", "lead"]],
-      ["trusted", "Доверенные лица", ["trusted"]],
-      ["novice", "Новички", ["novice"]],
+      [
+        "lead",
+        "Руководство",
+        [
+          "leader",
+          "lead",
+        ],
+      ],
+      [
+        "trusted",
+        "Доверенные лица",
+        [
+          "trusted",
+        ],
+      ],
+      [
+        "novice",
+        "Новички",
+        [
+          "novice",
+        ],
+      ],
     ];
     const pw = (m) => (m.hero ? +m.hero.power || 0 : -1);
     return SEC.map(([t, name, tiers]) => {
@@ -4111,12 +4999,16 @@
     const key = (e) => {
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault();
-        const bs = [...el.querySelectorAll("button")],
+        const bs = [
+            ...el.querySelectorAll("button"),
+          ],
           i = bs.indexOf(document.activeElement);
         bs[(i + (e.key === "ArrowDown" ? 1 : bs.length - 1)) % bs.length].focus();
       } else if (e.key === "Home" || e.key === "End") {
         e.preventDefault();
-        const bs = [...el.querySelectorAll("button")];
+        const bs = [
+          ...el.querySelectorAll("button"),
+        ];
         bs[e.key === "Home" ? 0 : bs.length - 1].focus();
       } else if (e.key === "Tab") layerOff();
     };
@@ -4133,14 +5025,19 @@
       if (W && W.layer === off) W.layer = null;
       if (from && from.isConnected)
         try {
-          from.focus({ preventScroll: true });
+          from.focus({
+            preventScroll: true,
+          });
         } catch (x) {}
     };
     W.layer = off;
     setTimeout(() => {
       if (W && W.layer === off) {
         document.addEventListener("pointerdown", out, true);
-        document.addEventListener("scroll", roll, { capture: true, passive: true });
+        document.addEventListener("scroll", roll, {
+          capture: true,
+          passive: true,
+        });
         window.addEventListener("resize", layerOff);
       }
     }, 0);
@@ -4162,7 +5059,9 @@
       }
       if (k === "mail") {
         try {
-          void window.LGMail.open({ compose: nk });
+          void window.LGMail.open({
+            compose: nk,
+          });
         } catch (x) {
           toast("Почта не открылась", true);
         }
@@ -4185,26 +5084,50 @@
         return;
       }
       if (k.startsWith("up-") || k.startsWith("down-"))
-        memJob({ op: "role", who: String(m.tid), role: k.split("-")[1] });
+        memJob({
+          op: "role",
+          who: String(m.tid),
+          role: k.split("-")[1],
+        });
       else if (k === "kick")
         sure({
           title: `Исключить ${nick} из гильдии?`,
           text: `${nick} сможет вступить в другую гильдию через 30 минут.`,
           btn: "Исключить",
         }).then((ok) => {
-          if (ok) memJob({ op: "kick", who: String(m.tid) });
+          if (ok)
+            memJob({
+              op: "kick",
+              who: String(m.tid),
+            });
         });
       else if (k === "gmute")
         pickMin(nick).then(async (min) => {
           if (!min) return;
           const why =
             window.LGSiteUi && window.LGSiteUi.askReason
-              ? await window.LGSiteUi.askReason({ who: nick, what: `чат гильдии: ${minRu(min)}` })
+              ? await window.LGSiteUi.askReason({
+                  who: nick,
+                  what: `чат гильдии: ${minRu(min)}`,
+                })
               : "";
           if (why === null) return;
-          memJob({ op: "gmute", who: String(m.tid), min, ...(why ? { reason: why } : {}) });
+          memJob({
+            op: "gmute",
+            who: String(m.tid),
+            min,
+            ...(why
+              ? {
+                  reason: why,
+                }
+              : {}),
+          });
         });
-      else if (k === "gunmute") memJob({ op: "gunmute", who: String(m.tid) });
+      else if (k === "gunmute")
+        memJob({
+          op: "gunmute",
+          who: String(m.tid),
+        });
       else if (k === "transfer")
         sure({
           title: `Передать главу игроку ${nick}?`,
@@ -4212,22 +5135,43 @@
           btn: "Передать главу",
           need: nick,
         }).then((ok) => {
-          if (ok) act({ op: "transfer", who: String(m.tid) });
+          if (ok)
+            act({
+              op: "transfer",
+              who: String(m.tid),
+            });
         });
     });
     try {
-      el.querySelector("button").focus({ preventScroll: true });
+      el.querySelector("button").focus({
+        preventScroll: true,
+      });
     } catch (x) {
       console.warn("[гильдии] фокус меню", x);
     }
   }
 
   const MUTE_MINS = [
-    [15, "15 мин"],
-    [60, "1 час"],
-    [360, "6 часов"],
-    [1440, "1 день"],
-    [10080, "7 дней"],
+    [
+      15,
+      "15 мин",
+    ],
+    [
+      60,
+      "1 час",
+    ],
+    [
+      360,
+      "6 часов",
+    ],
+    [
+      1440,
+      "1 день",
+    ],
+    [
+      10080,
+      "7 дней",
+    ],
   ];
   function pickMin(nick) {
     return new Promise((done) => {
@@ -4265,7 +5209,9 @@
         else if (e.target === el) fin(null);
       });
       try {
-        el.querySelector("[data-min]").focus({ preventScroll: true });
+        el.querySelector("[data-min]").focus({
+          preventScroll: true,
+        });
       } catch (x) {
         console.warn("[гильдии] фокус окна", x);
       }
@@ -4336,7 +5282,9 @@
         end(b.dataset.cf === "1");
       });
       try {
-        (inp || el.querySelector('[data-cf="0"]')).focus({ preventScroll: true });
+        (inp || el.querySelector('[data-cf="0"]')).focus({
+          preventScroll: true,
+        });
       } catch (x) {
         console.warn("[гильдии] фокус подтверждения", x);
       }
@@ -4372,7 +5320,22 @@
         ? '<span class="gl-ma"><button type="button" class="gl-mini" data-all="accept">Принять всех</button><button type="button" class="gl-mini bad" data-all="decline">Отклонить всех</button></span>'
         : "";
     return (
-      `<div class="gl-reqh"><h3>Заявки на вступление</h3>${all}</div>${ap.length ? `<ul class="gl-mem gl-mem2 gl-reqs">${ap.map((x) => `<li data-req="${esc(x.tid)}"${x.hero ? ` data-hero="${esc(x.tid)}" tabindex="0" title="Нажми - вещи и характеристики"` : ""}>${heroFig(x.login)}<span class="gl-mn"><b>${esc(x.name || x.login || "игрок")}</b>${x.hero && x.hero.power != null ? memHero({ hero: x.hero }) : reqHero(x)}<small class="gl-rqat">${esc(dt(x.at))}</small><small class="gl-st" aria-live="polite"></small></span>${ok ? `<span class="gl-ma"><button type="button" class="gl-mini" data-op="accept" data-who="${esc(x.tid)}">Принять</button><button type="button" class="gl-mini bad" data-op="decline" data-who="${esc(x.tid)}">Отклонить</button></span>` : ""}</li>`).join("")}</ul>` : '<p class="gl-note">Заявок нет.</p>'}` +
+      `<div class="gl-reqh"><h3>Заявки на вступление</h3>${all}</div>${
+        ap.length
+          ? `<ul class="gl-mem gl-mem2 gl-reqs">${ap
+              .map(
+                (x) =>
+                  `<li data-req="${esc(x.tid)}"${x.hero ? ` data-hero="${esc(x.tid)}" tabindex="0" title="Нажми - вещи и характеристики"` : ""}>${heroFig(x.login)}<span class="gl-mn"><b>${esc(x.name || x.login || "игрок")}</b>${
+                    x.hero && x.hero.power != null
+                      ? memHero({
+                          hero: x.hero,
+                        })
+                      : reqHero(x)
+                  }<small class="gl-rqat">${esc(dt(x.at))}</small><small class="gl-st" aria-live="polite"></small></span>${ok ? `<span class="gl-ma"><button type="button" class="gl-mini" data-op="accept" data-who="${esc(x.tid)}">Принять</button><button type="button" class="gl-mini bad" data-op="decline" data-who="${esc(x.tid)}">Отклонить</button></span>` : ""}</li>`,
+              )
+              .join("")}</ul>`
+          : '<p class="gl-note">Заявок нет.</p>'
+      }` +
       (iv.length
         ? `<h3>Отправленные приглашения</h3><ul class="gl-mem">${iv.map((x) => `<li><span class="gl-mn"><b>${esc(x.name || x.login || "игрок")}</b><small>${esc(dt(x.at))}</small></span></li>`).join("")}</ul>`
         : "")
@@ -4441,7 +5404,9 @@
     const [b, e, h] = await Promise.all([
       api.war("board"),
       api.war("entry"),
-      api.war("results", { limit: 10 }),
+      api.war("results", {
+        limit: 10,
+      }),
     ]);
     const pane = subPane("war", "war");
     if (!pane) return;
@@ -4490,7 +5455,9 @@
     const pane = subPane("war", "war");
     if (!pane) return;
     pane.innerHTML = '<p class="gl-note">Открываю итог…</p>';
-    const r = await api.war("result", { id });
+    const r = await api.war("result", {
+      id,
+    });
     if (!W || !pane.isConnected) return;
     if (!r || !r.ok) {
       pane.innerHTML = `<p class="gl-note">${esc((r && r.error) || "не вышло")}</p><button type="button" class="gl-btn ghost" data-seg="war">← К заданиям</button>`;
@@ -4751,7 +5718,13 @@
     if (n !== BADGE) {
       BADGE = n;
       try {
-        window.dispatchEvent(new CustomEvent("lgguilds", { detail: { n } }));
+        window.dispatchEvent(
+          new CustomEvent("lgguilds", {
+            detail: {
+              n,
+            },
+          }),
+        );
       } catch (e) {
         console.warn("[гильдии] счётчик", e);
       }
@@ -4781,8 +5754,14 @@
     const gid = String(W.guild.guild.id),
       acc = op === "accept";
     return enqueue({
-      keys: ["req:" + tid],
-      b: { op, guild: gid, who: String(tid) },
+      keys: [
+        "req:" + tid,
+      ],
+      b: {
+        op,
+        guild: gid,
+        who: String(tid),
+      },
       mark: () => rowSt(reqRow(tid), "wait", "в очереди…"),
       start: () => rowSt(reqRow(tid), "wait", acc ? "принимаю…" : "отклоняю…"),
       ok: (r) => {
@@ -4841,8 +5820,15 @@
         b.disabled = on;
       });
     return enqueue({
-      keys: ["all", ...tids.map((t) => "req:" + t)],
-      b: { op: acc ? "acceptAll" : "declineAll", guild: gid, whos: tids },
+      keys: [
+        "all",
+        ...tids.map((t) => "req:" + t),
+      ],
+      b: {
+        op: acc ? "acceptAll" : "declineAll",
+        guild: gid,
+        whos: tids,
+      },
       mark: () => {
         allBtns(true);
         for (const t of tids) rowSt(reqRow(t), "wait", "в очереди…");
@@ -4900,7 +5886,9 @@
     const gid = String(W.guild.guild.id),
       tid = String(b.who);
     return enqueue({
-      keys: ["mem:" + tid],
+      keys: [
+        "mem:" + tid,
+      ],
       b,
       mark: () => rowSt(memRow(tid), "wait", "в очереди…"),
       start: () => rowSt(memRow(tid), "wait", MEM_DO[b.op] || "…"),
@@ -4939,7 +5927,9 @@
 
   function act(b, btn) {
     return enqueue({
-      keys: ["act:" + b.op + ":" + (b.who || b.guild || "")],
+      keys: [
+        "act:" + b.op + ":" + (b.who || b.guild || ""),
+      ],
       b,
       mark: () => {
         if (btn) btn.disabled = true;
@@ -4968,7 +5958,13 @@
     }
     W.data = r;
     const m = r.mine && r.mine.member;
-    if (m && ["create", "join"].includes(op)) {
+    if (
+      m &&
+      [
+        "create",
+        "join",
+      ].includes(op)
+    ) {
       W.tab = "main";
       await showGuild(m.guild);
       return;
@@ -5004,13 +6000,22 @@
       return;
     }
     void enqueue({
-      keys: ["hero:" + k],
+      keys: [
+        "hero:" + k,
+      ],
       send: () =>
         k === "war"
-          ? api.warAct({ op: "sign" })
+          ? api.warAct({
+              op: "sign",
+            })
           : k === "cm"
-            ? xpost("/api/citymon/act", { op: "ejoin", id: d.id })
-            : xpost("/api/guildrun/act", { op: "join" }),
+            ? xpost("/api/citymon/act", {
+                op: "ejoin",
+                id: d.id,
+              })
+            : xpost("/api/guildrun/act", {
+                op: "join",
+              }),
       mark: () => {
         btn.disabled = true;
       },
@@ -5033,8 +6038,18 @@
   function warClick(t, d) {
     if (!W) return;
     void enqueue({
-      keys: ["war:" + d.war + ":" + (d.cid || "")],
-      send: () => api.warAct({ op: d.war, ...(d.cid ? { cid: d.cid } : {}) }),
+      keys: [
+        "war:" + d.war + ":" + (d.cid || ""),
+      ],
+      send: () =>
+        api.warAct({
+          op: d.war,
+          ...(d.cid
+            ? {
+                cid: d.cid,
+              }
+            : {}),
+        }),
       mark: () => {
         t.disabled = true;
       },
@@ -5086,7 +6101,10 @@
       const tb = W.body.querySelector('.gl-tabs [aria-selected="true"]');
       if (tb && tb.scrollIntoView && !t.closest(".gl-tabs"))
         try {
-          tb.scrollIntoView({ block: "nearest", inline: "nearest" });
+          tb.scrollIntoView({
+            block: "nearest",
+            inline: "nearest",
+          });
         } catch (x) {}
       paintTab();
       return;
@@ -5199,7 +6217,9 @@
       return;
     }
     if (d.op) {
-      const b = { op: d.op };
+      const b = {
+        op: d.op,
+      };
       const gid = d.g || (W.guild && W.guild.guild.id);
       if (
         gid &&
@@ -5254,24 +6274,47 @@
               name: nm,
               tag: tg,
               open: !!fd.get("open"),
-              ...(descr ? { descr } : {}),
-              ...(emblem ? { emblem } : {}),
+              ...(descr
+                ? {
+                    descr,
+                  }
+                : {}),
+              ...(emblem
+                ? {
+                    emblem,
+                  }
+                : {}),
             },
             btn,
           );
       });
     } else if (k === "minlvl")
-      act({ op: "setMinLevel", level: Math.max(1, Math.floor(+fd.get("level") || 1)) }, btn);
+      act(
+        {
+          op: "setMinLevel",
+          level: Math.max(1, Math.floor(+fd.get("level") || 1)),
+        },
+        btn,
+      );
     else if (k === "runplan") {
       const at = new Date(`${fd.get("d")}T${fd.get("t")}`).getTime();
       if (!Number.isFinite(at)) {
         toast("Укажи дату и время", true);
         return;
       }
-      void runBoxAct(null, { op: "plan", at });
+      void runBoxAct(null, {
+        op: "plan",
+        at,
+      });
     } else if (k === "ann") {
       const descr = String(fd.get("descr") || "").trim();
-      act({ op: "profile", descr }, btn).then((r) => {
+      act(
+        {
+          op: "profile",
+          descr,
+        },
+        btn,
+      ).then((r) => {
         if (r && r.ok && W) {
           W.annEdit = false;
           W.annDraft = null;
@@ -5283,7 +6326,11 @@
         {
           op: "profile",
           descr: String(fd.get("descr") || "").trim(),
-          ...(fd.get("emblem") ? { emblem: String(fd.get("emblem")) } : {}),
+          ...(fd.get("emblem")
+            ? {
+                emblem: String(fd.get("emblem")),
+              }
+            : {}),
         },
         btn,
       );
@@ -5291,7 +6338,9 @@
       const g = W.guild.guild,
         name = String(fd.get("name") || "").trim(),
         tag = String(fd.get("tag") || "").trim(),
-        b = { op: "rename" };
+        b = {
+          op: "rename",
+        };
       if (name && name !== g.name) b.name = name;
       if (tag && tag !== g.tag) b.tag = tag;
       if (!b.name && !b.tag) {
@@ -5317,7 +6366,14 @@
         yes: "Распустить",
         danger: true,
       }).then((ok) => {
-        if (ok) act({ op: "disband", name }, btn);
+        if (ok)
+          act(
+            {
+              op: "disband",
+              name,
+            },
+            btn,
+          );
       });
     } else if (k === "invite")
       act(
@@ -5332,7 +6388,14 @@
       ).then((r) => {
         if (r && r.ok) f.reset();
       });
-    else if (k === "powers") act({ op: "powers", can: fd.getAll("can").map(String) }, btn);
+    else if (k === "powers")
+      act(
+        {
+          op: "powers",
+          can: fd.getAll("can").map(String),
+        },
+        btn,
+      );
     else if (k === "move") {
       const to = String(fd.get("to") || "")
         .trim()
@@ -5343,7 +6406,14 @@
         text: "Сменить альянс снова можно будет только через неделю.",
         yes: "Перевести",
       }).then((ok) => {
-        if (ok) act({ op: "move", to }, btn);
+        if (ok)
+          act(
+            {
+              op: "move",
+              to,
+            },
+            btn,
+          );
       });
     }
   }
@@ -5390,7 +6460,13 @@
     if (n !== BADGE) {
       BADGE = n;
       try {
-        window.dispatchEvent(new CustomEvent("lgguilds", { detail: { n } }));
+        window.dispatchEvent(
+          new CustomEvent("lgguilds", {
+            detail: {
+              n,
+            },
+          }),
+        );
       } catch (e) {
         console.warn("[гильдии] счётчик", e);
       }
@@ -5421,7 +6497,10 @@
       badgeSoon(30);
   });
 
-  const OPEN_MS = [20e3, 30e3];
+  const OPEN_MS = [
+    20e3,
+    30e3,
+  ];
   let liveT = 0;
 
   const openGap = () =>
@@ -5460,7 +6539,15 @@
       const was = JSON.stringify(IDX && IDX.mine);
       const r =
         own && W.liveN % 4
-          ? { ok: true, mine: { member: { guild: own } }, skip: true }
+          ? {
+              ok: true,
+              mine: {
+                member: {
+                  guild: own,
+                },
+              },
+              skip: true,
+            }
           : await index(true, !!own);
       if (W && r && r.ok && !r.skip && JSON.stringify(r.mine) !== was) {
         await after("");
@@ -5507,9 +6594,15 @@
   }
 
   window.LGGuilds = {
-    pick: () => open({ view: "pick" }),
+    pick: () =>
+      open({
+        view: "pick",
+      }),
 
-    mod: () => open({ view: "mod" }),
+    mod: () =>
+      open({
+        view: "mod",
+      }),
     open: (o) => open(o),
     close: () => {
       if (W) W.close();

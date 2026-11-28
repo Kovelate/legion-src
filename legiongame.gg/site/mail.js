@@ -17,7 +17,14 @@
   const esc = (s) =>
     String(s == null ? "" : s).replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
   const toast = (t, bad) => {
     if (X && X.toast) X.toast(t, bad);
@@ -144,7 +151,9 @@
   async function load(keepSel) {
     const r = await api("/api/mail");
     if (!r || !r.ok) {
-      data = data || { list: [] };
+      data = data || {
+        list: [],
+      };
       $(".ml-list").innerHTML =
         `<p class="ml-err">${esc((r && r.error) || "Почта не загрузилась")}</p>`;
       return;
@@ -210,7 +219,19 @@
       ([id, n], i) => `${esc((m.names && m.names[i]) || id)} ×${esc(n)}`,
     );
     const att = m.att
-      ? `<div class="ml-attb${m.att === "taken" ? " is-done" : ""}"><b>Вложение</b><span>${[...(m.coins > 0 ? [esc(coins(m.coins))] : []), ...items, ...(m.tokens > 0 ? [tokHtml(m.tokens)] : [])].join(", ")}</span>` +
+      ? `<div class="ml-attb${m.att === "taken" ? " is-done" : ""}"><b>Вложение</b><span>${[
+          ...(m.coins > 0
+            ? [
+                esc(coins(m.coins)),
+              ]
+            : []),
+          ...items,
+          ...(m.tokens > 0
+            ? [
+                tokHtml(m.tokens),
+              ]
+            : []),
+        ].join(", ")}</span>` +
         (m.att === "taken"
           ? '<span class="ml-ok">забрано</span>'
           : `<button type="button" class="ml-b ml-pri" data-ml="take" data-id="${esc(m.id)}"${m.att === "busy" ? " disabled" : ""}>${m.att === "busy" ? "Забирается…" : "Забрать"}</button>`) +
@@ -244,7 +265,11 @@
     necromancer: "Некромант",
     recruit: "Новобранец",
   };
-  const TIER = ["слабая стая", "обычная стая", "сильная стая"];
+  const TIER = [
+    "слабая стая",
+    "обычная стая",
+    "сильная стая",
+  ];
   const pl = (n, a, b, c) => {
     const m = n % 10,
       h = n % 100;
@@ -288,7 +313,9 @@
   async function loadFights(keep) {
     const r = await api("/api/mail/fights");
     if (!r || !r.ok) {
-      FD = FD || { list: [] };
+      FD = FD || {
+        list: [],
+      };
       if (tab === "fight")
         $(".ml-list").innerHTML =
           `<p class="ml-err">${esc((r && r.error) || "Бои не загрузились")}</p>`;
@@ -335,13 +362,38 @@
   const pct = (v) => `${Math.round(+v || 0)}%`;
   function heroCard(u, i) {
     const st = [
-      ["Атака", u.atk],
-      ...(u.mag > u.atk ? [["Магия", u.mag]] : []),
-      ["Броня", u.def],
-      ["Крит", u.crit != null ? pct(u.crit) : null],
-      ["Сила крита", u.critDmg != null ? `+${pct(u.critDmg)}` : null],
-      ["Уклонение", u.dodge != null ? pct(u.dodge) : null],
-      ["Удача", u.luck != null ? Math.round(u.luck) : null],
+      [
+        "Атака",
+        u.atk,
+      ],
+      ...(u.mag > u.atk
+        ? [
+            [
+              "Магия",
+              u.mag,
+            ],
+          ]
+        : []),
+      [
+        "Броня",
+        u.def,
+      ],
+      [
+        "Крит",
+        u.crit != null ? pct(u.crit) : null,
+      ],
+      [
+        "Сила крита",
+        u.critDmg != null ? `+${pct(u.critDmg)}` : null,
+      ],
+      [
+        "Уклонение",
+        u.dodge != null ? pct(u.dodge) : null,
+      ],
+      [
+        "Удача",
+        u.luck != null ? Math.round(u.luck) : null,
+      ],
     ].filter((x) => x[1] != null && x[1] !== "");
     const hp = `${u.hp0}${u.hp1 != null && u.hp1 !== u.hp0 ? ` → ${u.hp1}` : ""} / ${u.hpMax}`;
     if (i > 0)
@@ -371,12 +423,17 @@
   function chainHtml(h) {
     const K = h.sqs || (h.foes || []).length,
       list = h.chain || [];
-    const rows = Array.from({ length: K }, (_, i) => {
-      const c = list.find((x) => x.sq === i + 1);
-      if (!c)
-        return `<li class="ml-ch is-skip"><b>Бой ${i + 1}</b><span>отряд ${i + 1} - до него не дошли</span></li>`;
-      return `<li class="ml-ch ${c.res === "win" ? "is-win" : "is-lose"}"><b>Бой ${esc(c.n || i + 1)}</b><span>группа (${esc(c.who)}) против отряда ${esc(c.sq)}: ${esc(CH_RES[c.res] || "")}${c.res === "win" ? "" : ` (осталось ${esc(c.s1)} из ${esc(c.smax)} ХП)`} · ${esc(c.rounds || 0)} ${pl(c.rounds || 0, "раунд", "раунда", "раундов")}</span></li>`;
-    }).join("");
+    const rows = Array.from(
+      {
+        length: K,
+      },
+      (_, i) => {
+        const c = list.find((x) => x.sq === i + 1);
+        if (!c)
+          return `<li class="ml-ch is-skip"><b>Бой ${i + 1}</b><span>отряд ${i + 1} - до него не дошли</span></li>`;
+        return `<li class="ml-ch ${c.res === "win" ? "is-win" : "is-lose"}"><b>Бой ${esc(c.n || i + 1)}</b><span>группа (${esc(c.who)}) против отряда ${esc(c.sq)}: ${esc(CH_RES[c.res] || "")}${c.res === "win" ? "" : ` (осталось ${esc(c.s1)} из ${esc(c.smax)} ХП)`} · ${esc(c.rounds || 0)} ${pl(c.rounds || 0, "раунд", "раунда", "раундов")}</span></li>`;
+      },
+    ).join("");
     return `<ol class="ml-chain" aria-label="Бои с отрядами">${rows}</ol>`;
   }
   function fightHtml(m) {
@@ -417,7 +474,12 @@
   }
 
   function lim() {
-    return (data && data.lim) || { title: 60, body: 1000 };
+    return (
+      (data && data.lim) || {
+        title: 60,
+        body: 1000,
+      }
+    );
   }
   function composeHtml(to, title) {
     const l = lim();
@@ -447,7 +509,12 @@
     const t = e.target;
     if (!t || t.name !== "text") return;
     const c = t.form && t.form.querySelector(".ml-cnt");
-    if (c) c.textContent = `${[...t.value].length} / ${c.dataset.max}`;
+    if (c)
+      c.textContent = `${
+        [
+          ...t.value,
+        ].length
+      } / ${c.dataset.max}`;
   }
   async function onClick(e) {
     const b = e.target.closest("[data-ml]");
@@ -487,7 +554,11 @@
         it.read = true;
         FD.unread = Math.max(0, (FD.unread || 1) - 1);
         render();
-        const r = await api("/api/mail/fights/read", { ids: [it.id] });
+        const r = await api("/api/mail/fights/read", {
+          ids: [
+            it.id,
+          ],
+        });
         if (r && r.ok) {
           FD.unread = r.unread;
           if (data.fights) data.fights.unread = r.unread;
@@ -497,7 +568,9 @@
       const h = $(".ml-view h2");
       if (h) {
         h.tabIndex = -1;
-        h.focus({ preventScroll: false });
+        h.focus({
+          preventScroll: false,
+        });
       }
       return;
     }
@@ -531,14 +604,20 @@
       if (m && !m.read) {
         m.read = true;
         render();
-        const r = await api("/api/mail/read", { ids: [m.id] });
+        const r = await api("/api/mail/read", {
+          ids: [
+            m.id,
+          ],
+        });
         if (r && r.ok && X.count)
           X.count(r.unread, (data.list || []).filter((x) => x.att === "wait").length);
       }
       const h = $(".ml-view h2");
       if (h) {
         h.tabIndex = -1;
-        h.focus({ preventScroll: false });
+        h.focus({
+          preventScroll: false,
+        });
       }
       return;
     }
@@ -570,7 +649,9 @@
     if (busy) return;
     if (k === "freadall") {
       busy = true;
-      const r = await api("/api/mail/fights/read", { all: true });
+      const r = await api("/api/mail/fights/read", {
+        all: true,
+      });
       busy = false;
       if (r && r.ok) return loadFights(true);
       return toast((r && r.error) || "не вышло", true);
@@ -586,7 +667,11 @@
       )
         return;
       busy = true;
-      const r = await api("/api/mail/fights/del", { ids: [b.dataset.id] });
+      const r = await api("/api/mail/fights/del", {
+        ids: [
+          b.dataset.id,
+        ],
+      });
       busy = false;
       if (r && r.ok) {
         delete FL[b.dataset.id];
@@ -598,7 +683,9 @@
     }
     if (k === "readall") {
       busy = true;
-      const r = await api("/api/mail/read", { all: true });
+      const r = await api("/api/mail/read", {
+        all: true,
+      });
       busy = false;
       if (r && r.ok) await load(true);
       else toast((r && r.error) || "не вышло", true);
@@ -608,13 +695,27 @@
       busy = true;
       b.disabled = true;
       b.textContent = "Забирается…";
-      const r = await api("/api/mail/take", { id: b.dataset.id });
+      const r = await api("/api/mail/take", {
+        id: b.dataset.id,
+      });
       busy = false;
       if (r && r.ok) {
         toast(
           r.already
             ? "Вложение уже было выдано"
-            : `Забрано: ${[...(r.coins ? [coins(r.coins)] : []), ...(r.items || []), ...(r.tokens ? [`Жетоны навыков ×${r.tokens}`] : [])].join(", ")}${r.store ? ` (на склад - ${r.store} шт.)` : ""}`,
+            : `Забрано: ${[
+                ...(r.coins
+                  ? [
+                      coins(r.coins),
+                    ]
+                  : []),
+                ...(r.items || []),
+                ...(r.tokens
+                  ? [
+                      `Жетоны навыков ×${r.tokens}`,
+                    ]
+                  : []),
+              ].join(", ")}${r.store ? ` (на склад - ${r.store} шт.)` : ""}`,
         );
         if (X.hero) X.hero();
       } else toast((r && r.error) || "не вышло", true);
@@ -635,7 +736,11 @@
       )
         return;
       busy = true;
-      const r = await api("/api/mail/del", { ids: [b.dataset.id] });
+      const r = await api("/api/mail/del", {
+        ids: [
+          b.dataset.id,
+        ],
+      });
       busy = false;
       if (r && r.ok) {
         if (r.note) toast(r.note, true);
@@ -656,7 +761,10 @@
       });
       if (why == null) return;
       busy = true;
-      const r = await api("/api/mail/report", { id: b.dataset.id, reason: why });
+      const r = await api("/api/mail/report", {
+        id: b.dataset.id,
+        reason: why,
+      });
       busy = false;
       if (r && r.ok) {
         toast("Жалоба отправлена модераторам");
@@ -679,7 +787,11 @@
     if (btn) btn.disabled = true;
     let r;
     if (f.dataset.f === "send")
-      r = await api("/api/mail/send", { to: v("to").trim(), title: v("title"), text: v("text") });
+      r = await api("/api/mail/send", {
+        to: v("to").trim(),
+        title: v("title"),
+        text: v("text"),
+      });
     else {
       const who = (f.querySelector('input[name="who"]:checked') || {}).value;
       r = await api("/api/mail/streamer", {
@@ -736,7 +848,9 @@
     winMode(true);
     mode = "list";
     phoneView = "list";
-    data = data || { list: [] };
+    data = data || {
+      list: [],
+    };
     render();
     load(true).then(() => {
       if (o && o.compose) {
@@ -752,7 +866,10 @@
     });
     setTimeout(() => {
       const x = $(".ml-x");
-      if (x && !el.hidden) x.focus({ preventScroll: true });
+      if (x && !el.hidden)
+        x.focus({
+          preventScroll: true,
+        });
     }, 0);
   }
   function close() {
@@ -762,7 +879,9 @@
     winMode(false);
     if (lastFocus && lastFocus.focus) {
       try {
-        lastFocus.focus({ preventScroll: true });
+        lastFocus.focus({
+          preventScroll: true,
+        });
       } catch (e) {}
     }
   }
@@ -770,5 +889,10 @@
   function onEvent() {
     if (el && !el.hidden && mode === "list") load(true);
   }
-  window.LGMailWin = { open, close, onEvent, isOpen: () => !!el && !el.hidden };
+  window.LGMailWin = {
+    open,
+    close,
+    onEvent,
+    isOpen: () => !!el && !el.hidden,
+  };
 })();

@@ -29,7 +29,12 @@
       hr = o.hr || 13;
     let s = shadow(o.sw || 78);
     s += legs(
-      [60 - bw * 0.7, 60 - bw * 0.35, 60 + bw * 0.25, 60 + bw * 0.6].map((x) => x - 3),
+      [
+        60 - bw * 0.7,
+        60 - bw * 0.35,
+        60 + bw * 0.25,
+        60 + bw * 0.6,
+      ].map((x) => x - 3),
       by + bh * 0.4,
       L + (96 - (by + bh * 0.4) - L),
       o.legW || 7,
@@ -44,18 +49,42 @@
     s += `<ellipse cx="60" cy="${by}" rx="${bw}" ry="${bh}" fill="${c}" ${ln(OUT)}/>`;
     s += `<ellipse cx="60" cy="${by + bh * 0.45}" rx="${bw * 0.7}" ry="${bh * 0.35}" fill="${c2}" opacity=".55"/>`;
     if (o.mane)
-      s += `<path d="M${hx + 6} ${hy - hr + 2} ${Array.from({ length: 7 }, (_, i) => `l${4 + i * 0.3} ${i % 2 ? 6 : -7}`).join(" ")} L${60 + bw * 0.3} ${by - bh + 4} L${hx + 10} ${hy + 4}z" fill="${o.mane}" ${ln(OUT)}/>`;
+      s += `<path d="M${hx + 6} ${hy - hr + 2} ${Array.from(
+        {
+          length: 7,
+        },
+        (_, i) => `l${4 + i * 0.3} ${i % 2 ? 6 : -7}`,
+      ).join(
+        " ",
+      )} L${60 + bw * 0.3} ${by - bh + 4} L${hx + 10} ${hy + 4}z" fill="${o.mane}" ${ln(OUT)}/>`;
     if (o.spots)
       s += [
-        [50, by - 6],
-        [66, by - 10],
-        [74, by + 2],
-        [58, by + 4],
+        [
+          50,
+          by - 6,
+        ],
+        [
+          66,
+          by - 10,
+        ],
+        [
+          74,
+          by + 2,
+        ],
+        [
+          58,
+          by + 4,
+        ],
       ]
         .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="${o.spots}" opacity=".8"/>`)
         .join("");
     if (o.fur)
-      s += `<path d="M${60 - bw + 6} ${by + bh - 4} ${Array.from({ length: 8 }, (_, i) => `l${bw * 0.22} ${i % 2 ? -5 : 5}`).join(" ")}" fill="none" ${ln(OUT)} opacity=".6"/>`;
+      s += `<path d="M${60 - bw + 6} ${by + bh - 4} ${Array.from(
+        {
+          length: 8,
+        },
+        (_, i) => `l${bw * 0.22} ${i % 2 ? -5 : 5}`,
+      ).join(" ")}" fill="none" ${ln(OUT)} opacity=".6"/>`;
     s += `<g class="cm-hd" style="transform-origin:${hx + 10}px ${hy}px">`;
     if (o.ears === "point")
       s += `<path d="M${hx + 2} ${hy - hr + 4} l2 -12 l7 9z M${hx + 9} ${hy - hr + 3} l4 -11 l5 10z" fill="${c}" ${ln(OUT)}/>`;
@@ -79,7 +108,17 @@
     if (o.horns === "goat")
       s += `<path d="M${hx + 8} ${hy - hr + 2} q10 -16 20 -6 q-9 -4 -15 9z" fill="#d9cbb0" ${ln(OUT)}/>`;
     if (o.beard) s += `<path d="M${sx + 2} ${hy + 8} l-2 10 l6 -8z" fill="${c2}" ${ln(OUT)}/>`;
-    s += eyes([[hx + 1, hy - 4]], 2.6, "#1b1410", o.glow);
+    s += eyes(
+      [
+        [
+          hx + 1,
+          hy - 4,
+        ],
+      ],
+      2.6,
+      "#1b1410",
+      o.glow,
+    );
     if (o.brow) s += `<path d="M${hx - 4} ${hy - 9} l9 3" ${ln(OUT)}/>`;
     if (o.crown) s += crown(hx + 6, hy - hr - 4, 1.1);
     s += `</g></g>`;
@@ -100,7 +139,13 @@
     if (o.belly)
       s += `<ellipse cx="60" cy="${top + 40 * k}" rx="${11 * k}" ry="${11 * k}" fill="${o.belly}" opacity=".7"/>`;
     if (o.wrap)
-      s += [0, 1, 2, 3, 4]
+      s += [
+        0,
+        1,
+        2,
+        3,
+        4,
+      ]
         .map(
           (i) =>
             `<path d="M${60 - 18 * k} ${top + (22 + i * 7) * k} l${36 * k} ${(i % 2 ? -4 : 4) * k}" stroke="#bfae8a" stroke-width="1.6" opacity=".9"/>`,
@@ -127,8 +172,14 @@
     s += `<g class="cm-mo" style="transform-origin:${60 - 10 * k}px ${hy + 12 * k}px"><path d="M${60 - 16 * k} ${hy + 11 * k} q6 5 12 0" fill="${o.mouth || "#5a1e1e"}" ${ln(OUT)}/>${o.fangs ? `<path d="M${60 - 14 * k} ${hy + 11 * k} l1.5 3 l1.5 -3 M${60 - 8 * k} ${hy + 11 * k} l1.5 3 l1.5 -3" stroke="#fff" stroke-width="1.4"/>` : ""}</g>`;
     s += eyes(
       [
-        [60 - 12 * k, hy + 4 * k],
-        [60 - 4 * k, hy + 3 * k],
+        [
+          60 - 12 * k,
+          hy + 4 * k,
+        ],
+        [
+          60 - 4 * k,
+          hy + 3 * k,
+        ],
       ],
       2.2 * Math.min(1.2, k),
       "#1b1410",
@@ -153,7 +204,18 @@
     if (o.crest) s += `<path d="M44 30 l-2 -8 l5 6 l2 -8 l3 9z" fill="${o.crest}" ${ln(OUT)}/>`;
     s += `<g class="cm-mo" style="transform-origin:32px 46px"><path d="M33 45 l-12 3 l11 2z" fill="${o.beak || "#e3a33a"}" ${ln(OUT)}/></g>`;
     s += `<path d="M33 40 l-14 4 l14 2z" fill="${o.beak || "#e3a33a"}" ${ln(OUT)}/>`;
-    s += eyes([[38, 39]], 2.4, "#1b1410", o.glow) + `</g></g>`;
+    s +=
+      eyes(
+        [
+          [
+            38,
+            39,
+          ],
+        ],
+        2.4,
+        "#1b1410",
+        o.glow,
+      ) + `</g></g>`;
     return s;
   }
 
@@ -167,9 +229,18 @@
       s += `<path d="M34 68 q4 -12 14 -14" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>`;
     if (o.warts)
       s += [
-        [70, 62],
-        [80, 74],
-        [58, 58],
+        [
+          70,
+          62,
+        ],
+        [
+          80,
+          74,
+        ],
+        [
+          58,
+          58,
+        ],
       ]
         .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="${o.warts}"/>`)
         .join("");
@@ -180,12 +251,24 @@
     s += eyes(
       o.frog
         ? [
-            [34, 52],
-            [50, 50],
+            [
+              34,
+              52,
+            ],
+            [
+              50,
+              50,
+            ],
           ]
         : [
-            [36, 64],
-            [50, 62],
+            [
+              36,
+              64,
+            ],
+            [
+              50,
+              62,
+            ],
           ],
       3,
       "#1b1410",
@@ -202,11 +285,26 @@
     s += `<g class="cm-b"><rect x="46" y="52" width="28" height="32" rx="12" fill="#f2e6cc" ${ln(OUT)}/>`;
     s += `<g class="cm-hd" style="transform-origin:60px 54px"><path d="M26 56 q2 -34 34 -36 q32 2 34 36z" fill="${o.c}" ${ln(OUT)}/>`;
     s += [
-      [40, 40],
-      [58, 30],
-      [74, 40],
-      [50, 50],
-      [84, 50],
+      [
+        40,
+        40,
+      ],
+      [
+        58,
+        30,
+      ],
+      [
+        74,
+        40,
+      ],
+      [
+        50,
+        50,
+      ],
+      [
+        84,
+        50,
+      ],
     ]
       .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#fff6e6"/>`)
       .join("");
@@ -214,8 +312,14 @@
     s +=
       eyes(
         [
-          [51, 64],
-          [61, 64],
+          [
+            51,
+            64,
+          ],
+          [
+            61,
+            64,
+          ],
         ],
         2.2,
       ) + `</g></g>`;
@@ -226,7 +330,20 @@
     const c = o.c,
       c2 = o.c2 || c;
     let s = shadow(80);
-    const L = o.kind === "crab" ? [34, 48, 72, 86] : [30, 42, 70, 84];
+    const L =
+      o.kind === "crab"
+        ? [
+            34,
+            48,
+            72,
+            86,
+          ]
+        : [
+            30,
+            42,
+            70,
+            84,
+          ];
     s += `<g class="cm-lg">${L.map((x, i) => `<path class="l${i % 2}" d="M${x + (x < 60 ? 14 : -14)} 74 q${x < 60 ? -8 : 8} -16 ${x < 60 ? -14 : 14} -4 l${x < 60 ? -2 : 2} 26" fill="none" stroke="${c2}" stroke-width="4" stroke-linecap="round"/>`).join("")}</g>`;
     s += `<g class="cm-b">`;
     if (o.kind === "scorpion")
@@ -247,18 +364,39 @@
     const ey =
       o.kind === "spider"
         ? [
-            [37, 62],
-            [43, 60],
-            [47, 64],
+            [
+              37,
+              62,
+            ],
+            [
+              43,
+              60,
+            ],
+            [
+              47,
+              64,
+            ],
           ]
         : o.kind === "crab"
           ? [
-              [44, 35],
-              [58, 33],
+              [
+                44,
+                35,
+              ],
+              [
+                58,
+                33,
+              ],
             ]
           : [
-              [42, 66],
-              [48, 64],
+              [
+                42,
+                66,
+              ],
+              [
+                48,
+                64,
+              ],
             ];
     s += eyes(ey, o.kind === "spider" ? 1.8 : 2.4, "#1b1410", o.glow) + `</g></g>`;
     return s;
@@ -276,9 +414,18 @@
     s += `<path d="M98 88 q6 -18 -12 -18 q-20 -2 -24 -18" fill="none" stroke="${c2}" stroke-width="${o.w * 0.35}" stroke-linecap="round" opacity=".6"/>`;
     if (o.rings)
       s += [
-        [90, 72],
-        [76, 66],
-        [64, 54],
+        [
+          90,
+          72,
+        ],
+        [
+          76,
+          66,
+        ],
+        [
+          64,
+          54,
+        ],
       ]
         .map(
           ([x, y]) =>
@@ -287,8 +434,16 @@
         .join("");
     if (o.heads)
       s += [
-        [74, 34, -20],
-        [86, 44, -10],
+        [
+          74,
+          34,
+          -20,
+        ],
+        [
+          86,
+          44,
+          -10,
+        ],
       ]
         .map(
           ([x, y, r]) =>
@@ -301,7 +456,17 @@
       s += `<g class="cm-mo" style="transform-origin:24px 32px"><circle cx="22" cy="32" r="6" fill="#7a2a3a" ${ln(OUT)}/><circle cx="22" cy="32" r="2.4" fill="#2a0a10"/></g>`;
     else
       s += `<g class="cm-mo" style="transform-origin:28px 36px"><path d="M30 34 l-14 4 q2 6 14 2z" fill="#6b2030" ${ln(OUT)}/>${o.teeth ? '<path d="M18 38 l2 -3 l2 3 l2 -3 l2 3" fill="#fff" stroke="#2a1f1a" stroke-width="1"/>' : ""}</g>`;
-    s += eyes([[32, 25]], 2.4, "#1b1410", o.glow);
+    s += eyes(
+      [
+        [
+          32,
+          25,
+        ],
+      ],
+      2.4,
+      "#1b1410",
+      o.glow,
+    );
     if (o.crown) s += crown(36, 15, 1.1);
     s += `</g></g>`;
     return s;
@@ -333,7 +498,13 @@
         legW: 6,
         glow: "#ffe8a0",
       }),
-    crow: () => bird({ c: "#2f2f3d", c2: "#1d1d28", beak: "#5a5a62", glow: "#ff7a5a" }),
+    crow: () =>
+      bird({
+        c: "#2f2f3d",
+        c2: "#1d1d28",
+        beak: "#5a5a62",
+        glow: "#ff7a5a",
+      }),
     bear: () =>
       quad({
         c: "#7a4e30",
@@ -349,8 +520,17 @@
         tail: 0,
         teeth: 1,
       }),
-    spider: () => bug({ kind: "spider", c: "#3d3546", c2: "#2a2430", glow: "#ff4d4d" }),
-    shroom: () => shroom({ c: "#d63b32" }),
+    spider: () =>
+      bug({
+        kind: "spider",
+        c: "#3d3546",
+        c2: "#2a2430",
+        glow: "#ff4d4d",
+      }),
+    shroom: () =>
+      shroom({
+        c: "#d63b32",
+      }),
     goat: () =>
       quad({
         c: "#d8d0c0",
@@ -375,9 +555,28 @@
         belly: "#9aa08f",
       }),
     harpy: () =>
-      bird({ c: "#8a6aa8", c2: "#5d4478", hair: "#3a2650", beak: "#d9b25a", glow: "#ffe066" }),
-    toad: () => blob({ c: "#6f8f3a", c2: "#4f6a28", frog: 1, warts: "#8aaa4a" }),
-    leech: () => worm({ c: "#4e3a4a", c2: "#7a5a6a", w: 14, sucker: 1, rings: 1 }),
+      bird({
+        c: "#8a6aa8",
+        c2: "#5d4478",
+        hair: "#3a2650",
+        beak: "#d9b25a",
+        glow: "#ffe066",
+      }),
+    toad: () =>
+      blob({
+        c: "#6f8f3a",
+        c2: "#4f6a28",
+        frog: 1,
+        warts: "#8aaa4a",
+      }),
+    leech: () =>
+      worm({
+        c: "#4e3a4a",
+        c2: "#7a5a6a",
+        w: 14,
+        sucker: 1,
+        rings: 1,
+      }),
     drowner: () =>
       biped({
         c: "#5f8a82",
@@ -388,9 +587,21 @@
         glow: "#d8ff9a",
         mouth: "#203a30",
       }),
-    scorpion: () => bug({ kind: "scorpion", c: "#c08a3a", c2: "#8a5e22" }),
+    scorpion: () =>
+      bug({
+        kind: "scorpion",
+        c: "#c08a3a",
+        c2: "#8a5e22",
+      }),
     sandworm: () =>
-      worm({ c: "#d9b06a", c2: "#a8803e", w: 18, teeth: 1, rings: 1, ground: "#e8cf8f" }),
+      worm({
+        c: "#d9b06a",
+        c2: "#a8803e",
+        w: 18,
+        teeth: 1,
+        rings: 1,
+        ground: "#e8cf8f",
+      }),
     hyena: () =>
       quad({
         c: "#c8a36a",
@@ -427,9 +638,27 @@
         belly: "#c4d4e4",
         mouth: "#5a2a3a",
       }),
-    iceslime: () => blob({ c: "#8fd0f0", c2: "#5ea8d0", alpha: 0.85, shine: 1, ice: 1 }),
-    crab: () => bug({ kind: "crab", c: "#d0563a", c2: "#a43a24" }),
-    gull: () => bird({ c: "#f2f2f2", c2: "#a8b0b8", beak: "#f2b33a", crest: "#c0c8d0" }),
+    iceslime: () =>
+      blob({
+        c: "#8fd0f0",
+        c2: "#5ea8d0",
+        alpha: 0.85,
+        shine: 1,
+        ice: 1,
+      }),
+    crab: () =>
+      bug({
+        kind: "crab",
+        c: "#d0563a",
+        c2: "#a43a24",
+      }),
+    gull: () =>
+      bird({
+        c: "#f2f2f2",
+        c2: "#a8b0b8",
+        beak: "#f2b33a",
+        crest: "#c0c8d0",
+      }),
     fishman: () =>
       biped({
         c: "#4a8aa8",
@@ -540,7 +769,10 @@
       el = /^e_/.test(id);
     return `<svg class="cm-svg${el ? " cm-elite" : ""}${o.cls ? " " + o.cls : ""}" viewBox="0 0 120 100" overflow="visible" aria-hidden="true">${el ? '<ellipse class="cm-aura" cx="60" cy="62" rx="56" ry="40"/>' : ""}<ellipse class="cm-sh2" cx="60" cy="96" rx="34" ry="4.5" fill="#000" opacity="0"/><g class="cm-all">${f()}</g></svg>`;
   }
-  return { fig, IDS };
+  return {
+    fig,
+    IDS,
+  };
 });
 
 (() => {
@@ -556,10 +788,27 @@
   const esc = (s) =>
     String(s == null ? "" : s).replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
   const ART = () => window.LGCityMonArt;
-  const fig = (id, cls) => (ART() ? ART().fig(id, cls ? { cls } : {}) : "");
+  const fig = (id, cls) =>
+    ART()
+      ? ART().fig(
+          id,
+          cls
+            ? {
+                cls,
+              }
+            : {},
+        )
+      : "";
   const RM = () => {
     try {
       return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -614,7 +863,10 @@
     return !!(S.X && S.X.api);
   }
 
-  const NET = { ok: false, error: "Нет связи - попробуй ещё раз" };
+  const NET = {
+    ok: false,
+    error: "Нет связи - попробуй ещё раз",
+  };
   const api = (p, b) =>
     cityX()
       ? S.X.api(p, b)
@@ -623,7 +875,9 @@
           ...(b
             ? {
                 method: "POST",
-                headers: { "content-type": "application/json" },
+                headers: {
+                  "content-type": "application/json",
+                },
                 body: JSON.stringify(b),
               }
             : {}),
@@ -636,7 +890,10 @@
               .then((x) =>
                 window.LGSiteUi && window.LGSiteUi.withCode ? window.LGSiteUi.withCode(x) : x,
               )
-              .catch(() => ({ ok: false, error: "не вышло" }));
+              .catch(() => ({
+                ok: false,
+                error: "не вышло",
+              }));
           },
           () => NET,
         );
@@ -700,7 +957,9 @@
       (es) => {
         for (const e of es) e.target.classList.toggle("cm-off", !e.isIntersecting);
       },
-      { rootMargin: "160px" },
+      {
+        rootMargin: "160px",
+      },
     );
     for (const b of L.querySelectorAll(".cmw")) {
       b.classList.add("cm-off");
@@ -730,7 +989,10 @@
     S.busy = true;
     try {
       const t = townNow(),
-        qs = [t ? "town=" + encodeURIComponent(t) : "", sv ? "sv=" + encodeURIComponent(sv) : ""]
+        qs = [
+          t ? "town=" + encodeURIComponent(t) : "",
+          sv ? "sv=" + encodeURIComponent(sv) : "",
+        ]
           .filter(Boolean)
           .join("&");
       const r = await api("/api/citymon" + (qs ? "?" + qs : ""));
@@ -750,8 +1012,19 @@
         if (!S.back)
           S.back =
             U && U.backoff
-              ? U.backoff({ steps: [5000, 10000, 30000, 60000], jitter: 0.5 })
-              : { next: () => 30000, reset() {} };
+              ? U.backoff({
+                  steps: [
+                    5000,
+                    10000,
+                    30000,
+                    60000,
+                  ],
+                  jitter: 0.5,
+                })
+              : {
+                  next: () => 30000,
+                  reset() {},
+                };
         S.retryAt =
           Date.now() +
           Math.max(
@@ -780,21 +1053,53 @@
   });
 
   const FORM = {
-    1: [[0, 0]],
+    1: [
+      [
+        0,
+        0,
+      ],
+    ],
     2: [
-      [-52, -6],
-      [52, 8],
+      [
+        -52,
+        -6,
+      ],
+      [
+        52,
+        8,
+      ],
     ],
     3: [
-      [-80, -10],
-      [0, 14],
-      [80, -8],
+      [
+        -80,
+        -10,
+      ],
+      [
+        0,
+        14,
+      ],
+      [
+        80,
+        -8,
+      ],
     ],
     4: [
-      [-74, -20],
-      [24, -24],
-      [-30, 20],
-      [70, 16],
+      [
+        -74,
+        -20,
+      ],
+      [
+        24,
+        -24,
+      ],
+      [
+        -30,
+        20,
+      ],
+      [
+        70,
+        16,
+      ],
     ],
   };
 
@@ -805,23 +1110,39 @@
       gy = g.y0 != null ? g.y0 : W.y,
       by = {};
     SP.forEach((p, k) => {
-      (by[p.t] = by[p.t] || []).push([p, k]);
+      (by[p.t] = by[p.t] || []).push([
+        p,
+        k,
+      ]);
     });
     for (const t of Object.keys(by))
       by[t].sort(
         (a, b) => Math.hypot(a[0].x - gx, a[0].y - gy) - Math.hypot(b[0].x - gx, b[0].y - gy),
       );
-    return { SP, by };
+    return {
+      SP,
+      by,
+    };
   }
   function placeAll(W, packs, elites, soon = [], eSoon = []) {
     const { SP, by } = spotsBy(W),
       used = new Set(),
-      out = { packs: [], elites: [], soon: [], free: [] };
+      out = {
+        packs: [],
+        elites: [],
+        soon: [],
+        free: [],
+      };
 
     if (window.__cmAllSpots && SP.length && packs.length) {
       SP.forEach((p, k) => {
         if (p.t === "e") {
-          if (elites.length) out.elites.push({ E: elites[k % elites.length], p, k });
+          if (elites.length)
+            out.elites.push({
+              E: elites[k % elites.length],
+              p,
+              k,
+            });
         } else
           out.packs.push({
             D: {
@@ -850,7 +1171,10 @@
         const [p, k] = L[(s0 + j) % L.length];
         if (!used.has(k)) {
           used.add(k);
-          return { p, k };
+          return {
+            p,
+            k,
+          };
         }
       }
       return null;
@@ -858,64 +1182,154 @@
     const rest = [];
     packs.forEach((D, i) => {
       const q = pick(D.tier, D);
-      if (q) out.packs.push({ D, ...q });
-      else rest.push([D, i]);
+      if (q)
+        out.packs.push({
+          D,
+          ...q,
+        });
+      else
+        rest.push([
+          D,
+          i,
+        ]);
     });
     rest.forEach(([D, i]) => {
       const q = pick(1, D) ||
         pick(2, D) ||
         pick(0, D) || {
-          p: { x: W.x + 40 + (i - (packs.length - 1) / 2) * 340, y: W.y + 170, over: [] },
+          p: {
+            x: W.x + 40 + (i - (packs.length - 1) / 2) * 340,
+            y: W.y + 170,
+            over: [],
+          },
           k: -1,
         };
-      out.packs.push({ D, ...q });
+      out.packs.push({
+        D,
+        ...q,
+      });
     });
     elites.forEach((E, i) => {
-      const q = pick("e", { slot: i, ...E }) || {
-        p: { x: W.x - 300 - i * 190, y: W.y + 196, over: [] },
+      const q = pick("e", {
+        slot: i,
+        ...E,
+      }) || {
+        p: {
+          x: W.x - 300 - i * 190,
+          y: W.y + 196,
+          over: [],
+        },
         k: -1,
       };
-      out.elites.push({ E, ...q });
+      out.elites.push({
+        E,
+        ...q,
+      });
     });
     soon.forEach((D) => {
       const q = pick(D.tier, D) || pick(1, D) || pick(2, D);
-      if (q) out.soon.push({ D, ...q });
+      if (q)
+        out.soon.push({
+          D,
+          ...q,
+        });
     });
     eSoon.forEach((D, i) => {
-      const q = pick("e", { slot: i, ...D });
-      if (q) out.soon.push({ D: { ...D, el: 1 }, ...q });
+      const q = pick("e", {
+        slot: i,
+        ...D,
+      });
+      if (q)
+        out.soon.push({
+          D: {
+            ...D,
+            el: 1,
+          },
+          ...q,
+        });
     });
     SP.forEach((p, k) => {
-      if (!used.has(k)) out.free.push({ p, k });
+      if (!used.has(k))
+        out.free.push({
+          p,
+          k,
+        });
     });
     return out;
   }
   const zOf = (y) => Math.max(1, Math.round(y));
-  const TIER_RU = ["слабая", "обычная", "сильная"];
+  const TIER_RU = [
+    "слабая",
+    "обычная",
+    "сильная",
+  ];
 
   const SKULL =
     '<svg class="cm-sk" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" stroke="#2b1d18" stroke-width="1" stroke-linejoin="round" d="M8 1.2C4.3 1.2 1.8 3.7 1.8 6.9c0 1.9.9 3.4 2.3 4.3v2.1c0 .8.6 1.5 1.4 1.5h5c.8 0 1.4-.7 1.4-1.5v-2.1c1.4-.9 2.3-2.4 2.3-4.3 0-3.2-2.5-5.7-6.2-5.7ZM5.5 5.9a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 1 0 0-3.2Zm5 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 1 0 0-3.2ZM8 9.6l-1 1.6h2Z"/><path d="M6.5 12.4v2.2M8 12.4v2.2M9.5 12.4v2.2" stroke="#2b1d18" stroke-width=".9"/></svg>';
   const skulls = (t, label) =>
-    `<span class="cm-sks" role="img" aria-label="${esc(label || ["слабая", "обычная", "сильная", "очень сильная"][t] || "")}">${SKULL.repeat(Math.max(1, t + 1))}</span>`;
+    `<span class="cm-sks" role="img" aria-label="${esc(
+      label ||
+        [
+          "слабая",
+          "обычная",
+          "сильная",
+          "очень сильная",
+        ][t] ||
+        "",
+    )}">${SKULL.repeat(Math.max(1, t + 1))}</span>`;
 
   const INK = "#2b1d18";
   const NAT_SPOTS = [
-    [2262, 3116],
-    [2420, 3236],
-    [2640, 3150],
-    [2716, 3226],
-    [3006, 3226],
-    [3236, 3236],
-    [3380, 3132],
-    [3470, 3214],
-    [2560, 3092],
-    [3330, 3060],
+    [
+      2262,
+      3116,
+    ],
+    [
+      2420,
+      3236,
+    ],
+    [
+      2640,
+      3150,
+    ],
+    [
+      2716,
+      3226,
+    ],
+    [
+      3006,
+      3226,
+    ],
+    [
+      3236,
+      3236,
+    ],
+    [
+      3380,
+      3132,
+    ],
+    [
+      3470,
+      3214,
+    ],
+    [
+      2560,
+      3092,
+    ],
+    [
+      3330,
+      3060,
+    ],
   ];
   const NAT = {
     meadow: (x, y, i) =>
       i % 2
         ? `<path d="M${x - 12} ${y} l4 -14 M${x} ${y} l0 -18 M${x + 12} ${y} l-4 -14" stroke="#c9b25a" stroke-width="4" stroke-linecap="round"/>`
-        : ["#fff4e0", "#ffd0dc", "#ffe27a"]
+        : [
+            "#fff4e0",
+            "#ffd0dc",
+            "#ffe27a",
+          ]
             .map(
               (c, k) =>
                 `<circle cx="${x - 12 + k * 12}" cy="${y - 4 - (k % 2) * 6}" r="5" fill="${c}" stroke="${INK}" stroke-width="1.8"/>`,
@@ -944,12 +1358,26 @@
         ? `<path d="M${x - 40} ${y} q16 -14 40 -12 q28 2 40 12 z" fill="#f0dba6" opacity=".9"/><path d="M${x - 6} ${y - 6} l6 -10 l6 10 l10 2 l-8 6 l2 10 l-10 -6 l-10 6 l2 -10 l-8 -6 z" fill="#ff9a6a" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`
         : `<path d="M${x - 12} ${y} q0 -16 12 -18 q12 2 12 18 z" fill="#ffe0d0" stroke="${INK}" stroke-width="2"/><path d="M${x - 6} ${y - 2} l4 -12 M${x + 6} ${y - 2} l-4 -12" stroke="${INK}" stroke-width="1.4"/><path d="M${x + 18} ${y} l40 -8" stroke="#a07a4a" stroke-width="7" stroke-linecap="round"/>`,
   };
-  const NAT_OF = { taiga: "ice", ash: "mount", blight: "swamp", ruin: "mount" };
+  const NAT_OF = {
+    taiga: "ice",
+    ash: "mount",
+    blight: "swamp",
+    ruin: "mount",
+  };
 
   const NAT_AT = [
-    [-120, 6],
-    [118, 10],
-    [-8, 34],
+    [
+      -120,
+      6,
+    ],
+    [
+      118,
+      10,
+    ],
+    [
+      -8,
+      34,
+    ],
   ];
   function natSvg(p, bio, k) {
     const f = NAT[bio] || NAT[NAT_OF[bio]] || NAT.meadow,
@@ -1001,14 +1429,26 @@
   function walkBox(p, half, elite) {
     const rx = p.rx || (p.gate ? 150 : 170),
       dx = Math.max(24, Math.min(elite ? 60 : 70, rx - half - (elite ? 130 : 90)));
-    return p.gate ? [dx, -8, 8] : [dx, -22, 20];
+    return p.gate
+      ? [
+          dx,
+          -8,
+          8,
+        ]
+      : [
+          dx,
+          -22,
+          20,
+        ];
   }
   function walkStart(L, PL) {
     S.walk = [];
     if (RM()) return;
     const T0 = performance.now(),
       grp = (sel, tagSel, p, half, elite) => {
-        const els = [...L.querySelectorAll(sel)].map((b) => ({
+        const els = [
+          ...L.querySelectorAll(sel),
+        ].map((b) => ({
           b,
           x: +b.dataset.x,
           y: +b.dataset.y,
@@ -1124,7 +1564,12 @@
       el = V.elites || [];
     const soon = V.daily && (V.ft || V.daily.left > 0) ? V.soon || [] : [],
       eSoon = V.eSoon || [];
-    const key = `${W.town}|${V.biome || ""}|${W.glade ? "g" : ""}|${V.daily.n}|${packs.map((P) => P.pid + ":" + P.lvl + ":" + P.pack.map((m) => m.mon).join(",")).join(";")}|${el.map((e) => e.epid || e.eid).join(",")}|${(V.lobby && V.lobby.id) || ""}|${[...soon, ...eSoon].map((x) => x.line + "@" + x.at).join(",")}`;
+    const key = `${W.town}|${V.biome || ""}|${W.glade ? "g" : ""}|${V.daily.n}|${packs.map((P) => P.pid + ":" + P.lvl + ":" + P.pack.map((m) => m.mon).join(",")).join(";")}|${el.map((e) => e.epid || e.eid).join(",")}|${(V.lobby && V.lobby.id) || ""}|${[
+      ...soon,
+      ...eSoon,
+    ]
+      .map((x) => x.line + "@" + x.at)
+      .join(",")}`;
     if (S.layer && S.layer.isConnected && S.layer.parentNode === W.cam && key === S.key) {
       retTick();
       badge(W);
@@ -1152,7 +1597,11 @@
         .join("");
       h += `<button type="button" class="cm-tag t${D.tier}" data-cm="pack" data-pid="${esc(D.pid)}" data-spot="${sk}" style="left:${p.x}px;top:${p.y - 152}px" title="Стая: ${TIER_RU[D.tier] || ""}, ${D.lvl} ур.${D.power ? ", сила " + D.power : ""}"><i>${skulls(D.tier)}</i> ${D.lvl} ур.</button>`;
       overs.add(p);
-      S.spots.push({ x: p.x, y: p.y - 60, pid: D.pid });
+      S.spots.push({
+        x: p.x,
+        y: p.y - 60,
+        pid: D.pid,
+      });
     });
     if (!packs.length && V.hero && !PL.soon.some((x) => !x.D.el)) {
       const T = (W.glade && W.glade.spots && W.glade.spots.find((x) => x.gate)) || {
@@ -1172,7 +1621,11 @@
       h += `<button type="button" class="cmw el" data-cm="elite" data-eid="${esc(eKey)}" data-spot="${sk}" data-x="${p.x}" data-y="${p.y}" style="transform:translate(${p.x}px,${p.y}px);z-index:${zOf(p.y)}" title="${esc(E.name)} (элитный)" aria-label="${esc(E.name)}, элитный монстр у стен"><span class="cm-br">${fig(E.eid)}</span></button>`;
       h += `<button type="button" class="cm-tag te" data-cm="elite" data-eid="${esc(eKey)}" data-spot="${sk}" style="left:${p.x}px;top:${p.y - 196}px" title="Элитный ${E.tier != null ? (et ? "посложнее" : "попроще") : ""}${E.lvl ? ", " + E.lvl + " ур." : ""}">Элитный${E.tier != null ? ` <i>${skulls(et + 1, et ? "посложнее" : "попроще")}</i>` : ""}${E.lvl ? ` ${E.lvl} ур.` : ""}</button>`;
       overs.add(p);
-      S.spots.push({ x: p.x, y: p.y - 70, eid: eKey });
+      S.spots.push({
+        x: p.x,
+        y: p.y - 70,
+        eid: eKey,
+      });
     });
 
     PL.soon.forEach(({ D, p, k }) => {
@@ -1259,7 +1712,10 @@
   function nextBack() {
     const V = S.view;
     if (!V) return 0;
-    const at = [...(V.soon || []), ...(V.eSoon || [])].map((x) => x.at);
+    const at = [
+      ...(V.soon || []),
+      ...(V.eSoon || []),
+    ].map((x) => x.at);
     if (!at.length) return 0;
     return Math.max(0, Math.min(...at) - srvNow());
   }
@@ -1284,7 +1740,12 @@
     S.X = W.X;
     if (S.retryAt && S.rt !== String(W.town || "")) S.retryAt = 0;
     const back =
-      S.view && [...(S.view.soon || []), ...(S.view.eSoon || [])].length && nextBack() <= 0;
+      S.view &&
+      [
+        ...(S.view.soon || []),
+        ...(S.view.eSoon || []),
+      ].length &&
+      nextBack() <= 0;
 
     const tot =
       S.view && S.view.daily
@@ -1455,8 +1916,16 @@
       b.textContent = "Секунду…";
       const r = await api("/api/citymon/act", {
         op: "attack",
-        ...(P.pid ? { pid: P.pid } : {}),
-        ...(S.vt ? { town: S.vt } : {}),
+        ...(P.pid
+          ? {
+              pid: P.pid,
+            }
+          : {}),
+        ...(S.vt
+          ? {
+              town: S.vt,
+            }
+          : {}),
       });
       if (!r || !r.ok) {
         b.disabled = false;
@@ -1545,7 +2014,10 @@
 
     window.LGArenaField.play(
       box,
-      { ...F, kind: "pve" },
+      {
+        ...F,
+        kind: "pve",
+      },
       {
         figure: monFig,
         labels,
@@ -1558,17 +2030,28 @@
     );
   }
 
-  const LOGV = [2];
+  const LOGV = [
+    2,
+  ];
   function logText(F) {
     if (F && Array.isArray(F.duels) && F.duels.length)
       return F.duels
         .map(
           (x, i) =>
-            `<h4 class="cm-tlh">Бой ${+x.n || i + 1}: группа против отряда ${+x.sq || i + 1}</h4>${logText({ ...x, duels: null, acts: x.acts || F.acts })}`,
+            `<h4 class="cm-tlh">Бой ${+x.n || i + 1}: группа против отряда ${+x.sq || i + 1}</h4>${logText(
+              {
+                ...x,
+                duels: null,
+                acts: x.acts || F.acts,
+              },
+            )}`,
         )
         .join("");
     const nm = {};
-    for (const h of [...((F.teams && F.teams.atk) || []), ...((F.teams && F.teams.def) || [])])
+    for (const h of [
+      ...((F.teams && F.teams.atk) || []),
+      ...((F.teams && F.teams.def) || []),
+    ])
       nm[h.k] = h.name;
     const n = (k) => esc(nm[k] || k),
       act = (id) => esc((F.acts && F.acts[id]) || "");
@@ -1619,7 +2102,12 @@
       F.teams &&
       Array.isArray(F.teams.def)
     )
-      return chainDlg(F, null, { rec: true, old, title: o.title, sub: o.sub });
+      return chainDlg(F, null, {
+        rec: true,
+        old,
+        title: o.title,
+        sub: o.sub,
+      });
     const d = dialog(
       `<h3>${esc(o.title || "Запись боя")}</h3>${o.sub ? `<p class="cm-sub">${esc(o.sub)}</p>` : ""}
       <p class="cm-note cm-rec">Запись боя - смотреть можно сколько угодно: награды и раны не меняются.${old ? " <b>Бой записан прежней версией правил боя - показан по записанному журналу ходов.</b>" : ""}</p>
@@ -1652,20 +2140,29 @@
     });
     if (!F || !Array.isArray(F.log)) {
       text("Записи этого боя нет - только итог.");
-      return { dlg: d, stop() {} };
+      return {
+        dlg: d,
+        stop() {},
+      };
     }
     if (!known) {
       text(
         "Эту запись нынешнее поле боя показать не может (другая версия журнала) - ход боя текстом.",
       );
       d.querySelector("[data-tlog]").hidden = true;
-      return { dlg: d, stop() {} };
+      return {
+        dlg: d,
+        stop() {},
+      };
     }
     const ok = await field();
     if (!ok || !window.LGArenaField) {
       text("Поле боя не загрузилось - ход боя текстом.");
       d.querySelector("[data-tlog]").hidden = true;
-      return { dlg: d, stop() {} };
+      return {
+        dlg: d,
+        stop() {},
+      };
     }
     let paused = false;
     const pb = d.querySelector("[data-pause]");
@@ -1678,7 +2175,10 @@
     try {
       P = window.LGArenaField.play(
         box,
-        { ...F, kind: "pve" },
+        {
+          ...F,
+          kind: "pve",
+        },
         {
           figure: monFig,
           labels,
@@ -1696,7 +2196,10 @@
     } catch (e) {
       console.warn("[монстры у стен] запись боя", e);
       text("Поле боя не смогло показать запись - ход боя текстом.");
-      return { dlg: d, stop() {} };
+      return {
+        dlg: d,
+        stop() {},
+      };
     }
     pb.addEventListener("click", () => {
       paused = !paused;
@@ -1772,7 +2275,10 @@
         sh[x.sq - 1] = x.s1;
         for (const [l, v] of Object.entries(x.h1 || {})) hh[l] = v;
       }
-      return { sh, hh };
+      return {
+        sh,
+        hh,
+      };
     };
     const draw = (k, cur) => {
       const { sh, hh } = stateAt(k),
@@ -1871,15 +2377,26 @@
       let done = false;
       P = window.LGArenaField.play(
         box,
-        { ...X, kind: "pve", me: rec ? "atk" : F.me || null },
+        {
+          ...X,
+          kind: "pve",
+          me: rec ? "atk" : F.me || null,
+        },
         {
           figure: monFig,
-          labels: { atk: "Группа гильдии", def: `Отряд ${X.sq}` },
+          labels: {
+            atk: "Группа гильдии",
+            def: `Отряд ${X.sq}`,
+          },
           bare: true,
           marks: true,
           speed,
           bg: F.biome || (S.view && S.view.biome) || "meadow",
-          ...(rec ? { paused: () => paused } : {}),
+          ...(rec
+            ? {
+                paused: () => paused,
+              }
+            : {}),
           onDone: () => {
             if (done || my !== run) return;
             done = true;
@@ -1938,15 +2455,28 @@
       (V.elites || []).find((x) => x.epid === eid) ||
       (V.elites || []).find((x) => x.eid === eid) ||
       (V.lobby
-        ? { eid: V.lobby.eid, name: V.lobby.name, hint: V.lobby.hint, tier: V.lobby.tier }
-        : { eid, name: "Элитный", hint: "" });
+        ? {
+            eid: V.lobby.eid,
+            name: V.lobby.name,
+            hint: V.lobby.hint,
+            tier: V.lobby.tier,
+          }
+        : {
+            eid,
+            name: "Элитный",
+            hint: "",
+          });
     const mon = E.eid || eid,
       key = E.epid || eid;
     const L = V.lobby;
     const head = `<h3>${esc(E.name)} - элитный</h3><p class="cm-sub">${esc(E.hint)}. В одиночку не одолеть: нужна группа 2-5 из своей гильдии. Сила элитного - по группе.</p>
       <p class="cm-note">У элитного ${V.eSquads || 3} ${plural(V.eSquads || 3, "отряд", "отряда", "отрядов")}: вся группа бьётся с ними подряд - с 1-м, потом со 2-м, потом с 3-м. Здоровье между боями не восстанавливается, павший дальше не идёт. Разбиты все отряды - награда всем, проиграли на любом - никому.</p>
       ${E.tier != null ? `<p class="cm-note"><span class="cm-tier t${E.tier ? 2 : 1}"><i>${skulls(E.tier + 1, E.tier ? "посложнее" : "попроще")}</i> ${E.tier ? "посложнее" : "попроще"}${E.lvl ? `, ${E.lvl} ур.` : ""}</span> - твой элитный: собранная группа бьётся с ним, награда - каждому в счёт его боёв с элитными.</p>` : ""}
-      <div class="cm-pack">${card({ ...E, mon, elite: 1 })}</div>${rewardRow(E.reward || V.eReward)}${hpRow(V.hero)}${V.eDaily ? `<p class="cm-note">Боёв с элитными с наградой сегодня: ${V.eDaily.n} из ${V.eDaily.max}</p>` : ""}`;
+      <div class="cm-pack">${card({
+        ...E,
+        mon,
+        elite: 1,
+      })}</div>${rewardRow(E.reward || V.eReward)}${hpRow(V.hero)}${V.eDaily ? `<p class="cm-note">Боёв с элитными с наградой сегодня: ${V.eDaily.n} из ${V.eDaily.max}</p>` : ""}`;
     if (L) {
       lobbyDlg(L, head);
       return;
@@ -1960,7 +2490,11 @@
       const r = await api("/api/citymon/act", {
         op: "ecreate",
         eid: key,
-        ...(S.vt ? { town: S.vt } : {}),
+        ...(S.vt
+          ? {
+              town: S.vt,
+            }
+          : {}),
       });
       if (!r || !r.ok) {
         b.disabled = false;
@@ -2030,7 +2564,9 @@
       if (asking || gone || !d.isConnected) return;
       asking = true;
       mine = 0;
-      void api("/api/citymon/act", { op: "elist" })
+      void api("/api/citymon/act", {
+        op: "elist",
+      })
         .finally(() => {
           asking = false;
         })
@@ -2080,7 +2616,9 @@
       const b = e.target.closest("[data-op]");
       if (!b) return;
       b.disabled = true;
-      const r = await api("/api/citymon/act", { op: b.dataset.op });
+      const r = await api("/api/citymon/act", {
+        op: b.dataset.op,
+      });
       if (!r || !r.ok) {
         b.disabled = false;
         d.querySelector(".cm-err").textContent = (r && r.error) || "не вышло";
@@ -2102,7 +2640,9 @@
 
   async function lobbies(pane, opt) {
     if (!pane.querySelector(".cm-lobs")) pane.innerHTML = '<p class="cm-note">Загрузка…</p>';
-    const r = await api("/api/citymon/act", { op: "elist" });
+    const r = await api("/api/citymon/act", {
+      op: "elist",
+    });
     if (!pane.isConnected) return 0;
     if (!r || !r.ok) {
       pane.innerHTML = `<p class="cm-note">${esc((r && r.error) || "Сборы недоступны")}</p>`;
@@ -2155,7 +2695,14 @@
       b.disabled = true;
       const x = await api(
         "/api/citymon/act",
-        j ? { op: "ejoin", id: j.dataset.join } : { op: o.dataset.op },
+        j
+          ? {
+              op: "ejoin",
+              id: j.dataset.join,
+            }
+          : {
+              op: o.dataset.op,
+            },
       );
       if (!x || !x.ok) {
         b.disabled = false;
@@ -2208,7 +2755,9 @@
   }
 
   async function openCount() {
-    const r = await api("/api/citymon/act", { op: "elist" });
+    const r = await api("/api/citymon/act", {
+      op: "elist",
+    });
     return r && r.ok ? r.open || 0 : 0;
   }
 
@@ -2224,13 +2773,23 @@
     back: null,
   };
 
-  const PT_STEPS = [5000, 10000, 20000, 40000, 60000];
+  const PT_STEPS = [
+    5000,
+    10000,
+    20000,
+    40000,
+    60000,
+  ];
   const ptBack = () => {
     if (!PT.back) {
       const U = window.LGSiteUi;
       PT.back =
         U && U.backoff
-          ? U.backoff({ steps: PT_STEPS, jitter: 0.2, up: true })
+          ? U.backoff({
+              steps: PT_STEPS,
+              jitter: 0.2,
+              up: true,
+            })
           : (() => {
               let n = 0;
               return {
@@ -2252,7 +2811,15 @@
     if (PT.back) PT.back.reset();
     PT.retryAt = 0;
   }
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     let s0 = "legion";
     try {
@@ -2282,7 +2849,11 @@
         PT.at = Date.now();
         pok();
       } else if (r && r.closed) {
-        PT.v = { ok: true, on: false, inv: [] };
+        PT.v = {
+          ok: true,
+          on: false,
+          inv: [],
+        };
         PT.at = Date.now();
         pok();
       } else pfail(r);
@@ -2383,7 +2954,10 @@
     if (btn && btn.isConnected) btn.disabled = false;
     if (r && r.ok) {
       if (r.party !== undefined || r.inv) {
-        PT.v = { ...(PT.v || {}), ...r };
+        PT.v = {
+          ...(PT.v || {}),
+          ...r,
+        };
         if (!r.party) delete PT.v.party;
         PT.at = Date.now();
       } else await pload(true);
@@ -2395,13 +2969,38 @@
     const b = e.target.closest && e.target.closest("button");
     if (!b) return;
     if (b.dataset.pacc)
-      void pact({ op: "paccept", g: b.dataset.pacc }, b).then((r) => {
+      void pact(
+        {
+          op: "paccept",
+          g: b.dataset.pacc,
+        },
+        b,
+      ).then((r) => {
         if (r && r.ok) toast("Ты в группе");
       });
-    else if (b.dataset.pdec) void pact({ op: "pdecline", g: b.dataset.pdec }, b);
-    else if (b.dataset.pkick) void pact({ op: "pkick", who: b.dataset.pkick }, b);
+    else if (b.dataset.pdec)
+      void pact(
+        {
+          op: "pdecline",
+          g: b.dataset.pdec,
+        },
+        b,
+      );
+    else if (b.dataset.pkick)
+      void pact(
+        {
+          op: "pkick",
+          who: b.dataset.pkick,
+        },
+        b,
+      );
     else if (b.hasAttribute("data-pleave"))
-      void pact({ op: "pleave" }, b).then((r) => {
+      void pact(
+        {
+          op: "pleave",
+        },
+        b,
+      ).then((r) => {
         if (r && r.ok) toast("Ты вышел из группы");
       });
     else if (b.hasAttribute("data-pfr")) void friendsDlg();
@@ -2417,7 +3016,10 @@
   }
 
   async function invite(nk, name) {
-    const r = await pact({ op: "pinvite", to: String(nk || "").toLowerCase() });
+    const r = await pact({
+      op: "pinvite",
+      to: String(nk || "").toLowerCase(),
+    });
     if (r && r.ok)
       toast(`Приглашение в группу отправлено: ${(r.sent && r.sent.name) || name || nk}`);
     return r;
@@ -2430,13 +3032,30 @@
       my = S.X && S.X.login ? S.X.login() : "";
     if (!l || l === my) return [];
     if (P && P.members.some((m) => m.login === l))
-      return P.lead ? [["cmp-kick", "Исключить из группы"]] : [];
+      return P.lead
+        ? [
+            [
+              "cmp-kick",
+              "Исключить из группы",
+            ],
+          ]
+        : [];
     if (P && !P.lead) return [];
-    return [["cmp-inv", "Пригласить в группу", !!(P && P.members.length >= PT.v.max)]];
+    return [
+      [
+        "cmp-inv",
+        "Пригласить в группу",
+        !!(P && P.members.length >= PT.v.max),
+      ],
+    ];
   }
   function menuAct(k, nk, name) {
     if (k === "cmp-inv") void invite(nk, name);
-    else if (k === "cmp-kick") void pact({ op: "pkick", who: String(nk || "").toLowerCase() });
+    else if (k === "cmp-kick")
+      void pact({
+        op: "pkick",
+        who: String(nk || "").toLowerCase(),
+      });
   }
 
   async function friendsDlg() {

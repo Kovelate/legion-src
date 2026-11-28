@@ -16,7 +16,14 @@ window.LGWorld = (() => {
   const OCEAN = "#6a8daa",
     INK = "#2a2236",
     PAPER = "#f6ecd2";
-  const DANGER_RU = ["", "спокойно", "неспокойно", "опасно", "очень опасно", "смертельно"];
+  const DANGER_RU = [
+    "",
+    "спокойно",
+    "неспокойно",
+    "опасно",
+    "очень опасно",
+    "смертельно",
+  ];
   const KIND_RU = {
     village: "деревня",
     settle: "посёлок",
@@ -62,7 +69,10 @@ window.LGWorld = (() => {
   const dateRu = (t) => {
     try {
       return new Date(t)
-        .toLocaleDateString("ru-RU", { day: "numeric", month: "short" })
+        .toLocaleDateString("ru-RU", {
+          day: "numeric",
+          month: "short",
+        })
         .replace(".", "");
     } catch (e) {
       return "";
@@ -85,7 +95,11 @@ window.LGWorld = (() => {
     if (!s || s.o == null) return null;
     const c = d.ch[s.o] || [];
     const ch = String(c[0] || "?");
-    return { ch, color: COL_RE.test(String(c[1] || "")) ? c[1] : DEF_COL, mine: ch === d.me };
+    return {
+      ch,
+      color: COL_RE.test(String(c[1] || "")) ? c[1] : DEF_COL,
+      mine: ch === d.me,
+    };
   };
 
   function squadsBy(d) {
@@ -114,7 +128,11 @@ window.LGWorld = (() => {
 
   const pairs = (f) => {
     const o = [];
-    for (let i = 0; i + 1 < f.length; i += 2) o.push([f[i], f[i + 1]]);
+    for (let i = 0; i + 1 < f.length; i += 2)
+      o.push([
+        f[i],
+        f[i + 1],
+      ]);
     return o;
   };
   const lineD = (p) => "M" + p.map(([x, y]) => x + " " + y).join("L");
@@ -129,7 +147,11 @@ window.LGWorld = (() => {
     return c;
   }
   function prep(g) {
-    const chains = g.chains.map((c) => ({ l: c.l, r: c.r, p: pairs(c.p) }));
+    const chains = g.chains.map((c) => ({
+      l: c.l,
+      r: c.r,
+      p: pairs(c.p),
+    }));
     const T = g.t.map((t) => {
       const poly = t.rings.map((ring) => {
         const o = [];
@@ -151,10 +173,30 @@ window.LGWorld = (() => {
           if (x > c) c = x;
           if (y > d) d = y;
         }
-      return { ...t, poly, bb: [a, b, c, d], dd: poly.map((r) => lineD(r) + "Z").join("") };
+      return {
+        ...t,
+        poly,
+        bb: [
+          a,
+          b,
+          c,
+          d,
+        ],
+        dd: poly.map((r) => lineD(r) + "Z").join(""),
+      };
     });
-    const byId = new Map(T.map((t) => [t.id, t])),
-      R = new Map(g.regions.map((r) => [r.id, r]));
+    const byId = new Map(
+        T.map((t) => [
+          t.id,
+          t,
+        ]),
+      ),
+      R = new Map(
+        g.regions.map((r) => [
+          r.id,
+          r,
+        ]),
+      );
     let a = 1e9,
       b = 1e9,
       c = -1e9,
@@ -165,7 +207,19 @@ window.LGWorld = (() => {
       c = Math.max(c, t.bb[2]);
       d = Math.max(d, t.bb[3]);
     }
-    return { g, T, byId, R, chains, land: [a, b, c, d] };
+    return {
+      g,
+      T,
+      byId,
+      R,
+      chains,
+      land: [
+        a,
+        b,
+        c,
+        d,
+      ],
+    };
   }
 
   const GLYPH = {
@@ -207,7 +261,12 @@ window.LGWorld = (() => {
           if (t.tw && Math.hypot(jx - t.tw.x, jy - t.tw.y) < 260) continue;
 
           if (!pip(t.poly, jx + 70, jy) || !pip(t.poly, jx - 70, jy)) continue;
-          out.push([t.b, jx, jy, 0.8 + ((k >> 20) % 5) / 10 + (h % 3) / 20]);
+          out.push([
+            t.b,
+            jx,
+            jy,
+            0.8 + ((k >> 20) % 5) / 10 + (h % 3) / 20,
+          ]);
         }
     }
     return out;
@@ -325,7 +384,13 @@ window.LGWorld = (() => {
 
     const known = new Set(Object.keys(d.t).filter((id) => d.t[id].c || d.t[id].o != null));
     const open = new Set();
-    for (const id of known) for (const n of (W.byId.get(id) || { nb: [] }).nb) open.add(n);
+    for (const id of known)
+      for (const n of (
+        W.byId.get(id) || {
+          nb: [],
+        }
+      ).nb)
+        open.add(n);
     for (const t of W.T) {
       const s = d.t[t.id],
         o = ownerOf(d, t.id);
@@ -377,7 +442,12 @@ window.LGWorld = (() => {
   }
 
   function sqTag(t, L) {
-    const p = t.tw ? [t.tw.x, t.tw.y] : t.c,
+    const p = t.tw
+        ? [
+            t.tw.x,
+            t.tw.y,
+          ]
+        : t.c,
       f = L[0],
       txt = (f.mine ? `${f.ch} · ваш канал` : f.ch) + (L.length > 1 ? ` +${L.length - 1}` : "");
     return (
@@ -404,7 +474,13 @@ window.LGWorld = (() => {
       .map((id) => G.byId.get(id))
       .filter(Boolean)
       .map((t) => t.c);
-    return pts.length >= 2 ? { ...R, pts, key: R.r.join(">") + "@" + R.at } : null;
+    return pts.length >= 2
+      ? {
+          ...R,
+          pts,
+          key: R.r.join(">") + "@" + R.at,
+        }
+      : null;
   }
   function routeDraw(rt) {
     const g = S.svg && S.svg.querySelector(".wm-rt");
@@ -434,7 +510,9 @@ window.LGWorld = (() => {
       ) +
       `<g class="wm-rtm" aria-label="Отряд вашего канала в пути">${icon(0, 0, ICON.flag, "tm-p")}</g>`;
     const mk = g.querySelector(".wm-rtm"),
-      cum = [0];
+      cum = [
+        0,
+      ];
     for (let i = 1; i < P.length; i++)
       cum.push(cum[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
     const total = cum[cum.length - 1] || 1,
@@ -476,13 +554,22 @@ window.LGWorld = (() => {
   }
 
   function fitOf(bb, pad = 0.06, sym = false) {
-    let I = S.ins || { l: 0, t: 0, r: 0, b: 0 };
+    let I = S.ins || {
+      l: 0,
+      t: 0,
+      r: 0,
+      b: 0,
+    };
     const w = (bb[2] - bb[0]) * (1 + pad * 2) || 1,
       h = (bb[3] - bb[1]) * (1 + pad * 2) || 1;
     const kOf = (J) => Math.min(Math.max(1, S.w - J.l - J.r) / w, Math.max(1, S.h - J.t - J.b) / h);
     if (sym && I.l !== I.r) {
       const m = Math.max(I.l, I.r),
-        J = { ...I, l: m, r: m };
+        J = {
+          ...I,
+          l: m,
+          r: m,
+        };
       if (kOf(J) >= kOf(I) * CENTER) I = J;
     }
     const k = kOf(I);
@@ -500,7 +587,12 @@ window.LGWorld = (() => {
       L = G.land,
       hw = S.w / 2 / k,
       hh = S.h / 2 / k,
-      I = S.ins || { l: 0, t: 0, r: 0, b: 0 };
+      I = S.ins || {
+        l: 0,
+        t: 0,
+        r: 0,
+        b: 0,
+      };
     const cx =
       L[2] - L[0] < hw * 2
         ? clamp(v.cx, (L[0] + L[2]) / 2 - I.l / 2 / k, (L[0] + L[2]) / 2 + I.r / 2 / k)
@@ -509,7 +601,11 @@ window.LGWorld = (() => {
       L[3] - L[1] < hh * 2
         ? clamp(v.cy, (L[1] + L[3]) / 2 - I.t / 2 / k, (L[1] + L[3]) / 2 + I.b / 2 / k)
         : clamp(v.cy, L[1] + hh * 0.3, L[3] - hh * 0.3);
-    return { cx, cy, k };
+    return {
+      cx,
+      cy,
+      k,
+    };
   }
 
   function preview() {
@@ -562,11 +658,25 @@ window.LGWorld = (() => {
     const v = S.live,
       k = clamp(v.k * f, kMin(), kMax()),
       [wx, wy] = toWorld(px, py, v);
-    setLive({ k, cx: wx - (px - S.w / 2) / k, cy: wy - (py - S.h / 2) / k }, soon);
+    setLive(
+      {
+        k,
+        cx: wx - (px - S.w / 2) / k,
+        cy: wy - (py - S.h / 2) / k,
+      },
+      soon,
+    );
   }
   function flyTo(bb, pad) {
     const f = fitOf(bb, pad);
-    setLive({ cx: f.cx, cy: f.cy, k: Math.min(f.k, kMax()) }, true);
+    setLive(
+      {
+        cx: f.cx,
+        cy: f.cy,
+        k: Math.min(f.k, kMax()),
+      },
+      true,
+    );
   }
 
   function bindGestures() {
@@ -577,27 +687,52 @@ window.LGWorld = (() => {
     el.addEventListener("pointerdown", (e) => {
       if (e.target.closest(".wm-card, .wm-ui, .wm-home, .wm-hud")) return;
       el.setPointerCapture && el.setPointerCapture(e.pointerId);
-      P.set(e.pointerId, [e.clientX, e.clientY]);
+      P.set(e.pointerId, [
+        e.clientX,
+        e.clientY,
+      ]);
       moved = P.size > 1 ? 99 : 0;
-      start = { v: { ...S.live }, pts: [...P.values()].map((p) => p.slice()), t: e.target };
+      start = {
+        v: {
+          ...S.live,
+        },
+        pts: [
+          ...P.values(),
+        ].map((p) => p.slice()),
+        t: e.target,
+      };
     });
     el.addEventListener("pointermove", (e) => {
       if (!P.has(e.pointerId) || !start) return;
-      P.set(e.pointerId, [e.clientX, e.clientY]);
+      P.set(e.pointerId, [
+        e.clientX,
+        e.clientY,
+      ]);
       const r = el.getBoundingClientRect(),
-        pts = [...P.values()];
+        pts = [
+          ...P.values(),
+        ];
       if (pts.length === 1 && start.pts.length === 1) {
         const dx = pts[0][0] - start.pts[0][0],
           dy = pts[0][1] - start.pts[0][1];
         moved = Math.max(moved, Math.hypot(dx, dy));
         if (moved < 5) return;
         setLive(
-          { k: start.v.k, cx: start.v.cx - dx / start.v.k, cy: start.v.cy - dy / start.v.k },
+          {
+            k: start.v.k,
+            cx: start.v.cx - dx / start.v.k,
+            cy: start.v.cy - dy / start.v.k,
+          },
           "drag",
         );
       } else if (pts.length >= 2) {
         if (start.pts.length < 2) {
-          start = { v: { ...S.live }, pts: pts.map((p) => p.slice()) };
+          start = {
+            v: {
+              ...S.live,
+            },
+            pts: pts.map((p) => p.slice()),
+          };
           return;
         }
         const d0 =
@@ -607,17 +742,34 @@ window.LGWorld = (() => {
             (start.pts[0][0] + start.pts[1][0]) / 2 - r.left,
             (start.pts[0][1] + start.pts[1][1]) / 2 - r.top,
           ],
-          m1 = [(pts[0][0] + pts[1][0]) / 2 - r.left, (pts[0][1] + pts[1][1]) / 2 - r.top];
+          m1 = [
+            (pts[0][0] + pts[1][0]) / 2 - r.left,
+            (pts[0][1] + pts[1][1]) / 2 - r.top,
+          ];
         const k = clamp((start.v.k * d1) / d0, kMin(), kMax()),
           [wx, wy] = toWorld(m0[0], m0[1], start.v);
-        setLive({ k, cx: wx - (m1[0] - S.w / 2) / k, cy: wy - (m1[1] - S.h / 2) / k }, "later");
+        setLive(
+          {
+            k,
+            cx: wx - (m1[0] - S.w / 2) / k,
+            cy: wy - (m1[1] - S.h / 2) / k,
+          },
+          "later",
+        );
       }
     });
     const up = (e) => {
       if (!P.has(e.pointerId)) return;
       P.delete(e.pointerId);
       if (P.size) {
-        start = { v: { ...S.live }, pts: [...P.values()].map((p) => p.slice()) };
+        start = {
+          v: {
+            ...S.live,
+          },
+          pts: [
+            ...P.values(),
+          ].map((p) => p.slice()),
+        };
         return;
       }
       const tap = moved < 5 && start;
@@ -642,15 +794,33 @@ window.LGWorld = (() => {
           Math.exp(-clamp(e.deltaY, -120, 120) * 0.0022),
         );
       },
-      { passive: false },
+      {
+        passive: false,
+      },
     );
     el.addEventListener("keydown", (e) => {
       const st = 80 / S.live.k,
         v = S.live;
-      if (e.key === "ArrowLeft") setLive({ ...v, cx: v.cx - st });
-      else if (e.key === "ArrowRight") setLive({ ...v, cx: v.cx + st });
-      else if (e.key === "ArrowUp") setLive({ ...v, cy: v.cy - st });
-      else if (e.key === "ArrowDown") setLive({ ...v, cy: v.cy + st });
+      if (e.key === "ArrowLeft")
+        setLive({
+          ...v,
+          cx: v.cx - st,
+        });
+      else if (e.key === "ArrowRight")
+        setLive({
+          ...v,
+          cx: v.cx + st,
+        });
+      else if (e.key === "ArrowUp")
+        setLive({
+          ...v,
+          cy: v.cy - st,
+        });
+      else if (e.key === "ArrowDown")
+        setLive({
+          ...v,
+          cy: v.cy + st,
+        });
       else if (e.key === "+" || e.key === "=") zoomAt(S.w / 2, S.h / 2, 1.4);
       else if (e.key === "-") zoomAt(S.w / 2, S.h / 2, 1 / 1.4);
       else if (e.key === "Escape") pick(null);
@@ -662,7 +832,10 @@ window.LGWorld = (() => {
   function enterInfo(t) {
     const d = D,
       why = d.enter && d.enter[t.id];
-    if (!t.tw) return { html: "" };
+    if (!t.tw)
+      return {
+        html: "",
+      };
     const kind = kindOf(t);
     if (why)
       return {
@@ -670,7 +843,10 @@ window.LGWorld = (() => {
         why,
         html: `<p class="wm-en ok">${esc(WHY_RU[why] || "вход открыт")}</p><button type="button" class="btn wm-go" data-go="${esc(t.id)}" data-why="${esc(why)}">Войти в город</button>`,
       };
-    if (!d.city) return { html: '<p class="wm-en">«Город» вам пока закрыт.</p>' };
+    if (!d.city)
+      return {
+        html: '<p class="wm-en">«Город» вам пока закрыт.</p>',
+      };
     if (!t.city && kind !== "fair")
       return {
         html:
@@ -678,7 +854,10 @@ window.LGWorld = (() => {
             ? ""
             : `<p class="wm-en">Войти нельзя: на сайте открыты города только округов ★1–2.</p>`,
       };
-    if (!d.city) return { html: '<p class="wm-en">«Город» вам пока закрыт.</p>' };
+    if (!d.city)
+      return {
+        html: '<p class="wm-en">«Город» вам пока закрыт.</p>',
+      };
     return {
       html: `<p class="wm-en">Сейчас закрыт: откроется, когда канал захватит округ. На стриме — участникам отряда, пока отряд стоит здесь.</p>`,
     };
@@ -700,7 +879,10 @@ window.LGWorld = (() => {
       "Опасность",
       `<span class="wm-st" aria-label="${t.d} из 5">${stars(t.d)}</span> <span class="mu">${DANGER_RU[t.d] || ""} · ур. ${t.lv}</span>`,
     ]);
-    rows.push(["Природа", esc((G.g.biomes || {})[t.b] || t.b)]);
+    rows.push([
+      "Природа",
+      esc((G.g.biomes || {})[t.b] || t.b),
+    ]);
     let own;
     const o = ownerOf(d, t.id);
 
@@ -709,7 +891,10 @@ window.LGWorld = (() => {
     else if (t.pro) own = '<span class="mu">Пролог — у каждого канала свой</span>';
     else if (s && s.c) own = '<i class="wm-sw wm-sw-ab"></i>ничей — брошен';
     else own = '<span class="mu">никто не захватил</span>';
-    rows.push(["Владелец", own]);
+    rows.push([
+      "Владелец",
+      own,
+    ]);
     if (s && s.rg != null && !t.pro)
       rows.push([
         "Сейчас",
@@ -718,7 +903,10 @@ window.LGWorld = (() => {
           : `спокойно, восстановится через ${leftRu(s.rg - t0)}`,
       ]);
     else if ((!s || !s.c) && !o && !t.pro)
-      rows.push(["Сейчас", '<span class="mu">ещё никто не зачищал</span>']);
+      rows.push([
+        "Сейчас",
+        '<span class="mu">ещё никто не зачищал</span>',
+      ]);
     if (t.gate) {
       const at = d.gates[t.id];
       rows.push([
@@ -741,7 +929,10 @@ window.LGWorld = (() => {
       ]);
     if (t.tw && !t.gate && !t.lair) {
       const k = kindOf(t);
-      rows.push(["Город", `${esc(t.tw.n)} <span class="mu">· ${esc(KIND_RU[k] || "")}</span>`]);
+      rows.push([
+        "Город",
+        `${esc(t.tw.n)} <span class="mu">· ${esc(KIND_RU[k] || "")}</span>`,
+      ]);
     }
     const en = enterInfo(t);
     return (
@@ -880,7 +1071,13 @@ window.LGWorld = (() => {
       const v = JSON.parse(localStorage.getItem(BOX_KEY) || "{}");
       if (v && typeof v[id] === "number") return !!v[id];
     } catch (e) {}
-    const r = S && S.map ? S.map.getBoundingClientRect() : { width: 0, height: 0 };
+    const r =
+      S && S.map
+        ? S.map.getBoundingClientRect()
+        : {
+            width: 0,
+            height: 0,
+          };
     return r.width >= 1000 && r.height >= 560;
   }
   function boxSet(id, on) {
@@ -924,7 +1121,15 @@ window.LGWorld = (() => {
     );
   }
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     let s = "";
     try {
@@ -988,7 +1193,12 @@ window.LGWorld = (() => {
       c = ch && ch.getBoundingClientRect();
     const zw = z.offsetWidth,
       zh = z.offsetHeight,
-      r = [m.right - gap - zw, m.bottom - gap - zh, m.right - gap, m.bottom - gap];
+      r = [
+        m.right - gap - zw,
+        m.bottom - gap - zh,
+        m.right - gap,
+        m.bottom - gap,
+      ];
     const up = chatDock(c, m) && c.right > r[0] - gap && c.left < r[2] + gap && c.top < r[3] + gap;
     z.classList.toggle("up", up);
     z.style.bottom = up ? Math.round(Math.max(gap, m.bottom - c.top + gap)) + "px" : "";
@@ -1018,12 +1228,20 @@ window.LGWorld = (() => {
   }
 
   function insets() {
-    const I = { l: 0, t: 0, r: 0, b: 0 };
+    const I = {
+      l: 0,
+      t: 0,
+      r: 0,
+      b: 0,
+    };
     if (!S || !S.map || !S.lt) return I;
     const m = S.map.getBoundingClientRect();
     if (!m.width || !m.height) return I;
     zoomPlace();
-    for (const el of [S.lt, S.rc]) {
+    for (const el of [
+      S.lt,
+      S.rc,
+    ]) {
       const r = el.getBoundingClientRect();
       if (!r.width || !r.height) continue;
       if (el === S.rc && r.height > m.height * 0.35) {
@@ -1075,7 +1293,11 @@ window.LGWorld = (() => {
     if (JSON.stringify(was) !== JSON.stringify(S.ins)) {
       const f = fitLand();
       if (S.fitted) {
-        S.v = S.live = { cx: f.cx, cy: f.cy, k: f.k };
+        S.v = S.live = {
+          cx: f.cx,
+          cy: f.cy,
+          k: f.k,
+        };
         commit();
       } else {
         S.live = clampView(S.live);
@@ -1085,7 +1307,10 @@ window.LGWorld = (() => {
   }
   function layoutBind() {
     topY();
-    const els = [document.querySelector(".top"), document.getElementById("qbar")].filter(Boolean);
+    const els = [
+      document.querySelector(".top"),
+      document.getElementById("qbar"),
+    ].filter(Boolean);
     S.topRO = window.ResizeObserver
       ? new ResizeObserver(() => {
           if (S && vis) topY();
@@ -1118,7 +1343,11 @@ window.LGWorld = (() => {
       if (S.chatMO)
         S.chatMO.observe(cf, {
           attributes: true,
-          attributeFilter: ["hidden", "class", "style"],
+          attributeFilter: [
+            "hidden",
+            "class",
+            "style",
+          ],
           childList: true,
         });
       soon();
@@ -1130,9 +1359,15 @@ window.LGWorld = (() => {
         })
       : null;
     S.bodyMO = window.MutationObserver ? new MutationObserver(watchChat) : null;
-    if (S.bodyMO) S.bodyMO.observe(document.body, { childList: true });
+    if (S.bodyMO)
+      S.bodyMO.observe(document.body, {
+        childList: true,
+      });
     watchChat();
-    if (document.readyState !== "complete") window.addEventListener("load", soon, { once: true });
+    if (document.readyState !== "complete")
+      window.addEventListener("load", soon, {
+        once: true,
+      });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon, () => {});
     toolsPlace();
     if (SHORT) {
@@ -1151,9 +1386,20 @@ window.LGWorld = (() => {
       return s && s.o != null && d.ch[s.o] && d.ch[s.o][0] === d.me;
     });
     const at = d.party || d.home,
-      list = mine.length ? mine : at && G.byId.get(at) ? [G.byId.get(at)] : [];
+      list = mine.length
+        ? mine
+        : at && G.byId.get(at)
+          ? [
+              G.byId.get(at),
+            ]
+          : [];
     if (!list.length) return null;
-    const bb = [1e9, 1e9, -1e9, -1e9];
+    const bb = [
+      1e9,
+      1e9,
+      -1e9,
+      -1e9,
+    ];
     for (const t of list) {
       bb[0] = Math.min(bb[0], t.bb[0]);
       bb[1] = Math.min(bb[1], t.bb[1]);
@@ -1167,7 +1413,12 @@ window.LGWorld = (() => {
     if (i < 0) return null;
     const list = G.T.filter((t) => D.t[t.id] && D.t[t.id].o === i);
     if (!list.length) return null;
-    const bb = [1e9, 1e9, -1e9, -1e9];
+    const bb = [
+      1e9,
+      1e9,
+      -1e9,
+      -1e9,
+    ];
     for (const t of list) {
       bb[0] = Math.min(bb[0], t.bb[0]);
       bb[1] = Math.min(bb[1], t.bb[1]);
@@ -1211,7 +1462,11 @@ window.LGWorld = (() => {
           to = setTimeout(() => ac && ac.abort(), 8000);
         man = await fetch(
           "/site/worldbake/index.json?v=" + encodeURIComponent(V.bk),
-          ac ? { signal: ac.signal } : {},
+          ac
+            ? {
+                signal: ac.signal,
+              }
+            : {},
         )
           .then((r) => (r.ok ? r.json() : null))
           .catch((e) => {
@@ -1246,7 +1501,9 @@ window.LGWorld = (() => {
           gold: o.mine,
           own: 1,
           fillA: o.mine ? 0.5 : 0.4,
-          by: [o.ch],
+          by: [
+            o.ch,
+          ],
           tag: o.mine ? `${o.ch} · ваш канал` : o.ch,
         };
         if (s.rg != null && s.c && !t.pro) info[t.id].regrowAt = s.rg;
@@ -1254,17 +1511,31 @@ window.LGWorld = (() => {
       }
       if (t.pro) {
         st[t.id] = "cleared";
-        info[t.id] = { plain: true };
+        info[t.id] = {
+          plain: true,
+        };
         continue;
       }
       if (s && s.c) {
         st[t.id] = "cleared";
-        info[t.id] = { color: "#8a8494", hatch: true, fillA: 0.3, by: ["?"] };
+        info[t.id] = {
+          color: "#8a8494",
+          hatch: true,
+          fillA: 0.3,
+          by: [
+            "?",
+          ],
+        };
         if (s.rg != null) info[t.id].regrowAt = s.rg;
       }
     }
     for (const id of known)
-      for (const n of (G.byId.get(id) || { nb: [] }).nb) if (!st[n]) st[n] = "open";
+      for (const n of (
+        G.byId.get(id) || {
+          nb: [],
+        }
+      ).nb)
+        if (!st[n]) st[n] = "open";
     if (d.party && G.byId.get(d.party)) st[d.party] = "current";
 
     for (const [id, list] of Object.entries(squadsBy(d))) {
@@ -1274,16 +1545,25 @@ window.LGWorld = (() => {
           ...(info[id] || {}),
           here: L.map((x) => x.ch),
           hereC: L.map((x) => x.color),
-          ...(L[0].mine ? { hereMe: 1 } : {}),
+          ...(L[0].mine
+            ? {
+                hereMe: 1,
+              }
+            : {}),
         };
     }
-    return [st, info];
+    return [
+      st,
+      info,
+    ];
   }
   function artApply() {
     const [st, info] = artStates(),
       v = S.view,
       se = D.season || {};
-    v.setSeason({ startsAt: se.startsAt == null ? null : se.startsAt });
+    v.setSeason({
+      startsAt: se.startsAt == null ? null : se.startsAt,
+    });
     v.setGates(D.gates || {}, D.lairsAt == null ? null : D.lairsAt);
     v.setStates(st, info);
   }
@@ -1297,7 +1577,12 @@ window.LGWorld = (() => {
     S.side.innerHTML = D ? sideHtml() : "";
     if (D) sideBind();
 
-    const [st0, in0] = D ? artStates() : [{}, {}];
+    const [st0, in0] = D
+      ? artStates()
+      : [
+          {},
+          {},
+        ];
     S.view = window.QWorldView.create(el.querySelector(".wm-art"), {
       states: st0,
       info: in0,
@@ -1307,7 +1592,12 @@ window.LGWorld = (() => {
       maxDpr: 2,
       cssMove: true,
       fogFast: true,
-      bake: man ? { url: "/site/worldbake/", man } : null,
+      bake: man
+        ? {
+            url: "/site/worldbake/",
+            man,
+          }
+        : null,
       inset: insets,
       center: CENTER,
       onSelect: (id) => {
@@ -1464,7 +1754,11 @@ window.LGWorld = (() => {
     }
     size();
     const f = fitLand();
-    S.v = S.live = { cx: f.cx, cy: f.cy, k: f.k };
+    S.v = S.live = {
+      cx: f.cx,
+      cy: f.cy,
+      k: f.k,
+    };
     S.lastCommit = 0;
     S.fitted = true;
     commit();
@@ -1476,7 +1770,14 @@ window.LGWorld = (() => {
           const z = b.dataset.z;
           if (z === "fit") {
             const f = fitLand();
-            setLive({ cx: f.cx, cy: f.cy, k: f.k }, true);
+            setLive(
+              {
+                cx: f.cx,
+                cy: f.cy,
+                k: f.k,
+              },
+              true,
+            );
             S.fitted = true;
           } else zoomAt(S.w / 2, S.h / 2, z === "in" ? 1.6 : 1 / 1.6, true);
         }),
@@ -1496,8 +1797,16 @@ window.LGWorld = (() => {
           if (Math.abs(w0 - S.w) > 1 || Math.abs(h0 - S.h) > 1) {
             if (S.fitted) {
               const f = fitLand();
-              S.live = { cx: f.cx, cy: f.cy, k: f.k };
-            } else S.live = { ...S.live, k: S.live.k * (S.w / w0) };
+              S.live = {
+                cx: f.cx,
+                cy: f.cy,
+                k: f.k,
+              };
+            } else
+              S.live = {
+                ...S.live,
+                k: S.live.k * (S.w / w0),
+              };
             commit();
           }
         })
@@ -1567,7 +1876,12 @@ window.LGWorld = (() => {
       const L = W.land,
         pw = (L[2] - L[0]) * 0.04,
         ph = (L[3] - L[1]) * 0.04,
-        vb = [L[0] - pw, L[1] - ph, L[2] - L[0] + pw * 2, L[3] - L[1] + ph * 2];
+        vb = [
+          L[0] - pw,
+          L[1] - ph,
+          L[2] - L[0] + pw * 2,
+          L[3] - L[1] + ph * 2,
+        ];
       svg.setAttribute("viewBox", vb.join(" "));
       const fit = () => {
         const r = box.getBoundingClientRect();
@@ -1592,7 +1906,11 @@ window.LGWorld = (() => {
       };
     },
 
-    _state: () => ({ S, D, G }),
+    _state: () => ({
+      S,
+      D,
+      G,
+    }),
     _card: (id) => (G && D && G.byId.get(id) ? cardHtml(G.byId.get(id)) : ""),
     _art: () => (G && D ? artStates() : null),
   };

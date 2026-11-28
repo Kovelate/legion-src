@@ -176,7 +176,9 @@
         watch = new win.MutationObserver((recs) => {
           for (const r of recs) for (const n of Array.prototype.slice.call(r.addedNodes)) lock(n);
         });
-        watch.observe(d.body, { childList: true });
+        watch.observe(d.body, {
+          childList: true,
+        });
       }
     }
 
@@ -206,7 +208,13 @@
     function onFocus(e) {
       if (e.target !== fr && !el.contains(e.target)) fr.focus();
     }
-    const w = { kind: k, el, win, waiting: new Set(), end: null };
+    const w = {
+      kind: k,
+      el,
+      win,
+      waiting: new Set(),
+      end: null,
+    };
     function onMsg(e) {
       if (e.source !== fr.contentWindow || e.origin !== win.location.origin) return;
 
@@ -321,7 +329,9 @@
       typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
         ? AbortSignal.timeout(RETRY_MS)
         : null;
-    return Object.assign({}, init || {}, { signal: fresh });
+    return Object.assign({}, init || {}, {
+      signal: fresh,
+    });
   }
 
   function install(win) {

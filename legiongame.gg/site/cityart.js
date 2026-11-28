@@ -57,7 +57,13 @@
       trees: "tree",
       apples: true,
       cross: "tools",
-      bulbs: ["#e8402f", "#ff9a2a", "#6fdc6f", "#ffd84a", "#b06bff"],
+      bulbs: [
+        "#e8402f",
+        "#ff9a2a",
+        "#6fdc6f",
+        "#ffd84a",
+        "#b06bff",
+      ],
       column: "#fff3dc",
       columnL: "#ffffff",
     },
@@ -94,7 +100,12 @@
       trees: "palm",
       roofK: "flat",
       cross: "bats",
-      bulbs: ["#ff5fa2", "#5ad1ff", "#ffc83d", "#b06bff"],
+      bulbs: [
+        "#ff5fa2",
+        "#5ad1ff",
+        "#ffc83d",
+        "#b06bff",
+      ],
       column: "#c9ced6",
       columnL: "#ffffff",
     },
@@ -129,7 +140,12 @@
       trees: "palm",
       roofK: "flat",
       cross: "clubs",
-      bulbs: ["#ffd27a", "#ff8a2a", "#f3e6c8", "#e8402a"],
+      bulbs: [
+        "#ffd27a",
+        "#ff8a2a",
+        "#f3e6c8",
+        "#e8402a",
+      ],
       column: "#b8b0a2",
       columnL: "#d8d0c2",
     },
@@ -220,7 +236,13 @@
       horns: true,
       hell: true,
       iron: true,
-      bulbs: ["#ff5a1a", "#ffc83d", "#ff8a2a", "#e8203a", "#ffe27a"],
+      bulbs: [
+        "#ff5a1a",
+        "#ffc83d",
+        "#ff8a2a",
+        "#e8203a",
+        "#ffe27a",
+      ],
       column: "#3a2c34",
       columnL: "#6a5460",
     },
@@ -228,19 +250,39 @@
   const f1 = (v) => +(+v).toFixed(1);
 
   const GLW = [
-    [" .,!:;", 0.3],
-    ["IJ1-", 0.47],
-    ["ГЕЁЗСТЭCEFLTZ235679«»", 0.64],
-    ["ДЦЪU", 0.8],
-    ["МФM", 0.9],
-    ["ЖШЩЫЮW", 1.04],
+    [
+      " .,!:;",
+      0.3,
+    ],
+    [
+      "IJ1-",
+      0.47,
+    ],
+    [
+      "ГЕЁЗСТЭCEFLTZ235679«»",
+      0.64,
+    ],
+    [
+      "ДЦЪU",
+      0.8,
+    ],
+    [
+      "МФM",
+      0.9,
+    ],
+    [
+      "ЖШЩЫЮW",
+      1.04,
+    ],
   ];
   const glw = (c) => {
     for (const [s, w] of GLW) if (s.includes(c)) return w;
     return 0.75;
   };
   const fitSize = (t, size, maxW, ls = 3) => {
-    const ch = [...String(t)],
+    const ch = [
+        ...String(t),
+      ],
       em = ch.reduce((a, c) => a + glw(c), 0);
     return f1(Math.min(size, (maxW - ls * (ch.length - 1)) / (em + 1 / 7)));
   };
@@ -264,11 +306,21 @@
       win: (x, y, O) =>
         `<rect x="${x}" y="${y}" width="170" height="220" rx="12" fill="#1e1c40" ${O(6)}/><path d="M${x + 6} ${y + 214} Q${x + 60} ${y + 140} ${x + 164} ${y + 170} V${y + 214} Z" fill="#2e5232"/><circle cx="${x + 120}" cy="${y + 60}" r="22" fill="#f3efd8"/><path d="M${x + 85} ${y} V${y + 220} M${x} ${y + 110} H${x + 170}" stroke="#2b2118" stroke-width="6"/>`,
       plain: (O) =>
-        [300, 520, 1400, 1620]
+        [
+          300,
+          520,
+          1400,
+          1620,
+        ]
           .map(
             (x, i) =>
               `<path d="M${x} 120 V${200 + (i % 2) * 40}" stroke="#2b2118" stroke-width="3"/>` +
-              [0, 1, 2, 3]
+              [
+                0,
+                1,
+                2,
+                3,
+              ]
                 .map(
                   (k) =>
                     `<ellipse cx="${x + (k % 2 ? 10 : -10)}" cy="${222 + (i % 2) * 40 + k * 24}" rx="15" ry="17" fill="${i % 2 ? "#f3e6c8" : "#e8892a"}" ${O(3)}/>`,
@@ -278,9 +330,18 @@
           .join("") +
         `<rect x="840" y="260" width="240" height="300" rx="10" fill="#e8b070" ${O(6)}/><rect x="862" y="282" width="196" height="256" fill="#fff3dc"/><path d="M960 330 q-40 120 0 180 q40 -60 0 -180 Z" fill="#ff9a2a" ${O(4)}/><path d="M960 330 q-20 -40 -40 -40 M960 330 q4 -44 26 -50 M960 330 q20 -30 46 -24" stroke="#4caf50" stroke-width="9" stroke-linecap="round" fill="none"/>` +
         [
-          [560, 900],
-          [640, 905],
-          [1300, 900],
+          [
+            560,
+            900,
+          ],
+          [
+            640,
+            905,
+          ],
+          [
+            1300,
+            900,
+          ],
         ]
           .map(
             ([x, y]) =>
@@ -312,10 +373,26 @@
       win: (x, y, O) =>
         `<rect x="${x}" y="${y}" width="170" height="220" rx="12" fill="#14102a" ${O(6)}/>` +
         [
-          [10, 90, 40],
-          [56, 60, 34],
-          [96, 110, 30],
-          [130, 40, 34],
+          [
+            10,
+            90,
+            40,
+          ],
+          [
+            56,
+            60,
+            34,
+          ],
+          [
+            96,
+            110,
+            30,
+          ],
+          [
+            130,
+            40,
+            34,
+          ],
         ]
           .map(
             ([a, h, w]) =>
@@ -327,7 +404,12 @@
         neonL("M820 300 L780 380 H840 M840 300 V420", "#ff5fa2", 10) +
         neonL("M890 330 Q910 290 950 316 Q964 350 890 420 H960", "#ff5fa2", 10) +
         `<circle cx="1200" cy="140" r="56" fill="#c9ced6" ${O(5)}/>` +
-        [0, 1, 2, 3]
+        [
+          0,
+          1,
+          2,
+          3,
+        ]
           .map(
             (k) =>
               `<path d="M${1144 + k * 28} ${100 + (k % 2) * 6} V${180 - (k % 2) * 6}" stroke="#8a8ea0" stroke-width="3"/>`,
@@ -344,15 +426,51 @@
       back: (K) => {
         let d = "";
         for (const [x, y, r] of [
-          [120, 140, 60],
-          [420, 300, 80],
-          [760, 120, 70],
-          [1100, 260, 90],
-          [1460, 140, 70],
-          [1760, 320, 80],
-          [260, 600, 90],
-          [960, 560, 70],
-          [1640, 640, 80],
+          [
+            120,
+            140,
+            60,
+          ],
+          [
+            420,
+            300,
+            80,
+          ],
+          [
+            760,
+            120,
+            70,
+          ],
+          [
+            1100,
+            260,
+            90,
+          ],
+          [
+            1460,
+            140,
+            70,
+          ],
+          [
+            1760,
+            320,
+            80,
+          ],
+          [
+            260,
+            600,
+            90,
+          ],
+          [
+            960,
+            560,
+            70,
+          ],
+          [
+            1640,
+            640,
+            80,
+          ],
         ])
           d += `M${x - r} ${y} q${r * 0.3} ${-r * 0.9} ${r} ${-r * 0.75} q${r * 0.8} ${r * 0.1} ${r} ${r * 0.75} q${-r * 0.2} ${r * 0.8} ${-r} ${r * 0.7} q${-r * 0.9} ${-r * 0.1} ${-r} ${-r * 0.7} Z `;
         return `<path d="${d}" fill="#6a645a" stroke="#5e584e" stroke-width="4"/><g stroke="#c8643a" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"><path d="M560 420 q60 -60 160 -14 q30 14 14 74 M590 494 v56 M650 494 v56 M710 494 v56 M736 434 q44 14 34 74"/><path d="M1260 470 l30 -44 l30 44 M1290 426 v-44 M1276 516 l14 -44 l14 44"/></g>`;
@@ -361,13 +479,20 @@
         `<path d="M${x} ${y + 220} V${y + 80} Q${x + 85} ${y - 20} ${x + 170} ${y + 80} V${y + 220} Z" fill="#1e1c40" ${O(6)}/><circle cx="${x + 120}" cy="${y + 80}" r="20" fill="#f3efd8"/><path d="M${x + 6} ${y + 220} L${x + 60} ${y + 150} L${x + 100} ${y + 180} L${x + 164} ${y + 140} V${y + 220} Z" fill="#3a352e"/>`,
       plain: (O) =>
         `<path d="M680 160 q280 -60 560 0 l-40 60 q-240 -40 -480 0 Z" fill="#c9955a" ${O(5)}/>` +
-        [740, 960, 1180]
+        [
+          740,
+          960,
+          1180,
+        ]
           .map(
             (x) =>
               `<circle cx="${x}" cy="${x === 960 ? 150 : 170}" r="10" fill="#f3e6c8" ${O(3)}/>`,
           )
           .join("") +
-        [460, 1460]
+        [
+          460,
+          1460,
+        ]
           .map(
             (x) =>
               `<circle cx="${x}" cy="420" r="90" fill="url(#rmGlow)"/><path d="M${x} 560 V440" stroke="#6a4420" stroke-width="14"/><path d="M${x} 450 c-22 -4 -24 -32 0 -60 c4 22 18 22 14 38 c10 0 8 18 -14 22 Z" fill="#ff8a2a" ${O(3)}/>`,
@@ -378,27 +503,92 @@
     },
   };
 
-  const SHOP_SHELF = { x: 40, w: 780, y: [340, 580], tw: 120, th: 150, gap: 8 };
-  const SHOP_NAILS = [70, 235, 400, 565, 730];
-  const SHOP_HANG = ["herbs", "sausage", "lamp", "onion", "sausage"];
-  const SHOP_SIGN = { x: 960, y: 92, w: 320 };
+  const SHOP_SHELF = {
+    x: 40,
+    w: 780,
+    y: [
+      340,
+      580,
+    ],
+    tw: 120,
+    th: 150,
+    gap: 8,
+  };
+  const SHOP_NAILS = [
+    70,
+    235,
+    400,
+    565,
+    730,
+  ];
+  const SHOP_HANG = [
+    "herbs",
+    "sausage",
+    "lamp",
+    "onion",
+    "sausage",
+  ];
+  const SHOP_SIGN = {
+    x: 960,
+    y: 92,
+    w: 320,
+  };
 
-  const SHOP_FLAG_T = [0.26, 0.42, 0.58, 0.74];
+  const SHOP_FLAG_T = [
+    0.26,
+    0.42,
+    0.58,
+    0.74,
+  ];
   function shopTopBoxes() {
-    const L = SHOP_NAILS.map((x, i) => ({ x, k: SHOP_HANG[i] })),
-      R = L.map((p) => ({ x: 1920 - p.x, k: p.k })),
+    const L = SHOP_NAILS.map((x, i) => ({
+        x,
+        k: SHOP_HANG[i],
+      })),
+      R = L.map((p) => ({
+        x: 1920 - p.x,
+        k: p.k,
+      })),
       out = [];
     const ext = {
-      herbs: [22, 62, 152],
-      sausage: [14, 64, 164],
-      lamp: [32, 112, 154],
-      onion: [22, 62, 158],
+      herbs: [
+        22,
+        62,
+        152,
+      ],
+      sausage: [
+        14,
+        64,
+        164,
+      ],
+      lamp: [
+        32,
+        112,
+        154,
+      ],
+      onion: [
+        22,
+        62,
+        158,
+      ],
     };
-    for (const p of [...L, ...R]) {
+    for (const p of [
+      ...L,
+      ...R,
+    ]) {
       const [hw, y0, y1] = ext[p.k];
-      out.push({ id: p.k + "@" + p.x, x0: p.x - hw, y0, x1: p.x + hw, y1 });
+      out.push({
+        id: p.k + "@" + p.x,
+        x0: p.x - hw,
+        y0,
+        x1: p.x + hw,
+        y1,
+      });
     }
-    for (const side of [L, R])
+    for (const side of [
+      L,
+      R,
+    ])
       for (let i = 0; i + 1 < side.length; i++) {
         const a = Math.min(side[i].x, side[i + 1].x),
           b = Math.max(side[i].x, side[i + 1].x);
@@ -421,9 +611,20 @@
   }
   function shopTop(K, O, sign) {
     const ink = K.ink,
-      FL = ["#e8455c", "#ffd76a", "#6fdc6f", "#4ab0ff"];
-    const L = SHOP_NAILS.map((x, i) => ({ x, k: SHOP_HANG[i] })),
-      R = L.map((p) => ({ x: 1920 - p.x, k: p.k })).reverse();
+      FL = [
+        "#e8455c",
+        "#ffd76a",
+        "#6fdc6f",
+        "#4ab0ff",
+      ];
+    const L = SHOP_NAILS.map((x, i) => ({
+        x,
+        k: SHOP_HANG[i],
+      })),
+      R = L.map((p) => ({
+        x: 1920 - p.x,
+        k: p.k,
+      })).reverse();
     let glow = "",
       rope = "",
       flags = "",
@@ -435,7 +636,11 @@
       },
       sausage: (x) =>
         `<path d="M${x} 24 V66" stroke="${ink}" stroke-width="3"/>` +
-        [82, 114, 146]
+        [
+          82,
+          114,
+          146,
+        ]
           .map(
             (y) =>
               `<ellipse cx="${x}" cy="${y}" rx="12" ry="17" fill="#b8573e" ${O(3)}/><path d="M${x - 4} ${y - 9} q-2 6 0 12" stroke="#e08a6a" stroke-width="3" fill="none" stroke-linecap="round"/>`,
@@ -445,9 +650,18 @@
       onion: (x) =>
         `<path d="M${x} 24 V62 M${x} 62 q-10 26 2 48 q10 22 -4 44" stroke="#c9a25a" stroke-width="5" fill="none" stroke-linecap="round"/>` +
         [
-          [x - 10, 90],
-          [x + 9, 116],
-          [x - 7, 142],
+          [
+            x - 10,
+            90,
+          ],
+          [
+            x + 9,
+            116,
+          ],
+          [
+            x - 7,
+            142,
+          ],
         ]
           .map(
             ([cx, cy]) =>
@@ -456,7 +670,12 @@
           .join(""),
       herbs: (x) =>
         `<path d="M${x} 24 V66" stroke="${ink}" stroke-width="3"/>` +
-        [-15, -5, 5, 15]
+        [
+          -15,
+          -5,
+          5,
+          15,
+        ]
           .map(
             (d, i) =>
               `<path d="M${x} 70 q${d * 0.4} 30 ${d} ${70 + (i % 2) * 10} q${d > 0 ? 6 : -6} -30 ${-d} ${-(70 + (i % 2) * 10)} Z" fill="${i % 2 ? "#4caf50" : "#6fdc6f"}" ${O(3)}/>`,
@@ -464,7 +683,10 @@
           .join("") +
         `<rect x="${x - 9}" y="62" width="18" height="10" rx="3" fill="#c8643a" ${O(3)}/>`,
     };
-    for (const side of [L, R]) {
+    for (const side of [
+      L,
+      R,
+    ]) {
       for (let i = 0; i + 1 < side.length; i++) {
         const a = side[i].x,
           b = side[i + 1].x,
@@ -510,7 +732,11 @@
   }
   const roomK = (style) => {
     let K = PAL[style] || PAL.legion;
-    if (K.hell || ROOMX[style]) K = { ...K, line: K.ink };
+    if (K.hell || ROOMX[style])
+      K = {
+        ...K,
+        line: K.ink,
+      };
     return K;
   };
 
@@ -525,7 +751,11 @@
     let K = PAL[style] || PAL.legion;
     const HELL = !!K.hell,
       RX = ROOMX[style];
-    if (HELL || RX) K = { ...K, line: K.ink };
+    if (HELL || RX)
+      K = {
+        ...K,
+        line: K.ink,
+      };
     const O = (w = 5) =>
       `stroke="${K.line}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
     const wall = RX
@@ -583,7 +813,11 @@
       s += `<path d="${d}" stroke="${wallD}" stroke-width="8"/><path d="${r}" stroke="#6a6480" stroke-width="7" stroke-linecap="round"/>`;
       s +=
         `<path d="M0 40 H1920 M0 86 H1920" stroke="${K.ink}" stroke-width="30"/><path d="M0 40 H1920 M0 86 H1920" stroke="#8a4a2a" stroke-width="20"/><path d="M0 34 H1920 M0 80 H1920" stroke="#c87a4a" stroke-width="4" opacity=".6"/>` +
-        [300, 1000, 1640]
+        [
+          300,
+          1000,
+          1640,
+        ]
           .map(
             (x) =>
               `<rect x="${x - 16}" y="20" width="32" height="88" rx="6" fill="#5a5470" stroke="${K.ink}" stroke-width="4"/>`,
@@ -629,10 +863,26 @@
     if (kind === "shop") {
       s += win(875, 160);
       for (const [x, y, w] of [
-        [SHOP_SHELF.x, SHOP_SHELF.y[0], SHOP_SHELF.w],
-        [SHOP_SHELF.x, SHOP_SHELF.y[1], SHOP_SHELF.w],
-        [1300, SHOP_SHELF.y[0], 560],
-        [1600, SHOP_SHELF.y[1], 260],
+        [
+          SHOP_SHELF.x,
+          SHOP_SHELF.y[0],
+          SHOP_SHELF.w,
+        ],
+        [
+          SHOP_SHELF.x,
+          SHOP_SHELF.y[1],
+          SHOP_SHELF.w,
+        ],
+        [
+          1300,
+          SHOP_SHELF.y[0],
+          560,
+        ],
+        [
+          1600,
+          SHOP_SHELF.y[1],
+          260,
+        ],
       ]) {
         s += shelf(x, y, w);
 
@@ -640,7 +890,14 @@
 
         for (let i = 0; i < Math.floor((w - 8) / 92); i++) {
           const cx = x + 50 + i * 92,
-            c = ["#e8455c", "#4ab0ff", "#6fdc6f", "#b06bff", "#ffd76a", "#ff8a5c"][(i + y) % 6];
+            c = [
+              "#e8455c",
+              "#4ab0ff",
+              "#6fdc6f",
+              "#b06bff",
+              "#ffd76a",
+              "#ff8a5c",
+            ][(i + y) % 6];
           s += i % 2 ? bottle(cx, y, c) : jar(cx, y, c);
         }
       }
@@ -652,7 +909,13 @@
       s += `<rect x="40" y="380" width="300" height="420" rx="10" fill="${K.woodD}" ${O(6)}/>`;
       const D = window.MDDoodle;
       try {
-        ["sword", "spear", "bow", "staff", "mace"].forEach((k, i) => {
+        [
+          "sword",
+          "spear",
+          "bow",
+          "staff",
+          "mace",
+        ].forEach((k, i) => {
           s += `<g transform="translate(${80 + i * 56} 760) scale(2.2)">${D.weaponArt(k, "common")}</g>`;
         });
       } catch (e) {}
@@ -664,10 +927,16 @@
         `<path d="M${x} 900 V700" stroke="${K.woodD}" stroke-width="14"/><path d="M${x - 80} 740 H${x + 80}" stroke="${K.woodD}" stroke-width="12" stroke-linecap="round"/><ellipse cx="${x}" cy="760" rx="54" ry="74" fill="#e8c95a" ${O(5)}/><circle cx="${x}" cy="650" r="40" fill="#e8c95a" ${O(5)}/><path d="M${x - 16} 646 l10 10 M${x - 6} 646 l-10 10 M${x + 8} 646 l10 10 M${x + 18} 646 l-10 10" stroke="${K.ink}" stroke-width="4"/>`;
       s += dummy(1500) + dummy(1780);
       if (HELL)
-        for (const x of [1500, 1780])
+        for (const x of [
+          1500,
+          1780,
+        ])
           s +=
             `<ellipse cx="${x}" cy="598" rx="34" ry="9" fill="none" stroke="#ffd76a" stroke-width="7"/>` +
-            [-1, 1]
+            [
+              -1,
+              1,
+            ]
               .map(
                 (d) =>
                   `<path d="M${x + d * 50} 740 q${d * 60} -60 ${d * 40} -110 q${d * -10} 40 ${d * -40} 60 q${d * 20} 0 ${d * 0} 50 Z" fill="#f3efd8" stroke="${K.ink}" stroke-width="4"/>`,
@@ -693,18 +962,36 @@
       const barrel = (x, y) =>
         `<rect x="${x - 40}" y="${y - 100}" width="80" height="102" rx="16" fill="${K.wood}" ${O(5)}/><path d="M${x - 40} ${y - 72} H${x + 40} M${x - 40} ${y - 28} H${x + 40}" stroke="${K.woodD}" stroke-width="7"/>`;
       for (const [x0, w] of [
-        [40, 520],
-        [1360, 520],
+        [
+          40,
+          520,
+        ],
+        [
+          1360,
+          520,
+        ],
       ]) {
         s += `<path d="M${x0 + 10} 900 V140 M${x0 + w - 10} 900 V140" stroke="${K.woodD}" stroke-width="16"/>`;
-        for (const y of [330, 560, 790]) {
+        for (const y of [
+          330,
+          560,
+          790,
+        ]) {
           s += shelf(x0, y, w);
           for (let i = 0; i < 5; i++) {
             const bw = 70 + ((i * 37 + y) % 3) * 14,
               bx = x0 + 24 + i * 98;
             s +=
               (i + y / 10) % 4 === 1
-                ? jar(bx + 30, y, ["#e8455c", "#4ab0ff", "#6fdc6f"][(i + y) % 3])
+                ? jar(
+                    bx + 30,
+                    y,
+                    [
+                      "#e8455c",
+                      "#4ab0ff",
+                      "#6fdc6f",
+                    ][(i + y) % 3],
+                  )
                 : box(bx, y, bw, 60 + ((i + y) % 2) * 26, (i + y) % 3 ? K.wood : "#c79a62");
           }
         }
@@ -721,7 +1008,15 @@
         barrel(800, 908);
       s +=
         `<path d="M1500 900 L1440 380 M1560 900 L1500 380" stroke="${K.woodD}" stroke-width="10"/>` +
-        [0, 1, 2, 3, 4, 5, 6]
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+        ]
           .map(
             (i) =>
               `<path d="M${1494 - i * 8.5} ${830 - i * 70} H${1554 - i * 8.5}" stroke="${K.woodD}" stroke-width="8"/>`,
@@ -741,11 +1036,35 @@
       s += win(260, 160) + win(1480, 160) + banner(640) + banner(1280);
       s +=
         `<circle cx="960" cy="230" r="170" fill="url(#rmGlow)"/><path d="M960 0 V150" stroke="${K.ink}" stroke-width="6"/><path d="M820 210 Q960 290 1100 210" stroke="${K.ink}" stroke-width="12" fill="none"/><path d="M820 210 Q960 290 1100 210" stroke="#5a5470" stroke-width="6" fill="none"/><path d="M960 150 L830 205 M960 150 L1090 205 M960 150 V252" stroke="${K.ink}" stroke-width="4"/>` +
-        [830, 895, 960, 1025, 1090]
+        [
+          830,
+          895,
+          960,
+          1025,
+          1090,
+        ]
           .map(
             (x, i) =>
-              `<rect x="${x - 10}" y="${[200, 232, 246, 232, 200][i] - 24}" width="20" height="24" fill="#f3efd8" ${O(3)}/>` +
-              flame(x, [200, 232, 246, 232, 200][i] - 24, 0.8),
+              `<rect x="${x - 10}" y="${
+                [
+                  200,
+                  232,
+                  246,
+                  232,
+                  200,
+                ][i] - 24
+              }" width="20" height="24" fill="#f3efd8" ${O(3)}/>` +
+              flame(
+                x,
+                [
+                  200,
+                  232,
+                  246,
+                  232,
+                  200,
+                ][i] - 24,
+                0.8,
+              ),
           )
           .join("");
       s += `<rect x="1460" y="560" width="300" height="340" rx="40" fill="#5a5470" ${O(6)}/><circle cx="1610" cy="730" r="70" fill="#ff7a1a" ${O(6)}/><circle cx="1610" cy="730" r="44" fill="#ffe27a"/><path d="M1540 730 h140 M1610 660 v140" stroke="${K.ink}" stroke-width="6"/><path d="M1560 560 V420 H1700 V0" stroke="${K.ink}" stroke-width="34" fill="none"/><path d="M1560 560 V420 H1700 V0" stroke="#8a4a2a" stroke-width="22" fill="none"/><circle cx="1500" cy="600" r="30" fill="#f3efd8" ${O(5)}/><path d="M1500 600 L1516 582" stroke="#c8102e" stroke-width="4" stroke-linecap="round"/>`;
@@ -761,5 +1080,11 @@
     }
     return s;
   }
-  window.LGCityArt = { room, roomFront, PAL, SHOP_SHELF, shopTopBoxes };
+  window.LGCityArt = {
+    room,
+    roomFront,
+    PAL,
+    SHOP_SHELF,
+    shopTopBoxes,
+  };
 })();

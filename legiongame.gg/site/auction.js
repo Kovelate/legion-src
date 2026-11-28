@@ -2,13 +2,24 @@
   const esc = window.LGSiteUi.esc;
 
   const GD = window.LGGameData;
-  const SLOT = { ...GD.slotNames(), material: "Материал" };
+  const SLOT = {
+    ...GD.slotNames(),
+    material: "Материал",
+  };
   delete SLOT.relic;
   const RAR = GD.rarityNames();
   const RORD = Object.fromEntries(
-    GD.RARITIES.map((r) => [r, GD.RARITIES.length - 1 - GD.rarityRank(r)]),
+    GD.RARITIES.map((r) => [
+      r,
+      GD.RARITIES.length - 1 - GD.rarityRank(r),
+    ]),
   );
-  const ST = { hp: "Здоровье", atk: "Физ. урон", mag: "Магия", def: "Броня" };
+  const ST = {
+    hp: "Здоровье",
+    atk: "Физ. урон",
+    mag: "Магия",
+    def: "Броня",
+  };
 
   const classes = () => {
     try {
@@ -28,9 +39,20 @@
   };
   const clsName = (k) => (X.roleOf ? X.roleOf(k) : k);
   const WEAR = GD.WEAR_SLOTS;
-  const CFG0 = { ...GD.auction, bonus: GD.enchant.bonus };
+  const CFG0 = {
+    ...GD.auction,
+    bonus: GD.enchant.bonus,
+  };
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     let s = "";
     try {
@@ -56,13 +78,32 @@
     hist = null,
     timer = 0,
     soon = [];
-  const F = { q: "", slot: "", cls: "", rar: "", en: 0, st: "", pmin: "", pmax: "", sort: "new" };
+  const F = {
+    q: "",
+    slot: "",
+    cls: "",
+    rar: "",
+    en: 0,
+    st: "",
+    pmin: "",
+    pmax: "",
+    sort: "new",
+  };
   try {
     Object.assign(F, JSON.parse(sessionStorage.getItem("lgAuF") || "{}"));
   } catch {}
-  const S = { n: 1, g: 0, s: 0, b: 0, h: 24 };
+  const S = {
+    n: 1,
+    g: 0,
+    s: 0,
+    b: 0,
+    h: 24,
+  };
 
-  const cfg = () => ({ ...CFG0, ...((D && D.cfg) || {}) });
+  const cfg = () => ({
+    ...CFG0,
+    ...((D && D.cfg) || {}),
+  });
   const me = () => (X && X.login()) || "";
   const hero = () => (X && X.hero()) || null;
 
@@ -108,11 +149,33 @@
     (x.en > 0 && X.enchStats ? X.enchStats(def(x.i).stats, x.en, cfg().bonus) : def(x.i).stats) ||
     {};
 
-  const stOk = (k) => (X.stOk ? X.stOk(k, hero()) : ["hp", "atk", "mag", "def"].includes(k));
+  const stOk = (k) =>
+    X.stOk
+      ? X.stOk(k, hero())
+      : [
+          "hp",
+          "atk",
+          "mag",
+          "def",
+        ].includes(k);
   const stKeys = () =>
-    [...(X.st ? X.st() : ["hp", "atk", "mag", "def"]), ...(X.xst ? X.xst() : [])].filter(stOk);
+    [
+      ...(X.st
+        ? X.st()
+        : [
+            "hp",
+            "atk",
+            "mag",
+            "def",
+          ]),
+      ...(X.xst ? X.xst() : []),
+    ].filter(stOk);
   const stLabel = (k) => (X.stLabel ? X.stLabel(k) : ST[k] || k);
-  const GEAR = { heavy: "тяжёлое", light: "лёгкое", cloth: "ткань" };
+  const GEAR = {
+    heavy: "тяжёлое",
+    light: "лёгкое",
+    cloth: "ткань",
+  };
 
   const asItem = (x) => {
     const d = def(x.i);
@@ -128,8 +191,21 @@
       n: x.n,
       wearable: WEAR.includes(d.slot),
       on: false,
-      ...(x.dur != null ? { dur: Math.max(1, x.dur), ...(lowD(x) ? { low: true } : {}) } : {}),
-      ...(x.pts ? { pts: 1 } : {}),
+      ...(x.dur != null
+        ? {
+            dur: Math.max(1, x.dur),
+            ...(lowD(x)
+              ? {
+                  low: true,
+                }
+              : {}),
+          }
+        : {}),
+      ...(x.pts
+        ? {
+            pts: 1,
+          }
+        : {}),
     };
   };
 
@@ -145,7 +221,11 @@
       b = en > 0 ? cfg().bonus[Math.min(15, en)] || 0 : 0;
     return Math.max(1, Math.round(v * (1 + b / 100)));
   };
-  const limits = (id, en, n) => ({ v: valEn(id, en) * n, min: 1, max: maxPrice() });
+  const limits = (id, en, n) => ({
+    v: valEn(id, en) * n,
+    min: 1,
+    max: maxPrice(),
+  });
   const feeOf = (p) => Math.max(Math.floor(cfg().feeMin), Math.round((p * cfg().feePct) / 100));
   const comOf = (p) => Math.floor((p * cfg().com) / 100);
   const median = (a) => {
@@ -169,7 +249,12 @@
   function body(it, h) {
     if (X.itemBody && h)
       try {
-        return X.itemBody(it, h, { bonus: cfg().bonus, cls: true, dur: true, verdict: true });
+        return X.itemBody(it, h, {
+          bonus: cfg().bonus,
+          cls: true,
+          dur: true,
+          verdict: true,
+        });
       } catch (e) {
         console.warn("аукцион: карточка", e);
       }
@@ -181,12 +266,19 @@
   const art = (id, en) => {
     const d = def(id);
     try {
-      return X.art({ id, ...d, en });
+      return X.art({
+        id,
+        ...d,
+        en,
+      });
     } catch {
       return "";
     }
   };
-  const forItem = (it) => ({ id: it.id, ...it });
+  const forItem = (it) => ({
+    id: it.id,
+    ...it,
+  });
 
   async function load() {
     let r = null;
@@ -223,7 +315,11 @@
 
   const refreshSoon = () => {
     soon.forEach(clearTimeout);
-    soon = [1500, 4000, 9000].map((ms) => setTimeout(load, ms));
+    soon = [
+      1500,
+      4000,
+      9000,
+    ].map((ms) => setTimeout(load, ms));
   };
 
   let busyUntil = 0,
@@ -251,7 +347,11 @@
     for (const r of sc.querySelectorAll(".au-row[data-lot]")) {
       const b = rowBox(r),
         t = b.getBoundingClientRect().top - t0;
-      if (t + b.offsetHeight / 2 >= 0) return { id: r.dataset.lot, off: t };
+      if (t + b.offsetHeight / 2 >= 0)
+        return {
+          id: r.dataset.lot,
+          off: t,
+        };
     }
     return null;
   }
@@ -304,15 +404,25 @@
     }
     if (sc2 && !sc2.__auBusy) {
       sc2.__auBusy = 1;
-      for (const ev of ["scroll", "touchstart", "touchmove", "wheel"])
-        sc2.addEventListener(ev, markBusy, { passive: true });
+      for (const ev of [
+        "scroll",
+        "touchstart",
+        "touchmove",
+        "wheel",
+      ])
+        sc2.addEventListener(ev, markBusy, {
+          passive: true,
+        });
     }
     try {
       opt.fit && opt.fit();
     } catch {}
   }
   const say = (t, bad) => {
-    msg = { t, bad: !!bad };
+    msg = {
+      t,
+      bad: !!bad,
+    };
     const el = box && box.querySelector(".au-msg");
     if (el) {
       el.textContent = t;
@@ -348,8 +458,15 @@
   const priceRange = () => {
     let a = Math.floor(+F.pmin * 100 || 0),
       b = Math.floor(+F.pmax * 100 || 0);
-    if (a && b && a > b) [a, b] = [b, a];
-    return [a, b];
+    if (a && b && a > b)
+      [a, b] = [
+        b,
+        a,
+      ];
+    return [
+      a,
+      b,
+    ];
   };
   const priceSwapped = () => {
     const a = +F.pmin || 0,
@@ -387,7 +504,12 @@
         F.slot === "food"
           ? !(d.slot === "food" || d.slot === "potion")
           : F.slot === "other"
-            ? WEAR.includes(d.slot) || ["material", "food", "potion"].includes(d.slot)
+            ? WEAR.includes(d.slot) ||
+              [
+                "material",
+                "food",
+                "potion",
+              ].includes(d.slot)
             : F.slot && d.slot !== F.slot
       )
         return false;
@@ -421,7 +543,13 @@
     if (F.cls && F.cls !== "mine" && !classes().includes(F.cls)) F.cls = "";
     const list = filtered();
     const nf =
-      ["slot", "cls", "rar", "pmin", "pmax"].filter((k) => F[k]).length +
+      [
+        "slot",
+        "cls",
+        "rar",
+        "pmin",
+        "pmax",
+      ].filter((k) => F[k]).length +
       (F.st && stOk(F.st) ? 1 : 0) +
       (+F.en > 0 ? 1 : 0);
     const wide = !window.LGSiteUi.is("(max-width: 719px)");
@@ -429,7 +557,18 @@
         <label class="au-q"><span class="sr">Поиск</span><input type="search" data-f="q" value="${esc(F.q)}" placeholder="Поиск: вещь, продавец, характеристика" autocomplete="off"></label>
         <details class="au-more"${wide || F.open ? " open" : ""}><summary>Фильтры и сортировка${nf ? ` <small>(${nf})</small>` : ""}</summary>
         <div class="au-fs">
-          <label><span>Место</span><select data-f="slot">${opt2("", "Всё", F.slot)}${["weapon", "armor", "shield", "helmet", "trinket", "material"].map((k) => opt2(k, SLOT[k], F.slot)).join("")}${opt2("food", "Еда и зелья", F.slot)}${opt2("other", "Прочее", F.slot)}</select></label>
+          <label><span>Место</span><select data-f="slot">${opt2("", "Всё", F.slot)}${[
+            "weapon",
+            "armor",
+            "shield",
+            "helmet",
+            "trinket",
+            "material",
+          ]
+            .map((k) => opt2(k, SLOT[k], F.slot))
+            .join(
+              "",
+            )}${opt2("food", "Еда и зелья", F.slot)}${opt2("other", "Прочее", F.slot)}</select></label>
           <label><span>Класс</span><select data-f="cls">${opt2("", "Любой", F.cls)}${myCls() ? opt2("mine", `Мой (${clsName(myCls())})`, F.cls) : ""}${classes()
             .map((k) => opt2(k, clsName(k), F.cls))
             .join("")}</select></label>
@@ -438,7 +577,19 @@
           )
             .map(([k, v]) => opt2(k, v, F.rar))
             .join("")}</select></label>
-          <label><span>Заточка от</span><select data-f="en">${[0, 1, 3, 5, 7, 9, 11, 13, 15].map((n) => opt2(n, n ? "+" + n : "Любая", F.en)).join("")}</select></label>
+          <label><span>Заточка от</span><select data-f="en">${[
+            0,
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+          ]
+            .map((n) => opt2(n, n ? "+" + n : "Любая", F.en))
+            .join("")}</select></label>
           <label><span>Характеристика</span><select data-f="st" title="Только вещи с этой характеристикой — лучшие сверху">${opt2("", "Любая", F.st)}${stKeys()
             .map((k) => opt2(k, stLabel(k), F.st))
             .join("")}</select></label>
@@ -569,7 +720,12 @@
 
       if (it.qty) {
         const n = Math.floor((+it.q || 0) / 100);
-        if (n >= 1) out.push({ ...it, n, ore: 1 });
+        if (n >= 1)
+          out.push({
+            ...it,
+            n,
+            ore: 1,
+          });
         continue;
       }
       if (!it.wearable) {
@@ -579,7 +735,10 @@
           continue;
         }
       }
-      const s = { ...it, n: 1 };
+      const s = {
+        ...it,
+        n: 1,
+      };
       out.push(s);
       if (!it.wearable) by.set(it.id, s);
     }
@@ -693,7 +852,12 @@
           .slice(0, 100)
           .map(
             (e) =>
-              `<li><time>${new Date(e.at).toLocaleString("ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}</time><span>${esc(String(e.t || "").replace(/^Аукцион: /, ""))}</span>${e.c ? `<b class="${e.c > 0 ? "up" : "dn"}">${e.c > 0 ? "+" : "−"}${money(Math.abs(e.c))}</b>` : ""}</li>`,
+              `<li><time>${new Date(e.at).toLocaleString("ru-RU", {
+                day: "numeric",
+                month: "short",
+                hour: "2-digit",
+                minute: "2-digit",
+              })}</time><span>${esc(String(e.t || "").replace(/^Аукцион: /, ""))}</span>${e.c ? `<b class="${e.c > 0 ? "up" : "dn"}">${e.c > 0 ? "+" : "−"}${money(Math.abs(e.c))}</b>` : ""}</li>`,
           )
           .join("")}</ol>`
       : '<p class="note au-empty">Сделок пока не было.</p>';
@@ -726,7 +890,10 @@
     AUI = window.LGInventory.mount(el, {
       variant: "full",
       mode: "pick",
-      data: { hero: h, items: h.items || [] },
+      data: {
+        hero: h,
+        items: h.items || [],
+      },
       actions: {
         pick: (it) => {
           const st = bagStacks(hero()).find(
@@ -790,7 +957,9 @@
             tmp = document.createElement("div");
           tmp.innerHTML = shopTab();
           host.querySelectorAll(":scope > :not(.au-f)").forEach((n) => n.remove());
-          [...tmp.children]
+          [
+            ...tmp.children,
+          ]
             .filter((n) => !n.classList.contains("au-f"))
             .forEach((n) => host.appendChild(n));
           B.querySelectorAll('[data-f="pmin"], [data-f="pmax"]').forEach((i) => {
@@ -843,7 +1012,10 @@
         buy.dataset.want != null
           ? send(
               "/api/aucBuy",
-              { lot: buy.dataset.buy, price: +buy.dataset.p },
+              {
+                lot: buy.dataset.buy,
+                price: +buy.dataset.p,
+              },
               buy,
               "Заявка принята - ты в розыгрыше; монеты спишутся, только если лот выпадет тебе",
               () => {
@@ -853,7 +1025,10 @@
             )
           : send(
               "/api/aucBuy",
-              { lot: buy.dataset.buy, price: +buy.dataset.p },
+              {
+                lot: buy.dataset.buy,
+                price: +buy.dataset.p,
+              },
               buy,
               "Покупка отправлена — аукционист заворачивает вещь…",
               () => {
@@ -864,10 +1039,18 @@
     B.querySelectorAll("[data-cancel]").forEach(
       (b) =>
         (b.onclick = () => {
-          if (!window.LGSiteUi.confirmTwice(b, { text: "Точно снять?", mark: "sure" })) return;
+          if (
+            !window.LGSiteUi.confirmTwice(b, {
+              text: "Точно снять?",
+              mark: "sure",
+            })
+          )
+            return;
           send(
             "/api/aucCancel",
-            { lot: b.dataset.cancel },
+            {
+              lot: b.dataset.cancel,
+            },
             b,
             "Лот снят — вещь вернётся в сумку (сбор не возвращается)",
             () => {
@@ -915,7 +1098,12 @@
         const n = it.wearable ? 1 : Math.max(1, Math.min(it.n, S.n));
         send(
           "/api/aucSell",
-          { uid: it.uid, n, price: S.g * 10000 + S.s * 100 + S.b, hours: S.h },
+          {
+            uid: it.uid,
+            n,
+            price: S.g * 10000 + S.s * 100 + S.b,
+            hours: S.h,
+          },
           sl,
           "Выставлено — лот появится на витрине через пару секунд",
           () => {
@@ -931,14 +1119,22 @@
       (b) =>
         (b.onclick = () => {
           const sb0 = box.querySelector(".au-body");
-          back = sb0 ? { top: sb0.scrollTop, a: anchorOf(sb0) } : null;
+          back = sb0
+            ? {
+                top: sb0.scrollTop,
+                a: anchorOf(sb0),
+              }
+            : null;
           sel = b.dataset.lot;
           sure = null;
           draw();
           const sb = box.querySelector(".au-body");
           if (sb) sb.scrollTop = 0;
           const bk = box.querySelector("[data-back]");
-          if (bk) bk.focus({ preventScroll: true });
+          if (bk)
+            bk.focus({
+              preventScroll: true,
+            });
         }),
     );
   }

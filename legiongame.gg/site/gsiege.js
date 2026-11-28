@@ -1,5 +1,13 @@
 (() => {
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     let s = "";
     try {
@@ -16,7 +24,14 @@
   const esc = (v) =>
     String(v == null ? "" : v).replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
   const left = (ms) => {
     const s = Math.max(0, Math.ceil(ms / 1000));
@@ -65,7 +80,9 @@
   async function load() {
     const r = await O.api("/api/world/siege?space=" + encodeURIComponent(O.space));
     if (!r || !r.ok) {
-      data = { err: (r && r.error) || "Осада сейчас недоступна" };
+      data = {
+        err: (r && r.error) || "Осада сейчас недоступна",
+      };
       paint();
       return;
     }
@@ -110,7 +127,12 @@
     paint();
     let r = null;
     try {
-      r = await O.api("/api/world/raid", { space: O.space, cmd, district, req: rid() });
+      r = await O.api("/api/world/raid", {
+        space: O.space,
+        cmd,
+        district,
+        req: rid(),
+      });
     } finally {
       busy = false;
     }
@@ -170,7 +192,11 @@
     if (CONFIRM[cmd]) {
       const ok =
         window.LGSiteUi && window.LGSiteUi.ask
-          ? await window.LGSiteUi.ask({ title: CONFIRM[cmd], yes: "Оставить", danger: true })
+          ? await window.LGSiteUi.ask({
+              title: CONFIRM[cmd],
+              yes: "Оставить",
+              danger: true,
+            })
           : false;
       if (!ok) return;
     }
@@ -178,7 +204,12 @@
     paint();
     let r = null;
     try {
-      r = await O.api("/api/world/lands", { space: O.space, cmd, district, req: rid() });
+      r = await O.api("/api/world/lands", {
+        space: O.space,
+        cmd,
+        district,
+        req: rid(),
+      });
     } finally {
       busy = false;
     }
@@ -210,7 +241,12 @@
           : "";
       return `${head}<p class="gs-note">У гильдии нет земли. ${camp} «Свои и соседние» округа считаются от лагеря.</p>${can}`;
     }
-    const sh = new Map((L.shields || []).map((x) => [x.district, x]));
+    const sh = new Map(
+      (L.shields || []).map((x) => [
+        x.district,
+        x,
+      ]),
+    );
     const now = Date.now() - skew;
     return `${head}<ul class="gs-list">${L.lands
       .map((id) => {
@@ -238,7 +274,13 @@
     paint();
     let r = null;
     try {
-      r = await O.api("/api/world/siege", { space: O.space, cmd, district, side, req: rid() });
+      r = await O.api("/api/world/siege", {
+        space: O.space,
+        cmd,
+        district,
+        side,
+        req: rid(),
+      });
     } finally {
       busy = false;
     }
@@ -324,11 +366,34 @@
       raid: raid ? (raid.gathers || []).length + (raid.raids || []).length : 0,
     };
     const tabs = [
-      ["call", "Клич"],
-      ["gather", "Сбор"],
-      ["sieges", "Осады"],
-      ...(raid ? [["raid", "Набег"]] : []),
-      ...(lands ? [["lands", "Земли"]] : []),
+      [
+        "call",
+        "Клич",
+      ],
+      [
+        "gather",
+        "Сбор",
+      ],
+      [
+        "sieges",
+        "Осады",
+      ],
+      ...(raid
+        ? [
+            [
+              "raid",
+              "Набег",
+            ],
+          ]
+        : []),
+      ...(lands
+        ? [
+            [
+              "lands",
+              "Земли",
+            ],
+          ]
+        : []),
     ]
       .map(
         ([k, t]) =>
@@ -380,12 +445,17 @@
     paint();
     tick = setInterval(step, 1000);
     load().catch(() => {
-      data = { err: "Нет связи" };
+      data = {
+        err: "Нет связи",
+      };
       paint();
     });
     loadLands();
     loadRaid();
   }
 
-  window.LGGuildSiege = { open, close };
+  window.LGGuildSiege = {
+    open,
+    close,
+  };
 })();

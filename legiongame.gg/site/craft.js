@@ -36,7 +36,14 @@
       ? X.esc(s)
       : String(s == null ? "" : s).replace(
           /[&<>"']/g,
-          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
         );
   const me = () => {
     const h = X && X.hero ? X.hero() : null;
@@ -191,10 +198,17 @@
     try {
       r = await X.api("/api/" + op, {
         k: K,
-        ...(op === "craftGo" && !here && many && PL ? { c: PL } : {}),
+        ...(op === "craftGo" && !here && many && PL
+          ? {
+              c: PL,
+            }
+          : {}),
       });
     } catch (e) {
-      r = { ok: false, error: "нет связи" };
+      r = {
+        ok: false,
+        error: "нет связи",
+      };
     }
     if (!r || !r.ok) {
       wait = "";
@@ -212,7 +226,15 @@
     }, 8000);
   }
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gwRoot = (el) => {
     let s = "";
     try {
@@ -312,7 +334,9 @@
       };
     });
     try {
-      d.querySelector("[data-go]").focus({ preventScroll: true });
+      d.querySelector("[data-go]").focus({
+        preventScroll: true,
+      });
     } catch (e) {}
   }
 

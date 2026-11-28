@@ -8,7 +8,15 @@
   };
   if (!M || !ART) return;
 
-  const CITY_B = ["forge", "tent", "shop", "magic", "hall", "board", "trainer"];
+  const CITY_B = [
+    "forge",
+    "tent",
+    "shop",
+    "magic",
+    "hall",
+    "board",
+    "trainer",
+  ];
   if (
     !window.LGCityShop ||
     !CITY_B.every((id) => typeof (window.LGCityBuildings || {})[id] === "function")
@@ -41,7 +49,12 @@
   IDS.hwpass = 1;
   let X = null;
 
-  let TOWN = { id: "fair", L: null, acc: null, meta: null };
+  let TOWN = {
+    id: "fair",
+    L: null,
+    acc: null,
+    meta: null,
+  };
   let WD = M;
   let TLIST = null;
 
@@ -81,7 +94,10 @@
         sub: (c && c.sub) || "лагерь новобранцев Легиона",
       };
     } catch {
-      return { name: "Перепутье", sub: "лагерь новобранцев Легиона" };
+      return {
+        name: "Перепутье",
+        sub: "лагерь новобранцев Легиона",
+      };
     }
   };
   const foreignK = () =>
@@ -92,7 +108,9 @@
   const homeOf = () => (X && X.hero() && X.hero().hm) || null;
   function homePick(hm) {
     if (!hm || !hm.id || hm.none) return null;
-    return { id: String(hm.id) };
+    return {
+      id: String(hm.id),
+    };
   }
   const homeHere = () => inTown() && !!(TOWN.acc && TOWN.acc.home);
 
@@ -201,7 +219,12 @@
       sessionStorage.setItem("lgHwNpcIn", "1");
     } catch (e) {}
   };
-  const hnView = () => ({ x0: S.camX, y0: S.camY, x1: S.camX + viewW(), y1: S.camY + viewH() });
+  const hnView = () => ({
+    x0: S.camX,
+    y0: S.camY,
+    x1: S.camX + viewW(),
+    y1: S.camY + viewH(),
+  });
   function hnEntStop() {
     if (S && S.hnEnt) {
       const e = S.hnEnt;
@@ -215,7 +238,9 @@
       L = window.LGCityHW;
     if (!N || !N.inView || !L) return false;
     const v = hnView();
-    return L.npcSpots({ fair: true }).some((sp) => N.inView(sp, v, 140));
+    return L.npcSpots({
+      fair: true,
+    }).some((sp) => N.inView(sp, v, 140));
   }
   function hwNpc(on, wave) {
     if (!S || !S.gl || !S.mk) return;
@@ -249,8 +274,14 @@
     let G = [];
     if (on)
       try {
-        G = window.LGCityHW.npcSpots({ fair: true })
-          .map((sp) => N.geo(sp, { lv: hnLv() }))
+        G = window.LGCityHW.npcSpots({
+          fair: true,
+        })
+          .map((sp) =>
+            N.geo(sp, {
+              lv: hnLv(),
+            }),
+          )
           .filter(Boolean);
       } catch (e) {
         console.warn("[город] хэллоуинские НПС", e);
@@ -266,12 +297,30 @@
         dx: 0,
         svg: scopeIds(g.prop.svg(), "cyh" + g.building.id + "-"),
       }));
-    WD = B.length ? { ...M, BUILDINGS: [...M.BUILDINGS, ...B] } : M;
-    S.map = S.mk(B.length ? { hwObst: G.flatMap((g) => g.obst), hwB: B } : {});
+    WD = B.length
+      ? {
+          ...M,
+          BUILDINGS: [
+            ...M.BUILDINGS,
+            ...B,
+          ],
+        }
+      : M;
+    S.map = S.mk(
+      B.length
+        ? {
+            hwObst: G.flatMap((g) => g.obst),
+            hwB: B,
+          }
+        : {},
+    );
     if (S.ol && S.ol.set)
       S.ol.set(
         "hwn",
-        props.map((p) => ({ svg: p.svg, dx: 0 })),
+        props.map((p) => ({
+          svg: p.svg,
+          dx: 0,
+        })),
       );
 
     const bar = S.el.querySelector(".cy-bar");
@@ -307,32 +356,57 @@
     };
     if (ent && host && G.length) {
       hnMark();
-      const h = N.enter(window.LGCityHW.npcSpots({ fair: true }), {
-        host,
-        view: hnView(),
-        map: S.map,
-        lv: hnLv(),
-        reduce: reduce(),
-        done: () => {
-          if (S && S.hnEnt === h) {
-            S.hnEnt = null;
-            show();
-          }
+      const h = N.enter(
+        window.LGCityHW.npcSpots({
+          fair: true,
+        }),
+        {
+          host,
+          view: hnView(),
+          map: S.map,
+          lv: hnLv(),
+          reduce: reduce(),
+          done: () => {
+            if (S && S.hnEnt === h) {
+              S.hnEnt = null;
+              show();
+            }
+          },
         },
-      });
+      );
       if (h) {
         S.hnEnt = h;
 
         for (const t of S.el.querySelectorAll("[data-hwn]"))
-          t.animate([{ opacity: 0 }, { opacity: 0 }, { opacity: 1 }], {
-            duration: Math.round(h.dur * 1000) + 500,
-            fill: "both",
-            easing: "linear",
-          });
+          t.animate(
+            [
+              {
+                opacity: 0,
+              },
+              {
+                opacity: 0,
+              },
+              {
+                opacity: 1,
+              },
+            ],
+            {
+              duration: Math.round(h.dur * 1000) + 500,
+              fill: "both",
+              easing: "linear",
+            },
+          );
       } else show();
     } else show();
 
-    for (const w of [...S.others.values(), ...(S.me ? [S.me] : [])])
+    for (const w of [
+      ...S.others.values(),
+      ...(S.me
+        ? [
+            S.me,
+          ]
+        : []),
+    ])
       if (!S.map.free(w.x, w.y)) {
         const [nx, ny] = S.map.nearest(w.x, w.y);
         w.x = nx;
@@ -422,7 +496,14 @@
   const capGet = () => {
     try {
       const n = +localStorage.getItem("lgCityCap");
-      return [5, 10, 25, 50].includes(n) ? n : 0;
+      return [
+        5,
+        10,
+        25,
+        50,
+      ].includes(n)
+        ? n
+        : 0;
     } catch {
       return 0;
     }
@@ -524,35 +605,76 @@
   window.addEventListener("lgfriends", froSync);
 
   const chatHtml = () =>
-    window.LGChat ? window.LGChat.html({ name: "Чат города", ph: "Написать в чат города…" }) : "";
+    window.LGChat
+      ? window.LGChat.html({
+          name: "Чат города",
+          ph: "Написать в чат города…",
+        })
+      : "";
 
   const QL = [
     {
-      canvas: [30, 30],
-      webgl: [60, 30],
-      svg: [30, 20],
+      canvas: [
+        30,
+        30,
+      ],
+      webgl: [
+        60,
+        30,
+      ],
+      svg: [
+        30,
+        20,
+      ],
       vis: 30,
       lab: 30,
       bob: true,
-      res: [null, null],
+      res: [
+        null,
+        null,
+      ],
     },
     {
-      canvas: [20, 15],
-      webgl: [30, 20],
-      svg: [20, 15],
+      canvas: [
+        20,
+        15,
+      ],
+      webgl: [
+        30,
+        20,
+      ],
+      svg: [
+        20,
+        15,
+      ],
       vis: 20,
       lab: 10,
       bob: false,
-      res: [1.25, 2],
+      res: [
+        1.25,
+        2,
+      ],
     },
     {
-      canvas: [15, 12],
-      webgl: [20, 15],
-      svg: [15, 12],
+      canvas: [
+        15,
+        12,
+      ],
+      webgl: [
+        20,
+        15,
+      ],
+      svg: [
+        15,
+        12,
+      ],
       vis: 12,
       lab: 5,
       bob: false,
-      res: [1, 1.5],
+      res: [
+        1,
+        1.5,
+      ],
     },
   ];
   const qForced = () => {
@@ -564,7 +686,15 @@
     }
   };
 
-  const CY_GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const CY_GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   function shellHtml(st, art) {
     return `<div class="cy gw-tok gw-dk" data-st="${esc(st)}" data-gst="${CY_GST.includes(st) ? esc(st) : "legion"}">
       <div class="cy-view" tabindex="0" aria-label="Город: нажми на землю — герой пойдёт туда, на здание — зайдёт внутрь. Стрелки — двигать вид">
@@ -594,7 +724,9 @@
     const st = X.style();
     let L = null;
     try {
-      L = D().location("fair", { esc });
+      L = D().location("fair", {
+        esc,
+      });
     } catch (e) {
       console.warn("[город] нет Ярмарки", e);
     }
@@ -604,7 +736,10 @@
       return null;
     }
 
-    if (L.magic && L.magic.room) L.rooms = Object.assign({}, L.rooms, { magic: L.magic.room });
+    if (L.magic && L.magic.room)
+      L.rooms = Object.assign({}, L.rooms, {
+        magic: L.magic.room,
+      });
     const MS = msOn() && !!L.magic;
 
     if (TOWN.L)
@@ -641,7 +776,11 @@
         V: window.LG_CITYV,
         layers,
         props,
-        ...(WD.ext ? { ext: WD.ext } : {}),
+        ...(WD.ext
+          ? {
+              ext: WD.ext,
+            }
+          : {}),
         bake: !!(X.hero() && X.hero().cb),
         onDirty: () => kick(),
         onFail: (why) => glFail(why),
@@ -651,7 +790,13 @@
     const ol =
       window.LGCityGL && window.LGCityGL.outliner
         ? window.LGCityGL.outliner(
-            [...layers, ...props].map((l) => ({ svg: l.svg, dx: l.dx || 0 })),
+            [
+              ...layers,
+              ...props,
+            ].map((l) => ({
+              svg: l.svg,
+              dx: l.dx || 0,
+            })),
           )
         : null;
 
@@ -714,7 +859,14 @@
       drag: null,
       follow: true,
       camFree: false,
-      kw: { keys: new Set(), on: false, last: null, at: 0, dirty: false, t: 0 },
+      kw: {
+        keys: new Set(),
+        on: false,
+        last: null,
+        at: 0,
+        dirty: false,
+        t: 0,
+      },
       me: null,
       others: new Map(),
       hidden: hideGet(),
@@ -740,7 +892,11 @@
       A = window.LGCampArt.draw(TL, st, {
         guy: smithGuy,
         name: campName(),
-        ...(MS ? { magic: String(X.hero().ms) } : {}),
+        ...(MS
+          ? {
+              magic: String(X.hero().ms),
+            }
+          : {}),
       });
     WD = {
       W: TL.W,
@@ -750,7 +906,9 @@
       BUILDINGS: TL.BUILDINGS.filter((b) => !b.magic || MS),
       town: TL,
     };
-    const map = window.LGCampMap.map(TL, { magic: MS }),
+    const map = window.LGCampMap.map(TL, {
+        magic: MS,
+      }),
       sky = A.sky;
     const layers = A.layers.map((l) => ({
       x: l.x,
@@ -766,7 +924,11 @@
       h: p.h,
       z: p.z,
       dx: 0,
-      ...(p.flick ? { flick: p.flick } : {}),
+      ...(p.flick
+        ? {
+            flick: p.flick,
+          }
+        : {}),
       svg: scopeIds(A.defs + p.svg(), "cyt-"),
     }));
     root.innerHTML = shellHtml(
@@ -793,14 +955,21 @@
       st,
       street: layers.map((l) => l.svg),
       sky,
-      qprops: A.props.map((p) => ({ ...p, svg: () => A.defs + p.svg() })),
+      qprops: A.props.map((p) => ({
+        ...p,
+        svg: () => A.defs + p.svg(),
+      })),
       layers,
       props,
     });
   }
 
   function buildCats(root, gl, st, L, MS) {
-    const C = window.LGFairCatsCity.build({ guy: fcGuy, jail: jlOn(), magic: MS });
+    const C = window.LGFairCatsCity.build({
+      guy: fcGuy,
+      jail: jlOn(),
+      magic: MS,
+    });
 
     WD = {
       W: C.map.W,
@@ -811,7 +980,13 @@
       cats: true,
       ext: C.ext,
       edge: C.edge,
-      ...(jlOn() ? { LOW: { jail: window.LGFairCatsCity.JAIL } } : {}),
+      ...(jlOn()
+        ? {
+            LOW: {
+              jail: window.LGFairCatsCity.JAIL,
+            },
+          }
+        : {}),
     };
     root.innerHTML = shellHtml(st, "");
     const el = root.querySelector(".cy");
@@ -823,7 +998,10 @@
       st,
       street: C.near.layers.map((l) => l.svg),
       sky: C.sky,
-      qprops: C.near.props.map((p) => ({ ...p, svg: () => p.svg })),
+      qprops: C.near.props.map((p) => ({
+        ...p,
+        svg: () => p.svg,
+      })),
       layers: C.layers,
       props: C.props,
     });
@@ -849,7 +1027,12 @@
       BUILDINGS: C.map.BUILDINGS,
       cats: true,
       kit: TOWN.id,
-      ...(C.ext && C.edge ? { ext: C.ext, edge: C.edge } : {}),
+      ...(C.ext && C.edge
+        ? {
+            ext: C.ext,
+            edge: C.edge,
+          }
+        : {}),
     };
     root.innerHTML = shellHtml(st, "");
     const el = root.querySelector(".cy");
@@ -863,7 +1046,10 @@
       st,
       street: C.near.layers.map((l) => l.svg),
       sky: C.sky,
-      qprops: C.near.props.map((p) => ({ ...p, svg: () => p.svg })),
+      qprops: C.near.props.map((p) => ({
+        ...p,
+        svg: () => p.svg,
+      })),
       layers: C.layers,
       props: C.props,
     });
@@ -875,7 +1061,10 @@
   function kitDrop(msg) {
     if (!S) return;
     KIT_OFF = true;
-    TOWN = { ...TOWN, kit: null };
+    TOWN = {
+      ...TOWN,
+      kit: null,
+    };
     const root = S.root;
     leave();
     timers(false);
@@ -1073,7 +1262,10 @@
       e = edgeW();
 
     const lo = Math.max(vh / (zH() - topY() + 2 * e), vw / (WD.W + 2 * e), 0.2);
-    return [Math.min(lo, zb), zb * 2];
+    return [
+      Math.min(lo, zb),
+      zb * 2,
+    ];
   }
 
   const WHEEL_OWN = ".cy-tp, .cy-chat, .cy-room, input, textarea, select, [data-wheel]";
@@ -1196,9 +1388,17 @@
   }
 
   function walkerSvg(l, v) {
-    if (hwGh()) v = { ...v, gh: 1 };
+    if (hwGh())
+      v = {
+        ...v,
+        gh: 1,
+      };
     if (X.fig) return X.fig(l, v);
-    const hero = { look: v.lk || null, gear: v.g || {}, ghost: !!v.gh };
+    const hero = {
+      look: v.lk || null,
+      gear: v.g || {},
+      ghost: !!v.gh,
+    };
     return still(X.doodle(l, hero, "walk", "peace"));
   }
 
@@ -1235,7 +1435,11 @@
     aw: Array.isArray(v.aw) ? v.aw : null,
     mine: !!mine,
     gh: !!v.gh,
-    ...(v.gt ? { gt: String(v.gt) } : {}),
+    ...(v.gt
+      ? {
+          gt: String(v.gt),
+        }
+      : {}),
   });
   function addWalker(l, v, x, y, mine) {
     if (S.gl) {
@@ -1324,8 +1528,26 @@
   };
 
   function walkTo(w, tx, ty) {
-    const p = S.map.path([w.x, w.y], [tx, ty]);
-    if (!S.map.free(w.x, w.y) || !S.map.clear([w.x, w.y], p[0])) {
+    const p = S.map.path(
+      [
+        w.x,
+        w.y,
+      ],
+      [
+        tx,
+        ty,
+      ],
+    );
+    if (
+      !S.map.free(w.x, w.y) ||
+      !S.map.clear(
+        [
+          w.x,
+          w.y,
+        ],
+        p[0],
+      )
+    ) {
       w.x = p[0][0];
       w.y = p[0][1];
     }
@@ -1337,7 +1559,26 @@
   }
 
   function chase(w, fx, fy, tx, ty, ago, fresh) {
-    const r = M.follow(S.map, [w.x, w.y], [fx, fy], [tx, ty], ago, { fresh, speed: SP() });
+    const r = M.follow(
+      S.map,
+      [
+        w.x,
+        w.y,
+      ],
+      [
+        fx,
+        fy,
+      ],
+      [
+        tx,
+        ty,
+      ],
+      ago,
+      {
+        fresh,
+        speed: SP(),
+      },
+    );
     w.x = r.x;
     w.y = r.y;
     w.path = r.path;
@@ -1458,7 +1699,10 @@
     let any = false;
 
     if (S.kw && S.kw.on) any = kwStep(Math.min(0.25, real)) || any;
-    for (const w of [S.me, ...S.others.values()])
+    for (const w of [
+      S.me,
+      ...S.others.values(),
+    ])
       if (w && w.path) {
         advance(w, real);
         any = any || !!w.path;
@@ -1562,7 +1806,9 @@
   function lodPick(t) {
     S.q.lodAt = t;
     const Q = QL[S.q.lv];
-    let list = [...S.others.values()],
+    let list = [
+        ...S.others.values(),
+      ],
       ch = false;
     const set = (w, cull, nolab) => {
       if (!!w.cull !== cull || !!w.nolab !== nolab) {
@@ -1623,11 +1869,19 @@
   function showSync() {
     if (!S || !S.inCity || S.hidden) return;
     const only = frOn() ? "fr" : glOn() ? "gl" : "",
-      fr = only === "fr" ? [...(S.frs || [])].sort() : [],
+      fr =
+        only === "fr"
+          ? [
+              ...(S.frs || []),
+            ].sort()
+          : [],
       key = only + ":" + fr.join(",");
     if (S.shKey === key || (!S.shKey && !only)) return;
     S.shKey = key;
-    X.api("/api/city/show", { only, fr }).then(
+    X.api("/api/city/show", {
+      only,
+      fr,
+    }).then(
       (r) => {
         if (S && r && r.ok === false && S.shKey === key) S.shKey = null;
       },
@@ -1804,7 +2058,9 @@
       fetch((window.LG_BASE || "") + "/api/city/leave", {
         method: "POST",
         keepalive: true,
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: "{}",
       });
     } catch {}
@@ -1817,7 +2073,11 @@
   }
 
   function sendGo(tx, ty, from) {
-    S.goQ = { x: Math.round(tx), y: Math.round(ty), f: from || null };
+    S.goQ = {
+      x: Math.round(tx),
+      y: Math.round(ty),
+      f: from || null,
+    };
 
     if (!from && S.kw) {
       clearTimeout(S.kw.t);
@@ -1924,7 +2184,9 @@
           base: "/api/city/chat",
           say: "/api/city/say",
           key: "lgCityChat",
-          win: { key: "lgCityChatWin" },
+          win: {
+            key: "lgCityChatWin",
+          },
           name: "Чат города",
           ph: "Написать в чат города…",
           where: "в чате города",
@@ -1996,7 +2258,16 @@
       S.cam.appendChild(w.bub);
     }
 
-    const tt = [...t].length > 90 ? [...t].slice(0, 89).join("") + "…" : t,
+    const tt =
+        [
+          ...t,
+        ].length > 90
+          ? [
+              ...t,
+            ]
+              .slice(0, 89)
+              .join("") + "…"
+          : t,
       C7 = window.LGChat;
     w.bub.dataset.id = id;
     if (C7 && C7.emoFill) C7.emoFill(w.bub.firstChild, tt);
@@ -2014,7 +2285,10 @@
     );
   }
   function unbubble(id) {
-    for (const w of [S.me, ...S.others.values()])
+    for (const w of [
+      S.me,
+      ...S.others.values(),
+    ])
       if (w && w.bub && w.bub.dataset.id === id) {
         w.bub.remove();
         w.bub = null;
@@ -2025,11 +2299,22 @@
     const now = Date.now();
     for (const l of d.g || []) S.ghosts.delete(l);
     for (const e of d.a || [])
-      if (e.l !== X.login()) S.ghosts.set(e.l, { e: { ...e }, at: now - (+e.dt || 0) });
+      if (e.l !== X.login())
+        S.ghosts.set(e.l, {
+          e: {
+            ...e,
+          },
+          at: now - (+e.dt || 0),
+        });
     for (const m of d.m || []) {
       const g = S.ghosts.get(m[0]);
       if (g) {
-        Object.assign(g.e, { x: m[1], y: m[2], tx: m[3], ty: m[4] });
+        Object.assign(g.e, {
+          x: m[1],
+          y: m[2],
+          tx: m[3],
+          ty: m[4],
+        });
         g.at = now - (+m[5] || 0);
       }
     }
@@ -2041,17 +2326,39 @@
     if (on) {
       const now = Date.now();
       for (const [l, w] of S.others) {
-        const end = w.path ? w.path[w.path.length - 1] : [w.x, w.y];
-        S.ghosts.set(l, { e: { ...w.v, l, x: w.x, y: w.y, tx: end[0], ty: end[1] }, at: now });
+        const end = w.path
+          ? w.path[w.path.length - 1]
+          : [
+              w.x,
+              w.y,
+            ];
+        S.ghosts.set(l, {
+          e: {
+            ...w.v,
+            l,
+            x: w.x,
+            y: w.y,
+            tx: end[0],
+            ty: end[1],
+          },
+          at: now,
+        });
         drop(w);
       }
       S.others.clear();
       if (S.gl) S.gl.dirty();
     } else {
       const now = Date.now(),
-        a = [...S.ghosts.values()].map((g) => ({ ...g.e, dt: Math.max(0, now - g.at) }));
+        a = [
+          ...S.ghosts.values(),
+        ].map((g) => ({
+          ...g.e,
+          dt: Math.max(0, now - g.at),
+        }));
       S.ghosts.clear();
-      apply({ a });
+      apply({
+        a,
+      });
     }
     othBtn();
     hud();
@@ -2070,10 +2377,47 @@
   const capCur = () => (frOn() ? "fr" : glOn() ? "gl" : String(S.capV || 0));
   const capName = (v) => (v === "fr" ? "друзей" : v === "gl" ? "гильдию" : v === "0" ? "всех" : v);
   function capOpts() {
-    return [{ v: "0", t: "Всех", s: "сколько потянет устройство" }]
-      .concat(frOk() ? [{ v: "fr", t: "Только друзей", s: "остальных не видно" }] : [])
-      .concat(glOk() ? [{ v: "gl", t: "Только гильдию", s: "игроков твоей гильдии" }] : [])
-      .concat([50, 25, 10, 5].map((n) => ({ v: String(n), t: String(n), n: true })));
+    return [
+      {
+        v: "0",
+        t: "Всех",
+        s: "сколько потянет устройство",
+      },
+    ]
+      .concat(
+        frOk()
+          ? [
+              {
+                v: "fr",
+                t: "Только друзей",
+                s: "остальных не видно",
+              },
+            ]
+          : [],
+      )
+      .concat(
+        glOk()
+          ? [
+              {
+                v: "gl",
+                t: "Только гильдию",
+                s: "игроков твоей гильдии",
+              },
+            ]
+          : [],
+      )
+      .concat(
+        [
+          50,
+          25,
+          10,
+          5,
+        ].map((n) => ({
+          v: String(n),
+          t: String(n),
+          n: true,
+        })),
+      );
   }
   function capBtn() {
     const b = S && S.el.querySelector(".cy-cap");
@@ -2113,26 +2457,41 @@
         .filter((x) => x.n)
         .map(opt)
         .join("")}</div>`;
-    const all = [...m.querySelectorAll("[data-cap]")];
+    const all = [
+      ...m.querySelectorAll("[data-cap]"),
+    ];
     for (const x of all) x.onclick = () => capPick(x.dataset.cap);
     m.onkeydown = (e) => {
       const i = all.indexOf(document.activeElement),
-        d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        d = {
+          ArrowDown: 1,
+          ArrowRight: 1,
+          ArrowUp: -1,
+          ArrowLeft: -1,
+        }[e.key];
       if (e.key === "Escape") {
         e.preventDefault();
         e.stopPropagation();
         capMenu(false);
-        b.focus({ preventScroll: true });
+        b.focus({
+          preventScroll: true,
+        });
       } else if (d) {
         e.preventDefault();
         e.stopPropagation();
-        all[(i + d + all.length) % all.length].focus({ preventScroll: true });
+        all[(i + d + all.length) % all.length].focus({
+          preventScroll: true,
+        });
       } else if (e.key === "Home" || e.key === "End") {
         e.preventDefault();
-        all[e.key === "Home" ? 0 : all.length - 1].focus({ preventScroll: true });
+        all[e.key === "Home" ? 0 : all.length - 1].focus({
+          preventScroll: true,
+        });
       } else if (e.key === "Tab") capMenu(false);
     };
-    (all.find((x) => x.dataset.cap === cur) || all[0]).focus({ preventScroll: true });
+    (all.find((x) => x.dataset.cap === cur) || all[0]).focus({
+      preventScroll: true,
+    });
     document.addEventListener("pointerdown", capOut, true);
   }
   function capOut(e) {
@@ -2150,7 +2509,10 @@
     frSet(S.onlyFr);
     glSet(S.onlyGl);
     const b = S.el.querySelector(".cy-cap");
-    if (b) b.focus({ preventScroll: true });
+    if (b)
+      b.focus({
+        preventScroll: true,
+      });
     capBtn();
     lodPick(performance.now());
     if (S.gl) S.gl.dirty();
@@ -2225,8 +2587,17 @@
       const U = SUI();
       S.pollB =
         U && U.backoff
-          ? U.backoff({ steps: U.POLL_STEPS, jitter: 0.5, up: true })
-          : { next: () => 10000, peek: () => 10000, reset() {}, fails: () => 0 };
+          ? U.backoff({
+              steps: U.POLL_STEPS,
+              jitter: 0.5,
+              up: true,
+            })
+          : {
+              next: () => 10000,
+              peek: () => 10000,
+              reset() {},
+              fails: () => 0,
+            };
     }
     S.pollAt = Date.now() + S.pollB.peek();
     S.timer = setInterval(async () => {
@@ -2264,7 +2635,10 @@
 
   function scenePt(cx, cy) {
     const r = S.view.getBoundingClientRect();
-    return [S.camX + (cx - r.left) / S.z, S.camY + (cy - r.top) / S.z];
+    return [
+      S.camX + (cx - r.left) / S.z,
+      S.camY + (cy - r.top) / S.z,
+    ];
   }
 
   function awAt(x, y, pad) {
@@ -2278,7 +2652,12 @@
       d = h.r * S.z + 2;
     X.awPop(
       h.a,
-      { left: cx - d, right: cx + d, top: cy - d, bottom: cy + d },
+      {
+        left: cx - d,
+        right: cx + d,
+        top: cy - d,
+        bottom: cy + d,
+      },
       "cy:" + h.l + ":" + h.i,
     );
   }
@@ -2320,7 +2699,12 @@
       if (b < x) x0 = Math.max(x0, b + 20);
       else x1 = Math.min(x1, a - 20);
     }
-    return { x0, x1, y0: c0 - 10, y1: c1 + 10 };
+    return {
+      x0,
+      x1,
+      y0: c0 - 10,
+      y1: c1 + 10,
+    };
   }
 
   function fishPond(x, y) {
@@ -2342,7 +2726,12 @@
       y0: Math.min(...ys),
       y1: Math.max(...ys),
       poly: F.POND,
-      go: P ? [(P.end[0] + P.end[2]) / 2, (P.end[1] + P.end[3]) / 2] : null,
+      go: P
+        ? [
+            (P.end[0] + P.end[2]) / 2,
+            (P.end[1] + P.end[3]) / 2,
+          ]
+        : null,
     };
   }
   function fishWater(x, y) {
@@ -2356,7 +2745,12 @@
     id: "fish",
     ol: "fish",
     seg: g,
-    r: [g.x0, g.x1, g.y0, g.y1],
+    r: [
+      g.x0,
+      g.x1,
+      g.y0,
+      g.y1,
+    ],
     tip: "Озерцо - рыбалка",
   });
   function fishGo(x, g) {
@@ -2382,7 +2776,12 @@
       const F = window.LGFairCats,
         P = F && F.PIER;
       if (S.kit || !P || !P.end) return false;
-      fishGo(0, { go: [(P.end[0] + P.end[2]) / 2, (P.end[1] + P.end[3]) / 2] });
+      fishGo(0, {
+        go: [
+          (P.end[0] + P.end[2]) / 2,
+          (P.end[1] + P.end[3]) / 2,
+        ],
+      });
       return true;
     }
     if (inTown()) return false;
@@ -2390,7 +2789,14 @@
       yc = L && L.canal ? (L.canal[0] + L.canal[1]) / 2 : 0;
     if (!yc) return false;
     for (let d = 0; d <= WD.W; d += 20)
-      for (const x of d ? [S.me.x - d, S.me.x + d] : [S.me.x]) {
+      for (const x of d
+        ? [
+            S.me.x - d,
+            S.me.x + d,
+          ]
+        : [
+            S.me.x,
+          ]) {
         const g = fishSeg(L, WD.W, x, yc);
         if (g) {
           fishGo(x, g);
@@ -2405,7 +2811,9 @@
     const fingers = new Map();
 
     const pinchOf = (r0) => {
-      const [a, b] = [...fingers.values()],
+      const [a, b] = [
+          ...fingers.values(),
+        ],
         r = r0 || v.getBoundingClientRect();
       return {
         r,
@@ -2416,10 +2824,19 @@
     };
     v.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "touch" && !e.target.closest("button, .awb, .cy-capl")) {
-        fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        fingers.set(e.pointerId, {
+          x: e.clientX,
+          y: e.clientY,
+        });
         if (fingers.size === 2) {
           const q = pinchOf();
-          S.pinch = { d0: q.d, z0: S.z, mx: q.mx, my: q.my, r: q.r };
+          S.pinch = {
+            d0: q.d,
+            z0: S.z,
+            mx: q.mx,
+            my: q.my,
+            r: q.r,
+          };
           S.drag = null;
           v.classList.remove("cy-dragging");
           return;
@@ -2447,7 +2864,10 @@
     v.addEventListener("pointercancel", unfinger);
     v.addEventListener("pointermove", (e) => {
       if (fingers.has(e.pointerId)) {
-        fingers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        fingers.set(e.pointerId, {
+          x: e.clientX,
+          y: e.clientY,
+        });
         if (S.pinch && fingers.size === 2) {
           const P = S.pinch,
             q = pinchOf(P.r);
@@ -2577,7 +2997,12 @@
             {
               id: "jail",
               ol: "jail",
-              r: [J.c0, J.c1, J.ct - 50, J.fy],
+              r: [
+                J.c0,
+                J.c1,
+                J.ct - 50,
+                J.fy,
+              ],
               tip: `${jw.v.n || jw.l} - в тюрьме канала`,
             },
             x,
@@ -2638,7 +3063,9 @@
         const dy = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);
         zoomTo(S.z * Math.exp(-Math.max(-120, Math.min(120, dy)) * 0.0018), mx, my);
       },
-      { passive: false },
+      {
+        passive: false,
+      },
     );
     v.addEventListener("keydown", (e) => {
       if (e.target.closest && e.target.closest("select, input, textarea, .cy-capl")) return;
@@ -2647,9 +3074,24 @@
         zoomTo(S.z * (e.key === "+" || e.key === "=" ? 1.25 : 0.8));
         return;
       }
-      const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[
-        e.key
-      ];
+      const k = {
+        ArrowLeft: [
+          -1,
+          0,
+        ],
+        ArrowRight: [
+          1,
+          0,
+        ],
+        ArrowUp: [
+          0,
+          -1,
+        ],
+        ArrowDown: [
+          0,
+          1,
+        ],
+      }[e.key];
       if (k) {
         e.preventDefault();
         pan(k[0], k[1]);
@@ -2787,9 +3229,22 @@
       const fig = g.poly
         ? `<path d="M${g.poly.map((p) => p.join(" ")).join(" L")} Z" fill="#000"/>`
         : `<rect x="${g.x0}" y="${g.y0}" width="${g.x1 - g.x0}" height="${g.y1 - g.y0}" rx="16" fill="#000"/>`;
-      S.ol.shape(sid, fig, [g.x0, g.y0, g.x1, g.y1], k, S.z).then((e) => {
-        if (S && S.olWant === sid && !S.panelId) olShow(e);
-      });
+      S.ol
+        .shape(
+          sid,
+          fig,
+          [
+            g.x0,
+            g.y0,
+            g.x1,
+            g.y1,
+          ],
+          k,
+          S.z,
+        )
+        .then((e) => {
+          if (S && S.olWant === sid && !S.panelId) olShow(e);
+        });
       return;
     }
     S.ol.bake(id, k, S.z).then((e) => {
@@ -2833,7 +3288,12 @@
           } catch {}
       };
     setTimeout(
-      () => (window.requestIdleCallback ? requestIdleCallback(go, { timeout: 4000 }) : go()),
+      () =>
+        window.requestIdleCallback
+          ? requestIdleCallback(go, {
+              timeout: 4000,
+            })
+          : go(),
       2500,
     );
   }
@@ -2845,7 +3305,13 @@
     clampCam();
     S.camFree = true;
     if (S.gl) {
-      S.glide = { x0, y0, x1: S.camX, y1: S.camY, t0: performance.now() };
+      S.glide = {
+        x0,
+        y0,
+        x1: S.camX,
+        y1: S.camY,
+        t0: performance.now(),
+      };
       S.camX = x0;
       S.camY = y0;
       kick();
@@ -2927,7 +3393,24 @@
     }
   }
 
-  const KW = { KeyW: [0, -1], KeyA: [-1, 0], KeyS: [0, 1], KeyD: [1, 0] };
+  const KW = {
+    KeyW: [
+      0,
+      -1,
+    ],
+    KeyA: [
+      -1,
+      0,
+    ],
+    KeyS: [
+      0,
+      1,
+    ],
+    KeyD: [
+      1,
+      0,
+    ],
+  };
   const KW_GO = 800,
     KW_STOP = 750,
     KW_DOOR = 120;
@@ -2939,7 +3422,13 @@
     if (!d.isConnected || !d.getClientRects().length) return false;
 
     if (typeof d.checkVisibility === "function") {
-      if (!d.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return false;
+      if (
+        !d.checkVisibility({
+          opacityProperty: true,
+          visibilityProperty: true,
+        })
+      )
+        return false;
     } else {
       const cs = getComputedStyle(d);
       if (cs.visibility === "hidden" || +cs.opacity === 0) return false;
@@ -3045,7 +3534,18 @@
       y = w.y;
 
     const jl = !!meJail();
-    const ok = (a, b) => S.map.free(a, b) && S.map.clear([x, y], [a, b]);
+    const ok = (a, b) =>
+      S.map.free(a, b) &&
+      S.map.clear(
+        [
+          x,
+          y,
+        ],
+        [
+          a,
+          b,
+        ],
+      );
     let nx = x,
       ny = y;
     if (jl) [nx, ny] = jailWalk(x + vx, y + vy);
@@ -3103,7 +3603,10 @@
     const from = k.last,
       x = Math.round(S.me.x),
       y = Math.round(S.me.y);
-    k.last = [x, y];
+    k.last = [
+      x,
+      y,
+    ];
     k.at = Date.now();
     k.dirty = false;
     sendGo(x, y, from);
@@ -3164,9 +3667,9 @@
       kwBusy(e)
     )
       return;
-    const f = [...document.querySelectorAll(".cy-chat-f input")].find(
-      (x) => x.getClientRects().length && !x.disabled,
-    );
+    const f = [
+      ...document.querySelectorAll(".cy-chat-f input"),
+    ].find((x) => x.getClientRects().length && !x.disabled);
     if (f) {
       e.preventDefault();
       f.focus();
@@ -3190,7 +3693,11 @@
       S.me.lag = 0;
       S.arrive = null;
       S.camFree = false;
-      if (!k.dirty) k.last = [Math.round(S.me.x), Math.round(S.me.y)];
+      if (!k.dirty)
+        k.last = [
+          Math.round(S.me.x),
+          Math.round(S.me.y),
+        ];
       S.el.classList.add("went");
     }
     k.keys.add(e.code);
@@ -3214,7 +3721,13 @@
 
   const ESC_X =
     '[data-cyexit], [data-jw-x], .cy-tpx, [data-x], [data-no], [data-cancel], button[data-close], button[data-fclose], .gl-x, .gd-x, .mn-win-x, .gu-wx, button[aria-label="Закрыть"]';
-  const ESC_TOK = ["open", "on", "in", "show", "active"];
+  const ESC_TOK = [
+    "open",
+    "on",
+    "in",
+    "show",
+    "active",
+  ];
 
   function escPlan(st) {
     if (st.own || st.done) return "";
@@ -3248,7 +3761,9 @@
     if (d.matches(".cy-capm")) {
       capMenu(false);
       try {
-        S.el.querySelector(".cy-cap").focus({ preventScroll: true });
+        S.el.querySelector(".cy-cap").focus({
+          preventScroll: true,
+        });
       } catch (e) {}
       return true;
     }
@@ -3264,9 +3779,9 @@
       }
       return false;
     }
-    const x = [...d.querySelectorAll(ESC_X)].find(
-      (b) => !b.disabled && b.getClientRects().length && b.closest(ESC_WIN) === d,
-    );
+    const x = [
+      ...d.querySelectorAll(ESC_X),
+    ].find((b) => !b.disabled && b.getClientRects().length && b.closest(ESC_WIN) === d);
     if (x) {
       x.click();
       return true;
@@ -3321,9 +3836,20 @@
         childList: true,
         attributes: true,
         attributeOldValue: true,
-        attributeFilter: ["hidden", "class", "aria-expanded"],
+        attributeFilter: [
+          "hidden",
+          "class",
+          "aria-expanded",
+        ],
       });
-      ESC = { e, mo, recs, own: escOwn(), wins: escWins(), pid: S.panelId };
+      ESC = {
+        e,
+        mo,
+        recs,
+        own: escOwn(),
+        wins: escWins(),
+        pid: S.panelId,
+      };
       setTimeout(() => {
         if (ESC && ESC.e === e) escStop();
       }, 0);
@@ -3344,7 +3870,13 @@
       st.wins.some((d) => !kwSeen(d)) ||
       escDone(st.recs);
     const live = st.wins.filter((d) => kwSeen(d));
-    const plan = escPlan({ own: st.own, done, field, win: live.length > 0, pid: S.panelId });
+    const plan = escPlan({
+      own: st.own,
+      done,
+      field,
+      win: live.length > 0,
+      pid: S.panelId,
+    });
     if (plan === "blur") {
       if (document.activeElement === t)
         try {
@@ -3380,17 +3912,72 @@
     setTimeout(() => r.remove(), 700);
   }
 
-  const SHOP_NPC_UP = { _: 60, legion: 110 };
+  const SHOP_NPC_UP = {
+    _: 60,
+    legion: 110,
+  };
   const ROOM = {
-    forge: { hero: [1872, 1076], k: 1.2, focus: 1300, ui: "l", fit: true },
-    magic: { hero: [1872, 1076], k: 1.2, focus: 1300, ui: "l", fit: true },
+    forge: {
+      hero: [
+        1872,
+        1076,
+      ],
+      k: 1.2,
+      focus: 1300,
+      ui: "l",
+      fit: true,
+    },
+    magic: {
+      hero: [
+        1872,
+        1076,
+      ],
+      k: 1.2,
+      focus: 1300,
+      ui: "l",
+      fit: true,
+    },
 
-    anvil: { hero: [1470, 1040], k: 2, focus: 1000, ui: "l", art: "street", say: [1450, 650] },
-    tent: { hero: [1800, 1074], k: 1.35, focus: 1250, ui: "l", fit: true },
+    anvil: {
+      hero: [
+        1470,
+        1040,
+      ],
+      k: 2,
+      focus: 1000,
+      ui: "l",
+      art: "street",
+      say: [
+        1450,
+        650,
+      ],
+    },
+    tent: {
+      hero: [
+        1800,
+        1074,
+      ],
+      k: 1.35,
+      focus: 1250,
+      ui: "l",
+      fit: true,
+    },
     shop: {
-      hero: [880, 1060],
+      hero: [
+        880,
+        1060,
+      ],
       k: 1.6,
-      npc: [1440, 860, "Лавочница", "happy", {}, { hat: "chef" }],
+      npc: [
+        1440,
+        860,
+        "Лавочница",
+        "happy",
+        {},
+        {
+          hat: "chef",
+        },
+      ],
       focus: 1150,
       ui: "l",
       art: "shop",
@@ -3398,14 +3985,24 @@
       npcUp: SHOP_NPC_UP,
     },
     trainer: {
-      hero: [1640, 1040],
+      hero: [
+        1640,
+        1040,
+      ],
       npc: [
         240,
         1040,
         "Тренер",
         "stern",
-        { armed: true, gear: { w: "gladius" } },
-        { hat: "bandana" },
+        {
+          armed: true,
+          gear: {
+            w: "gladius",
+          },
+        },
+        {
+          hat: "bandana",
+        },
       ],
       focus: 960,
       ui: "o",
@@ -3413,45 +4010,100 @@
     },
 
     board: {
-      hero: [1850, 1076],
+      hero: [
+        1850,
+        1076,
+      ],
       k: 1.3,
       focus: 960,
       ui: "o",
       art: "board",
       top: 20,
-      box: [185, 112, 1735, 828],
+      box: [
+        185,
+        112,
+        1735,
+        828,
+      ],
     },
     hall: {
-      hero: [760, 1010],
-      npc: [1240, 1010, "Мастер-строитель", "happy", {}, { hat: "cap" }],
+      hero: [
+        760,
+        1010,
+      ],
+      npc: [
+        1240,
+        1010,
+        "Мастер-строитель",
+        "happy",
+        {},
+        {
+          hat: "cap",
+        },
+      ],
       focus: 1000,
       ui: "l",
       art: "plain",
     },
     auction: {
-      hero: [760, 1010],
-      npc: [1240, 1010, "Аукционист", "happy", {}, { hat: "tophat" }],
+      hero: [
+        760,
+        1010,
+      ],
+      npc: [
+        1240,
+        1010,
+        "Аукционист",
+        "happy",
+        {},
+        {
+          hat: "tophat",
+        },
+      ],
       focus: 1000,
       ui: "l",
       art: "plain",
     },
     storage: {
-      hero: [760, 1010],
-      npc: [1260, 1010, "Кладовщик", "happy", {}, { hat: "cap" }],
+      hero: [
+        760,
+        1010,
+      ],
+      npc: [
+        1260,
+        1010,
+        "Кладовщик",
+        "happy",
+        {},
+        {
+          hat: "cap",
+        },
+      ],
       focus: 1000,
       ui: "l",
       art: "storage",
       keep: 250,
     },
     gate: {
-      hero: [760, 1010],
+      hero: [
+        760,
+        1010,
+      ],
       npc: [
         1240,
         1010,
         "Страж ворот",
         "stern",
-        { armed: true, gear: { w: "spear", s: "scutum" } },
-        { hat: "legion" },
+        {
+          armed: true,
+          gear: {
+            w: "spear",
+            s: "scutum",
+          },
+        },
+        {
+          hat: "legion",
+        },
       ],
       focus: 1000,
       ui: "l",
@@ -3459,7 +4111,11 @@
     },
   };
 
-  const ANV0 = { ox: M.QW - 330, oy: 430, k: 2 };
+  const ANV0 = {
+    ox: M.QW - 330,
+    oy: 430,
+    k: 2,
+  };
   function streetBg() {
     const ANV = S.kit
       ? S.cats.anv || ANV0
@@ -3514,7 +4170,11 @@
     if (!S || !S.inCity || (S.inB || null) === b) return;
     S.inB = b;
     try {
-      Promise.resolve(X.api("/api/city/in", { b })).catch(() => {});
+      Promise.resolve(
+        X.api("/api/city/in", {
+          b,
+        }),
+      ).catch(() => {});
     } catch {}
   }
 
@@ -3539,7 +4199,9 @@
     const T = window.LGTavern;
     if (T && T.enter) {
       try {
-        T.enter({ town: TOWN && TOWN.id ? String(TOWN.id) : "" });
+        T.enter({
+          town: TOWN && TOWN.id ? String(TOWN.id) : "",
+        });
         return;
       } catch (e) {
         console.warn("[город] таверна", e);
@@ -3567,11 +4229,16 @@
     if (was === "auction" && window.LGAuction) window.LGAuction.close();
     if (was === "tent" && tentMine()) {
       try {
-        X.api("/api/tentShop", { on: false });
+        X.api("/api/tentShop", {
+          on: false,
+        });
       } catch (e) {}
     }
     S.view.style.visibility = "";
-    for (const w of [S.me, ...S.others.values()])
+    for (const w of [
+      S.me,
+      ...S.others.values(),
+    ])
       if (w) {
         place(w);
         w.shown = true;
@@ -3592,7 +4259,9 @@
       reduce() ? 0 : 260,
     );
     try {
-      S.view.focus({ preventScroll: true });
+      S.view.focus({
+        preventScroll: true,
+      });
     } catch {}
     if (was) kick();
   }
@@ -3639,7 +4308,9 @@
     const fresh = S.panelId == null;
     if (S.panelId === "tent" && id !== "tent" && tentMine()) {
       try {
-        X.api("/api/tentShop", { on: false });
+        X.api("/api/tentShop", {
+          on: false,
+        });
       } catch (e) {}
     }
     if (S.panelId === "hall" && id !== "hall" && BLD.hall.off) BLD.hall.off();
@@ -3647,7 +4318,9 @@
     inSay(id);
     if (id === "tent" && tentMine()) {
       try {
-        X.api("/api/tentShop", { on: true });
+        X.api("/api/tentShop", {
+          on: true,
+        });
       } catch (e) {}
     }
     const r = S.room;
@@ -3706,13 +4379,20 @@
     {
       const rs = r.querySelector(".cy-rs");
       if (rs) {
-        for (const ev of ["pointerdown", "wheel", "touchstart", "keydown"])
+        for (const ev of [
+          "pointerdown",
+          "wheel",
+          "touchstart",
+          "keydown",
+        ])
           rs.addEventListener(
             ev,
             () => {
               if (S) S.roomUser = true;
             },
-            { passive: true },
+            {
+              passive: true,
+            },
           );
         roomPinch(rs);
       }
@@ -3738,7 +4418,9 @@
     } catch {}
     if (fresh)
       try {
-        r.querySelector("[data-cyexit]").focus({ preventScroll: true });
+        r.querySelector("[data-cyexit]").focus({
+          preventScroll: true,
+        });
       } catch {}
 
     if (!SH.STOCK && (id === "forge" || id === "tent" || id === "magic" || id === "shop"))
@@ -3820,7 +4502,12 @@
           D().jhash(seed),
           mood,
           false,
-          gh ? { ...(extra || {}), ghost: true } : extra || {},
+          gh
+            ? {
+                ...(extra || {}),
+                ghost: true,
+              }
+            : extra || {},
           look,
         ),
       );
@@ -3830,7 +4517,15 @@
     }
   };
   const say = (t) => `<p class="cy-say">${esc(t)}</p>`;
-  const ROOM_GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const ROOM_GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   function body(id, h) {
     if (id === "hall") return BLD.hall.body(h);
     if (id === "auction" && h && h.au)
@@ -3896,7 +4591,10 @@
             X.login(),
             {
               ...h,
-              look: { ...((h.wardrobe && h.wardrobe.cur) || {}), ...BLD.tent.TRY },
+              look: {
+                ...((h.wardrobe && h.wardrobe.cur) || {}),
+                ...BLD.tent.TRY,
+              },
               gear: {},
             },
             "happy",
@@ -3919,7 +4617,14 @@
     if (on === hwGhK) return;
     hwGhK = on;
     if (!S || !S.gl) return;
-    for (const w of [...S.others.values(), ...(S.me ? [S.me] : [])]) {
+    for (const w of [
+      ...S.others.values(),
+      ...(S.me
+        ? [
+            S.me,
+          ]
+        : []),
+    ]) {
       if (!w.v) continue;
       const svg = walkerSvg(w.l, w.v);
       S.gl.relook(w, svg, labOf(w.l, w.v, !!w.mine));
@@ -3953,10 +4658,22 @@
     const was = S.hwk;
     S.hwk = k;
     const L = window.LGCityHW,
-      sc = { B: WD.BUILDINGS.filter(bOk), AREA: WD.AREA, fair: !inTown() },
+      sc = {
+        B: WD.BUILDINGS.filter(bOk),
+        AREA: WD.AREA,
+        fair: !inTown(),
+      },
       hw = S.L && S.L.hw,
-      o = { frame: hw && hw.frame, decor: hw && hw.decor, dx: inTown() ? 0 : M.QW };
-    const TC = [0x8e, 0x9a, 0xb8],
+      o = {
+        frame: hw && hw.frame,
+        decor: hw && hw.decor,
+        dx: inTown() ? 0 : M.QW,
+      };
+    const TC = [
+        0x8e,
+        0x9a,
+        0xb8,
+      ],
       tint = (q) => {
         const v = TC.map((x) => Math.round(255 + (x - 255) * q));
         S.gl.tint(q <= 0 ? null : (v[0] << 16) | (v[1] << 8) | v[2]);
@@ -3974,7 +4691,12 @@
       S.gl.dropProps("hwp");
       S.gl.dropProps("hwl");
       if (c && c.look) {
-        S.gl.setDeadArt(L.art(sc, { ...o, portal: !!c.portal }));
+        S.gl.setDeadArt(
+          L.art(sc, {
+            ...o,
+            portal: !!c.portal,
+          }),
+        );
         S.gl.addProps(L.lampProps(sc), "hwl");
       } else if (c && c.portal) S.gl.addProps(L.portal(sc, o), "hwp");
       S.gl.setDead(!!(c && c.look));
@@ -4023,7 +4745,12 @@
         },
         bake: () => {
           if (S && S.gl) {
-            S.gl.setDeadArt(L.art(sc, { ...o, portal: true }));
+            S.gl.setDeadArt(
+              L.art(sc, {
+                ...o,
+                portal: true,
+              }),
+            );
             S.gl.dropProps("hwl");
             S.gl.addProps(L.lampProps(sc), "hwl");
             kick();
@@ -4104,7 +4831,9 @@
     auLoading
       .then(() => {
         if (S && S.panelId === "auction" && box.isConnected && window.LGAuction)
-          window.LGAuction.render(box, X, { fit: fitRoom });
+          window.LGAuction.render(box, X, {
+            fit: fitRoom,
+          });
       })
       .catch(() => {
         box.innerHTML =
@@ -4184,7 +4913,10 @@
 
   const jlOn = () => !!(X && X.jailOn && X.jailOn());
   const meJail = () => (X && X.jail && X.jail()) || null;
-  let JAIL = { list: [], n: 0 };
+  let JAIL = {
+    list: [],
+    n: 0,
+  };
   const jailHere = () => !!(S && !inTown() && jlOn() && WD && WD.LOW && WD.LOW.jail);
   const jailDay = (u) => {
     if (u == null) return "бессрочно";
@@ -4235,7 +4967,13 @@
     const J = WD.LOW.jail,
       me = X.login(),
       mj = meJail();
-    const show = mj ? [{ self: 1 }] : [];
+    const show = mj
+      ? [
+          {
+            self: 1,
+          },
+        ]
+      : [];
     for (const e of JAIL.list) {
       if (show.length >= J.seats.length) break;
       if (e.l !== me) show.push(e);
@@ -4257,7 +4995,14 @@
         return;
       }
       keep.add(e.l);
-      const vk = JSON.stringify([e.n, e.lv, e.lk, e.g, e.gh, e.aw]);
+      const vk = JSON.stringify([
+        e.n,
+        e.lv,
+        e.lk,
+        e.g,
+        e.gh,
+        e.aw,
+      ]);
       let w = S.jail.get(e.l);
       if (w && w.vk !== vk) {
         drop(w);
@@ -4307,7 +5052,9 @@
 
   function jailSigh() {
     if (!S || !S.root || !S.root.classList.contains("on") || document.hidden || reduce()) return;
-    const ws = [...(S.jail ? S.jail.values() : [])];
+    const ws = [
+      ...(S.jail ? S.jail.values() : []),
+    ];
     if (meJail() && S.me) ws.push(S.me);
     if (!ws.length) return;
     const w = ws[Math.floor(Math.random() * ws.length)],
@@ -4354,7 +5101,15 @@
     S.el.classList.add("went");
     S.arrive = null;
     S.camFree = false;
-    w.path = Math.hypot(tx - w.x, ty - w.y) > 1 ? [[tx, ty]] : null;
+    w.path =
+      Math.hypot(tx - w.x, ty - w.y) > 1
+        ? [
+            [
+              tx,
+              ty,
+            ],
+          ]
+        : null;
     w.lag = 0;
     setMoving(w, !!w.path);
     kick();
@@ -4410,7 +5165,11 @@
       mj = meJail(),
       list = JAIL.list.slice();
     if (mj && !list.some((e) => e.l === me))
-      list.unshift({ l: me, n: (X.hero() && X.hero().name) || me, u: mj.until });
+      list.unshift({
+        l: me,
+        n: (X.hero() && X.hero().name) || me,
+        u: mj.until,
+      });
     const row = (e) => {
       const why = JAIL.staff && JAIL.why ? JAIL.why[e.l] : null,
         self = e.l === me;
@@ -4454,7 +5213,10 @@
           ? TOWN.L.spawn
           : WD && WD.cats
             ? window.LGFairCatsCity.spawn()
-            : [M.QW + 660, 1010];
+            : [
+                M.QW + 660,
+                1010,
+              ];
     const [x, y] = S.map.nearest(p ? p[0] : d0[0], p ? p[1] : d0[1]);
     const v = mineView(h);
     S.me = addWalker(X.login(), v, x, y, true);
@@ -4532,9 +5294,16 @@
               Number.isFinite(+v[1]) &&
               +v[2] > 0
             )
-              pos[srvKey(t)] = [+v[0], +v[1], +v[2] - sk];
+              pos[srvKey(t)] = [
+                +v[0],
+                +v[1],
+                +v[2] - sk,
+              ];
           }
-          SRV = { got: Date.now(), pos };
+          SRV = {
+            got: Date.now(),
+            pos,
+          };
           return SRV;
         })
         .catch((e) => {
@@ -4545,7 +5314,10 @@
           srvP = null;
         });
     }
-    return Promise.race([srvP, new Promise((ok) => setTimeout(() => ok(SRV), SRV_WAIT))]);
+    return Promise.race([
+      srvP,
+      new Promise((ok) => setTimeout(() => ok(SRV), SRV_WAIT)),
+    ]);
   }
 
   function srvPos(k) {
@@ -4566,8 +5338,14 @@
   function posTownAt(id) {
     let at = 0;
     for (const k of id === "fair"
-      ? ["lgCityPos", "lgCityPos:fairc"]
-      : ["lgCityPos:" + id, "lgCityPos:n-" + id]) {
+      ? [
+          "lgCityPos",
+          "lgCityPos:fairc",
+        ]
+      : [
+          "lgCityPos:" + id,
+          "lgCityPos:n-" + id,
+        ]) {
       try {
         const v = JSON.parse(sessionStorage.getItem(posSsKey(k)) || "null");
         if (Array.isArray(v)) at = Math.max(at, +v[2] || 0);
@@ -4585,7 +5363,11 @@
     let best = null;
     for (const k of Object.keys(SRV.pos)) {
       const v = srvPos(k);
-      if (v && (!best || v[2] > best[1])) best = [k, v[2]];
+      if (v && (!best || v[2] > best[1]))
+        best = [
+          k,
+          v[2],
+        ];
     }
     if (!best) return null;
     const id = srvTownOf(best[0]);
@@ -4593,16 +5375,36 @@
   }
   const savePos = () => {
     if (!S || !S.me || meJail()) return;
-    const e = S.me.path ? S.me.path[S.me.path.length - 1] : [S.me.x, S.me.y],
-      xy = [Math.round(e[0]), Math.round(e[1])],
+    const e = S.me.path
+        ? S.me.path[S.me.path.length - 1]
+        : [
+            S.me.x,
+            S.me.y,
+          ],
+      xy = [
+        Math.round(e[0]),
+        Math.round(e[1]),
+      ],
       k = posKey(),
       at = Date.now();
     S.posAt = at;
     try {
-      sessionStorage.setItem(posSsKey(k), JSON.stringify([...xy, at]));
+      sessionStorage.setItem(
+        posSsKey(k),
+        JSON.stringify([
+          ...xy,
+          at,
+        ]),
+      );
     } catch {}
     try {
-      localStorage.setItem(posLsKey(k), JSON.stringify([...xy, Date.now()]));
+      localStorage.setItem(
+        posLsKey(k),
+        JSON.stringify([
+          ...xy,
+          Date.now(),
+        ]),
+      );
     } catch {}
   };
 
@@ -4669,7 +5471,10 @@
     MINE_FROM = TOWN.id;
 
     if (c === "home" && mn["t-v3"]) {
-      X.openMine(null, ["home", "t-v3"]);
+      X.openMine(null, [
+        "home",
+        "t-v3",
+      ]);
       return;
     }
     X.openMine(c);
@@ -4681,13 +5486,19 @@
   function townMeta(t) {
     const b = (t && t.building) || {},
       now = Date.now(),
-      lv = { ...((t && t.levels) || {}) },
+      lv = {
+        ...((t && t.levels) || {}),
+      },
       left = {};
     for (const [k, v] of Object.entries(b)) {
       if (v && +v.until > now) left[k] = v;
       else if (v) lv[k] = Math.max(+lv[k] || 0, +v.to || 0) || undefined;
     }
-    return { ...t, levels: lv, building: left };
+    return {
+      ...t,
+      levels: lv,
+      building: left,
+    };
   }
   let BT = 0;
   const ROS = new WeakSet();
@@ -4755,7 +5566,10 @@
         S.gl.destroy();
       } catch {}
     S = null;
-    TOWN = { ...TOWN, L: window.LGTownGen.generate(townMeta(TOWN.meta)) };
+    TOWN = {
+      ...TOWN,
+      L: window.LGTownGen.generate(townMeta(TOWN.meta)),
+    };
     if (root.isConnected && root.classList.contains("on")) open(root, X);
   }
 
@@ -4845,8 +5659,15 @@
         TOWN = {
           id: CAMP,
           meta: null,
-          acc: { own: true, k: 1, why: "camp" },
-          L: { ...window.LGCampMap.get(), ...campName() },
+          acc: {
+            own: true,
+            k: 1,
+            why: "camp",
+          },
+          L: {
+            ...window.LGCampMap.get(),
+            ...campName(),
+          },
         };
       } catch (e) {
         console.warn("[город] лагерь", e);
@@ -4855,7 +5676,12 @@
           townShut(root, "Лагерь сейчас закрыт");
           return;
         }
-        TOWN = { id: bk, L: null, acc: null, meta: null };
+        TOWN = {
+          id: bk,
+          L: null,
+          acc: null,
+          meta: null,
+        };
         townSet(bk);
         if (X.toast) X.toast("Лагерь сейчас закрыт - ты в городе канала", true);
       }
@@ -4893,7 +5719,16 @@
       TOWN = {
         id: want,
         meta: t,
-        acc: { own: !!t.own, k: +t.k || 2, why: t.why || "", ...(t.home ? { home: 1 } : {}) },
+        acc: {
+          own: !!t.own,
+          k: +t.k || 2,
+          why: t.why || "",
+          ...(t.home
+            ? {
+                home: 1,
+              }
+            : {}),
+        },
         L: window.LGTownGen.generate(townMeta(t)),
         kit,
       };
@@ -4910,7 +5745,12 @@
         townShut(root, "Этот город сейчас закрыт");
         return;
       }
-      TOWN = { id: bk, L: null, acc: null, meta: null };
+      TOWN = {
+        id: bk,
+        L: null,
+        acc: null,
+        meta: null,
+      };
       townSet(bk);
       if (X.toast) X.toast("Этот город сейчас закрыт — ты в городе канала", true);
     }
@@ -4934,7 +5774,10 @@
       S = null;
     }
     if (!root) return;
-    WW_LATE = { root, k: JSON.stringify(homeOf()) };
+    WW_LATE = {
+      root,
+      k: JSON.stringify(homeOf()),
+    };
     root.innerHTML = `<div class="panel cy-err cy-shut"><p class="lead">${esc(lead)}</p><p class="note">Рябинень - город округа «Ярмарочный Край»: открыт своим (кто владеет округом), на стриме - участникам отряда, пока отряд стоит в округе. ${esc(NO_CITY)}</p></div>`;
   }
 
@@ -4942,7 +5785,12 @@
     id = id || "fair";
     if ((id === "fair" || id === CAMP) && homeAway()) id = String(homeOf().id);
     if (!S) {
-      TOWN = { id, L: null, acc: null, meta: null };
+      TOWN = {
+        id,
+        L: null,
+        acc: null,
+        meta: null,
+      };
       townSet(id);
       return;
     }
@@ -4963,7 +5811,12 @@
         S.gl.destroy();
       } catch {}
     S = null;
-    TOWN = { id, L: null, acc: null, meta: null };
+    TOWN = {
+      id,
+      L: null,
+      acc: null,
+      meta: null,
+    };
     townSet(id);
     if (msg && X.toast) X.toast(msg);
     if (root.isConnected && root.classList.contains("on")) open(root, X);
@@ -5072,14 +5925,30 @@
       const hp0 = homePick(h && h.hm);
       if (hp0 && hp0.id === CAMP && t === "fair") t = CAMP;
       if (t !== "fair" && h && (t === CAMP ? cpOn() : h.tw) && TOWN.id === "fair")
-        TOWN = { id: t, L: null, acc: null, meta: null };
+        TOWN = {
+          id: t,
+          L: null,
+          acc: null,
+          meta: null,
+        };
     }
 
-    if (meJail() && TOWN.id !== "fair") TOWN = { id: "fair", L: null, acc: null, meta: null };
+    if (meJail() && TOWN.id !== "fair")
+      TOWN = {
+        id: "fair",
+        L: null,
+        acc: null,
+        meta: null,
+      };
     if (!meJail()) {
       const hp = homePick(h && h.hm);
       if (hp && hp.id !== CAMP && (TOWN.id === "fair" || TOWN.id === CAMP)) {
-        TOWN = { id: hp.id, L: null, acc: null, meta: null };
+        TOWN = {
+          id: hp.id,
+          L: null,
+          acc: null,
+          meta: null,
+        };
         townSet(hp.id);
       }
     }
@@ -5200,7 +6069,12 @@
     b.onclick = () => {
       try {
         if (document.fullscreenElement) document.exitFullscreen();
-        else S.el.requestFullscreen({ navigationUI: "hide" }).catch(() => {});
+        else
+          S.el
+            .requestFullscreen({
+              navigationUI: "hide",
+            })
+            .catch(() => {});
       } catch {}
     };
   }
@@ -5277,7 +6151,12 @@
     SLEPT = null;
 
     if (MINE_FROM && TOWN.id !== MINE_FROM) {
-      TOWN = { id: MINE_FROM, L: null, acc: null, meta: null };
+      TOWN = {
+        id: MINE_FROM,
+        L: null,
+        acc: null,
+        meta: null,
+      };
       townSet(MINE_FROM);
     }
     MINE_FROM = null;
@@ -5317,7 +6196,10 @@
     jail: (d) => jailSet(d),
 
     jailOpen: () => jwOpen(),
-    board: { render: (box, list) => newsBoard(box, list), read: (i) => newsRead(i) },
+    board: {
+      render: (box, list) => newsBoard(box, list),
+      read: (i) => newsRead(i),
+    },
     open,
     close,
     sleep,
@@ -5353,7 +6235,14 @@
         }
       }
       if (o.cap != null) {
-        const n = [5, 10, 25, 50].includes(+o.cap) ? +o.cap : 0;
+        const n = [
+          5,
+          10,
+          25,
+          50,
+        ].includes(+o.cap)
+          ? +o.cap
+          : 0;
         S.capV = n;
         capSet(n);
       }
@@ -5408,7 +6297,11 @@
       off: () => igOff(),
       ani: () => {
         const A = BLD.forge.ANI;
-        return { on: A.on, kind: A.kind, step: A.step };
+        return {
+          on: A.on,
+          kind: A.kind,
+          step: A.step,
+        };
       },
       kind: (it) => BLD.forge.kindOf(it),
       aniSkip: () => BLD.forge.ANI.finish(),
@@ -5423,8 +6316,13 @@
         town: S.kit ? "n-" + S.town : S.cats ? "fairc" : S.town,
         jl: jlOn(),
         jb: !!(S.map && S.map.BUILDINGS.some((b) => b.id === "jail")),
-        me: S.me && [S.me.x, S.me.y],
-        others: [...S.others.keys()],
+        me: S.me && [
+          S.me.x,
+          S.me.y,
+        ],
+        others: [
+          ...S.others.keys(),
+        ],
         hidden: S.hidden,
         ghosts: S.ghosts.size,
         n: S.n,
@@ -5439,8 +6337,12 @@
           r: S.q.r && +S.q.r.toFixed(2),
           lock: S.q.lock,
           res: S.gl && S.gl.res ? S.gl.res() : null,
-          cull: [...S.others.values()].filter((w) => w.cull).length,
-          nolab: [...S.others.values()].filter((w) => w.nolab).length,
+          cull: [
+            ...S.others.values(),
+          ].filter((w) => w.cull).length,
+          nolab: [
+            ...S.others.values(),
+          ].filter((w) => w.nolab).length,
         },
         gl: S.gl && S.gl.stats(),
         ol: S.ol && S.ol.stats(),
@@ -5454,7 +6356,9 @@
       S && {
         nf: S.gl ? S.gl.nf || 0 : -1,
         z: S.z,
-        w: [...S.others.values()].map((w) => [
+        w: [
+          ...S.others.values(),
+        ].map((w) => [
           w.l,
           w.x,
           w.y,
@@ -5483,12 +6387,18 @@
         const e = w.nm && w.nm.querySelectorAll(".awb")[i];
         if (!e) return null;
         const r = e.getBoundingClientRect();
-        return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+        return {
+          x: r.left + r.width / 2,
+          y: r.top + r.height / 2,
+        };
       }
       const h = S.gl.badgeOf && S.gl.badgeOf(w, i);
       if (!h) return null;
       const r = S.view.getBoundingClientRect();
-      return { x: r.left + (h.x - S.camX) * S.z, y: r.top + (h.y - S.camY) * S.z };
+      return {
+        x: r.left + (h.x - S.camX) * S.z,
+        y: r.top + (h.y - S.camY) * S.z,
+      };
     },
     tradeMenu: (l, cx, cy) => {
       const w = S && S.others.get(l);
@@ -5515,7 +6425,12 @@
       posForget([
         "lgCityPos:" + id,
         "lgCityPos:n-" + id,
-        ...(id === "fair" ? ["lgCityPos", "lgCityPos:fairc"] : []),
+        ...(id === "fair"
+          ? [
+              "lgCityPos",
+              "lgCityPos:fairc",
+            ]
+          : []),
       ]);
       townGo(id);
     },
@@ -5531,7 +6446,11 @@
       }
     },
     towns: () => TLIST,
-    where: () => ({ id: TOWN.id, own: TOWN.acc ? !!TOWN.acc.own : true, k: foreignK() }),
+    where: () => ({
+      id: TOWN.id,
+      own: TOWN.acc ? !!TOWN.acc.own : true,
+      k: foreignK(),
+    }),
 
     spot: (id) => {
       if (!S || !S.inCity || !S.map || !S.view || S.panelId) return null;
@@ -5548,7 +6467,15 @@
         B = Math.min(r.bottom, T + (y1 - y0) * S.z),
         l = Math.max(r.left, L),
         t = Math.max(r.top, T);
-      return R - l > 8 && B - t > 8 ? { x: l, y: t, w: R - l, h: B - t, title: titleOf(b) } : null;
+      return R - l > 8 && B - t > 8
+        ? {
+            x: l,
+            y: t,
+            w: R - l,
+            h: B - t,
+            title: titleOf(b),
+          }
+        : null;
     },
 
     hasB: (id) => !!(S && S.inCity && S.map && (S.map.BUILDINGS || []).some((x) => x.id === id)),
@@ -5563,7 +6490,14 @@
       if (!S || !S.inCity || !S.map || !S.cam || S.panelId) return null;
       const b = (S.map.BUILDINGS || []).find((x) => x.id === "gate");
       if (!b) return null;
-      const d = b.door || (b.hit ? { x: (b.hit[0] + b.hit[1]) / 2, y: b.hit[3] } : null);
+      const d =
+        b.door ||
+        (b.hit
+          ? {
+              x: (b.hit[0] + b.hit[1]) / 2,
+              y: b.hit[3],
+            }
+          : null);
       if (!d) return null;
 
       return {

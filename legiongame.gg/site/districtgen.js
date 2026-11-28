@@ -16,23 +16,59 @@
     "spot",
     "way",
   ]);
-  const TIERS = Object.freeze(["weak", "mid", "strong"]);
-  const TRACT_KINDS = Object.freeze(["gate", "exit", "tract"]);
+  const TIERS = Object.freeze([
+    "weak",
+    "mid",
+    "strong",
+  ]);
+  const TRACT_KINDS = Object.freeze([
+    "gate",
+    "exit",
+    "tract",
+  ]);
 
-  const PACK_N = Object.freeze([0, 85, 105, 135, 165, 195]);
+  const PACK_N = Object.freeze([
+    0,
+    85,
+    105,
+    135,
+    165,
+    195,
+  ]);
 
   const STAND_MAX = 3;
 
   const STAND_GEN = 1;
 
-  const WAY_N = Object.freeze([0, 18, 20, 22, 24, 26]);
+  const WAY_N = Object.freeze([
+    0,
+    18,
+    20,
+    22,
+    24,
+    26,
+  ]);
   const MARK_N = 3;
   const MAIN_PLACES_MAX = 10;
   const WEAK_PLACES = 4;
-  const ELITE_N = Object.freeze([0, 1, 1, 2, 2, 3]);
+  const ELITE_N = Object.freeze([
+    0,
+    1,
+    1,
+    2,
+    2,
+    3,
+  ]);
   const DUNGEON_N = 1;
 
-  const SPOT_N = Object.freeze([0, 6, 7, 8, 9, 10]);
+  const SPOT_N = Object.freeze([
+    0,
+    6,
+    7,
+    8,
+    9,
+    10,
+  ]);
   const ESCORT_N = 3;
   const MAIN_SHARE = 0.25;
   const SHARE_TOL = 0.1;
@@ -59,9 +95,22 @@
     blight: "ruin",
   };
   const MARK_WAY = {
-    lake: ["У озера", "Берег", "Мостки", "Камыши"],
-    rock: ["У скал", "Под утёсом", "Каменный карман"],
-    ruin: ["Развалины", "Обломки стены", "Старый подвал"],
+    lake: [
+      "У озера",
+      "Берег",
+      "Мостки",
+      "Камыши",
+    ],
+    rock: [
+      "У скал",
+      "Под утёсом",
+      "Каменный карман",
+    ],
+    ruin: [
+      "Развалины",
+      "Обломки стены",
+      "Старый подвал",
+    ],
   };
   const WAY_NAMES = {
     meadow: [
@@ -97,8 +146,22 @@
       "Заимка",
       "Брусничник",
     ],
-    ice: ["Наст", "Сугробы", "Ледяной валун", "Застывший ручей", "Снежный карман", "Ледяная арка"],
-    mount: ["Осыпь", "Карниз", "Перевальчик", "Горный родник", "Пещерка", "Каменный идол"],
+    ice: [
+      "Наст",
+      "Сугробы",
+      "Ледяной валун",
+      "Застывший ручей",
+      "Снежный карман",
+      "Ледяная арка",
+    ],
+    mount: [
+      "Осыпь",
+      "Карниз",
+      "Перевальчик",
+      "Горный родник",
+      "Пещерка",
+      "Каменный идол",
+    ],
     swamp: [
       "Кочки",
       "Гать",
@@ -108,15 +171,53 @@
       "Туман",
       "Утопленная лодка",
     ],
-    desert: ["Бархан", "Сухое русло", "Каменный столб", "Кости", "Колодец", "Тень скалы"],
-    ash: ["Пепелище", "Остывшая лава", "Обгорелый лес", "Трещина", "Серный ключ", "Шлак"],
-    coast: ["Отмель", "Дюна", "Плавник", "Старая лодка", "Маячный камень", "Сети"],
-    ruin: ["Сожжённый дом", "Колодец", "Обрушенная арка", "Пустой двор", "Площадь", "Погреб"],
-    blight: ["Чёрное древо", "Ядовитый туман", "Кости", "Гнилая поляна", "Курган", "Сухое русло"],
+    desert: [
+      "Бархан",
+      "Сухое русло",
+      "Каменный столб",
+      "Кости",
+      "Колодец",
+      "Тень скалы",
+    ],
+    ash: [
+      "Пепелище",
+      "Остывшая лава",
+      "Обгорелый лес",
+      "Трещина",
+      "Серный ключ",
+      "Шлак",
+    ],
+    coast: [
+      "Отмель",
+      "Дюна",
+      "Плавник",
+      "Старая лодка",
+      "Маячный камень",
+      "Сети",
+    ],
+    ruin: [
+      "Сожжённый дом",
+      "Колодец",
+      "Обрушенная арка",
+      "Пустой двор",
+      "Площадь",
+      "Погреб",
+    ],
+    blight: [
+      "Чёрное древо",
+      "Ядовитый туман",
+      "Кости",
+      "Гнилая поляна",
+      "Курган",
+      "Сухое русло",
+    ],
   };
 
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-  const pt = (x, y) => ({ x, y });
+  const pt = (x, y) => ({
+    x,
+    y,
+  });
   function inPoly(poly, x, y) {
     if (!poly || poly.length < 6) return true;
     let c = false;
@@ -225,10 +326,16 @@
       const m = chainMid(longest.p);
 
       const k = Math.min(1, (t.rad * 0.06) / Math.max(1, dist(m, c)));
-      const alt = [0.22, 0.78].map((f) => {
+      const alt = [
+        0.22,
+        0.78,
+      ].map((f) => {
         const q = chainAt(longest.p, f),
           kk = Math.min(1, (t.rad * 0.06) / Math.max(1, dist(q, c)));
-        return { x: Math.round(q.x + (c.x - q.x) * kk), y: Math.round(q.y + (c.y - q.y) * kk) };
+        return {
+          x: Math.round(q.x + (c.x - q.x) * kk),
+          y: Math.round(q.y + (c.y - q.y) * kk),
+        };
       });
       exits.push({
         to: nb,
@@ -302,13 +409,23 @@
     const townClr = 0.8;
     const IDX = new Map();
     const add = (kind, x, y, extra) => {
-      const nd = { id: `n${seq++}`, kind, x: Math.round(x), y: Math.round(y), ...(extra || {}) };
+      const nd = {
+        id: `n${seq++}`,
+        kind,
+        x: Math.round(x),
+        y: Math.round(y),
+        ...(extra || {}),
+      };
       nodes.push(nd);
       IDX.set(nd.id, nd);
       return nd;
     };
     const link = (a, b, tract) => {
-      const e = { a: a.id, b: b.id, d: Math.round(dist(a, b)) };
+      const e = {
+        a: a.id,
+        b: b.id,
+        d: Math.round(dist(a, b)),
+      };
       if (tract) e.tract = true;
       edges.push(e);
       a.deg = (a.deg || 0) + 1;
@@ -419,7 +536,16 @@
           const p = pt(cur.x + Math.cos(a) * s, cur.y + Math.sin(a) * s);
           if (dist(p, to) < gap * 0.9 && i < k - 1) continue;
           if (!spotOk(p, cur)) continue;
-          placed = add(kind, p.x, p.y, extra ? { ...extra } : undefined);
+          placed = add(
+            kind,
+            p.x,
+            p.y,
+            extra
+              ? {
+                  ...extra,
+                }
+              : undefined,
+          );
           link(cur, placed);
         }
         if (!placed) return null;
@@ -513,8 +639,14 @@
         while (c > 0) {
           const p = (c - 1) >> 1;
           if (hf[p] <= hf[c]) break;
-          [hp[p], hp[c]] = [hp[c], hp[p]];
-          [hf[p], hf[c]] = [hf[c], hf[p]];
+          [hp[p], hp[c]] = [
+            hp[c],
+            hp[p],
+          ];
+          [hf[p], hf[c]] = [
+            hf[c],
+            hf[p],
+          ];
           c = p;
         }
       };
@@ -533,8 +665,14 @@
             if (l < hp.length && hf[l] < hf[m]) m = l;
             if (rr < hp.length && hf[rr] < hf[m]) m = rr;
             if (m === c) break;
-            [hp[m], hp[c]] = [hp[c], hp[m]];
-            [hf[m], hf[c]] = [hf[c], hf[m]];
+            [hp[m], hp[c]] = [
+              hp[c],
+              hp[m],
+            ];
+            [hf[m], hf[c]] = [
+              hf[c],
+              hf[m],
+            ];
             c = m;
           }
         }
@@ -576,7 +714,9 @@
     function chainOn(from, to, kMin, kMax, kind, extra) {
       const way = plan(from, to);
       if (!way) return null;
-      const acc = [0];
+      const acc = [
+        0,
+      ];
       for (let i = 1; i < way.length; i++) acc.push(acc[i - 1] + dist(way[i - 1], way[i]));
       const L = acc[acc.length - 1];
       const at = (s) => {
@@ -609,7 +749,11 @@
               o = amp ? amp * (i % 2 ? sg : -sg) * (1 + (r() - 0.5) * 0.2) : 0;
             pts.push(pt(q.x - d.y * o, q.y + d.x * o));
           }
-          const seqP = [from, ...pts, to];
+          const seqP = [
+            from,
+            ...pts,
+            to,
+          ];
           let good = true;
           for (let i = 0; i < pts.length && good; i++) {
             if (
@@ -633,7 +777,16 @@
           let prev = from;
           const out = [];
           for (const p of pts) {
-            const nd = add(kind, p.x, p.y, extra ? { ...extra } : undefined);
+            const nd = add(
+              kind,
+              p.x,
+              p.y,
+              extra
+                ? {
+                    ...extra,
+                  }
+                : undefined,
+            );
             link(prev, nd);
             out.push(nd);
             prev = nd;
@@ -657,11 +810,26 @@
     if (!gate) return null;
     link(town, gate);
 
-    const exits = inp.exits.map((e) => add("exit", e.x, e.y, { to: e.to }));
-    const tractNodes = [gate];
+    const exits = inp.exits.map((e) =>
+      add("exit", e.x, e.y, {
+        to: e.to,
+      }),
+    );
+    const tractNodes = [
+      gate,
+    ];
 
     function legPts(from, ex, via) {
-      const way = via ? [from, via, ex] : [from, ex],
+      const way = via
+          ? [
+              from,
+              via,
+              ex,
+            ]
+          : [
+              from,
+              ex,
+            ],
         pts = [];
       for (let w = 0; w + 1 < way.length; w++) {
         const u = way[w],
@@ -680,9 +848,19 @@
         }
         if (w === 0 && via) pts.push(via);
       }
-      const seqP = [from, ...pts, ex];
+      const seqP = [
+        from,
+        ...pts,
+        ex,
+      ];
       for (let i = 0; i + 1 < seqP.length; i++)
-        if (!roadOk(seqP[i], seqP[i + 1], [from, ex])) return null;
+        if (
+          !roadOk(seqP[i], seqP[i + 1], [
+            from,
+            ex,
+          ])
+        )
+          return null;
       for (let i = 0; i < pts.length; i++) {
         if (!inside(pts[i], gap * 0.1)) return null;
         if (nodes.some((x) => x !== from && x !== ex && dist(x, pts[i]) < gap * 0.6)) return null;
@@ -713,7 +891,14 @@
           if (pts) break;
           const D = dist(f, ex),
             base = Math.atan2(ex.y - f.y, ex.x - f.x);
-          for (const th of [0.6, -0.6, 1.0, -1.0, 1.4, -1.4]) {
+          for (const th of [
+            0.6,
+            -0.6,
+            1.0,
+            -1.0,
+            1.4,
+            -1.4,
+          ]) {
             const L = (D * 0.5) / Math.cos(Math.min(1.2, Math.abs(th))),
               via = pt(f.x + Math.cos(base + th) * L, f.y + Math.sin(base + th) * L);
             if (!inside(via, gap * 0.3)) continue;
@@ -742,7 +927,13 @@
     }
     if (left.length) return null;
 
-    const tractSegs = () => edges.filter((e) => e.tract).map((e) => [byId(e.a), byId(e.b)]);
+    const tractSegs = () =>
+      edges
+        .filter((e) => e.tract)
+        .map((e) => [
+          byId(e.a),
+          byId(e.b),
+        ]);
 
     let lair = null,
       best = -1;
@@ -766,18 +957,36 @@
       if (!spotOk(hp, null, 1.2)) return null;
       lair = hp;
     }
-    lair = add("lair", lair.x, lair.y, hand && hand.boss ? { boss: String(hand.boss) } : undefined);
+    lair = add(
+      "lair",
+      lair.x,
+      lair.y,
+      hand && hand.boss
+        ? {
+            boss: String(hand.boss),
+          }
+        : undefined,
+    );
 
     const escorts = [];
     const toGate = Math.atan2(gate.y - lair.y, gate.x - lair.x);
-    const angs = [0, 1.25, -1.25, 2.4, -2.4];
+    const angs = [
+      0,
+      1.25,
+      -1.25,
+      2.4,
+      -2.4,
+    ];
     for (let i = 0; i < angs.length && escorts.length < n.escort; i++) {
       for (let t = 0; t < 10; t++) {
         const a = toGate + angs[i] + (r() - 0.5) * 0.4,
           L = gap * (1.05 + r() * 0.3),
           p = pt(lair.x + Math.cos(a) * L, lair.y + Math.sin(a) * L);
         if (!spotOk(p, lair)) continue;
-        const nd = add("pack", p.x, p.y, { tier: "strong", escort: true });
+        const nd = add("pack", p.x, p.y, {
+          tier: "strong",
+          escort: true,
+        });
         link(lair, nd);
         escorts.push(nd);
         break;
@@ -791,14 +1000,20 @@
     );
     const kLo = Math.max(1, Math.ceil(mainPlaces * 0.7) - 1);
     const main =
-      chainOn(gate, escorts[0], kLo, mainPlaces - 1, "pack", { main: true }) ||
-      chain(gate, escorts[0], mainPlaces - 1, "pack", { main: true });
+      chainOn(gate, escorts[0], kLo, mainPlaces - 1, "pack", {
+        main: true,
+      }) ||
+      chain(gate, escorts[0], mainPlaces - 1, "pack", {
+        main: true,
+      });
     if (!main) return null;
     escorts[0].main = true;
     lair.main = true;
 
     if (STAND_GEN > 1) {
-      const mw = main.concat([escorts[0]]);
+      const mw = main.concat([
+        escorts[0],
+      ]);
       for (const x of mw) x.n = 2;
       let sum = mw.length * 2,
         g = 0;
@@ -812,7 +1027,13 @@
     }
 
     const tractOnly = tractNodes.filter((x) => x !== gate);
-    const from2 = (tractOnly.length ? tractOnly : [gate])
+    const from2 = (
+      tractOnly.length
+        ? tractOnly
+        : [
+            gate,
+          ]
+    )
       .slice()
       .sort((a, b) => dist(a, escorts[1]) - dist(b, escorts[1]));
     let ok2 = false;
@@ -827,7 +1048,9 @@
         chainOn(f, escorts[1], Math.max(1, mainPlaces - 3), mainPlaces + 2, "pack", {
           appr: true,
         }) ||
-        chain(f, escorts[1], k, "pack", { appr: true })
+        chain(f, escorts[1], k, "pack", {
+          appr: true,
+        })
       ) {
         ok2 = true;
         break;
@@ -851,7 +1074,11 @@
       for (const f of cand.slice(0, 10)) {
         const before = nodes.length,
           beforeE = edges.length;
-        if (chainOn(f, es, Math.max(1, mainPlaces - 3), mainPlaces + 1, "pack", { appr: true })) {
+        if (
+          chainOn(f, es, Math.max(1, mainPlaces - 3), mainPlaces + 1, "pack", {
+            appr: true,
+          })
+        ) {
           done = true;
           break;
         }
@@ -875,10 +1102,15 @@
         .concat(tractNodes.filter((x) => x.kind === "exit"));
       let cr = null;
       for (const a of cand) {
-        cr = near(a, "cross", null, { tries: 24 });
+        cr = near(a, "cross", null, {
+          tries: 24,
+        });
         if (cr) break;
       }
-      if (!cr) cr = near(gate, "cross", null, { tries: 24 });
+      if (!cr)
+        cr = near(gate, "cross", null, {
+          tries: 24,
+        });
       if (!cr) return null;
     }
 
@@ -888,8 +1120,13 @@
       const nd = near(
         gate,
         "pack",
-        { tier: "weak", n: STAND_GEN > 1 ? 2 + (r() < 0.5 ? 1 : 0) : 1 },
-        { tries: 60 },
+        {
+          tier: "weak",
+          n: STAND_GEN > 1 ? 2 + (r() < 0.5 ? 1 : 0) : 1,
+        },
+        {
+          tries: 60,
+        },
       );
       if (nd) weakN++;
     }
@@ -916,7 +1153,16 @@
         }
       }
       if ((anchor.deg || 0) >= 4) continue;
-      const nd = near(anchor, "pack", { n: Math.min(pickN(), n.packs - packN) }, { tries: 12 });
+      const nd = near(
+        anchor,
+        "pack",
+        {
+          n: Math.min(pickN(), n.packs - packN),
+        },
+        {
+          tries: 12,
+        },
+      );
       if (!nd) continue;
       packN += nd.n;
       if (r() < 0.22) {
@@ -948,14 +1194,22 @@
         .filter((x) => x.kind === "pack" && !x.main && !x.escort && !x.appr && x.tier !== "weak")
         .sort((a, b) => (far.get(b.id) || 0) - (far.get(a.id) || 0));
     for (const [kind, k] of [
-      ["elite", n.elites],
-      ["dungeon", n.dungeons],
+      [
+        "elite",
+        n.elites,
+      ],
+      [
+        "dungeon",
+        n.dungeons,
+      ],
     ]) {
       for (let i = 0; i < k; i++) {
         let nd = null;
         for (const a of leafy()) {
           if ((a.deg || 0) >= 4) continue;
-          nd = near(a, kind, null, { tries: 16 });
+          nd = near(a, kind, null, {
+            tries: 16,
+          });
           if (nd) break;
         }
         if (!nd) return null;
@@ -963,7 +1217,11 @@
     }
 
     const mk = MARK_BY_BIOME[inp.biome] || "lake";
-    const allSegs = () => edges.map((e) => [byId(e.a), byId(e.b)]);
+    const allSegs = () =>
+      edges.map((e) => [
+        byId(e.a),
+        byId(e.b),
+      ]);
     for (let i = 0; i < n.marks; i++) {
       let best = null,
         bd = 0;
@@ -986,7 +1244,12 @@
       if (!best || bd < gap * 1.25) break;
       const rr = Math.min(bd - gap * 0.45, gap * (0.55 + r() * 0.4));
       if (rr < gap * 0.4) break;
-      marks.push({ kind: mk, x: Math.round(best.x), y: Math.round(best.y), r: Math.round(rr) });
+      marks.push({
+        kind: mk,
+        x: Math.round(best.x),
+        y: Math.round(best.y),
+        r: Math.round(rr),
+      });
     }
 
     const names = (WAY_NAMES[inp.biome] || WAY_NAMES.meadow).slice();
@@ -1026,7 +1289,9 @@
           const a = r() * Math.PI * 2,
             p = pt(m.x + Math.cos(a) * (m.r + gap * 0.55), m.y + Math.sin(a) * (m.r + gap * 0.55));
           if (!spotOk(p, null, 0.6)) continue;
-          const w = add("way", p.x, p.y, { name: nameOf(MARK_WAY[m.kind]) });
+          const w = add("way", p.x, p.y, {
+            name: nameOf(MARK_WAY[m.kind]),
+          });
           if (joinWay(w, 2)) {
             wayN++;
             break;
@@ -1049,7 +1314,9 @@
         }
       }
       if (!best) continue;
-      const w = add("way", best.x, best.y, { name: nameOf(names) });
+      const w = add("way", best.x, best.y, {
+        name: nameOf(names),
+      });
       if (bd <= gap * 2.6) {
         if (joinWay(w, 2)) wayN++;
         else {
@@ -1066,7 +1333,9 @@
       let ok = false;
       for (const a of c) {
         const e0 = edges.length,
-          made = chainOn(a, w, 0, Math.max(0, Math.min(6, n.ways - wayN - 1)), "way", { name: "" });
+          made = chainOn(a, w, 0, Math.max(0, Math.min(6, n.ways - wayN - 1)), "way", {
+            name: "",
+          });
         if (made) {
           for (const e of edges.slice(e0)) e.trail = true;
           for (const x of made) {
@@ -1116,7 +1385,10 @@
           .filter((x) => netOk(x) && x.kind !== "tract" && roadOk(x, p))
           .sort((a, b) => dist(a, p) - dist(b, p))[0];
         if (!to || dist(to, p) > gap * 2.6) continue;
-        const nd = add("exit", p.x, p.y, { to: ex.to, trail: true });
+        const nd = add("exit", p.x, p.y, {
+          to: ex.to,
+          trail: true,
+        });
         const e = link(to, nd);
         e.trail = true;
         break;
@@ -1152,18 +1424,32 @@
           anchor = a;
         }
       }
-      if (near(anchor, "spot", null, { tries: 10 })) spotN++;
+      if (
+        near(anchor, "spot", null, {
+          tries: 10,
+        })
+      )
+        spotN++;
     }
     if (spotN < Math.min(2, n.spots)) return null;
 
     for (const hp of (hand && hand.places) || []) {
       const kind =
-        KINDS.includes(hp.kind) && !["town", "gate", "lair", "exit", "tract"].includes(hp.kind)
+        KINDS.includes(hp.kind) &&
+        ![
+          "town",
+          "gate",
+          "lair",
+          "exit",
+          "tract",
+        ].includes(hp.kind)
           ? hp.kind
           : "spot";
       const p = pt(+hp.x, +hp.y);
       if (!spotOk(p, null, 0.6)) return null;
-      const extra = { hand: true };
+      const extra = {
+        hand: true,
+      };
       if (hp.name) extra.name = String(hp.name);
       if (kind === "pack") extra.tier = TIERS.includes(hp.tier) ? hp.tier : "mid";
       const nd = add(kind, p.x, p.y, extra);
@@ -1180,7 +1466,12 @@
       let ok = false;
       for (const c of cand.slice(0, 8)) {
         const e0 = edges.length;
-        if (chainOn(c, nd, 0, 10, "way", { name: "Тропа", hand: true })) {
+        if (
+          chainOn(c, nd, 0, 10, "way", {
+            name: "Тропа",
+            hand: true,
+          })
+        ) {
           for (const e of edges.slice(e0)) e.trail = true;
           ok = true;
           break;
@@ -1206,7 +1497,11 @@
       for (let k = 0; k < x.n; k++) {
         let best = null,
           bs = -1;
-        for (const rad of [0.42, 0.34, 0.26]) {
+        for (const rad of [
+          0.42,
+          0.34,
+          0.26,
+        ]) {
           for (let t = 0; t < 24; t++) {
             const a = (t / 24) * 2 * Math.PI + r() * 0.1,
               q = pt(x.x + Math.cos(a) * gap * rad, x.y + Math.sin(a) * gap * rad);
@@ -1223,17 +1518,26 @@
             const sc = used.reduce((m, b) => Math.min(m, angDist(a, b)), Math.PI) + rad;
             if (sc > bs) {
               bs = sc;
-              best = { a, q };
+              best = {
+                a,
+                q,
+              };
             }
           }
           if (best) break;
         }
         if (!best) {
           const a = (k / x.n) * 2 * Math.PI;
-          best = { a, q: pt(x.x + Math.cos(a) * gap * 0.2, x.y + Math.sin(a) * gap * 0.2) };
+          best = {
+            a,
+            q: pt(x.x + Math.cos(a) * gap * 0.2, x.y + Math.sin(a) * gap * 0.2),
+          };
         }
         used.push(best.a);
-        at.push([Math.round(best.q.x), Math.round(best.q.y)]);
+        at.push([
+          Math.round(best.q.x),
+          Math.round(best.q.y),
+        ]);
       }
       x.at = at;
     }
@@ -1243,13 +1547,25 @@
       delete x.appr;
       if (x.kind === "pack" && x.n === 1) delete x.n;
     }
-    return { nodes, edges, marks, gap: Math.round(gap) };
+    return {
+      nodes,
+      edges,
+      marks,
+      gap: Math.round(gap),
+    };
   }
 
   function hops(nodes, edges, from, skip) {
     const A = adjOf(nodes, edges),
-      H = new Map([[from, 0]]),
-      q = [from];
+      H = new Map([
+        [
+          from,
+          0,
+        ],
+      ]),
+      q = [
+        from,
+      ];
     while (q.length) {
       const u = q.shift();
       for (const v of A.get(u) || [])
@@ -1261,7 +1577,12 @@
     return H;
   }
   function adjOf(nodes, edges) {
-    const A = new Map(nodes.map((x) => [x.id, []]));
+    const A = new Map(
+      nodes.map((x) => [
+        x.id,
+        [],
+      ]),
+    );
     for (const e of edges) {
       if (A.has(e.a)) A.get(e.a).push(e.b);
       if (A.has(e.b)) A.get(e.b).push(e.a);
@@ -1270,7 +1591,11 @@
   }
 
   const GRID_K = 4;
-  const ROAD_W = { tract: 0.24, path: 0.16, trail: 0.14 };
+  const ROAD_W = {
+    tract: 0.24,
+    path: 0.16,
+    trail: 0.14,
+  };
   const GLADE_R = {
     pack: 0.46,
     elite: 0.44,
@@ -1287,9 +1612,20 @@
     gap * (x.kind === "pack" && (x.n || 1) > 1 ? 0.34 : GLADE_R[x.kind] || 0.3);
 
   const discsOf = (x, gap) => {
-    const d = [{ x: x.x, y: x.y, r: gladeR(x, gap) }];
+    const d = [
+      {
+        x: x.x,
+        y: x.y,
+        r: gladeR(x, gap),
+      },
+    ];
     if (x.kind === "pack" && Array.isArray(x.at))
-      for (const [px, py] of x.at) d.push({ x: px, y: py, r: gap * 0.3 });
+      for (const [px, py] of x.at)
+        d.push({
+          x: px,
+          y: py,
+          r: gap * 0.3,
+        });
     return d;
   };
   const discR = (x, gap) => discsOf(x, gap).reduce((m, c) => Math.max(m, dist(c, x) + c.r), 0);
@@ -1300,7 +1636,10 @@
     const l = sch.nodes.find((x) => x.kind === "lair");
     return !!l && dist(l, q) <= (sch.gap || 60) * ZONE_R;
   };
-  const PASS = new Set([".", "="]);
+  const PASS = new Set([
+    ".",
+    "=",
+  ]);
   const roadHW = (e, gap, cell) =>
     Math.max(gap * (e.tract ? ROAD_W.tract : e.trail ? ROAD_W.trail : ROAD_W.path), cell * 0.75);
 
@@ -1340,7 +1679,12 @@
         j1 = Math.min(h - 1, Math.floor((by1 - y0) / cell));
       for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) f(j * w + i, pt(cx(i), cy(j)));
     };
-    const N = new Map(sch.nodes.map((x) => [x.id, x]));
+    const N = new Map(
+      sch.nodes.map((x) => [
+        x.id,
+        x,
+      ]),
+    );
 
     const EH = sch.edges.map((e) => ({
       e,
@@ -1473,7 +1817,14 @@
       }
     const rows = [];
     for (let j = 0; j < h; j++) rows.push(g.slice(j * w, (j + 1) * w).join(""));
-    return { cell, x0, y0, w, h, rows };
+    return {
+      cell,
+      x0,
+      y0,
+      w,
+      h,
+      rows,
+    };
   }
 
   const GCACHE = new WeakMap();
@@ -1486,10 +1837,20 @@
       gap = sch.gap || cell * GRID_K;
     const ch = new Array(w * h);
     for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) ch[j * w + i] = gr.rows[j][i];
-    const N = new Map(sch.nodes.map((x) => [x.id, x]));
+    const N = new Map(
+      sch.nodes.map((x) => [
+        x.id,
+        x,
+      ]),
+    );
 
     const ids = sch.nodes.map((x) => x.id),
-      idx = new Map(ids.map((id, i) => [id, i]));
+      idx = new Map(
+        ids.map((id, i) => [
+          id,
+          i,
+        ]),
+      );
     const road = new Int32Array(w * h).fill(-1),
       own = new Int32Array(w * h).fill(-1),
       owd = new Float64Array(w * h).fill(Infinity);
@@ -1568,7 +1929,10 @@
           j = Math.floor((y - y0) / cell);
         return i < 0 || j < 0 || i >= w || j >= h ? -1 : j * w + i;
       },
-      center: (k) => [x0 + ((k % w) + 0.5) * cell, y0 + (Math.floor(k / w) + 0.5) * cell],
+      center: (k) => [
+        x0 + ((k % w) + 0.5) * cell,
+        y0 + (Math.floor(k / w) + 0.5) * cell,
+      ],
     };
     GCACHE.set(sch, G);
     return G;
@@ -1602,8 +1966,14 @@
       while (c > 0) {
         const p = (c - 1) >> 1;
         if (hf[p] <= hf[c]) break;
-        [hp[p], hp[c]] = [hp[c], hp[p]];
-        [hf[p], hf[c]] = [hf[c], hf[p]];
+        [hp[p], hp[c]] = [
+          hp[c],
+          hp[p],
+        ];
+        [hf[p], hf[c]] = [
+          hf[c],
+          hf[p],
+        ];
         c = p;
       }
     };
@@ -1622,8 +1992,14 @@
           if (l < hp.length && hf[l] < hf[m]) m = l;
           if (rr < hp.length && hf[rr] < hf[m]) m = rr;
           if (m === c) break;
-          [hp[m], hp[c]] = [hp[c], hp[m]];
-          [hf[m], hf[c]] = [hf[c], hf[m]];
+          [hp[m], hp[c]] = [
+            hp[c],
+            hp[m],
+          ];
+          [hf[m], hf[c]] = [
+            hf[c],
+            hf[m],
+          ];
           c = m;
         }
       }
@@ -1633,7 +2009,12 @@
     push(s0, 0);
     while (hp.length) {
       const u = pop();
-      if (goal(u)) return { D, P, end: u };
+      if (goal(u))
+        return {
+          D,
+          P,
+          end: u,
+        };
       const ux = u % G.w,
         uy = Math.floor(u / G.w);
       for (let dy = -1; dy <= 1; dy++)
@@ -1659,7 +2040,11 @@
           }
         }
     }
-    return { D, P, end: -1 };
+    return {
+      D,
+      P,
+      end: -1,
+    };
   }
 
   function gridRoute(sch, a, b, blocked) {
@@ -1684,9 +2069,18 @@
     const cells = [];
     for (let k = r.end; k !== -1; k = r.P[k]) cells.unshift(k);
     const path = cells.map((k) => G.center(k));
-    path[0] = [a.x, a.y];
-    path[path.length - 1] = [b.x, b.y];
-    return { path, d: Math.round(r.D[r.end]) };
+    path[0] = [
+      a.x,
+      a.y,
+    ];
+    path[path.length - 1] = [
+      b.x,
+      b.y,
+    ];
+    return {
+      path,
+      d: Math.round(r.D[r.end]),
+    };
   }
 
   function gridMinPacks(sch, a, b) {
@@ -1767,15 +2161,25 @@
       if (inp && h) inp.hand = h;
     }
     if (!inp) return null;
-    if (opts.hand) inp = { ...inp, hand: opts.hand };
+    if (opts.hand)
+      inp = {
+        ...inp,
+        hand: opts.hand,
+      };
 
     if (inp.hand && inp.hand.schema) {
       const hs = inp.hand.schema;
-      return check(hs, { nb: inp.exits.map((e) => e.to) }).length ? null : hs;
+      return check(hs, {
+        nb: inp.exits.map((e) => e.to),
+      }).length
+        ? null
+        : hs;
     }
     const n = counts(inp.star, opts, inp);
     for (let attempt = 0; attempt < (opts.tries || TRIES); attempt++) {
-      const g = attemptOf(inp, n, attempt, { gapK: 0.7 - (attempt % 5) * 0.04 });
+      const g = attemptOf(inp, n, attempt, {
+        gapK: 0.7 - (attempt % 5) * 0.04,
+      });
       if (!g) continue;
       const sch = {
         v: 1,
@@ -1790,9 +2194,19 @@
         edges: g.edges,
         marks: g.marks,
       };
-      if (check(sch, { counts: n, nb: inp.exits.map((e) => e.to) }).length) continue;
+      if (
+        check(sch, {
+          counts: n,
+          nb: inp.exits.map((e) => e.to),
+        }).length
+      )
+        continue;
 
-      for (const k of [1, 0.6, 0]) {
+      for (const k of [
+        1,
+        0.6,
+        0,
+      ]) {
         sch.grid = buildGrid(sch, k);
         const ge = [];
         checkGrid(sch, ge);
@@ -1805,9 +2219,14 @@
 
   function check(sch, o = {}) {
     const err = [];
-    if (!sch || sch.v !== 1) return ["схема: нет v: 1"];
+    if (!sch || sch.v !== 1)
+      return [
+        "схема: нет v: 1",
+      ];
     if (!Array.isArray(sch.nodes) || !Array.isArray(sch.edges))
-      return ["схема: нет nodes или edges"];
+      return [
+        "схема: нет nodes или edges",
+      ];
     const N = new Map();
     for (const x of sch.nodes) {
       if (!x || typeof x.id !== "string" || !x.id) {
@@ -1860,8 +2279,12 @@
     if (!gate || !lair) return err;
     const A = adjOf(sch.nodes, sch.edges);
     const reach = (from, ban) => {
-      const S = new Set([from]),
-        q = [from];
+      const S = new Set([
+          from,
+        ]),
+        q = [
+          from,
+        ];
       while (q.length) {
         const u = q.shift();
         for (const v of A.get(u))
@@ -1875,14 +2298,26 @@
 
     const all = reach(gate.id);
     for (const x of sch.nodes) if (!all.has(x.id)) err.push(`${x.id} (${x.kind}): недостижимо`);
-    const noLair = reach(gate.id, new Set([lair.id]));
+    const noLair = reach(
+      gate.id,
+      new Set([
+        lair.id,
+      ]),
+    );
     for (const x of sch.nodes)
       if (x !== lair && !noLair.has(x.id))
         err.push(`${x.id}: доступно только через логово - логово не в тупике`);
 
     for (const x of sch.nodes) {
       if (x === gate || x === lair || !all.has(x.id)) continue;
-      if (!reach(gate.id, new Set([x.id])).has(lair.id)) {
+      if (
+        !reach(
+          gate.id,
+          new Set([
+            x.id,
+          ]),
+        ).has(lair.id)
+      ) {
         err.push(`к логову одна дорога: всё идёт через ${x.id}`);
         break;
       }
@@ -1894,15 +2329,24 @@
       if (!(x.kind === "pack" && x.escort)) err.push(`у логова ${x.id} (${x.kind}) - не свита`);
 
     const tractA = new Map(
-      sch.nodes.filter((x) => TRACT_KINDS.includes(x.kind)).map((x) => [x.id, []]),
+      sch.nodes
+        .filter((x) => TRACT_KINDS.includes(x.kind))
+        .map((x) => [
+          x.id,
+          [],
+        ]),
     );
     for (const e of sch.edges)
       if (e.tract) {
         tractA.get(e.a).push(e.b);
         tractA.get(e.b).push(e.a);
       }
-    const tr = new Set([gate.id]),
-      q = [gate.id];
+    const tr = new Set([
+        gate.id,
+      ]),
+      q = [
+        gate.id,
+      ];
     while (q.length) {
       const u = q.shift();
       for (const v of tractA.get(u))
@@ -1942,7 +2386,11 @@
     const mains = sch.nodes.filter((x) => x.main && x.kind === "pack");
     if (!mains.length) err.push("нет главной дороги к логову (main)");
     else {
-      const mset = new Set([gate.id, lair.id, ...mains.map((x) => x.id)]);
+      const mset = new Set([
+        gate.id,
+        lair.id,
+        ...mains.map((x) => x.id),
+      ]);
       if (
         !reach(gate.id, new Set(sch.nodes.filter((x) => !mset.has(x.id)).map((x) => x.id))).has(
           lair.id,
@@ -1990,7 +2438,11 @@
       for (let j = i + 1; j < sch.nodes.length; j++)
         if (dist(sch.nodes[i], sch.nodes[j]) < MIN_SEP)
           err.push(`${sch.nodes[i].id} и ${sch.nodes[j].id}: вплотную`);
-    const E = sch.edges.map((e) => [N.get(e.a), N.get(e.b), e]);
+    const E = sch.edges.map((e) => [
+      N.get(e.a),
+      N.get(e.b),
+      e,
+    ]);
     for (let i = 0; i < E.length; i++)
       for (let j = i + 1; j < E.length; j++)
         if (cross(E[i][0], E[i][1], E[j][0], E[j][1]))
@@ -2000,10 +2452,22 @@
 
   function minPacks(sch, a, b) {
     const A = adjOf(sch.nodes, sch.edges),
-      N = new Map(sch.nodes.map((x) => [x.id, x]));
+      N = new Map(
+        sch.nodes.map((x) => [
+          x.id,
+          x,
+        ]),
+      );
     const w = (id) => (N.get(id).kind === "pack" ? N.get(id).n || 1 : 0);
-    const D = new Map([[a, 0]]),
-      dq = [a];
+    const D = new Map([
+        [
+          a,
+          0,
+        ],
+      ]),
+      dq = [
+        a,
+      ];
     while (dq.length) {
       const u = dq.shift();
       for (const v of A.get(u)) {
@@ -2026,7 +2490,12 @@
       len.set(`${e.a}|${e.b}`, e.d);
       len.set(`${e.b}|${e.a}`, e.d);
     }
-    const D = new Map([[a, 0]]),
+    const D = new Map([
+        [
+          a,
+          0,
+        ],
+      ]),
       P = new Map(),
       done = new Set();
     while (true) {
@@ -2049,9 +2518,14 @@
         }
       }
     }
-    const path = [b];
+    const path = [
+      b,
+    ];
     while (path[0] !== a) path.unshift(P.get(path[0]));
-    return { path, d: D.get(b) };
+    return {
+      path,
+      d: D.get(b),
+    };
   }
 
   function stats(sch) {

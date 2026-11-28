@@ -1,6 +1,10 @@
 (() => {
   const esc = window.LGSiteUi.esc;
-  const RICH = { rare: 1, epic: 1, legendary: 1 };
+  const RICH = {
+    rare: 1,
+    epic: 1,
+    legendary: 1,
+  };
   let DATA = null,
     wait = null,
     open = false;
@@ -21,7 +25,15 @@
   }
   const pick = (it) => {
     const x = DATA && DATA[it.id];
-    return x ? [x[0] || "", x[1] || ""] : [it.desc || "", it.lore || ""];
+    return x
+      ? [
+          x[0] || "",
+          x[1] || "",
+        ]
+      : [
+          it.desc || "",
+          it.lore || "",
+        ];
   };
 
   function inner(it, full, tip) {
@@ -88,5 +100,7 @@
 .lg-hist .lg-lore { padding-left: 14px; border-left: 2px solid color-mix(in srgb, var(--mute, #888) 40%, transparent); }
 @media (prefers-reduced-motion: reduce) { .lg-hist > summary::before { transition: none; } }`;
   document.head.appendChild(css);
-  window.LG_LORE = { html };
+  window.LG_LORE = {
+    html,
+  };
 })();

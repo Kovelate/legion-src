@@ -5,7 +5,11 @@
 })(typeof self !== "undefined" ? self : this, () => {
   const hx = (c) => {
     const n = parseInt(c.slice(1), 16);
-    return [n >> 16, (n >> 8) & 255, n & 255];
+    return [
+      n >> 16,
+      (n >> 8) & 255,
+      n & 255,
+    ];
   };
 
   const tone = (c, k) =>
@@ -17,7 +21,14 @@
           .padStart(2, "0"),
       )
       .join("");
-  const NAMES = ["war", "gather", "gift", "hall", "log", "tasks"];
+  const NAMES = [
+    "war",
+    "gather",
+    "gift",
+    "hall",
+    "log",
+    "tasks",
+  ];
 
   const W = 4.5;
 
@@ -186,14 +197,38 @@
       B.p("M42 8 L86 8 L120 42 L120 86 L86 120 L42 120 L8 86 L8 42 Z", K.edge, 3.5) +
       B.p("M45 16 L83 16 L112 45 L112 83 L83 112 L45 112 L16 83 L16 45 Z", K.plate, 2.4) +
       [
-        [42, 12],
-        [86, 12],
-        [116, 42],
-        [116, 86],
-        [86, 116],
-        [42, 116],
-        [12, 86],
-        [12, 42],
+        [
+          42,
+          12,
+        ],
+        [
+          86,
+          12,
+        ],
+        [
+          116,
+          42,
+        ],
+        [
+          116,
+          86,
+        ],
+        [
+          86,
+          116,
+        ],
+        [
+          42,
+          116,
+        ],
+        [
+          12,
+          86,
+        ],
+        [
+          12,
+          42,
+        ],
       ]
         .map(([x, y]) => B.dot(x, y, 2.4, "#fff"))
         .join("") +
@@ -223,10 +258,22 @@
       return g(
         B.e(0, 4, 7, 6, K.l, 2.2) +
           [
-            [-8, -4],
-            [-3, -9],
-            [3, -9],
-            [8, -4],
+            [
+              -8,
+              -4,
+            ],
+            [
+              -3,
+              -9,
+            ],
+            [
+              3,
+              -9,
+            ],
+            [
+              8,
+              -4,
+            ],
           ]
             .map(([a, b]) => B.e(a, b, 2.8, 3.4, K.l, 2))
             .join(""),
@@ -326,7 +373,10 @@
       B.p("M-10 -52 Q0 -64 10 -52 L6.5 2 L3.6 36 L-3.6 36 L-6.5 2 Z", K.gold) +
       B.hi("M-6 -52 Q-2 -57 2 -57 Q-3 -50 -3.5 0 L-5 0 Z", 0.6) +
       B.ln("M-7 -20 L7 -20 M-6 -6 L6 -6", tone(K.gold, -0.35), 2) +
-      [-44, -32]
+      [
+        -44,
+        -32,
+      ]
         .map(
           (y) =>
             B.dot(0, y, 2.2, "#fff") +
@@ -367,26 +417,56 @@
       B.p("M42 48 L86 48 L86 68 Q86 87 64 99 Q42 87 42 68 Z", K.c) +
       `<path d="M42.6 76 L64 62 L85.4 76 L85 84 L64 70 L43 84 Z" fill="${K.gold}" stroke="${K.ink}" stroke-width="2.6" stroke-linejoin="round"/>` +
       B.p("M58 52 L70 52 L70 58 L58 58 Z", K.b, 2.4) +
-      [48, 64, 80].map((x) => B.dot(x, 44.8, 1.8, "#fff3d6")).join("") +
+      [
+        48,
+        64,
+        80,
+      ]
+        .map((x) => B.dot(x, 44.8, 1.8, "#fff3d6"))
+        .join("") +
       B.hi("M45 51 L54 51 L50 80 Q46 76 45 68 Z", 0.3) +
       B.sh("M64 99 Q86 87 86 68 L86 76 Q84 92 64 101 Z", 0.2),
     cats: (K, B) =>
       B.c(64, 72, 31, K.wood) +
       B.c(64, 72, 24, tone(K.wood, 0.45), 3) +
       [
-        [64, 43.5],
-        [92.5, 72],
-        [64, 100.5],
-        [35.5, 72],
+        [
+          64,
+          43.5,
+        ],
+        [
+          92.5,
+          72,
+        ],
+        [
+          64,
+          100.5,
+        ],
+        [
+          35.5,
+          72,
+        ],
       ]
         .map(([x, y]) => B.c(x, y, 2.8, "#c9ced8", 2))
         .join("") +
       B.e(64, 79, 10, 8.5, K.a, 3.2) +
       [
-        [50, 68],
-        [57, 61],
-        [71, 61],
-        [78, 68],
+        [
+          50,
+          68,
+        ],
+        [
+          57,
+          61,
+        ],
+        [
+          71,
+          61,
+        ],
+        [
+          78,
+          68,
+        ],
       ]
         .map(([x, y]) => B.e(x, y, 4.4, 5.4, K.a, 3))
         .join("") +
@@ -422,19 +502,50 @@
       B.ln("M50 66 L78 66 M56 57 L60 66 L64 88 L68 66 L72 57 M60 66 L64 57 L68 66", K.ink, 1.6) +
       B.hi("M56 60 L59 58 L57 64 Z", 0.9) +
       [
-        [52, 45],
-        [76, 45],
-        [91, 62],
-        [91, 82],
-        [76, 99],
-        [52, 99],
-        [37, 82],
-        [37, 62],
+        [
+          52,
+          45,
+        ],
+        [
+          76,
+          45,
+        ],
+        [
+          91,
+          62,
+        ],
+        [
+          91,
+          82,
+        ],
+        [
+          76,
+          99,
+        ],
+        [
+          52,
+          99,
+        ],
+        [
+          37,
+          82,
+        ],
+        [
+          37,
+          62,
+        ],
       ]
         .map(([x, y]) => B.dot(x, y, 1.6, "#fff"))
         .join(""),
     cherts: (K, B) =>
-      [0, 60, 120, 180, 240, 300]
+      [
+        0,
+        60,
+        120,
+        180,
+        240,
+        300,
+      ]
         .map(
           (a) =>
             `<g transform="rotate(${a} 64 72)">${B.p("M58 44 L64 30 L70 44 Z", "#8a8a96", 3)}</g>`,
@@ -483,13 +594,55 @@
     hide: "M78 18 Q60 13 46 17 Q30 15 23 24 Q28 36 21 48 Q36 57 50 52 Q66 57 78 56 Z",
   };
   const GATHER = {
-    legion: { flag: "swallow", cloth: "#8c1f2b", pole: "#8a5a33", top: "spear", horn: "brass" },
-    cats: { flag: "round", cloth: "#ff8fa3", pole: "#d9a066", top: "ball", horn: "bell" },
-    monkeys: { flag: "ragged", cloth: "#4f8a3a", pole: "#c9b06a", top: "spear", horn: "conch" },
-    veggies: { flag: "pennant", cloth: "#5aa83a", pole: "#c8925a", top: "leaf", horn: "gourd" },
-    "42brothers": { flag: "rect", cloth: "#ff4fa3", pole: "#f4c542", top: "star", horn: "mega" },
-    cherts: { flag: "ragged", cloth: "#8a1c1c", pole: "#4e3a3a", top: "trident", horn: "demon" },
-    ugabugi: { flag: "hide", cloth: "#c9a37a", pole: "#8a5a33", top: "stone", horn: "tusk" },
+    legion: {
+      flag: "swallow",
+      cloth: "#8c1f2b",
+      pole: "#8a5a33",
+      top: "spear",
+      horn: "brass",
+    },
+    cats: {
+      flag: "round",
+      cloth: "#ff8fa3",
+      pole: "#d9a066",
+      top: "ball",
+      horn: "bell",
+    },
+    monkeys: {
+      flag: "ragged",
+      cloth: "#4f8a3a",
+      pole: "#c9b06a",
+      top: "spear",
+      horn: "conch",
+    },
+    veggies: {
+      flag: "pennant",
+      cloth: "#5aa83a",
+      pole: "#c8925a",
+      top: "leaf",
+      horn: "gourd",
+    },
+    "42brothers": {
+      flag: "rect",
+      cloth: "#ff4fa3",
+      pole: "#f4c542",
+      top: "star",
+      horn: "mega",
+    },
+    cherts: {
+      flag: "ragged",
+      cloth: "#8a1c1c",
+      pole: "#4e3a3a",
+      top: "trident",
+      horn: "demon",
+    },
+    ugabugi: {
+      flag: "hide",
+      cloth: "#c9a37a",
+      pole: "#8a5a33",
+      top: "stone",
+      horn: "tusk",
+    },
   };
   function hornCone(B, f, band, inner) {
     return (
@@ -541,9 +694,18 @@
       ) +
       B.p("M100 58 L108 68 L114 62 L106 52 Z", "#e8c48a", 3) +
       [
-        [60, 70],
-        [76, 69],
-        [92, 64],
+        [
+          60,
+          70,
+        ],
+        [
+          76,
+          69,
+        ],
+        [
+          92,
+          64,
+        ],
       ]
         .map(([x, y]) =>
           B.p(`M${x - 4} ${y + 1} L${x} ${y - 7} L${x + 4} ${y + 1} Z`, "#f6e2c8", 2.4),
@@ -559,10 +721,22 @@
       B.p("M78 98 L84 112 L92 112 L86 96 Z", "#2a1030", 3) +
       B.ln("M74 66 L74 104", tone(K.gold, -0.35), 2) +
       [
-        [64, 62],
-        [64, 106],
-        [86, 72],
-        [86, 96],
+        [
+          64,
+          62,
+        ],
+        [
+          64,
+          106,
+        ],
+        [
+          86,
+          72,
+        ],
+        [
+          86,
+          96,
+        ],
       ]
         .map(([x, y]) => B.dot(x, y, 1.8, "#fff"))
         .join(""),
@@ -602,7 +776,13 @@
       ) +
       (g.flag === "rect"
         ? B.ln("M26 54 L78 54", K.gold, 5) +
-          [32, 42, 52, 62, 72]
+          [
+            32,
+            42,
+            52,
+            62,
+            72,
+          ]
             .map((x) => B.p(`M${x} 56 L${x - 2.4} 64 L${x + 2.4} 64 Z`, K.gold, 2))
             .join("")
         : "") +
@@ -625,7 +805,13 @@
   }
 
   const CHEST = {
-    legion: { body: "#9a6232", lid: "#a86c38", band: "#e0b245", lock: "#e0b245", gem: "#c8264a" },
+    legion: {
+      body: "#9a6232",
+      lid: "#a86c38",
+      band: "#e0b245",
+      lock: "#e0b245",
+      gem: "#c8264a",
+    },
     cats: {
       body: "#ff8fa3",
       lid: "#ffa9b9",
@@ -703,12 +889,30 @@
     if (c.studs)
       s +=
         [
-          [38, 44],
-          [38, 74],
-          [38, 96],
-          [90, 44],
-          [90, 74],
-          [90, 96],
+          [
+            38,
+            44,
+          ],
+          [
+            38,
+            74,
+          ],
+          [
+            38,
+            96,
+          ],
+          [
+            90,
+            44,
+          ],
+          [
+            90,
+            74,
+          ],
+          [
+            90,
+            96,
+          ],
         ]
           .map(([x, y]) => B.dot(x, y, 2, "#fff"))
           .join("") +
@@ -721,10 +925,22 @@
         B.p("M54 56 L74 56 L74 78 L54 78 Z", c.lock, 3) +
         B.e(64, 71, 4, 3.4, K.ink, 0) +
         [
-          [58.5, 64],
-          [62, 61.5],
-          [66, 61.5],
-          [69.5, 64],
+          [
+            58.5,
+            64,
+          ],
+          [
+            62,
+            61.5,
+          ],
+          [
+            66,
+            61.5,
+          ],
+          [
+            69.5,
+            64,
+          ],
         ]
           .map(([x, y]) => B.dot(x, y, 1.6, K.ink))
           .join("");
@@ -758,9 +974,18 @@
         B.c(64, 33, 4.4, tone(c.bow, -0.2), 2.6);
     if (c.studs)
       s += [
-        [30, 46],
-        [98, 46],
-        [64, 100],
+        [
+          30,
+          46,
+        ],
+        [
+          98,
+          46,
+        ],
+        [
+          64,
+          100,
+        ],
       ]
         .map(([x, y]) =>
           B.p(`M${x - 4} ${y} L${x} ${y - 5} L${x + 4} ${y} L${x} ${y + 5} Z`, "#bfefff", 2),
@@ -783,7 +1008,12 @@
         B.dot(95, 45, 1.8, K.ink) +
         B.dot(91.5, 50, 1.8, K.ink) +
         B.hi("M84 44 Q86 39 91 38 Q87 42 86 46 Z", 0.4);
-      s += [-34, -12, 10, 32]
+      s += [
+        -34,
+        -12,
+        10,
+        32,
+      ]
         .map(
           (r) =>
             `<g transform="rotate(${r} 50 64)">${B.p("M44 64 Q28 40 44 16 Q48 14 51 17 Q40 40 58 64 Z", K.a, 3.4)}${B.ln("M47 58 Q38 40 46 22", tone(K.a, -0.3), 1.8)}${B.hi("M40 44 Q37 32 43 22 Q40 34 43 46 Z", 0.5)}${B.p("M44 17 L46 10 L51 15 Z", "#6b4423", 2)}</g>`,
@@ -809,10 +1039,22 @@
     s +=
       B.p("M18 58 L110 58 L110 66 L18 66 Z", tone(wood, -0.12), 3) +
       [
-        [26, 62],
-        [102, 62],
-        [26, 100],
-        [102, 100],
+        [
+          26,
+          62,
+        ],
+        [
+          102,
+          62,
+        ],
+        [
+          26,
+          100,
+        ],
+        [
+          102,
+          100,
+        ],
       ]
         .map(([x, y]) => B.dot(x, y, 2, K.ink))
         .join("");
@@ -903,10 +1145,22 @@
       B.p("M36 46 L48 46 L48 56 L36 56 Z", "#ffcf4a", 2.6) +
       B.p("M80 46 L92 46 L92 56 L80 56 Z", "#ffcf4a", 2.6) +
       [
-        [-24, 28],
-        [-8, 22],
-        [8, 22],
-        [24, 28],
+        [
+          -24,
+          28,
+        ],
+        [
+          -8,
+          22,
+        ],
+        [
+          8,
+          22,
+        ],
+        [
+          24,
+          28,
+        ],
       ]
         .map(
           ([r, y]) =>
@@ -947,9 +1201,21 @@
       B.p("M94 82 L110 82 Q112 88 110 92 L94 92 Z", "#ff7a2f", 2.6) +
       B.ln("M108 82 L108 76 L112 78", "#e5383b", 2) +
       [
-        [44, 104, "#e5383b"],
-        [36, 106, "#ffd23f"],
-        [84, 104, "#c98ad0"],
+        [
+          44,
+          104,
+          "#e5383b",
+        ],
+        [
+          36,
+          106,
+          "#ffd23f",
+        ],
+        [
+          84,
+          104,
+          "#c98ad0",
+        ],
       ]
         .map(
           ([x, y, f]) => B.ln(`M${x} ${y} L${x} ${y - 6}`, "#3f8a2a", 2) + B.c(x, y - 8, 3.2, f, 2),
@@ -962,7 +1228,12 @@
       B.p("M16 54 L64 24 L112 54 Z", K.gold) +
       B.p("M30 50 L64 30 L98 50 Z", tone(K.c, -0.15), 2.4) +
       motif("42brothers", K, B, 64, 42, 0.55) +
-      [32, 50, 78, 96]
+      [
+        32,
+        50,
+        78,
+        96,
+      ]
         .map(
           (x) =>
             B.p(`M${x - 4} 56 L${x + 4} 56 L${x + 4} 102 L${x - 4} 102 Z`, "#fff4fb", 2.6) +
@@ -1114,10 +1385,22 @@
       b.cover,
     );
     s += [
-      [12, 46],
-      [116, 46],
-      [12, 102],
-      [116, 102],
+      [
+        12,
+        46,
+      ],
+      [
+        116,
+        46,
+      ],
+      [
+        12,
+        102,
+      ],
+      [
+        116,
+        102,
+      ],
     ]
       .map(([x, y]) =>
         B.p(
@@ -1141,7 +1424,18 @@
     );
     s += B.ln("M72 56 Q86 51 102 54 M72 65 Q86 60 102 63", b.ink, 2.2, 0.75);
     const d = b.doodle;
-    if (d === "paw") s += motif("cats", { ...K, l: b.ink }, B, 88, 80, 0.55);
+    if (d === "paw")
+      s += motif(
+        "cats",
+        {
+          ...K,
+          l: b.ink,
+        },
+        B,
+        88,
+        80,
+        0.55,
+      );
     else if (d === "banana" || d === "carrot" || d === "flame")
       s += motif(
         d === "banana" ? "monkeys" : d === "carrot" ? "veggies" : "cherts",
@@ -1319,9 +1613,18 @@
     if (!c.burn) s += roll(102);
 
     [
-      [44, 1],
-      [62, 1],
-      [80, 0],
+      [
+        44,
+        1,
+      ],
+      [
+        62,
+        1,
+      ],
+      [
+        80,
+        0,
+      ],
     ].forEach(([y, done]) => {
       s += B.p(`M38 ${y - 6} L50 ${y - 6} L50 ${y + 6} L38 ${y + 6} Z`, c.box, 2.6);
       if (done)
@@ -1351,19 +1654,56 @@
       s +=
         B.c(92, 94, 12, c.seal) +
         `<circle cx="92" cy="94" r="8" fill="none" stroke="${tone(c.seal, -0.3)}" stroke-width="2"/>` +
-        motif(st, { ...K, gold: tone(c.seal, 0.45), l: tone(c.seal, 0.55) }, B, 92, 94, 0.5) +
+        motif(
+          st,
+          {
+            ...K,
+            gold: tone(c.seal, 0.45),
+            l: tone(c.seal, 0.55),
+          },
+          B,
+          92,
+          94,
+          0.5,
+        ) +
         B.hi("M84 90 Q86 84 92 83 Q87 87 86 92 Z", 0.5);
     return s + B.spark(110, 44, 5, "#fff") + B.spark(18, 58, 3.6, "#fff");
   }
 
   const SKT = {
-    legion: { link: "#8a5a33", node: "round", base: "b" },
-    cats: { link: "#d9a066", node: "cat", base: "a" },
-    monkeys: { link: "#4f8a3a", node: "round", leaf: 1 },
-    veggies: { link: "#5aa83a", node: "veg", leaf: 1 },
-    "42brothers": { link: "#f4c542", node: "octa" },
-    cherts: { link: "#6e6e7c", node: "diamond", fire: 1 },
-    ugabugi: { link: "#efe6d4", node: "square" },
+    legion: {
+      link: "#8a5a33",
+      node: "round",
+      base: "b",
+    },
+    cats: {
+      link: "#d9a066",
+      node: "cat",
+      base: "a",
+    },
+    monkeys: {
+      link: "#4f8a3a",
+      node: "round",
+      leaf: 1,
+    },
+    veggies: {
+      link: "#5aa83a",
+      node: "veg",
+      leaf: 1,
+    },
+    "42brothers": {
+      link: "#f4c542",
+      node: "octa",
+    },
+    cherts: {
+      link: "#6e6e7c",
+      node: "diamond",
+      fire: 1,
+    },
+    ugabugi: {
+      link: "#efe6d4",
+      node: "square",
+    },
   };
   function skNode(B, K, shape, x, y, r, f) {
     const hi = B.hi(
@@ -1453,7 +1793,13 @@
       link(sq ? "M64 62 L30 62 L30 46" : "M64 64 Q38 62 30 46") +
       link(sq ? "M64 62 L98 62 L98 46" : "M64 64 Q90 62 98 46");
     if (st === "42brothers")
-      s += [46, 56, 66].map((y) => B.ln(`M60.5 ${y} L67.5 ${y}`, K.ink, 1.6, 0.6)).join("");
+      s += [
+        46,
+        56,
+        66,
+      ]
+        .map((y) => B.ln(`M60.5 ${y} L67.5 ${y}`, K.ink, 1.6, 0.6))
+        .join("");
     if (sq) s += B.c(64, 62, 4.6, L, 2.4) + B.c(30, 62, 4, L, 2.2) + B.c(98, 62, 4, L, 2.2);
     if (c.leaf)
       s +=
@@ -1479,7 +1825,11 @@
       skNode(B, K, c.node, 64, 88, 23, c.base ? K[c.base] : K.paper) +
       motif(st, K, B, 64, st === "cats" ? 90 : 88, 1.5);
 
-    s += [52, 64, 76]
+    s += [
+      52,
+      64,
+      76,
+    ]
       .map((x, i) =>
         sq
           ? B.p(
@@ -1494,13 +1844,48 @@
   }
 
   const SKC = {
-    legion: { cloth: "#b88a52", tie: "#8c1f2b", ore: "#6fb7ff", rock: "#8a8f9a" },
-    cats: { cloth: "#ffb9c6", tie: "#7d9cd6", ore: "#c9a0ff", rock: "#d9c6b8" },
-    monkeys: { cloth: "#d9c27a", tie: "#4f8a3a", ore: "#ffd23f", rock: "#7a6a58" },
-    veggies: { cloth: "#b9dc8a", tie: "#ff7a2f", ore: "#ff9a4d", rock: "#a89a7a" },
-    "42brothers": { cloth: "#7a3fd0", tie: "#f4c542", ore: "#bfefff", rock: "#5a3a72" },
-    cherts: { cloth: "#6b2a2a", tie: "#ffc23d", ore: "#ff6a2a", rock: "#3e2c2c" },
-    ugabugi: { cloth: "#c9a37a", tie: "#6b4423", ore: "#c8423a", rock: "#8a8478" },
+    legion: {
+      cloth: "#b88a52",
+      tie: "#8c1f2b",
+      ore: "#6fb7ff",
+      rock: "#8a8f9a",
+    },
+    cats: {
+      cloth: "#ffb9c6",
+      tie: "#7d9cd6",
+      ore: "#c9a0ff",
+      rock: "#d9c6b8",
+    },
+    monkeys: {
+      cloth: "#d9c27a",
+      tie: "#4f8a3a",
+      ore: "#ffd23f",
+      rock: "#7a6a58",
+    },
+    veggies: {
+      cloth: "#b9dc8a",
+      tie: "#ff7a2f",
+      ore: "#ff9a4d",
+      rock: "#a89a7a",
+    },
+    "42brothers": {
+      cloth: "#7a3fd0",
+      tie: "#f4c542",
+      ore: "#bfefff",
+      rock: "#5a3a72",
+    },
+    cherts: {
+      cloth: "#6b2a2a",
+      tie: "#ffc23d",
+      ore: "#ff6a2a",
+      rock: "#3e2c2c",
+    },
+    ugabugi: {
+      cloth: "#c9a37a",
+      tie: "#6b4423",
+      ore: "#c8423a",
+      rock: "#8a8478",
+    },
   };
   const BRONZE = "#cf8a45";
   const coin = (B, x, y, r) =>
@@ -1515,8 +1900,19 @@
     let s = B.ground(64, 113, 40, 6);
 
     s +=
-      [0, 1, 2].map((i) => B.e(100, 106 - i * 6, 11, 4.6, BRONZE, 3)).join("") +
-      [0, 1].map((i) => B.e(26, 107 - i * 6, 10, 4.4, BRONZE, 3)).join("");
+      [
+        0,
+        1,
+        2,
+      ]
+        .map((i) => B.e(100, 106 - i * 6, 11, 4.6, BRONZE, 3))
+        .join("") +
+      [
+        0,
+        1,
+      ]
+        .map((i) => B.e(26, 107 - i * 6, 10, 4.4, BRONZE, 3))
+        .join("");
 
     s += B.p("M46 50 Q38 36 50 30 Q57 42 64 33 Q71 42 78 30 Q90 36 82 50 Z", tone(c.cloth, 0.25));
     s += B.p(
@@ -1534,7 +1930,18 @@
     s +=
       B.c(62, 86, 16, K.gold) +
       `<circle cx="62" cy="86" r="11.5" fill="none" stroke="${tone(K.gold, -0.3)}" stroke-width="2"/>` +
-      motif(st, { ...K, gold: tone(K.gold, -0.45), l: K.l }, B, 62, 86, 0.82);
+      motif(
+        st,
+        {
+          ...K,
+          gold: tone(K.gold, -0.45),
+          l: K.l,
+        },
+        B,
+        62,
+        86,
+        0.82,
+      );
 
     s += coin(B, 28, 40, 9) + coin(B, 102, 34, 8) + coin(B, 20, 68, 6.5) + coin(B, 64, 16, 7.5);
     return s + B.spark(110, 62, 5, "#fff") + B.spark(40, 20, 4, "#fff");
@@ -1595,7 +2002,17 @@
     let s = B.ground(64, 113, 46, 6);
     s += bust(34, 56, 12.5, K.c) + bust(94, 56, 12.5, K.b) + bust(64, 60, 16.5, K.a);
 
-    s += motif(st, { ...K, gold: K.l }, B, 64, 96, 0.72);
+    s += motif(
+      st,
+      {
+        ...K,
+        gold: K.l,
+      },
+      B,
+      64,
+      96,
+      0.72,
+    );
 
     s +=
       B.c(104, 28, 14, K.gold) +
@@ -1634,7 +2051,19 @@
     return s + B.spark(110, 62, 4.5, "#fff") + B.spark(18, 76, 4, "#fff");
   }
 
-  const DRAW = { war, gather, gift, hall, log, tasks, skills, sk_loot, sk_mine, sk_seats, sk_hunt };
+  const DRAW = {
+    war,
+    gather,
+    gift,
+    hall,
+    log,
+    tasks,
+    skills,
+    sk_loot,
+    sk_mine,
+    sk_seats,
+    sk_hunt,
+  };
   const TITLE = {
     war: "Бой",
     gather: "Сбор",
@@ -1659,22 +2088,64 @@
   }
 
   const PEDC = {
-    legion: { body: "#e9e2d0", top: "#f6f0e0", trim: "#8c1f2b" },
-    cats: { body: "#e8c9a0", top: "#ff8fa3", trim: "#7d9cd6" },
-    monkeys: { body: "#a86c38", top: "#c08a4e", trim: "#4f8a3a" },
-    veggies: { body: "#c8925a", top: "#7a5234", trim: "#5aa83a" },
-    "42brothers": { body: "#5a2a8a", top: "#7a3fd0", trim: "#f4c542" },
-    cherts: { body: "#3e2c2c", top: "#5c3c34", trim: "#ff6a2a" },
-    ugabugi: { body: "#9a9488", top: "#b9b1a3", trim: "#6d5f4c" },
+    legion: {
+      body: "#e9e2d0",
+      top: "#f6f0e0",
+      trim: "#8c1f2b",
+    },
+    cats: {
+      body: "#e8c9a0",
+      top: "#ff8fa3",
+      trim: "#7d9cd6",
+    },
+    monkeys: {
+      body: "#a86c38",
+      top: "#c08a4e",
+      trim: "#4f8a3a",
+    },
+    veggies: {
+      body: "#c8925a",
+      top: "#7a5234",
+      trim: "#5aa83a",
+    },
+    "42brothers": {
+      body: "#5a2a8a",
+      top: "#7a3fd0",
+      trim: "#f4c542",
+    },
+    cherts: {
+      body: "#3e2c2c",
+      top: "#5c3c34",
+      trim: "#ff6a2a",
+    },
+    ugabugi: {
+      body: "#9a9488",
+      top: "#b9b1a3",
+      trim: "#6d5f4c",
+    },
   };
-  const MEDAL = { 1: "#ffd24a", 2: "#dfe4ee", 3: "#e9a46a" };
+  const MEDAL = {
+    1: "#ffd24a",
+    2: "#dfe4ee",
+    3: "#e9a46a",
+  };
   function podium(place, style) {
     const st = ST[style] ? style : "legion",
       K = ST[st],
       B = brush(K),
       c = PEDC[st],
-      pl = [1, 2, 3].includes(+place) ? +place : 3,
-      H = { 1: 112, 2: 84, 3: 64 }[pl];
+      pl = [
+        1,
+        2,
+        3,
+      ].includes(+place)
+        ? +place
+        : 3,
+      H = {
+        1: 112,
+        2: 84,
+        3: 64,
+      }[pl];
     const bt = 24,
       bb = H + 8,
       mid = bt + (H - bt) / 2 + 1;
@@ -1686,7 +2157,12 @@
       B.hi(`M20 ${bt + 2} L30 ${bt + 2} L30 ${bb} L20 ${bb} Z`, 0.35);
     if (st === "legion") {
       s +=
-        [44, 64, 136, 156]
+        [
+          44,
+          64,
+          136,
+          156,
+        ]
           .map((x) => B.ln(`M${x} ${bt + 6} L${x} ${bb}`, tone(c.body, -0.22), 2.4))
           .join("") +
         B.p(
@@ -1704,14 +2180,30 @@
       s += B.e(40, mid + 6, 5, 4.4, K.l, 2) + B.e(160, mid - 4, 5, 4.4, K.l, 2);
     } else if (st === "monkeys") {
       s +=
-        [58, 100, 142]
+        [
+          58,
+          100,
+          142,
+        ]
           .map((x) => B.ln(`M${x} ${bt} L${x} ${bb}`, tone(c.body, -0.35), 2.6))
           .join("") +
         [
-          [30, bt + 10],
-          [170, bt + 10],
-          [79, bt + 10],
-          [121, bt + 10],
+          [
+            30,
+            bt + 10,
+          ],
+          [
+            170,
+            bt + 10,
+          ],
+          [
+            79,
+            bt + 10,
+          ],
+          [
+            121,
+            bt + 10,
+          ],
         ]
           .map(([x, y]) => B.dot(x, y, 2.6, K.ink, 0.7))
           .join("") +
@@ -1719,12 +2211,24 @@
     } else if (st === "veggies") {
       for (let y = bt + 16; y < bb; y += 18)
         s += B.ln(`M16 ${y} L184 ${y}`, tone(c.body, -0.35), 2.6);
-      s += [30, 170].map((x) => B.dot(x, bt + 8, 2.4, K.ink, 0.6)).join("");
+      s += [
+        30,
+        170,
+      ]
+        .map((x) => B.dot(x, bt + 8, 2.4, K.ink, 0.6))
+        .join("");
     } else if (st === "42brothers") {
       s +=
         B.ln(`M16 ${bt + 8} L184 ${bt + 8}`, c.trim, 4) +
         B.ln(`M16 ${bt + 8} L184 ${bt + 8}`, K.ink, 1.1, 0.5) +
-        [34, 56, 144, 166].map((x) => B.c(x, mid + 4, 3.4, c.trim, 2)).join("") +
+        [
+          34,
+          56,
+          144,
+          166,
+        ]
+          .map((x) => B.c(x, mid + 4, 3.4, c.trim, 2))
+          .join("") +
         B.ln(`M28 ${bt + 18} L28 ${bb} M172 ${bt + 18} L172 ${bb}`, tone(c.body, 0.25), 2, 0.8);
     } else if (st === "cherts") {
       s +=
@@ -1741,7 +2245,11 @@
       for (let y = bt + 16, i = 0; y < bb; y += 18, i++) {
         s +=
           B.ln(`M16 ${y} L184 ${y}`, tone(c.body, -0.4), 2.4) +
-          [i % 2 ? 60 : 40, i % 2 ? 130 : 110, i % 2 ? 176 : 160]
+          [
+            i % 2 ? 60 : 40,
+            i % 2 ? 130 : 110,
+            i % 2 ? 176 : 160,
+          ]
             .map((x) => B.ln(`M${x} ${y - 18} L${x} ${y}`, tone(c.body, -0.4), 2.4))
             .join("");
       }
@@ -1757,10 +2265,22 @@
       s +=
         B.p("M6 6 L194 6 L190 24 L10 24 Z", c.top) +
         [
-          [22, -22],
-          [40, 12],
-          [160, -14],
-          [178, 20],
+          [
+            22,
+            -22,
+          ],
+          [
+            40,
+            12,
+          ],
+          [
+            160,
+            -14,
+          ],
+          [
+            178,
+            20,
+          ],
         ]
           .map(
             ([x, r]) =>
@@ -1805,5 +2325,13 @@
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 ${H}" aria-hidden="true" focusable="false" class="lg-ggp" data-pl="${pl}" data-st="${st}">${s}</svg>`;
   }
 
-  return { names: NAMES.slice(), styles: STYLES.slice(), titles: { ...TITLE }, svg, podium };
+  return {
+    names: NAMES.slice(),
+    styles: STYLES.slice(),
+    titles: {
+      ...TITLE,
+    },
+    svg,
+    podium,
+  };
 });

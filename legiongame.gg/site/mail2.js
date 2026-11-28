@@ -23,10 +23,25 @@
   const esc = (s) =>
     String(s == null ? "" : s).replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
   const api = (p, body) => X.api(p, body);
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     let s = "legion";
     try {
@@ -75,11 +90,26 @@
   const CLIP =
     '<svg viewBox="0 0 24 24"><path d="M15 7l-6.5 6.5a2 2 0 0 0 3 3L18 10a4 4 0 0 0-6-6l-6.5 6.5a6 6 0 0 0 9 9L20 14"/></svg>';
   const RB = {
-    common: ["#efe9dc", "#b9ae9c"],
-    uncommon: ["#e2f4d9", "#7ad36b"],
-    rare: ["#dcebff", "#62aefc"],
-    epic: ["#f0e3ff", "#b783ff"],
-    legendary: ["#fff0cf", "#ffad45"],
+    common: [
+      "#efe9dc",
+      "#b9ae9c",
+    ],
+    uncommon: [
+      "#e2f4d9",
+      "#7ad36b",
+    ],
+    rare: [
+      "#dcebff",
+      "#62aefc",
+    ],
+    epic: [
+      "#f0e3ff",
+      "#b783ff",
+    ],
+    legendary: [
+      "#fff0cf",
+      "#ffad45",
+    ],
   };
   const RN = {
     common: "обычная",
@@ -98,12 +128,28 @@
     necromancer: "Некромант",
     recruit: "Новобранец",
   };
-  const TIER = ["слабая стая", "обычная стая", "сильная стая"];
+  const TIER = [
+    "слабая стая",
+    "обычная стая",
+    "сильная стая",
+  ];
   const TABS = [
-    ["fight", "Бой"],
-    ["guild", "Гильдия"],
-    ["pl", "От игроков"],
-    ["sys", "Система"],
+    [
+      "fight",
+      "Бой",
+    ],
+    [
+      "guild",
+      "Гильдия",
+    ],
+    [
+      "pl",
+      "От игроков",
+    ],
+    [
+      "sys",
+      "Система",
+    ],
   ];
   const pad = (n) => String(n).padStart(2, "0");
   const pl = (n, a, b, c) => {
@@ -146,7 +192,13 @@
   function all() {
     const L = ((data && data.list) || []).slice();
     if (hasFights() && FD && FD.list)
-      for (const f of FD.list) L.push({ ...f, id: fid(f.id), fidRaw: f.id, k: "fight" });
+      for (const f of FD.list)
+        L.push({
+          ...f,
+          id: fid(f.id),
+          fidRaw: f.id,
+          k: "fight",
+        });
     return L;
   }
   const inTab = (k) =>
@@ -190,7 +242,10 @@
     return `<span class="ai" title="${esc(coinsTxt(c))}"><span class="pic" style="--rb:#fff4d6;--rr:#e0a43a"><span class="coinp">${G ? '<i class="c-g"></i>' : ""}${S ? '<i class="c-s"></i>' : ""}${B || (!G && !S) ? '<i class="c-b"></i>' : ""}</span></span><b>${esc(coinsTxt(c))}</b></span>`;
   };
   const itemCell = (id, n, name) => {
-    const it = CAT[id] || { name: name || id, rarity: "common" },
+    const it = CAT[id] || {
+        name: name || id,
+        rarity: "common",
+      },
       [b, r] = RB[it.rarity] || RB.common,
       a = itemArt(id);
     return `<span class="ai r-${esc(it.rarity || "common")}" title="${esc(it.name)}${RN[it.rarity] ? ` - ${RN[it.rarity]}` : ""}${it.desc ? ". " + esc(it.desc) : ""}"><span class="pic" style="--rb:${b};--rr:${r}">${a || '<span class="ml2-fb" aria-hidden="true">?</span>'}</span><b>${esc(it.name || name || id)}</b>${n > 1 ? `<span class="q">×${esc(n)}</span>` : ""}</span>`;
@@ -269,12 +324,30 @@
   function heroCard(u, i) {
     const hp1 = u.hp1 != null ? u.hp1 : u.hp0,
       st = [
-        ["Атака", u.mag > u.atk ? null : u.atk],
-        ["Магия", u.mag > u.atk ? u.mag : null],
-        ["Броня", u.def],
-        ["Крит", u.crit != null ? pct(u.crit) : null],
-        ["Уклон", u.dodge != null ? pct(u.dodge) : null],
-        ["Удача", u.luck != null ? Math.round(u.luck) : null],
+        [
+          "Атака",
+          u.mag > u.atk ? null : u.atk,
+        ],
+        [
+          "Магия",
+          u.mag > u.atk ? u.mag : null,
+        ],
+        [
+          "Броня",
+          u.def,
+        ],
+        [
+          "Крит",
+          u.crit != null ? pct(u.crit) : null,
+        ],
+        [
+          "Уклон",
+          u.dodge != null ? pct(u.dodge) : null,
+        ],
+        [
+          "Удача",
+          u.luck != null ? Math.round(u.luck) : null,
+        ],
       ].filter((x) => x[1] != null);
     return (
       `<li class="fu${i ? "" : " me"}"><div class="fh"><b>${esc(u.name)}</b><span>${esc(ROLE[u.cls] || u.cls || "")}${u.lvl ? `, ${esc(u.lvl)} ур.` : ""}</span></div>` +
@@ -292,11 +365,16 @@
   function chainHtml(h) {
     const K = h.sqs || (h.foes || []).length,
       list = h.chain || [];
-    return `<ol class="fchain" aria-label="Бои с отрядами">${Array.from({ length: K }, (_, i) => {
-      const c = list.find((x) => x.sq === i + 1);
-      if (!c) return `<li class="skip">Бой ${i + 1}: отряд ${i + 1} - до него не дошли</li>`;
-      return `<li class="${c.res === "win" ? "win" : "lose"}">Бой ${esc(c.n || i + 1)}: ${esc(CH_RES[c.res] || "")}${c.res === "win" ? "" : ` (осталось ${esc(c.s1)} из ${esc(c.smax)} ХП)`} · ${esc(c.rounds || 0)} ${pl(c.rounds || 0, "раунд", "раунда", "раундов")}</li>`;
-    }).join("")}</ol>`;
+    return `<ol class="fchain" aria-label="Бои с отрядами">${Array.from(
+      {
+        length: K,
+      },
+      (_, i) => {
+        const c = list.find((x) => x.sq === i + 1);
+        if (!c) return `<li class="skip">Бой ${i + 1}: отряд ${i + 1} - до него не дошли</li>`;
+        return `<li class="${c.res === "win" ? "win" : "lose"}">Бой ${esc(c.n || i + 1)}: ${esc(CH_RES[c.res] || "")}${c.res === "win" ? "" : ` (осталось ${esc(c.s1)} из ${esc(c.smax)} ХП)`} · ${esc(c.rounds || 0)} ${pl(c.rounds || 0, "раунд", "раунда", "раундов")}</li>`;
+      },
+    ).join("")}</ol>`;
   }
   const placeText = (m, p) => {
     p = p || {};
@@ -377,8 +455,15 @@
     );
   }
 
-  const lim = () => (data && data.lim) || { title: 60, body: 1000 };
-  const len = (s) => [...String(s || "")].length;
+  const lim = () =>
+    (data && data.lim) || {
+      title: 60,
+      body: 1000,
+    };
+  const len = (s) =>
+    [
+      ...String(s || ""),
+    ].length;
   function composeHtml() {
     const L = lim(),
       tl = len(form.title),
@@ -443,7 +528,10 @@
   function ask(o) {
     return new Promise((res) => {
       if (askState) askState.res(null);
-      askState = { ...o, res };
+      askState = {
+        ...o,
+        res,
+      };
       render();
     });
   }
@@ -468,7 +556,10 @@
     el.addEventListener("input", onInput);
     el.addEventListener("submit", onSubmit);
     document.addEventListener("keydown", onKey, true);
-    W = { el, win: el.querySelector(".gl-win") };
+    W = {
+      el,
+      win: el.querySelector(".gl-win"),
+    };
   }
   function render() {
     if (!W) return;
@@ -539,7 +630,9 @@
   async function load() {
     const r = await api("/api/mail");
     if (!r || !r.ok) {
-      data = data || { list: [] };
+      data = data || {
+        list: [],
+      };
       render();
       toast(errOf(r, "Почта не загрузилась"), true);
       return false;
@@ -558,7 +651,10 @@
     if (r && r.ok) {
       FD = r;
       if (data && data.fights) data.fights.unread = r.unread || 0;
-    } else FD = FD || { list: [] };
+    } else
+      FD = FD || {
+        list: [],
+      };
     if (FD.list.length) void cmFiles();
   }
   let cmP = null;
@@ -617,20 +713,30 @@
         const f = FD.list.find((x) => x.id === raw);
         if (f) f.read = true;
         render();
-        const r = await api("/api/mail/fights/read", { ids: [raw] });
+        const r = await api("/api/mail/fights/read", {
+          ids: [
+            raw,
+          ],
+        });
         if (r && r.ok && data.fights) data.fights.unread = r.unread;
       }
     } else if (!m.read) {
       const x = data.list.find((y) => y.id === id);
       if (x) x.read = true;
       render();
-      const r = await api("/api/mail/read", { ids: [id] });
+      const r = await api("/api/mail/read", {
+        ids: [
+          id,
+        ],
+      });
       if (r && r.ok) count();
     }
     const h = $(".mview h3");
     if (h && view && phone()) {
       h.tabIndex = -1;
-      h.focus({ preventScroll: true });
+      h.focus({
+        preventScroll: true,
+      });
     }
   }
 
@@ -690,7 +796,9 @@
     busy = true;
     m.att = "busy";
     render();
-    const r = await api("/api/mail/take", { id: m.id });
+    const r = await api("/api/mail/take", {
+      id: m.id,
+    });
     busy = false;
     if (r && r.ok) {
       if (X.hero) X.hero();
@@ -732,7 +840,9 @@
     };
     let bad = null;
     for (let k = 0; k < 5; k++) {
-      const r = await api("/api/mail/takeall", { tab: flt });
+      const r = await api("/api/mail/takeall", {
+        tab: flt,
+      });
       if (!r || !r.ok) {
         bad = r || {};
         break;
@@ -756,7 +866,9 @@
         letters: acc.letters,
         coins: acc.coins,
         tokens: acc.tokens,
-        items: [...acc.items],
+        items: [
+          ...acc.items,
+        ],
         store: acc.store,
         left: acc.left,
         why: acc.why,
@@ -794,7 +906,9 @@
     )
       return;
     busy = true;
-    const r = await api("/api/mail/delread", { tab: flt });
+    const r = await api("/api/mail/delread", {
+      tab: flt,
+    });
     busy = false;
     if (!r || !r.ok) return toast(errOf(r), true);
     const gone = (r.gone || []).map((id) => (flt === "fight" ? fid(id) : String(id)));
@@ -827,8 +941,16 @@
     busy = true;
     const r =
       m.k === "fight"
-        ? await api("/api/mail/fights/del", { ids: [m.fidRaw] })
-        : await api("/api/mail/del", { ids: [m.id] });
+        ? await api("/api/mail/fights/del", {
+            ids: [
+              m.fidRaw,
+            ],
+          })
+        : await api("/api/mail/del", {
+            ids: [
+              m.id,
+            ],
+          });
     busy = false;
     if (!r || !r.ok || !(r.gone || []).length) return toast(errOf(r, r && r.note), true);
     if (m.k === "fight") delete FL[m.fidRaw];
@@ -923,7 +1045,11 @@
           title: form.title,
           text: form.body,
         })
-      : await api("/api/mail/send", { to, title: form.title, text: form.body });
+      : await api("/api/mail/send", {
+          to,
+          title: form.title,
+          text: form.body,
+        });
     busy = false;
     if (!r || !r.ok) {
       err = errOf(r, "не отправлено");
@@ -1000,7 +1126,9 @@
       const c = data.can || {};
       if (!(c.streamer > 0)) return toast("Рассылок на сегодня больше нет");
       mode = "streamer";
-      form = { who: "all" };
+      form = {
+        who: "all",
+      };
       err = "";
       phoneView = "view";
       render();
@@ -1016,7 +1144,11 @@
       const m = cur();
       if (!m) return;
       mode = "compose";
-      form = { to: m.fl, title: ("Re: " + m.title).slice(0, lim().title), body: "" };
+      form = {
+        to: m.fl,
+        title: ("Re: " + m.title).slice(0, lim().title),
+        body: "",
+      };
       err = "";
       phoneView = "view";
       render();
@@ -1049,7 +1181,10 @@
       });
       if (why == null) return;
       busy = true;
-      const r = await api("/api/mail/report", { id: m.id, reason: why });
+      const r = await api("/api/mail/report", {
+        id: m.id,
+        reason: why,
+      });
       busy = false;
       if (!r || !r.ok) return toast(errOf(r), true);
       m.rep = true;
@@ -1125,13 +1260,18 @@
     render();
     setTimeout(() => {
       const x = $("[data-x]");
-      if (x && W) x.focus({ preventScroll: true });
+      if (x && W)
+        x.focus({
+          preventScroll: true,
+        });
     }, 0);
     await load();
     if (!W) return;
     if (o && o.compose) {
       mode = "compose";
-      form = { to: String(o.compose) };
+      form = {
+        to: String(o.compose),
+      };
       phoneView = "view";
       render();
       const f = $('[name="title"]');
@@ -1139,7 +1279,9 @@
       return;
     }
 
-    const k = (tabs().find(([t]) => unreadIn(t) > 0) || ["sys"])[0];
+    const k = (tabs().find(([t]) => unreadIn(t) > 0) || [
+      "sys",
+    ])[0];
     openTab(k);
   }
   function close() {
@@ -1157,7 +1299,9 @@
     chatPlace(false);
     if (lastFocus && lastFocus.focus) {
       try {
-        lastFocus.focus({ preventScroll: true });
+        lastFocus.focus({
+          preventScroll: true,
+        });
       } catch (e) {}
     }
   }
@@ -1165,5 +1309,10 @@
   function onEvent() {
     if (W && mode === "view" && !askState && !gotState && !busy) void load().then(() => render());
   }
-  window.LGMailWin2 = { open, close, onEvent, isOpen: () => !!W };
+  window.LGMailWin2 = {
+    open,
+    close,
+    onEvent,
+    isOpen: () => !!W,
+  };
 })();

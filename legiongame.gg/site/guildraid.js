@@ -4,10 +4,24 @@
   const esc = (s) =>
     String(s == null ? "" : s).replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
-  const NET = { ok: false, error: "Нет связи - попробуй ещё раз" };
-  const j = (r) => r.json().catch(() => ({ ok: false, error: "не вышло" }));
+  const NET = {
+    ok: false,
+    error: "Нет связи - попробуй ещё раз",
+  };
+  const j = (r) =>
+    r.json().catch(() => ({
+      ok: false,
+      error: "не вышло",
+    }));
 
   const get = (v) =>
     fetch(base() + "/api/guildraid" + (v != null ? "?v=" + encodeURIComponent(v) : ""), {
@@ -20,7 +34,9 @@
     fetch(base() + "/api/guildraid/act", {
       method: "POST",
       credentials: "same-origin",
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": "application/json",
+      },
       body: JSON.stringify(b),
     }).then(j, () => NET);
   const style = () => {
@@ -35,7 +51,15 @@
     }
   };
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     const s = String(style() || "");
     return GST.includes(s) ? s : "legion";
@@ -60,15 +84,43 @@
     necromancer: "#6a3a8a",
     recruit: "#9a8a7a",
   };
-  const MECH_ICO = { volley: "🌧️", aoe: "💥", poison: "☠️", weak: "🎯" };
-  const CMD_ICO = { shields: "🛡️", volley: "🏹", heal: "✚", retreat: "↩️" };
+  const MECH_ICO = {
+    volley: "🌧️",
+    aoe: "💥",
+    poison: "☠️",
+    weak: "🎯",
+  };
+  const CMD_ICO = {
+    shields: "🛡️",
+    volley: "🏹",
+    heal: "✚",
+    retreat: "↩️",
+  };
   const SKY = {
-    rootking: ["#a8dcff", "#5b9a4a"],
-    granite: ["#b8c8e0", "#7b7468"],
-    bogwitch: ["#a7c0a0", "#4f6a3e"],
-    sandking: ["#ffe2a8", "#d9b46a"],
-    frostgran: ["#d6ecff", "#cfe3ef"],
-    rockcrab: ["#9fdcff", "#e6cf8f"],
+    rootking: [
+      "#a8dcff",
+      "#5b9a4a",
+    ],
+    granite: [
+      "#b8c8e0",
+      "#7b7468",
+    ],
+    bogwitch: [
+      "#a7c0a0",
+      "#4f6a3e",
+    ],
+    sandking: [
+      "#ffe2a8",
+      "#d9b46a",
+    ],
+    frostgran: [
+      "#d6ecff",
+      "#cfe3ef",
+    ],
+    rockcrab: [
+      "#9fdcff",
+      "#e6cf8f",
+    ],
   };
   const TZ = 3 * 3600e3;
   const p2 = (n) => String(n).padStart(2, "0");
@@ -156,7 +208,12 @@
             jhash(String(u.login || u.name).toLowerCase()),
             "stern",
             false,
-            { alive: u.hp > 0, armed: true, gear: lk.g || {}, who: String(u.login || "") },
+            {
+              alive: u.hp > 0,
+              armed: true,
+              gear: lk.g || {},
+              who: String(u.login || ""),
+            },
             lk.lk || null,
           ),
         );
@@ -182,14 +239,23 @@
 
   const UI = () => window.LGSiteUi || null;
   let boX = null;
-  const BO_STEPS = [5000, 10000, 30000, 60000];
+  const BO_STEPS = [
+    5000,
+    10000,
+    30000,
+    60000,
+  ];
 
   const FIGHT_MS = 750;
   const bo = () =>
     boX ||
     (boX =
       UI() && UI().backoff
-        ? UI().backoff({ steps: BO_STEPS, jitter: 0.5, up: true })
+        ? UI().backoff({
+            steps: BO_STEPS,
+            jitter: 0.5,
+            up: true,
+          })
         : (() => {
             let n = 0;
             return {
@@ -406,7 +472,12 @@
       const b = S.el.querySelectorAll(".grd-panel [data-a]:not([disabled])")[+e.key - 1];
       if (b) b.click();
     }
-    const C = { q: "shields", w: "volley", e: "heal", r: "retreat" }[e.key.toLowerCase()];
+    const C = {
+      q: "shields",
+      w: "volley",
+      e: "heal",
+      r: "retreat",
+    }[e.key.toLowerCase()];
     if (C) {
       const b = S.el.querySelector(`.grd-panel [data-c="${C}"]:not([disabled])`);
       if (b) b.click();
@@ -421,11 +492,16 @@
       return;
     }
     if (d.x === "join") {
-      void act({ op: "join" });
+      void act({
+        op: "join",
+      });
       return;
     }
     if (d.x === "cancel") {
-      if (t.dataset.sure) void act({ op: "cancel" });
+      if (t.dataset.sure)
+        void act({
+          op: "cancel",
+        });
       else {
         t.dataset.sure = "1";
         t.textContent = "Точно отменить?";
@@ -444,7 +520,10 @@
         toast("Выбери день и время");
         return;
       }
-      void act({ op: "plan", at });
+      void act({
+        op: "plan",
+        at,
+      });
       return;
     }
     if (d.x === "replan") {
@@ -455,11 +534,18 @@
     if (d.a) {
       const f = S.d && S.d.fight;
       S.sel = d.a;
-      void act({ op: "act", round: f ? f.round : undefined, action: d.a });
+      void act({
+        op: "act",
+        round: f ? f.round : undefined,
+        action: d.a,
+      });
       return;
     }
     if (d.c) {
-      void act({ op: "cmd", cmd: d.c });
+      void act({
+        op: "cmd",
+        cmd: d.c,
+      });
       return;
     }
   }
@@ -472,7 +558,16 @@
     if (!dv || !tv) return 0;
     const [y, m, dd] = dv.split("-").map(Number),
       [hh, mm] = tv.split(":").map(Number);
-    if (![y, m, dd, hh, mm].every(Number.isFinite)) return 0;
+    if (
+      ![
+        y,
+        m,
+        dd,
+        hh,
+        mm,
+      ].every(Number.isFinite)
+    )
+      return 0;
     return Date.UTC(y, m - 1, dd, hh, mm) - TZ;
   }
 
@@ -550,9 +645,21 @@
 
     const heroes = f
       ? f.units.filter((u) => u.side === "p")
-      : (d.joined || []).map((l) => ({ login: l, name: l, hp: 1, hpMax: 1 }));
+      : (d.joined || []).map((l) => ({
+          login: l,
+          name: l,
+          hp: 1,
+          hpMax: 1,
+        }));
     const me = d.me && d.me.joined;
-    const lastHit = new Map(f && f.last ? f.last.hits.map((h) => [h.id, h.d]) : []);
+    const lastHit = new Map(
+      f && f.last
+        ? f.last.hits.map((h) => [
+            h.id,
+            h.d,
+          ])
+        : [],
+    );
     const MAX = innerWidth <= 760 ? 12 : 30;
     party.innerHTML = heroes.length
       ? `<div class="grd-grid">${heroes
@@ -698,5 +805,9 @@
     }
   }
 
-  window.LGGuildRaid = { open, close, _bossArt: bossArt };
+  window.LGGuildRaid = {
+    open,
+    close,
+    _bossArt: bossArt,
+  };
 })();

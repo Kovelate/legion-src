@@ -14,7 +14,13 @@ window.LGArenaLocs = (() => {
     night: "Ночной двор",
     ruins: "Руины подземелья",
   };
-  const IDS = ["colosseum", "glade", "winter", "desert", "night"];
+  const IDS = [
+    "colosseum",
+    "glade",
+    "winter",
+    "desert",
+    "night",
+  ];
   const lg = (id, stops, x2 = 0, y2 = 1) =>
     `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient>`;
   const rg = (id, stops) =>
@@ -106,15 +112,38 @@ window.LGArenaLocs = (() => {
     const sideCol = (x, flip) =>
       `<g${flip ? ` transform="translate(${2 * x} 0) scale(-1 1)"` : ""}><path d="M${x - 40} 1000V360l14-18h52l14 18V1000z" fill="#e7cfa4" stroke="${O}" stroke-width="4"/><path d="M${x - 20} 380V990M${x} 380V990M${x + 20} 380V990" stroke="#b9996c" stroke-width="5"/><rect x="${x - 58}" y="326" width="116" height="22" rx="4" fill="#e7cfa4" stroke="${O}" stroke-width="4"/><rect x="${x - 50}" y="306" width="100" height="22" rx="4" fill="#d6ba8a" stroke="${O}" stroke-width="4"/>${banner(x - 34, 400, 68, 170, "#b33a3a", "#f2c14e")}</g>`;
     return `<defs>${lg("al-col-sky", [
-      [0, "#f6b26b"],
-      [1, "#ffe2a8"],
+      [
+        0,
+        "#f6b26b",
+      ],
+      [
+        1,
+        "#ffe2a8",
+      ],
     ])}${lg("al-col-sand", [
-      [0, "#c9955e"],
-      [0.35, "#deb07a"],
-      [1, "#c48a52"],
+      [
+        0,
+        "#c9955e",
+      ],
+      [
+        0.35,
+        "#deb07a",
+      ],
+      [
+        1,
+        "#c48a52",
+      ],
     ])}${rg("al-col-c", [
-      [0, "#f6d29a", 0.55],
-      [1, "#f6d29a", 0],
+      [
+        0,
+        "#f6d29a",
+        0.55,
+      ],
+      [
+        1,
+        "#f6d29a",
+        0,
+      ],
     ])}</defs>
       <rect width="1600" height="${HZ}" fill="url(#al-col-sky)"/>
       <path d="${face}" fill="#c99a6a" stroke="${O}" stroke-width="4" stroke-linejoin="round"/>${tiers}${cornice}${flags}
@@ -149,7 +178,14 @@ window.LGArenaLocs = (() => {
         y = HZ + 30 + nz(i + 200) * 750;
       if (((x - 800) / 520) ** 2 + ((y - 590) / 250) ** 2 < 1) continue;
       if (i % 4 === 0)
-        flowers += `<circle cx="${r(x)}" cy="${r(y)}" r="${r(6 + nz(i) * 3)}" fill="${["#ffd166", "#ff8fa3", "#ffffff", "#b9a2ff"][i % 4 === 0 ? (i / 4) % 4 : 0]}" stroke="${O}" stroke-width="2"/><circle cx="${r(x)}" cy="${r(y)}" r="2.4" fill="${O}" opacity=".6"/>`;
+        flowers += `<circle cx="${r(x)}" cy="${r(y)}" r="${r(6 + nz(i) * 3)}" fill="${
+          [
+            "#ffd166",
+            "#ff8fa3",
+            "#ffffff",
+            "#b9a2ff",
+          ][i % 4 === 0 ? (i / 4) % 4 : 0]
+        }" stroke="${O}" stroke-width="2"/><circle cx="${r(x)}" cy="${r(y)}" r="2.4" fill="${O}" opacity=".6"/>`;
       else grass += tuft(x, y, 0.9 + nz(i + 7) * 0.7, "#3c7a32");
     }
     const stump = `<g transform="translate(1300 870)"><path d="M-60 0v-70q60 -18 120 0v70z" fill="#7a5034" stroke="${O}" stroke-width="4"/><ellipse cx="0" cy="-70" rx="60" ry="16" fill="#c99a6a" stroke="${O}" stroke-width="4"/><ellipse cx="0" cy="-70" rx="34" ry="8" fill="none" stroke="#8a5a34" stroke-width="3"/><path d="M-60 0q-20 6 -36 2M60 0q22 4 34 -4" stroke="${O}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
@@ -159,16 +195,43 @@ window.LGArenaLocs = (() => {
     const bigTree = (x, flip) =>
       `<g${flip ? ` transform="translate(${2 * x} 0) scale(-1 1)"` : ""}><path d="M${x - 24} 1000V420h48V1000z" fill="#6a4630" stroke="${O}" stroke-width="4"/><path d="M${x - 24} 600q-40 -20 -60 -60M${x + 24} 520q34 -10 50 -44" stroke="#6a4630" stroke-width="16" fill="none" stroke-linecap="round"/><path d="M${x} 130q120 10 130 130q60 70 -10 160q-40 90 -120 90q-110 10 -130 -90q-70 -80 -10 -160q10 -120 140 -130z" fill="#3f8a46" stroke="${O}" stroke-width="4"/><path d="M${x - 60} 260q40 -60 110 -40M${x - 80} 380q50 -40 120 -10" stroke="#5fae5a" stroke-width="12" fill="none" stroke-linecap="round" opacity=".7"/></g>`;
     return `<defs>${lg("al-gl-sky", [
-      [0, "#9fd8f0"],
-      [1, "#e4f6e0"],
+      [
+        0,
+        "#9fd8f0",
+      ],
+      [
+        1,
+        "#e4f6e0",
+      ],
     ])}${lg("al-gl-g", [
-      [0, "#5a9a44"],
-      [0.4, "#6eae4c"],
-      [1, "#4f8a3c"],
+      [
+        0,
+        "#5a9a44",
+      ],
+      [
+        0.4,
+        "#6eae4c",
+      ],
+      [
+        1,
+        "#4f8a3c",
+      ],
     ])}${rg("al-gl-c", [
-      [0, "#b99a62", 0.55],
-      [0.75, "#a8945a", 0.35],
-      [1, "#a8945a", 0],
+      [
+        0,
+        "#b99a62",
+        0.55,
+      ],
+      [
+        0.75,
+        "#a8945a",
+        0.35,
+      ],
+      [
+        1,
+        "#a8945a",
+        0,
+      ],
     ])}</defs>
       <rect width="1600" height="${HZ}" fill="url(#al-gl-sky)"/>
       <ellipse cx="1240" cy="70" rx="46" ry="46" fill="#fff6c4" stroke="${O}" stroke-width="3" opacity=".9"/>
@@ -192,8 +255,26 @@ window.LGArenaLocs = (() => {
       for (let x = (row % 2) * 40; x < 1600; x += 80) bricks += `M${x} ${y}v26`;
     }
     const tower = (x) =>
-      `<rect x="${x - 70}" y="20" width="140" height="${HZ - 18}" fill="#7a8498" stroke="${O}" stroke-width="4"/>${[0, 1, 2].map((k) => `<rect x="${x - 76 + k * 52}" y="2" width="36" height="30" fill="#7a8498" stroke="${O}" stroke-width="3"/><rect x="${x - 78 + k * 52}" y="-2" width="40" height="10" rx="5" fill="#f4f8ff"/>`).join("")}<path d="M${x - 16} 120v-28a16 16 0 0 1 32 0v28z" fill="#1d2433" stroke="${O}" stroke-width="3"/><path d="M${x - 16} 104h32" stroke="#ffcf6a" stroke-width="4" opacity=".55"/>${banner(x - 30, 130, 60, 66, "#3a5a9a", "#f4f8ff")}`;
-    const gate = `<path d="M720 ${HZ}V140a80 70 0 0 1 160 0V${HZ}z" fill="#2a2430" stroke="${O}" stroke-width="4"/><path d="M736 ${HZ}V148a64 56 0 0 1 128 0V${HZ}" fill="none" stroke="#6a5040" stroke-width="10"/>${[0, 1, 2, 3].map((k) => `<path d="M${748 + k * 34} 108V${HZ}" stroke="#55505a" stroke-width="6"/>`).join("")}<path d="M736 150H864M736 182H864" stroke="#55505a" stroke-width="6"/>`;
+      `<rect x="${x - 70}" y="20" width="140" height="${HZ - 18}" fill="#7a8498" stroke="${O}" stroke-width="4"/>${[
+        0,
+        1,
+        2,
+      ]
+        .map(
+          (k) =>
+            `<rect x="${x - 76 + k * 52}" y="2" width="36" height="30" fill="#7a8498" stroke="${O}" stroke-width="3"/><rect x="${x - 78 + k * 52}" y="-2" width="40" height="10" rx="5" fill="#f4f8ff"/>`,
+        )
+        .join(
+          "",
+        )}<path d="M${x - 16} 120v-28a16 16 0 0 1 32 0v28z" fill="#1d2433" stroke="${O}" stroke-width="3"/><path d="M${x - 16} 104h32" stroke="#ffcf6a" stroke-width="4" opacity=".55"/>${banner(x - 30, 130, 60, 66, "#3a5a9a", "#f4f8ff")}`;
+    const gate = `<path d="M720 ${HZ}V140a80 70 0 0 1 160 0V${HZ}z" fill="#2a2430" stroke="${O}" stroke-width="4"/><path d="M736 ${HZ}V148a64 56 0 0 1 128 0V${HZ}" fill="none" stroke="#6a5040" stroke-width="10"/>${[
+      0,
+      1,
+      2,
+      3,
+    ]
+      .map((k) => `<path d="M${748 + k * 34} 108V${HZ}" stroke="#55505a" stroke-width="6"/>`)
+      .join("")}<path d="M736 150H864M736 182H864" stroke="#55505a" stroke-width="6"/>`;
     let drifts = "",
       prints = "",
       flakes = "";
@@ -229,12 +310,27 @@ window.LGArenaLocs = (() => {
       `<g transform="translate(${x} ${y})"><path d="M-36 0q-8 -50 0 -100h72q8 50 0 100z" fill="#8a5a34" stroke="${O}" stroke-width="4"/><path d="M-40 -28h80M-40 -72h80" stroke="#4a4048" stroke-width="6"/><path d="M-38 -100q38 -24 76 0q-4 6 -10 6h-56q-6 0 -10 -6z" fill="#fff" stroke="#b8c6dc" stroke-width="3"/></g>`;
     const snowman = `<g transform="translate(1440 850)"><circle cx="0" cy="-40" r="52" fill="#fff" stroke="${O}" stroke-width="4"/><circle cx="0" cy="-122" r="36" fill="#fff" stroke="${O}" stroke-width="4"/><circle cx="-12" cy="-128" r="4" fill="${O}"/><circle cx="12" cy="-128" r="4" fill="${O}"/><path d="M0 -118l26 8-26 4z" fill="#ff8a3a" stroke="${O}" stroke-width="2"/><path d="M-32 -96q32 16 64 0" stroke="#d9534f" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M-26 -152h52l-8 -30h-36z" fill="#3a3a48" stroke="${O}" stroke-width="3"/></g>`;
     return `<defs>${lg("al-wi-sky", [
-      [0, "#a9c4e8"],
-      [1, "#e8f1ff"],
+      [
+        0,
+        "#a9c4e8",
+      ],
+      [
+        1,
+        "#e8f1ff",
+      ],
     ])}${lg("al-wi-g", [
-      [0, "#d6e2f2"],
-      [0.4, "#eef4ff"],
-      [1, "#d2deef"],
+      [
+        0,
+        "#d6e2f2",
+      ],
+      [
+        0.4,
+        "#eef4ff",
+      ],
+      [
+        1,
+        "#d2deef",
+      ],
     ])}</defs>
       <rect width="1600" height="${HZ}" fill="url(#al-wi-sky)"/>
       <rect x="-10" y="88" width="1620" height="${HZ - 86}" fill="#8a94a8" stroke="${O}" stroke-width="4"/>
@@ -261,7 +357,93 @@ window.LGArenaLocs = (() => {
     const obelisk = (x) =>
       `<path d="M${x - 22} ${HZ - 2}l8 -150l14 -22l14 22l8 150z" fill="#e8b878" stroke="${O}" stroke-width="4" stroke-linejoin="round"/><path d="M${x - 6} ${HZ - 120}h12M${x - 8} ${HZ - 90}h16M${x - 6} ${HZ - 60}l6 -10 6 10" stroke="#9a5a2e" stroke-width="3.5" fill="none"/>`;
     const palm = (x, flip) =>
-      `<g${flip ? ` transform="translate(${2 * x} 0) scale(-1 1)"` : ""}><path d="M${x - 10} 1000q-20 -260 30 -560l22 4q-46 300 -28 556z" fill="#9a6a3e" stroke="${O}" stroke-width="4"/>${[0, 1, 2, 3, 4, 5].map((k) => `<path d="M${x + 30} 440q${[-150, -110, -40, 60, 130, 160][k]} ${[-30, -90, -130, -120, -70, 10][k]} ${[-230, -200, -100, 90, 210, 230][k]} ${[60, -60, -170, -160, -40, 90][k]}q${[90, 70, 30, -20, -60, -100][k]} ${[-50, 10, 60, 60, 20, -40][k]} ${[230, 200, 100, -90, -210, -230][k]} ${[-60, 60, 170, 160, 40, -90][k]}z" fill="${k % 2 ? "#4f8a3c" : "#5fae5a"}" stroke="${O}" stroke-width="3.5" stroke-linejoin="round"/>`).join("")}<circle cx="${x + 22}" cy="452" r="12" fill="#8a5a34" stroke="${O}" stroke-width="3"/><circle cx="${x + 44}" cy="458" r="12" fill="#8a5a34" stroke="${O}" stroke-width="3"/></g>`;
+      `<g${flip ? ` transform="translate(${2 * x} 0) scale(-1 1)"` : ""}><path d="M${x - 10} 1000q-20 -260 30 -560l22 4q-46 300 -28 556z" fill="#9a6a3e" stroke="${O}" stroke-width="4"/>${[
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+      ]
+        .map(
+          (k) =>
+            `<path d="M${x + 30} 440q${
+              [
+                -150,
+                -110,
+                -40,
+                60,
+                130,
+                160,
+              ][k]
+            } ${
+              [
+                -30,
+                -90,
+                -130,
+                -120,
+                -70,
+                10,
+              ][k]
+            } ${
+              [
+                -230,
+                -200,
+                -100,
+                90,
+                210,
+                230,
+              ][k]
+            } ${
+              [
+                60,
+                -60,
+                -170,
+                -160,
+                -40,
+                90,
+              ][k]
+            }q${
+              [
+                90,
+                70,
+                30,
+                -20,
+                -60,
+                -100,
+              ][k]
+            } ${
+              [
+                -50,
+                10,
+                60,
+                60,
+                20,
+                -40,
+              ][k]
+            } ${
+              [
+                230,
+                200,
+                100,
+                -90,
+                -210,
+                -230,
+              ][k]
+            } ${
+              [
+                -60,
+                60,
+                170,
+                160,
+                40,
+                -90,
+              ][k]
+            }z" fill="${k % 2 ? "#4f8a3c" : "#5fae5a"}" stroke="${O}" stroke-width="3.5" stroke-linejoin="round"/>`,
+        )
+        .join(
+          "",
+        )}<circle cx="${x + 22}" cy="452" r="12" fill="#8a5a34" stroke="${O}" stroke-width="3"/><circle cx="${x + 44}" cy="458" r="12" fill="#8a5a34" stroke="${O}" stroke-width="3"/></g>`;
     let ripples = "";
     for (let i = 0; i < 40; i++) {
       const x = nz(i + 600) * 1600,
@@ -284,16 +466,42 @@ window.LGArenaLocs = (() => {
     const pot = (x, y) =>
       `<g transform="translate(${x} ${y})"><path d="M-30 0q-26 -40 0 -80h-6v-16h72v16h-6q26 40 0 80z" fill="#c4683a" stroke="${O}" stroke-width="4"/><path d="M-36 -40h72" stroke="#f2c14e" stroke-width="6"/></g>`;
     return `<defs>${lg("al-de-sky", [
-      [0, "#f28c5a"],
-      [0.6, "#f9c27a"],
-      [1, "#ffe2a8"],
+      [
+        0,
+        "#f28c5a",
+      ],
+      [
+        0.6,
+        "#f9c27a",
+      ],
+      [
+        1,
+        "#ffe2a8",
+      ],
     ])}${lg("al-de-g", [
-      [0, "#e0a868"],
-      [0.4, "#ebba7a"],
-      [1, "#d49a5c"],
+      [
+        0,
+        "#e0a868",
+      ],
+      [
+        0.4,
+        "#ebba7a",
+      ],
+      [
+        1,
+        "#d49a5c",
+      ],
     ])}${rg("al-de-c", [
-      [0, "#f6d29a", 0.5],
-      [1, "#f6d29a", 0],
+      [
+        0,
+        "#f6d29a",
+        0.5,
+      ],
+      [
+        1,
+        "#f6d29a",
+        0,
+      ],
     ])}</defs>
       <rect width="1600" height="${HZ}" fill="url(#al-de-sky)"/>
       <circle cx="380" cy="100" r="60" fill="#fff0b0" stroke="${O}" stroke-width="3"/>
@@ -330,12 +538,27 @@ window.LGArenaLocs = (() => {
     const well = `<g transform="translate(1330 870)"><ellipse cx="0" cy="-10" rx="90" ry="30" fill="#4a4a62" stroke="${O}" stroke-width="4"/><path d="M-90 -10v-60h180v60" fill="#5a5a74" stroke="${O}" stroke-width="4"/><ellipse cx="0" cy="-70" rx="90" ry="28" fill="#3a3a52" stroke="${O}" stroke-width="4"/><ellipse cx="0" cy="-70" rx="66" ry="18" fill="#141428"/><path d="M-80 -70V-190M80 -70V-190M-100 -190h200l-40 -50h-120z" stroke="${O}" stroke-width="5" fill="#6a4630" stroke-linejoin="round"/></g>`;
     const crates = `<g transform="translate(250 900)"><rect x="-80" y="-80" width="80" height="80" fill="#6a4630" stroke="${O}" stroke-width="4"/><path d="M-80 -80l80 80M0 -80l-80 80" stroke="#4a3020" stroke-width="5"/><rect x="0" y="-60" width="64" height="60" fill="#7a5034" stroke="${O}" stroke-width="4"/><path d="M0 -30h64" stroke="#4a3020" stroke-width="5"/></g>`;
     return `<defs>${lg("al-ni-sky", [
-      [0, "#0e1030"],
-      [1, "#2a2a5a"],
+      [
+        0,
+        "#0e1030",
+      ],
+      [
+        1,
+        "#2a2a5a",
+      ],
     ])}${lg("al-ni-g", [
-      [0, "#2c2c44"],
-      [0.5, "#3a3a56"],
-      [1, "#26263c"],
+      [
+        0,
+        "#2c2c44",
+      ],
+      [
+        0.5,
+        "#3a3a56",
+      ],
+      [
+        1,
+        "#26263c",
+      ],
     ])}</defs>
       <rect width="1600" height="${HZ}" fill="url(#al-ni-sky)"/>${stars}
       ${glow(1180, 64, 120, "#fff6d6")}<circle cx="1180" cy="64" r="40" fill="#fff6d6" stroke="${O}" stroke-width="3"/><circle cx="1166" cy="56" r="8" fill="#e6dcb4"/><circle cx="1192" cy="76" r="6" fill="#e6dcb4"/>
@@ -349,7 +572,13 @@ window.LGArenaLocs = (() => {
       ${torch(150, 470, 1.1)}${torch(1450, 470, 1.1)}${well}${crates}`;
   }
 
-  const DRAW = { colosseum, glade, winter, desert, night };
+  const DRAW = {
+    colosseum,
+    glade,
+    winter,
+    desert,
+    night,
+  };
   const CACHE = {};
 
   const SQ = 0.55,

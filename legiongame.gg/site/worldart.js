@@ -2,11 +2,35 @@ window.QWorldArt = (() => {
   const A = window.QArt,
     { INK, f1, rng, smooth, ROCKP, NEEDLE, LEAF } = A;
   const TS = 512,
-    LV = [1 / 16, 1 / 8, 1 / 4, 1 / 2, 1],
+    LV = [
+      1 / 16,
+      1 / 8,
+      1 / 4,
+      1 / 2,
+      1,
+    ],
     CH = 2048;
-  const INKW = [24, 13, 7, 4, 2.6];
-  const SP = [360, 210, 130, 80, 52];
-  const SZ = [5.4, 3.1, 1.85, 1.12, 0.72];
+  const INKW = [
+    24,
+    13,
+    7,
+    4,
+    2.6,
+  ];
+  const SP = [
+    360,
+    210,
+    130,
+    80,
+    52,
+  ];
+  const SZ = [
+    5.4,
+    3.1,
+    1.85,
+    1.12,
+    0.72,
+  ];
   const OCEAN = "#6a8daa";
   const GROUND = {
     meadow: "#c4ca8c",
@@ -22,23 +46,72 @@ window.QWorldArt = (() => {
     blight: "#7a6e7c",
   };
   const GVAR = {
-    meadow: ["#b9c47e", "#d8d29a", "#a8bc72", "#cbbf84"],
-    forest: ["#93ad66", "#b3c27e", "#86a05a"],
-    taiga: ["#8aa070", "#a6b688", "#c4d0bc"],
-    ice: ["#f6f8fc", "#d4dce8", "#cad4e2"],
-    mount: ["#aaa490", "#c8c2aa", "#9c9686"],
-    swamp: ["#7c8a5c", "#a0a674", "#6f7f5a"],
-    desert: ["#e8d29c", "#ccb074", "#ecdcae"],
-    ash: ["#6a5058", "#8e6e66", "#5c4648"],
-    coast: ["#dcd69e", "#c2c98c", "#e6dca6"],
-    ruin: ["#9a8a74", "#bcac90", "#7a6a5a"],
-    blight: ["#6a5c6c", "#827280", "#5a4c5e"],
+    meadow: [
+      "#b9c47e",
+      "#d8d29a",
+      "#a8bc72",
+      "#cbbf84",
+    ],
+    forest: [
+      "#93ad66",
+      "#b3c27e",
+      "#86a05a",
+    ],
+    taiga: [
+      "#8aa070",
+      "#a6b688",
+      "#c4d0bc",
+    ],
+    ice: [
+      "#f6f8fc",
+      "#d4dce8",
+      "#cad4e2",
+    ],
+    mount: [
+      "#aaa490",
+      "#c8c2aa",
+      "#9c9686",
+    ],
+    swamp: [
+      "#7c8a5c",
+      "#a0a674",
+      "#6f7f5a",
+    ],
+    desert: [
+      "#e8d29c",
+      "#ccb074",
+      "#ecdcae",
+    ],
+    ash: [
+      "#6a5058",
+      "#8e6e66",
+      "#5c4648",
+    ],
+    coast: [
+      "#dcd69e",
+      "#c2c98c",
+      "#e6dca6",
+    ],
+    ruin: [
+      "#9a8a74",
+      "#bcac90",
+      "#7a6a5a",
+    ],
+    blight: [
+      "#6a5c6c",
+      "#827280",
+      "#5a4c5e",
+    ],
   };
   let W = null;
 
   const pairs = (flat) => {
     const o = [];
-    for (let i = 0; i < flat.length; i += 2) o.push([flat[i], flat[i + 1]]);
+    for (let i = 0; i < flat.length; i += 2)
+      o.push([
+        flat[i],
+        flat[i + 1],
+      ]);
     return o;
   };
   const bbOf = (pts, pad = 0) => {
@@ -52,7 +125,12 @@ window.QWorldArt = (() => {
       if (x > c) c = x;
       if (y > d) d = y;
     }
-    return [a - pad, b - pad, c + pad, d + pad];
+    return [
+      a - pad,
+      b - pad,
+      c + pad,
+      d + pad,
+    ];
   };
   const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
   const lineD = (p) => "M" + p.map(([x, y]) => `${x} ${y}`).join("L");
@@ -60,7 +138,12 @@ window.QWorldArt = (() => {
     if (p.length < 3) return p.slice();
     const keep = new Uint8Array(p.length);
     keep[0] = keep[p.length - 1] = 1;
-    const st = [[0, p.length - 1]];
+    const st = [
+      [
+        0,
+        p.length - 1,
+      ],
+    ];
     while (st.length) {
       const [a, b] = st.pop();
       const [ax, ay] = p[a],
@@ -81,7 +164,16 @@ window.QWorldArt = (() => {
       }
       if (md > eps) {
         keep[mi] = 1;
-        st.push([a, mi], [mi, b]);
+        st.push(
+          [
+            a,
+            mi,
+          ],
+          [
+            mi,
+            b,
+          ],
+        );
       }
     }
     return p.filter((_, i) => keep[i]);
@@ -97,10 +189,26 @@ window.QWorldArt = (() => {
     return c;
   }
   function prep(D) {
-    const T = D.territories.map((t, i) => ({ ...t, i })),
-      idx = new Map(T.map((t) => [t.id, t.i]));
-    const R = D.regions.map((r, i) => ({ ...r, i })),
-      ridx = new Map(R.map((r) => [r.id, r.i]));
+    const T = D.territories.map((t, i) => ({
+        ...t,
+        i,
+      })),
+      idx = new Map(
+        T.map((t) => [
+          t.id,
+          t.i,
+        ]),
+      );
+    const R = D.regions.map((r, i) => ({
+        ...r,
+        i,
+      })),
+      ridx = new Map(
+        R.map((r) => [
+          r.id,
+          r.i,
+        ]),
+      );
     const chains = D.chains.map((c) => ({
       l: c.l == null ? -1 : idx.get(c.l),
       r: c.r == null ? -1 : idx.get(c.r),
@@ -144,15 +252,28 @@ window.QWorldArt = (() => {
     }
     const rivers = D.rivers.map((R0) => {
       const p = A.dense(pairs(R0.p), 30);
-      return { p, w: R0.w, bb: bbOf(p, R0.w[1]) };
+      return {
+        p,
+        w: R0.w,
+        bb: bbOf(p, R0.w[1]),
+      };
     });
     const roads = D.roads.map((R0) => {
       const p = pairs(R0.p);
-      return { p, main: R0.main, bb: bbOf(p, 20), a: R0.a, b: R0.b };
+      return {
+        p,
+        main: R0.main,
+        bb: bbOf(p, 20),
+        a: R0.a,
+        b: R0.b,
+      };
     });
     const isles = D.isles.map((f) => {
       const p = pairs(f);
-      return { p, bb: bbOf(p, 40) };
+      return {
+        p,
+        bb: bbOf(p, 40),
+      };
     });
 
     const G = 150,
@@ -190,7 +311,14 @@ window.QWorldArt = (() => {
       for (let i = 1; i < p.length; i++) {
         const [ax, ay] = p[i - 1],
           [bx, by] = p[i];
-        const s = { ax, ay, bx, by, w, kind };
+        const s = {
+          ax,
+          ay,
+          bx,
+          by,
+          w,
+          kind,
+        };
         for (
           let gx = Math.floor((Math.min(ax, bx) - w) / SG);
           gx <= Math.floor((Math.max(ax, bx) + w) / SG);
@@ -211,7 +339,14 @@ window.QWorldArt = (() => {
     for (const r of rivers) {
       const n = r.p.length;
       for (let i = 1; i < n; i++)
-        addSeg([r.p[i - 1], r.p[i]], (r.w[0] + ((r.w[1] - r.w[0]) * i) / n) / 2, "river");
+        addSeg(
+          [
+            r.p[i - 1],
+            r.p[i],
+          ],
+          (r.w[0] + ((r.w[1] - r.w[0]) * i) / n) / 2,
+          "river",
+        );
     }
     for (const r of roads) addSeg(r.p, 8, "road");
     const clear = (x, y, pad) => {
@@ -249,12 +384,27 @@ window.QWorldArt = (() => {
           bi = i;
         }
       });
-      const a = bar[(bi - 2 + bar.length) % bar.length] || [g.x, g.y],
-        b = bar[(bi + 2) % bar.length] || [g.x, g.y];
-      return { ...g, vert: Math.abs(b[1] - a[1]) > Math.abs(b[0] - a[0]) };
+      const a = bar[(bi - 2 + bar.length) % bar.length] || [
+          g.x,
+          g.y,
+        ],
+        b = bar[(bi + 2) % bar.length] || [
+          g.x,
+          g.y,
+        ];
+      return {
+        ...g,
+        vert: Math.abs(b[1] - a[1]) > Math.abs(b[0] - a[0]),
+      };
     });
     if (bar.length) {
-      const loop = A.dense([...bar, bar[0]], 20),
+      const loop = A.dense(
+          [
+            ...bar,
+            bar[0],
+          ],
+          20,
+        ),
         GAP = 250;
       let cur = [];
       loop.forEach((p, i) => {
@@ -273,23 +423,53 @@ window.QWorldArt = (() => {
           dx = b[0] - a[0],
           dy = b[1] - a[1],
           L = Math.hypot(dx, dy) || 1;
-        cur.push([p[0], p[1], -dy / L, dx / L]);
+        cur.push([
+          p[0],
+          p[1],
+          -dy / L,
+          dx / L,
+        ]);
       });
       if (cur.length > 2) arcs.push(cur);
       for (const a of arcs) {
         a.bb = bbOf(
-          a.map(([x, y]) => [x, y]),
+          a.map(([x, y]) => [
+            x,
+            y,
+          ]),
           200,
         );
-        a.d = lineD(a.map(([x, y]) => [f1(x), f1(y)]));
+        a.d = lineD(
+          a.map(([x, y]) => [
+            f1(x),
+            f1(y),
+          ]),
+        );
         addSeg(
-          a.map(([x, y]) => [x, y]),
+          a.map(([x, y]) => [
+            x,
+            y,
+          ]),
           260,
           "wall",
         );
       }
     }
-    return { D, T, R, chains, rivers, roads, isles, terrAt, clear, towns, arcs, gates, vb: D.VB };
+    return {
+      D,
+      T,
+      R,
+      chains,
+      rivers,
+      roads,
+      isles,
+      terrAt,
+      clear,
+      towns,
+      arcs,
+      gates,
+      vb: D.VB,
+    };
   }
 
   const TPL = new Map();
@@ -307,9 +487,19 @@ window.QWorldArt = (() => {
       }
       measure.innerHTML = `<g>${svg}</g>`;
       const b = measure.firstChild.getBBox();
-      return [b.x, b.y, b.x + b.width, b.y + b.height];
+      return [
+        b.x,
+        b.y,
+        b.x + b.width,
+        b.y + b.height,
+      ];
     } catch (e) {
-      return [-60, -120, 60, 10];
+      return [
+        -60,
+        -120,
+        60,
+        10,
+      ];
     }
   }
 
@@ -352,22 +542,67 @@ window.QWorldArt = (() => {
     bush: (v, pal) => tpl("bush" + pal, v, (r) => A.bush(r, 0, 0, 1, LEAF[pal])),
     mnt: (v, pal, snow) =>
       tpl("mnt" + pal + snow, v, (r) =>
-        A.mountain(r, 0, 0, 1, ROCKP[pal], snow ? { allSnow: true } : {}),
+        A.mountain(
+          r,
+          0,
+          0,
+          1,
+          ROCKP[pal],
+          snow
+            ? {
+                allSnow: true,
+              }
+            : {},
+        ),
       ),
     crag: (v, pal) => tpl("crag" + pal, v, (r) => A.crag(r, 0, 0, 1, ROCKP[pal], r() < 0.15)),
     hill: (v, k) => tpl("hill" + k, v, (r) => A.hill(r, 0, 0, 1, HILLP[k])),
     rock: (v, pal) => tpl("rock" + pal, v, (r) => A.rock(r, 0, 0, 1, ROCKP[pal])),
   };
   const HILLP = {
-    green: ["#7f9a52", "#9ab06a", "#c4d48e"],
-    dry: ["#a8945a", "#c4b070", "#e0d098"],
-    snow: ["#b8c4d4", "#dce4ee", "#f8faff"],
-    ash: ["#5a4448", "#7a5e5e", "#9a7a72"],
-    dark: ["#5f6a4a", "#7a8458", "#9aa070"],
+    green: [
+      "#7f9a52",
+      "#9ab06a",
+      "#c4d48e",
+    ],
+    dry: [
+      "#a8945a",
+      "#c4b070",
+      "#e0d098",
+    ],
+    snow: [
+      "#b8c4d4",
+      "#dce4ee",
+      "#f8faff",
+    ],
+    ash: [
+      "#5a4448",
+      "#7a5e5e",
+      "#9a7a72",
+    ],
+    dark: [
+      "#5f6a4a",
+      "#7a8458",
+      "#9aa070",
+    ],
   };
-  NEEDLE.frost = ["#3c6a6c", "#5a8a86", "#d8ecef"];
-  ROCKP.ridge = { b: "#6e7388", d: "#4c5068", l: "#9096ac", snow: "#f4f6ff" };
-  ROCKP.ridge2 = { b: "#7c7f92", d: "#5a5c72", l: "#a0a2b6", snow: "#f4f6ff" };
+  NEEDLE.frost = [
+    "#3c6a6c",
+    "#5a8a86",
+    "#d8ecef",
+  ];
+  ROCKP.ridge = {
+    b: "#6e7388",
+    d: "#4c5068",
+    l: "#9096ac",
+    snow: "#f4f6ff",
+  };
+  ROCKP.ridge2 = {
+    b: "#7c7f92",
+    d: "#5a5c72",
+    l: "#a0a2b6",
+    snow: "#f4f6ff",
+  };
 
   const CHUNKS = new Map();
   const ih = (a, b, c) => {
@@ -391,13 +626,28 @@ window.QWorldArt = (() => {
     wave: 1,
   };
 
-  const SITEK = [1, 1, 0.78, 0.6, 0.46],
-    GRANDK = [1, 1, 0.9, 0.75, 0.62];
+  const SITEK = [
+      1,
+      1,
+      0.78,
+      0.6,
+      0.46,
+    ],
+    GRANDK = [
+      1,
+      1,
+      0.9,
+      0.75,
+      0.62,
+    ];
   function chunk(l, ci, cj) {
     const key = l + ":" + ci + ":" + cj;
     let c = CHUNKS.get(key);
     if (c) return c;
-    c = { objs: [], ground: [] };
+    c = {
+      objs: [],
+      ground: [],
+    };
     CHUNKS.set(key, c);
     const sp = SP[l],
       s0 = SZ[l],
@@ -414,7 +664,12 @@ window.QWorldArt = (() => {
         fam: t.fam || kind,
         kind,
         rad: (t.rad || 20) * k,
-        bb: [x + t.bb[0] * k, y + t.bb[1] * k, x + t.bb[2] * k, y + t.bb[3] * k],
+        bb: [
+          x + t.bb[0] * k,
+          y + t.bb[1] * k,
+          x + t.bb[2] * k,
+          y + t.bb[3] * k,
+        ],
       });
     for (let gx = gx0; gx < gx1; gx++)
       for (let gy = gy0; gy < gy1; gy++) {
@@ -469,7 +724,12 @@ window.QWorldArt = (() => {
           fam: null,
           kind: "site",
           rad: 0,
-          bb: [tw.x + st.bb[0], tw.y + st.bb[1], tw.x + st.bb[2], tw.y + st.bb[3]],
+          bb: [
+            tw.x + st.bb[0],
+            tw.y + st.bb[1],
+            tw.x + st.bb[2],
+            tw.y + st.bb[3],
+          ],
         });
         continue;
       }
@@ -495,7 +755,12 @@ window.QWorldArt = (() => {
         fam: null,
         kind: "raw",
         rad: 0,
-        bb: [tw.x + svg.bb[0], tw.y + svg.bb[1], tw.x + svg.bb[2], tw.y + svg.bb[3]],
+        bb: [
+          tw.x + svg.bb[0],
+          tw.y + svg.bb[1],
+          tw.x + svg.bb[2],
+          tw.y + svg.bb[3],
+        ],
       });
     }
     if (l === 0)
@@ -518,7 +783,14 @@ window.QWorldArt = (() => {
     if (W.arcs) {
       const step = SP[l] * 0.3;
       W.arcs.forEach((arc, ai) => {
-        if (!hit(arc.bb, [ci * CH - 800, cj * CH - 800, (ci + 1) * CH + 800, (cj + 1) * CH + 800]))
+        if (
+          !hit(arc.bb, [
+            ci * CH - 800,
+            cj * CH - 800,
+            (ci + 1) * CH + 800,
+            (cj + 1) * CH + 800,
+          ])
+        )
           return;
         let acc = step;
         for (let i = 1; i < arc.length; i++) {
@@ -570,9 +842,16 @@ window.QWorldArt = (() => {
       if (!gm.has(k)) gm.set(k, []);
       gm.get(k).push(x);
     });
-    c.groups = [...gm.values()].map((g) => {
+    c.groups = [
+      ...gm.values(),
+    ].map((g) => {
       g.sort((a, b) => a.y - b.y);
-      const bb = [1e9, 1e9, -1e9, -1e9];
+      const bb = [
+        1e9,
+        1e9,
+        -1e9,
+        -1e9,
+      ];
       for (const x of g) {
         bb[0] = Math.min(bb[0], x.bb[0]);
         bb[1] = Math.min(bb[1], x.bb[1]);
@@ -603,7 +882,14 @@ window.QWorldArt = (() => {
         used,
         kind: g[0].kind,
         l,
-        m: g[0].raw ? null : g.map((x) => ({ t: x.t, x: x.x, y: x.y, k: x.k })),
+        m: g[0].raw
+          ? null
+          : g.map((x) => ({
+              t: x.t,
+              x: x.x,
+              y: x.y,
+              k: x.k,
+            })),
       };
     });
     c.objs = null;
@@ -613,7 +899,11 @@ window.QWorldArt = (() => {
     const key = "site#" + t.id;
     let tt = TPL.get(key);
     if (tt) return tt;
-    const sv = site(t, { ...tw, x: 0, y: 0 }),
+    const sv = site(t, {
+        ...tw,
+        x: 0,
+        y: 0,
+      }),
       id = "w" + (TID++).toString(36);
     tt = {
       id,
@@ -646,12 +936,27 @@ window.QWorldArt = (() => {
     g.globalAlpha = 1;
   }
   const prop = (kind, v, fn) => tpl(kind, v, fn);
-  const stampG = (c, x, y, k, t, bb) => c.ground.push({ bb, kind: "ground", st: [t, x, y, k] });
+  const stampG = (c, x, y, k, t, bb) =>
+    c.ground.push({
+      bb,
+      kind: "ground",
+      st: [
+        t,
+        x,
+        y,
+        k,
+      ],
+    });
   function wave(c, l, x, y, r) {
     const w = SP[l] * 0.5,
       o = {};
     c.ground.push({
-      bb: [x - w, y - w, x + w, y + w],
+      bb: [
+        x - w,
+        y - w,
+        x + w,
+        y + w,
+      ],
       kind: "wave",
       p: (g, L) =>
         stroke(
@@ -683,7 +988,12 @@ window.QWorldArt = (() => {
         pts = A.blob(r, x, y, rx, ry, 8, 0.25),
         o = {};
       flat({
-        bb: [x - rx, y - ry, x + rx, y + ry],
+        bb: [
+          x - rx,
+          y - ry,
+          x + rx,
+          y + ry,
+        ],
         kind: "ground",
         p: (g) => fill(g, path(o, "p", smooth(pts, true)), col, 0.5),
       });
@@ -710,7 +1020,18 @@ window.QWorldArt = (() => {
                   v,
                   pk(
                     r,
-                    b === "taiga" ? ["pine", "dark", "frost", "blue"] : ["pine", "blue", "dark"],
+                    b === "taiga"
+                      ? [
+                          "pine",
+                          "dark",
+                          "frost",
+                          "blue",
+                        ]
+                      : [
+                          "pine",
+                          "blue",
+                          "dark",
+                        ],
                   ),
                 ),
                 x,
@@ -721,7 +1042,15 @@ window.QWorldArt = (() => {
             else if (mood === 1)
               put(
                 r() < 0.6
-                  ? T_.round(v, pk(r, ["autumn", "red", "gold", "autumn"]))
+                  ? T_.round(
+                      v,
+                      pk(r, [
+                        "autumn",
+                        "red",
+                        "gold",
+                        "autumn",
+                      ]),
+                    )
                   : T_.pine(v, "pine"),
                 x,
                 y,
@@ -731,9 +1060,22 @@ window.QWorldArt = (() => {
             else
               put(
                 r() < 0.55
-                  ? T_.round(v, pk(r, ["green", "deep", "olive"]))
+                  ? T_.round(
+                      v,
+                      pk(r, [
+                        "green",
+                        "deep",
+                        "olive",
+                      ]),
+                    )
                   : r() < 0.5
-                    ? T_.pine(v, pk(r, ["pine", "dark"]))
+                    ? T_.pine(
+                        v,
+                        pk(r, [
+                          "pine",
+                          "dark",
+                        ]),
+                      )
                     : r() < 0.6
                       ? T_.birch(v)
                       : T_.poplar(v, "green"),
@@ -758,7 +1100,14 @@ window.QWorldArt = (() => {
               r() < 0.3
                 ? T_.bush(v, "green")
                 : r() < 0.5
-                  ? T_.round(v, pk(r, ["green", "deep", "olive"]))
+                  ? T_.round(
+                      v,
+                      pk(r, [
+                        "green",
+                        "deep",
+                        "olive",
+                      ]),
+                    )
                   : r() < 0.5
                     ? T_.birch(v)
                     : T_.poplar(v, "olive"),
@@ -778,9 +1127,29 @@ window.QWorldArt = (() => {
           field(c, x, y, sp, r, l);
         else if (p < 0.23 && l === 2 && r() < 0.3) field(c, x, y, sp, r, l);
         else if (p < 0.34 && l >= 3)
-          put(T_.rock(v, pk(r, ["violet", "brown"])), x, y, k * 0.8, "rock");
+          put(
+            T_.rock(
+              v,
+              pk(r, [
+                "violet",
+                "brown",
+              ]),
+            ),
+            x,
+            y,
+            k * 0.8,
+            "rock",
+          );
         else if (l === 4 && p < 0.5) {
-          const fl = r() < 0.5 ? null : pk(r, ["#e8455c", "#ffc94d", "#f4f1ff", "#7ab0e8"]);
+          const fl =
+            r() < 0.5
+              ? null
+              : pk(r, [
+                  "#e8455c",
+                  "#ffc94d",
+                  "#f4f1ff",
+                  "#7ab0e8",
+                ]);
           stampG(
             c,
             x,
@@ -789,7 +1158,12 @@ window.QWorldArt = (() => {
             fl
               ? prop("flower" + fl, 0, () => A.one(0, 0, A.flower(0, 0, fl)))
               : prop("grass", 0, () => A.one(0, 0, A.grass(0, 0, 0.8))),
-            [x - 12, y - 12, x + 12, y + 2],
+            [
+              x - 12,
+              y - 12,
+              x + 12,
+              y + 2,
+            ],
           );
         }
         break;
@@ -802,7 +1176,12 @@ window.QWorldArt = (() => {
         else if (l >= 2 && p < 0.7) {
           const o = {};
           flat({
-            bb: [x - 40, y - 10, x + 40, y + 10],
+            bb: [
+              x - 40,
+              y - 10,
+              x + 40,
+              y + 10,
+            ],
             kind: "ground",
             p: (g, L) =>
               stroke(
@@ -822,14 +1201,49 @@ window.QWorldArt = (() => {
       case "mount": {
         if (p < 0.68)
           put(
-            T_.mnt(v, pk(r, ["slate", "violet", "slate", "brown"]), r() < 0.3 ? 1 : 0),
+            T_.mnt(
+              v,
+              pk(r, [
+                "slate",
+                "violet",
+                "slate",
+                "brown",
+              ]),
+              r() < 0.3 ? 1 : 0,
+            ),
             x,
             y,
             k * (l <= 1 ? 1.25 : 1.05),
             "mnt",
           );
-        else if (p < 0.8) put(T_.crag(v, pk(r, ["slate", "brown"])), x, y, k, "mnt");
-        else if (p < 0.9) put(T_.pine(v, pk(r, ["dark", "blue"])), x, y, k * 0.9, "tree");
+        else if (p < 0.8)
+          put(
+            T_.crag(
+              v,
+              pk(r, [
+                "slate",
+                "brown",
+              ]),
+            ),
+            x,
+            y,
+            k,
+            "mnt",
+          );
+        else if (p < 0.9)
+          put(
+            T_.pine(
+              v,
+              pk(r, [
+                "dark",
+                "blue",
+              ]),
+            ),
+            x,
+            y,
+            k * 0.9,
+            "tree",
+          );
         else if (l >= 3) put(T_.rock(v, "slate"), x, y, k * 0.8, "rock");
         break;
       }
@@ -844,7 +1258,12 @@ window.QWorldArt = (() => {
             y,
             1,
             prop("reeds", v % 4, (q) => A.reeds(q, 0, 0, 1)),
-            [x - 14, y - 26, x + 14, y + 2],
+            [
+              x - 14,
+              y - 26,
+              x + 14,
+              y + 2,
+            ],
           );
         break;
       }
@@ -855,7 +1274,12 @@ window.QWorldArt = (() => {
           const w = sp * (0.4 + r() * 0.4),
             o = {};
           flat({
-            bb: [x - w, y - w * 0.4, x + w, y + 4],
+            bb: [
+              x - w,
+              y - w * 0.4,
+              x + w,
+              y + 4,
+            ],
             kind: "ground",
             p: (g, L) => {
               stroke(
@@ -895,13 +1319,21 @@ window.QWorldArt = (() => {
           let px = x - w,
             py = y;
           for (let i = 0; i < 5; i++) {
-            pts.push([px, py]);
+            pts.push([
+              px,
+              py,
+            ]);
             px += w * 0.4;
             py += (r() - 0.5) * w * 0.5;
           }
           const o = {};
           flat({
-            bb: [x - w, y - w, x + w, y + w],
+            bb: [
+              x - w,
+              y - w,
+              x + w,
+              y + w,
+            ],
             kind: "ground",
             p: (g, L) => {
               const q = path(o, "p", smooth(pts));
@@ -916,7 +1348,12 @@ window.QWorldArt = (() => {
             y,
             0.9,
             prop("tomb", v % 6, (q) => A.tomb(q, 0, 0, 1)),
-            [x - 14, y - 26, x + 14, y + 4],
+            [
+              x - 14,
+              y - 26,
+              x + 14,
+              y + 4,
+            ],
           );
         break;
       }
@@ -929,7 +1366,12 @@ window.QWorldArt = (() => {
             y,
             l >= 3 ? 1 : 1.6,
             prop("ruin", v % 6, (q) => (q() < 0.5 ? A.ruinWall : A.column)(q, 0, 0, 1)),
-            [x - 80, y - 60, x + 80, y + 4],
+            [
+              x - 80,
+              y - 60,
+              x + 80,
+              y + 4,
+            ],
           );
         else if (p < 0.55) put(T_.rock(v, "brown"), x, y, k * 0.8, "rock");
         break;
@@ -941,11 +1383,21 @@ window.QWorldArt = (() => {
     const w = sp * (0.7 + r() * 0.5),
       h = w * (0.45 + r() * 0.2),
       rot = f1((r() - 0.5) * 24),
-      col = pk(r, ["#e2c86a", "#b8c870", "#d8b46a", "#c8d07a"]);
+      col = pk(r, [
+        "#e2c86a",
+        "#b8c870",
+        "#d8b46a",
+        "#c8d07a",
+      ]);
     const o = {},
       a = (rot * Math.PI) / 180;
     c.ground.push({
-      bb: [x - w, y - w, x + w, y + w],
+      bb: [
+        x - w,
+        y - w,
+        x + w,
+        y + w,
+      ],
       kind: "ground",
       p: (g, L) => {
         g.save();
@@ -974,7 +1426,12 @@ window.QWorldArt = (() => {
       pts = A.blob(r, x, y, rx, ry, 9, 0.2);
     const o = {};
     c.ground.push({
-      bb: [x - rx, y - ry, x + rx, y + ry],
+      bb: [
+        x - rx,
+        y - ry,
+        x + rx,
+        y + ry,
+      ],
       kind: "ground",
       p: (g, L) => {
         const q = path(o, "p", smooth(pts, true));
@@ -992,7 +1449,12 @@ window.QWorldArt = (() => {
 
   function village(c, l, x, y, r, t) {
     if (r() < 0.55) return;
-    const roof = pk(r, ["#b5533c", "#8a5a3a", "#6a6a8a", "#a8743c"]),
+    const roof = pk(r, [
+        "#b5533c",
+        "#8a5a3a",
+        "#6a6a8a",
+        "#a8743c",
+      ]),
       s = l === 4 ? 0.8 : 1.2;
     const wall = t.biome === "ice" ? "#f0f4f8" : "#ead9b8";
     stampG(
@@ -1001,16 +1463,25 @@ window.QWorldArt = (() => {
       y,
       s,
       prop("house" + roof + wall, 0, () => A.one(0, 0, A.house(0, 0, 1, roof, wall))),
-      [x - 30, y - 40, x + 30, y + 4],
+      [
+        x - 30,
+        y - 40,
+        x + 30,
+        y + 4,
+      ],
     );
   }
 
   function site(t, tw) {
     const r = rng(A.hash(t.id + "#site")),
       roof =
-        { ice: "#5a6a8a", ash: "#5a3a3a", desert: "#c48a4a", swamp: "#6a5a3a", coast: "#3a6a9a" }[
-          t.biome
-        ] || "#b5533c",
+        {
+          ice: "#5a6a8a",
+          ash: "#5a3a3a",
+          desert: "#c48a4a",
+          swamp: "#6a5a3a",
+          coast: "#3a6a9a",
+        }[t.biome] || "#b5533c",
       wall = t.biome === "ice" ? "#f0f4f8" : t.biome === "desert" ? "#f0dcae" : "#ead9b8";
     const O = (w) =>
       `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
@@ -1020,7 +1491,10 @@ window.QWorldArt = (() => {
         pts = [];
       for (let i = 0; i < 9; i++) {
         const a = Math.PI + (i / 8) * Math.PI;
-        pts.push([Math.cos(a) * R, Math.sin(a) * R * 0.42 - 10]);
+        pts.push([
+          Math.cos(a) * R,
+          Math.sin(a) * R * 0.42 - 10,
+        ]);
       }
       let s = `<g transform="translate(${tw.x} ${tw.y})"><ellipse cx="0" cy="10" rx="${R + 20}" ry="${R * 0.5}" fill="#000" opacity=".12"/>`;
       s += `<path d="M${-R} -10 Q0 ${R * 0.62} ${R} -10" fill="#c8bca0" ${O(7)}/>`;
@@ -1033,27 +1507,59 @@ window.QWorldArt = (() => {
       s += `<path d="${pts.map((p, i) => (i ? "L" : "M") + f1(p[0]) + " " + f1(p[1] + 40)).join("")}" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="${pts.map((p, i) => (i ? "L" : "M") + f1(p[0]) + " " + f1(p[1] + 40)).join("")}" fill="none" stroke="#b8b0a0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`;
       s += `<path d="M${-R} 30 Q0 ${R * 0.75} ${R} 30" fill="none" stroke="${INK}" stroke-width="22" stroke-linecap="round"/><path d="M${-R} 30 Q0 ${R * 0.75} ${R} 30" fill="none" stroke="#b8b0a0" stroke-width="12" stroke-linecap="round"/>`;
       for (const [x, y] of [
-        [-R, 30],
-        [R, 30],
-        [-R * 0.55, 70],
-        [R * 0.55, 70],
-        [0, 84],
+        [
+          -R,
+          30,
+        ],
+        [
+          R,
+          30,
+        ],
+        [
+          -R * 0.55,
+          70,
+        ],
+        [
+          R * 0.55,
+          70,
+        ],
+        [
+          0,
+          84,
+        ],
       ])
         s += `<rect x="${f1(x - 15)}" y="${f1(y - 44)}" width="30" height="50" fill="#b8b0a0" ${O(6)}/><path d="M${f1(x - 19)} ${f1(y - 44)} L${f1(x)} ${f1(y - 70)} L${f1(x + 19)} ${f1(y - 44)} Z" fill="${roof}" ${O(6)}/>`;
       return {
         s:
           s.replace(`translate(${tw.x} ${tw.y})`, `translate(${tw.x} ${tw.y}) scale(1.4)`) + "</g>",
-        bb: [(-R - 30) * 1.4, -300, (R + 30) * 1.4, 140],
+        bb: [
+          (-R - 30) * 1.4,
+          -300,
+          (R + 30) * 1.4,
+          140,
+        ],
       };
     }
     const k = tw.kind;
     if (k === "town") {
       let s = `<g transform="translate(${tw.x} ${tw.y})"><ellipse cx="0" cy="6" rx="90" ry="28" fill="#d8b878" fill-opacity=".6"/>`;
       const hs = [
-        [-34, 2],
-        [0, -14],
-        [32, 4],
-        [-6, 18],
+        [
+          -34,
+          2,
+        ],
+        [
+          0,
+          -14,
+        ],
+        [
+          32,
+          4,
+        ],
+        [
+          -6,
+          18,
+        ],
       ]
         .slice(0, 3 + (r() < 0.5 ? 1 : 0))
         .sort((a, b) => a[1] - b[1]);
@@ -1061,11 +1567,29 @@ window.QWorldArt = (() => {
         s += A.house(x * 1.3, y * 1.3, 2.0, r() < 0.7 ? roof : "#8a5a3a", wall);
       if (r() < 0.5)
         s += `<path d="M58 -10 V-74" ${O(5)}/><path d="M59 -72 L88 -63 L59 -54 Z" fill="#c8102e" ${O(4)}/>`;
-      return { s: s + "</g>", bb: [-100, -90, 100, 50] };
+      return {
+        s: s + "</g>",
+        bb: [
+          -100,
+          -90,
+          100,
+          50,
+        ],
+      };
     }
 
     if (TOWER_KINDS.has(k) && !t.lair && k !== "blacktower") return LMK.stones(tw, r);
-    return LMK[k] ? LMK[k](tw, r) : { s: "", bb: [0, 0, 0, 0] };
+    return LMK[k]
+      ? LMK[k](tw, r)
+      : {
+          s: "",
+          bb: [
+            0,
+            0,
+            0,
+            0,
+          ],
+        };
   }
 
   const G1 = (k, x, y, body) =>
@@ -1078,18 +1602,35 @@ window.QWorldArt = (() => {
         : kind === "skull"
           ? `<path d="M-220 0 Q-260 -300 -140 -420 Q0 -520 140 -420 Q260 -300 220 0 Z"/>`
           : `<path d="M-60 0 V-380 L-90 -400 V-460 H-40 V-520 L0 -560 L40 -520 V-460 H90 V-400 L60 -380 V0 Z"/>`;
-  const TOWER_KINDS = new Set(["tower", "spire", "citadel", "skull", "blacktower"]);
+  const TOWER_KINDS = new Set([
+    "tower",
+    "spire",
+    "citadel",
+    "skull",
+    "blacktower",
+  ]);
   function tower(tw, kind, k) {
     const ey = kind === "citadel" ? -380 : kind === "skull" ? -280 : kind === "spire" ? -520 : -470,
       ex = kind === "skull" ? 70 : 18;
     let s = `<ellipse cx="0" cy="0" rx="${kind === "citadel" ? 320 : 200}" ry="70" fill="#2a1a24" opacity=".35"/><g fill="#2e2638" stroke="${INK}" stroke-width="14" stroke-linejoin="round">${towerShape(kind)}</g>`;
     s += `<g fill="none" stroke="#4a4058" stroke-width="8">${kind === "skull" ? "" : `<path d="M-30 -60 H30 M-34 -160 H34 M-40 -260 H40"/>`}</g>`;
     s += `<ellipse cx="0" cy="${ey}" rx="${kind === "skull" ? 200 : 110}" ry="70" fill="#ff3a4a" opacity=".18"/><circle cx="${-ex}" cy="${ey}" r="${kind === "skull" ? 34 : 10}" fill="#ff3a4a"/><circle cx="${ex}" cy="${ey}" r="${kind === "skull" ? 34 : 10}" fill="#ff3a4a"/>`;
-    const h = { citadel: 470, skull: 520, spire: 710, tower: 570 }[kind] || 570,
+    const h =
+        {
+          citadel: 470,
+          skull: 520,
+          spire: 710,
+          tower: 570,
+        }[kind] || 570,
       w = kind === "citadel" ? 330 : 230;
     return {
       s: `<g data-tower="${tw.id}">${G1(k, tw.x, tw.y, s)}</g>`,
-      bb: [-w * k, -h * k, w * k, 80 * k],
+      bb: [
+        -w * k,
+        -h * k,
+        w * k,
+        80 * k,
+      ],
     };
   }
   const LMK = {
@@ -1108,7 +1649,12 @@ window.QWorldArt = (() => {
       };
       let s = `<ellipse cx="0" cy="40" rx="560" ry="200" fill="#d8c8a0" fill-opacity=".85" ${O(10)}/>`;
       s += ring(520, 170, 20, 26).replace(/<rect[^>]*\/><path[^>]*\/>/g, (m, i) => m);
-      const roofs = ["#b5533c", "#3a5a8a", "#8a5a3a", "#a8743c"];
+      const roofs = [
+        "#b5533c",
+        "#3a5a8a",
+        "#8a5a3a",
+        "#a8743c",
+      ];
       for (let i = 0; i < 22; i++) {
         const a = (i / 22) * Math.PI * 2,
           rr = 300 + (i % 3) * 50,
@@ -1120,16 +1666,38 @@ window.QWorldArt = (() => {
       s += ring(260, 90, -20, 22);
       s += `<path d="M-200 -40 V-210 H200 V-40 Z" fill="#e8dcc0" ${O(12)}/><path d="M-200 -210 H200" ${O(8)}/>`;
       for (const [x, r0] of [
-        [-130, 60],
-        [130, 60],
-        [0, 100],
+        [
+          -130,
+          60,
+        ],
+        [
+          130,
+          60,
+        ],
+        [
+          0,
+          100,
+        ],
       ])
         s += `<path d="M${x - r0} -210 Q${x - r0} ${-210 - r0 * 1.5} ${x} ${-210 - r0 * 1.9} Q${x + r0} ${-210 - r0 * 1.5} ${x + r0} -210 Z" fill="#e8b84a" ${O(12)}/><path d="M${x + r0 * 0.15} ${-210 - r0 * 1.8} Q${x + r0 * 0.9} ${-210 - r0 * 1.3} ${x + r0 * 0.85} -214" stroke="#fff0b0" stroke-width="10" fill="none" stroke-linecap="round"/>`;
       s += `<path d="M0 -400 V-560" ${O(12)}/><path d="M4 -556 L110 -526 L4 -496 Z" fill="#c8102e" ${O(10)}/><circle cx="0" cy="-408" r="18" fill="#e8b84a" ${O(8)}/>`;
-      for (const x of [-150, -60, 60, 150])
+      for (const x of [
+        -150,
+        -60,
+        60,
+        150,
+      ])
         s += `<rect x="${x - 14}" y="-170" width="28" height="56" rx="14" fill="#3a3046"/>`;
       s += `<path d="M-50 -40 V-120 Q0 -170 50 -120 V-40 Z" fill="#3a3046" ${O(10)}/>`;
-      return { s: G1(1, tw.x, tw.y, s), bb: [-600, -580, 600, 260] };
+      return {
+        s: G1(1, tw.x, tw.y, s),
+        bb: [
+          -600,
+          -580,
+          600,
+          260,
+        ],
+      };
     },
     spire: (tw) => tower(tw, "spire", 1.1),
     citadel: (tw) => tower(tw, "citadel", 1.15),
@@ -1144,7 +1712,12 @@ window.QWorldArt = (() => {
       s += `<ellipse cx="0" cy="-640" rx="120" ry="60" fill="#ff3a4a" opacity=".2"/><circle cx="-22" cy="-640" r="12" fill="#ff3a4a"/><circle cx="22" cy="-640" r="12" fill="#ff3a4a"/>`;
       return {
         s: `<g data-tower="${tw.id}">${G1(0.85, tw.x, tw.y, s)}</g>`,
-        bb: [-260, -700, 260, 80],
+        bb: [
+          -260,
+          -700,
+          260,
+          80,
+        ],
       };
     },
 
@@ -1154,39 +1727,105 @@ window.QWorldArt = (() => {
       for (let i = 0; i < 7; i++) {
         const a = (Math.PI * 2 * i) / 7 + 0.3,
           h = 70 + r() * 50;
-        st.push([Math.cos(a) * 170, Math.sin(a) * 52 - 6, h]);
+        st.push([
+          Math.cos(a) * 170,
+          Math.sin(a) * 52 - 6,
+          h,
+        ]);
       }
       st.sort((a, b) => a[1] - b[1]);
       for (const [x, y, h] of st)
         s += `<path d="M${f1(x - 20)} ${f1(y)} L${f1(x - 15)} ${f1(y - h)} Q${f1(x)} ${f1(y - h - 16)} ${f1(x + 15)} ${f1(y - h)} L${f1(x + 20)} ${f1(y)} Z" fill="#8a8494" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/><path d="M${f1(x - 4)} ${f1(y - h * 0.65)} l8 -10 l-8 -10" stroke="#ff4a3a" stroke-width="5" fill="none" stroke-linecap="round"/>`;
       s += `<path d="M-46 -2 V-34 H46 V-2 Z" fill="#6a6474" stroke="${INK}" stroke-width="9" stroke-linejoin="round"/><circle cx="0" cy="-46" r="12" fill="#ff3a4a"/>`;
-      return { s: G1(1.1, tw.x, tw.y, s), bb: [-260, -220, 260, 100] };
+      return {
+        s: G1(1.1, tw.x, tw.y, s),
+        bb: [
+          -260,
+          -220,
+          260,
+          100,
+        ],
+      };
     },
 
     fair: (tw) => {
       let s = "";
-      const cols = ["#c8102e", "#e8a33a", "#6a8ac8", "#8a4ac8", "#3a9a5a"];
+      const cols = [
+        "#c8102e",
+        "#e8a33a",
+        "#6a8ac8",
+        "#8a4ac8",
+        "#3a9a5a",
+      ];
       [
-        [-60, -10],
-        [10, -30],
-        [70, 0],
-        [-20, 30],
-        [50, 40],
+        [
+          -60,
+          -10,
+        ],
+        [
+          10,
+          -30,
+        ],
+        [
+          70,
+          0,
+        ],
+        [
+          -20,
+          30,
+        ],
+        [
+          50,
+          40,
+        ],
       ].forEach(([x, y], i) => {
         s += A.tent(x, y, cols[i]);
       });
-      return { s: G1(1.4, tw.x, tw.y, s), bb: [-140, -90, 140, 80] };
+      return {
+        s: G1(1.4, tw.x, tw.y, s),
+        bb: [
+          -140,
+          -90,
+          140,
+          80,
+        ],
+      };
     },
     worldtree: (tw) => {
       const s =
         `<path d="M-200 0 Q-120 -900 -40 -1500 L40 -1500 Q120 -900 220 0 Z" fill="#6b4a32" stroke="${INK}" stroke-width="24"/><path d="M40 -1500 Q120 -900 220 0 H60 Q40 -700 20 -1500 Z" fill="#553a26"/>` +
         `<path d="M-320 20 Q-200 -40 -60 0 M320 20 Q200 -40 60 0 M-240 30 Q-300 60 -380 40" stroke="${INK}" stroke-width="24" fill="none"/>` +
         [
-          [0, -1900, 900, 560],
-          [-620, -1500, 560, 380],
-          [620, -1500, 560, 380],
-          [-300, -2300, 600, 380],
-          [380, -2300, 560, 360],
+          [
+            0,
+            -1900,
+            900,
+            560,
+          ],
+          [
+            -620,
+            -1500,
+            560,
+            380,
+          ],
+          [
+            620,
+            -1500,
+            560,
+            380,
+          ],
+          [
+            -300,
+            -2300,
+            600,
+            380,
+          ],
+          [
+            380,
+            -2300,
+            560,
+            360,
+          ],
         ]
           .map(
             ([x, y, rx, ry]) =>
@@ -1194,11 +1833,36 @@ window.QWorldArt = (() => {
           )
           .join("") +
         [
-          [0, -1950, 760, 440],
-          [-640, -1540, 440, 300],
-          [600, -1540, 440, 300],
-          [-300, -2340, 480, 300],
-          [380, -2330, 440, 280],
+          [
+            0,
+            -1950,
+            760,
+            440,
+          ],
+          [
+            -640,
+            -1540,
+            440,
+            300,
+          ],
+          [
+            600,
+            -1540,
+            440,
+            300,
+          ],
+          [
+            -300,
+            -2340,
+            480,
+            300,
+          ],
+          [
+            380,
+            -2330,
+            440,
+            280,
+          ],
         ]
           .map(
             ([x, y, rx, ry]) =>
@@ -1207,25 +1871,57 @@ window.QWorldArt = (() => {
           .join("") +
         `<ellipse cx="-160" cy="-2080" rx="380" ry="190" fill="#8cc47a" opacity=".8"/>` +
         [
-          [-300, -1800],
-          [200, -2100],
-          [400, -1600],
-          [-500, -1450],
-          [0, -2400],
-          [600, -1900],
-          [-700, -1700],
+          [
+            -300,
+            -1800,
+          ],
+          [
+            200,
+            -2100,
+          ],
+          [
+            400,
+            -1600,
+          ],
+          [
+            -500,
+            -1450,
+          ],
+          [
+            0,
+            -2400,
+          ],
+          [
+            600,
+            -1900,
+          ],
+          [
+            -700,
+            -1700,
+          ],
         ]
           .map(
             ([x, y]) =>
               `<circle cx="${x}" cy="${y}" r="44" fill="#ffe08a" stroke="${INK}" stroke-width="8"/>`,
           )
           .join("");
-      return { s: G1(0.62, tw.x, tw.y, s), bb: [-1500 * 0.62, -2700 * 0.62, 1500 * 0.62, 60] };
+      return {
+        s: G1(0.62, tw.x, tw.y, s),
+        bb: [
+          -1500 * 0.62,
+          -2700 * 0.62,
+          1500 * 0.62,
+          60,
+        ],
+      };
     },
     volcano: (tw) => {
       A.begin();
       const r = rng(77);
-      A.mountain(r, 0, 0, 30, ROCKP.doom, { single: true, allSnow: true });
+      A.mountain(r, 0, 0, 30, ROCKP.doom, {
+        single: true,
+        allSnow: true,
+      });
       for (let i = 0; i < 6; i++)
         A.mountain(r, (r() - 0.5) * 2600, 120 + r() * 300, 8 + r() * 5, ROCKP.doom);
       const o = A.take();
@@ -1237,16 +1933,36 @@ window.QWorldArt = (() => {
         );
       s += `<path d="M-60 -1700 Q-140 -1200 -260 -700 Q-300 -400 -420 -120" stroke="#2a1a1a" stroke-width="70" fill="none" stroke-linecap="round"/><path d="M-60 -1700 Q-140 -1200 -260 -700 Q-300 -400 -420 -120" stroke="#ff7a3a" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M40 -1650 Q160 -1100 220 -600" stroke="#2a1a1a" stroke-width="56" fill="none" stroke-linecap="round"/><path d="M40 -1650 Q160 -1100 220 -600" stroke="#ffc94d" stroke-width="24" fill="none" stroke-linecap="round"/>`;
       s += [
-        [0, -2050, 260],
-        [-180, -2350, 340],
-        [120, -2700, 420],
+        [
+          0,
+          -2050,
+          260,
+        ],
+        [
+          -180,
+          -2350,
+          340,
+        ],
+        [
+          120,
+          -2700,
+          420,
+        ],
       ]
         .map(
           ([x, y, rr], i) =>
             `<circle cx="${x}" cy="${y}" r="${rr}" fill="#5a4a52" stroke="${INK}" stroke-width="14" opacity="${0.9 - i * 0.2}"/>`,
         )
         .join("");
-      return { s: G1(0.9, tw.x, tw.y, s), bb: [-1500, -2700, 1500, 500] };
+      return {
+        s: G1(0.9, tw.x, tw.y, s),
+        bb: [
+          -1500,
+          -2700,
+          1500,
+          500,
+        ],
+      };
     },
     burnt: (tw, r) => {
       let c = "";
@@ -1255,7 +1971,14 @@ window.QWorldArt = (() => {
           y = (r() - 0.5) * 520,
           w = 60 + r() * 120,
           h = 60 + r() * 220;
-        c += `<path d="M${f1(x)} ${f1(y)} v${f1(-h)} l${f1(w * 0.3)} ${f1(-20 - r() * 40)} l${f1(w * 0.3)} ${f1(30)} l${f1(w * 0.4)} -10 v${f1(h)} Z" fill="${pk(r, ["#b8ae9c", "#9a8e7e", "#c4b8a4"])}" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/><rect x="${f1(x + w * 0.35)}" y="${f1(y - h * 0.6)}" width="${f1(w * 0.25)}" height="${f1(h * 0.25)}" fill="#2a2236"/>`;
+        c += `<path d="M${f1(x)} ${f1(y)} v${f1(-h)} l${f1(w * 0.3)} ${f1(-20 - r() * 40)} l${f1(w * 0.3)} ${f1(30)} l${f1(w * 0.4)} -10 v${f1(h)} Z" fill="${pk(
+          r,
+          [
+            "#b8ae9c",
+            "#9a8e7e",
+            "#c4b8a4",
+          ],
+        )}" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/><rect x="${f1(x + w * 0.35)}" y="${f1(y - h * 0.6)}" width="${f1(w * 0.25)}" height="${f1(h * 0.25)}" fill="#2a2236"/>`;
       }
       for (let i = 0; i < 6; i++) {
         const x = (r() - 0.5) * 1100,
@@ -1264,15 +1987,32 @@ window.QWorldArt = (() => {
       }
       return {
         s: `<g transform="translate(${tw.x} ${tw.y})"><ellipse cx="0" cy="40" rx="760" ry="330" fill="#5a4a44" opacity=".45"/>${c}</g>`,
-        bb: [-780, -560, 780, 380],
+        bb: [
+          -780,
+          -560,
+          780,
+          380,
+        ],
       };
     },
     pyramids: (tw) => {
       let s = "";
       for (const [x, y, k] of [
-        [-500, 100, 0.6],
-        [400, -80, 0.75],
-        [0, 0, 1],
+        [
+          -500,
+          100,
+          0.6,
+        ],
+        [
+          400,
+          -80,
+          0.75,
+        ],
+        [
+          0,
+          0,
+          1,
+        ],
       ])
         s += G1(
           k,
@@ -1280,7 +2020,15 @@ window.QWorldArt = (() => {
           y,
           `<path d="M-400 0 L0 -420 L400 0 Z" fill="#d8b46a" stroke="${INK}" stroke-width="16" stroke-linejoin="round"/><path d="M0 -420 L400 0 H120 Z" fill="#a8844a"/><path d="M-250 -150 H250 M-140 -270 H140" stroke="${INK}" stroke-width="6" opacity=".3"/>`,
         );
-      return { s: G1(1, tw.x, tw.y, s), bb: [-760, -440, 720, 120] };
+      return {
+        s: G1(1, tw.x, tw.y, s),
+        bb: [
+          -760,
+          -440,
+          720,
+          120,
+        ],
+      };
     },
     bones: (tw) => ({
       s: G1(
@@ -1288,13 +2036,20 @@ window.QWorldArt = (() => {
         tw.x,
         tw.y,
         Array.from(
-          { length: 9 },
+          {
+            length: 9,
+          },
           (_, i) =>
             `<path d="M${-500 + i * 120} 0 Q${-480 + i * 120} -260 ${-420 + i * 120} -300" stroke="${INK}" stroke-width="58" fill="none" stroke-linecap="round"/><path d="M${-500 + i * 120} 0 Q${-480 + i * 120} -260 ${-420 + i * 120} -300" stroke="#f0e6d0" stroke-width="40" fill="none" stroke-linecap="round"/>`,
         ).join("") +
           `<path d="M-620 0 H520" stroke="${INK}" stroke-width="68" stroke-linecap="round"/><path d="M-620 0 H520" stroke="#f0e6d0" stroke-width="50" stroke-linecap="round"/><ellipse cx="640" cy="-60" rx="160" ry="110" fill="#f0e6d0" stroke="${INK}" stroke-width="12"/><circle cx="600" cy="-80" r="26" fill="${INK}"/>`,
       ),
-      bb: [-660, -330, 820, 60],
+      bb: [
+        -660,
+        -330,
+        820,
+        60,
+      ],
     }),
     abyss: (tw) => ({
       s: G1(
@@ -1303,7 +2058,12 @@ window.QWorldArt = (() => {
         tw.y,
         `<path d="M0 0 l300 -120 l200 160 l340 -200 l260 120 l420 -160 l-380 260 l-260 -60 l-320 200 l-260 -120 Z" fill="#1a0e18" stroke="${INK}" stroke-width="18" stroke-linejoin="round"/><path d="M100 -40 l1600 -220" stroke="#ff4a3a" stroke-width="30" opacity=".6"/><path d="M60 0 l300 -110 l200 150 l340 -190 l260 110" stroke="#ff7a3a" stroke-width="10" fill="none" stroke-opacity=".7"/>`,
       ),
-      bb: [-700, -340, 900, 220],
+      bb: [
+        -700,
+        -340,
+        900,
+        220,
+      ],
     }),
   };
 
@@ -1340,11 +2100,22 @@ window.QWorldArt = (() => {
       s += `<rect x="${x}" y="-82" width="17" height="22" fill="${x < 30 ? ST : SD}" ${O(8)}/>`;
     s += `<path d="M-170 44 Q-130 40 -84 40 V6 Q-130 6 -170 2 Z M170 44 Q130 40 84 40 V6 Q130 6 170 2 Z" fill="#c8a870" ${O(5)}/><path d="M-160 24 H-96 M96 24 H160" stroke="${INK}" stroke-width="4" stroke-dasharray="6 14" stroke-opacity=".5"/>`;
     s += `<path d="M-84 40 V-8 Q-84 -30 -64 -30 H64 Q84 -30 84 -8 V40 Z" fill="#2a2236" fill-opacity=".85"/><path d="M-84 40 V6 H84 V40 Z" fill="#c8a870" fill-opacity=".55"/>`;
-    for (const sd of [-1, 1])
+    for (const sd of [
+      -1,
+      1,
+    ])
       s += `<path d="M${sd * 84} 40 V-8 Q${sd * 84} -30 ${sd * 64} -30" fill="none" ${O(9)}/><path d="M${sd * 90} -22 V40 M${sd * 78} -28 V40 M${sd * 96} 0 H${sd * 72} M${sd * 96} 22 H${sd * 72}" stroke="#9a8a6a" stroke-width="5"/>`;
     s += `<path d="M-92 -60 H92 V-50 H-92 Z" fill="${ST}" ${O(7)}/>`;
     s += tower(260, 44, 90, false);
-    return { s, bb: [-180, -420, 180, 280] };
+    return {
+      s,
+      bb: [
+        -180,
+        -420,
+        180,
+        280,
+      ],
+    };
   }
   function gateSvg(vert) {
     if (vert) return gateSideSvg();
@@ -1352,7 +2123,10 @@ window.QWorldArt = (() => {
       `stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
     let s = `<ellipse cx="0" cy="8" rx="300" ry="60" fill="#2a1a24" fill-opacity=".3"/>`;
     if (!vert)
-      for (const sd of [-1, 1]) {
+      for (const sd of [
+        -1,
+        1,
+      ]) {
         const x0 = sd * 110,
           x1 = sd * 280;
         s += `<path d="M${x0} 0 V-90 H${x1} V0 Z" fill="#b8b0a0" ${O(10)}/>`;
@@ -1360,7 +2134,10 @@ window.QWorldArt = (() => {
           s += `<rect x="${x + 4}" y="-112" width="20" height="24" fill="#b8b0a0" ${O(8)}/>`;
         s += `<path d="M${x0} -45 H${x1} M${x0} -20 H${x1}" stroke="${INK}" stroke-width="4" stroke-opacity=".3"/>`;
       }
-    for (const sd of [-1, 1]) {
+    for (const sd of [
+      -1,
+      1,
+    ]) {
       const cx = sd * 92;
       s += `<rect x="${cx - 42}" y="-230" width="84" height="230" fill="#c8c0ae" ${O(11)}/><path d="M${cx + 4} -230 H${cx + 42} V0 H${cx + 4} Z" fill="#a8a090"/>`;
       s += `<path d="M${cx - 54} -230 L${cx} -320 L${cx + 54} -230 Z" fill="#6a4a5a" ${O(11)}/><path d="M${cx} -320 V-380" ${O(8)}/><path d="M${cx + 2} -378 L${cx + 52} -362 L${cx + 2} -346 Z" fill="#c8102e" ${O(7)}/>`;
@@ -1369,25 +2146,68 @@ window.QWorldArt = (() => {
     s += `<path d="M-50 0 V-150 H50 V0 Z" fill="#b8b0a0" ${O(11)}/><path d="M-34 0 V-96 Q0 -138 34 -96 V0 Z" fill="#3a3046" ${O(8)}/>`;
     s += `<path d="M-26 -100 V0 M-9 -116 V0 M9 -116 V0 M26 -100 V0 M-34 -70 H34 M-34 -40 H34 M-34 -12 H34" stroke="#9a8a6a" stroke-width="6"/>`;
     s += `<path d="M-60 -150 H60 V-176 H-60 Z" fill="#c8c0ae" ${O(9)}/>`;
-    return { s, bb: vert ? [-150, -390, 150, 70] : [-300, -390, 300, 70] };
+    return {
+      s,
+      bb: vert
+        ? [
+            -150,
+            -390,
+            150,
+            70,
+          ]
+        : [
+            -300,
+            -390,
+            300,
+            70,
+          ],
+    };
   }
   function extras() {
     EXTRA.length = 0;
     const add = (x, y, bb, s, k) =>
-      EXTRA.push({ x, y, bb: [x + bb[0], y + bb[1], x + bb[2], y + bb[3]], s, k });
+      EXTRA.push({
+        x,
+        y,
+        bb: [
+          x + bb[0],
+          y + bb[1],
+          x + bb[2],
+          y + bb[3],
+        ],
+        s,
+        k,
+      });
     for (const gt of W.gates || []) {
       const g0 = gateSvg(gt.vert);
       add(gt.x, gt.y, g0.bb, G1(1, gt.x, gt.y, g0.s));
     }
     for (const [x, y, k] of [
-      [17200, 600, 1],
-      [16400, 300, 0.6],
-      [18100, 1000, 0.7],
+      [
+        17200,
+        600,
+        1,
+      ],
+      [
+        16400,
+        300,
+        0.6,
+      ],
+      [
+        18100,
+        1000,
+        0.7,
+      ],
     ])
       add(
         x,
         y,
-        [-380 * k, -80 * k, 380 * k, 440 * k],
+        [
+          -380 * k,
+          -80 * k,
+          380 * k,
+          440 * k,
+        ],
         G1(
           k,
           x,
@@ -1398,7 +2218,12 @@ window.QWorldArt = (() => {
     add(
       700,
       9000,
-      [-560, -320, 520, 60],
+      [
+        -560,
+        -320,
+        520,
+        60,
+      ],
       G1(
         1,
         700,
@@ -1409,13 +2234,20 @@ window.QWorldArt = (() => {
     add(
       8000,
       11200,
-      [-500, -300, 500, 300],
+      [
+        -500,
+        -300,
+        500,
+        300,
+      ],
       G1(
         1,
         8000,
         11200,
         Array.from(
-          { length: 5 },
+          {
+            length: 5,
+          },
           (_, i) =>
             `<ellipse rx="${80 + i * 80}" ry="${40 + i * 40}" fill="none" stroke="#b4cee0" stroke-width="20" opacity="${0.9 - i * 0.15}" transform="rotate(${i * 25})"/>`,
         ).join(""),
@@ -1445,7 +2277,12 @@ window.QWorldArt = (() => {
       fills +
       `<clipPath id="gl">${W.T.map((t) => `<path d="${t.dL[L]}" fill-rule="evenodd"/>`).join("")}</clipPath><filter id="gb" filterUnits="userSpaceOnUse" x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}"><feGaussianBlur stdDeviation="260"/></filter>` +
       `<g clip-path="url(#gl)"><g filter="url(#gb)">${fills}</g></g></svg>`;
-    return { svg: s, w, h, vb };
+    return {
+      svg: s,
+      w,
+      h,
+      vb,
+    };
   }
 
   const pathOf = (o, L, d) =>
@@ -1453,7 +2290,12 @@ window.QWorldArt = (() => {
   function paintBase(g, L, bb) {
     const iw = INKW[L],
       pad = 200,
-      big = [bb[0] - pad, bb[1] - pad, bb[2] + pad, bb[3] + pad];
+      big = [
+        bb[0] - pad,
+        bb[1] - pad,
+        bb[2] + pad,
+        bb[3] + pad,
+      ];
     for (const c of W.chains)
       if (c.coast && hit(c.bb, big))
         stroke(g, pathOf(c, L, c.dL[L]), "#e2d39a", Math.max(64, iw * 3.6));
@@ -1467,7 +2309,12 @@ window.QWorldArt = (() => {
   }
   function paintLines(g, L, bb) {
     const iw = INKW[L],
-      big = [bb[0] - 50, bb[1] - 50, bb[2] + 50, bb[3] + 50];
+      big = [
+        bb[0] - 50,
+        bb[1] - 50,
+        bb[2] + 50,
+        bb[3] + 50,
+      ];
     for (const c of W.chains)
       if (c.coast && hit(c.bb, big)) stroke(g, pathOf(c, L, c.dL[L]), INK, iw * 1.3);
 
@@ -1491,13 +2338,33 @@ window.QWorldArt = (() => {
             dy = b[1] - a[1],
             len = Math.hypot(dx, dy) || 1,
             w = (R.w[0] + ((R.w[1] - R.w[0]) * i) / (n - 1)) / 2;
-          Lft.push([R.p[i][0] - (dy / len) * w, R.p[i][1] + (dx / len) * w]);
-          Rgt.push([R.p[i][0] + (dy / len) * w, R.p[i][1] - (dx / len) * w]);
+          Lft.push([
+            R.p[i][0] - (dy / len) * w,
+            R.p[i][1] + (dx / len) * w,
+          ]);
+          Rgt.push([
+            R.p[i][0] + (dy / len) * w,
+            R.p[i][1] - (dx / len) * w,
+          ]);
         }
         R.poly = new Path2D(
-          "M" + [...Lft, ...Rgt.reverse()].map(([x, y]) => `${f1(x)} ${f1(y)}`).join("L") + "Z",
+          "M" +
+            [
+              ...Lft,
+              ...Rgt.reverse(),
+            ]
+              .map(([x, y]) => `${f1(x)} ${f1(y)}`)
+              .join("L") +
+            "Z",
         );
-        R.mid = new Path2D(lineD(R.p.map(([x, y]) => [f1(x), f1(y)])));
+        R.mid = new Path2D(
+          lineD(
+            R.p.map(([x, y]) => [
+              f1(x),
+              f1(y),
+            ]),
+          ),
+        );
       }
       fill(g, R.poly, "#c8b878", 0.7);
       stroke(g, R.poly, "#c8b878", Math.max(24, iw * 4), 0.7);
@@ -1505,7 +2372,10 @@ window.QWorldArt = (() => {
       stroke(g, R.poly, INK, iw);
       if (L >= 1) {
         stroke(g, R.mid, A.WATER.d, R.w[0] * 0.35, 0.45);
-        g.setLineDash([iw * 5, iw * 12]);
+        g.setLineDash([
+          iw * 5,
+          iw * 12,
+        ]);
         stroke(g, R.mid, A.WATER.l, iw, 0.9);
         g.setLineDash([]);
       }
@@ -1517,20 +2387,31 @@ window.QWorldArt = (() => {
         const q = R.pp || (R.pp = new Path2D(smooth(R.p))),
           w = (R.main ? 1.5 : 1.1) * Math.max(iw * 2.4, 7);
         stroke(g, q, "#c8a870", w, 0.9);
-        g.setLineDash([iw * 1.2, iw * 4.5]);
+        g.setLineDash([
+          iw * 1.2,
+          iw * 4.5,
+        ]);
         stroke(g, q, INK, iw * 0.8, 0.6);
         g.setLineDash([]);
       }
   }
 
   const tileSize = (L) => TS / LV[L];
-  const tileCount = (L) => [Math.ceil(W.vb[2] / tileSize(L)), Math.ceil(W.vb[3] / tileSize(L))];
+  const tileCount = (L) => [
+    Math.ceil(W.vb[2] / tileSize(L)),
+    Math.ceil(W.vb[3] / tileSize(L)),
+  ];
 
   function tileSel(L, tx, ty) {
     const sz = tileSize(L),
       x0 = W.vb[0] + tx * sz,
       y0 = W.vb[1] + ty * sz,
-      bb = [x0, y0, x0 + sz, y0 + sz];
+      bb = [
+        x0,
+        y0,
+        x0 + sz,
+        y0 + sz,
+      ];
     const M = L <= 1 ? 1600 : 900;
     const groups = [],
       ground = [];
@@ -1549,18 +2430,48 @@ window.QWorldArt = (() => {
         }
     }
     groups.sort((a, b) => a.key - b.key);
-    return { L, sz, x0, y0, bb, groups, ground };
+    return {
+      L,
+      sz,
+      x0,
+      y0,
+      bb,
+      groups,
+      ground,
+    };
   }
   const head = (x0, y0, sz) =>
     `<svg xmlns="http://www.w3.org/2000/svg" width="${TS}" height="${TS}" viewBox="${x0} ${y0} ${sz} ${sz}">`;
 
   function tileParts(L, tx, ty) {
     const { sz, x0, y0, bb, groups, ground } = tileSel(L, tx, ty);
-    const ops = [["p", (g) => paintBase(g, L, bb)]],
+    const ops = [
+        [
+          "p",
+          (g) => paintBase(g, L, bb),
+        ],
+      ],
       raw = [];
     for (const it of ground)
-      ops.push(it.st ? ["s", it.st[0], it.st[1], it.st[2], it.st[3], 0] : ["p", it.p]);
-    ops.push(["p", (g) => paintLines(g, L, bb)]);
+      ops.push(
+        it.st
+          ? [
+              "s",
+              it.st[0],
+              it.st[1],
+              it.st[2],
+              it.st[3],
+              0,
+            ]
+          : [
+              "p",
+              it.p,
+            ],
+      );
+    ops.push([
+      "p",
+      (g) => paintLines(g, L, bb),
+    ]);
     for (const g of groups) {
       if (!g.m) {
         raw.push(typeof g.s === "function" ? g.s(L) : g.s);
@@ -1568,11 +2479,34 @@ window.QWorldArt = (() => {
       }
       if (g.kind === "site") {
         const x = g.m[0];
-        ops.push(["s", x.t, x.x, x.y, SITEK[L], 0]);
+        ops.push([
+          "s",
+          x.t,
+          x.x,
+          x.y,
+          SITEK[L],
+          0,
+        ]);
         continue;
       }
-      for (const x of g.m) ops.push(["s", x.t, x.x, x.y, x.k, 1]);
-      for (const x of g.m) ops.push(["s", x.t, x.x, x.y, x.k, 0]);
+      for (const x of g.m)
+        ops.push([
+          "s",
+          x.t,
+          x.x,
+          x.y,
+          x.k,
+          1,
+        ]);
+      for (const x of g.m)
+        ops.push([
+          "s",
+          x.t,
+          x.x,
+          x.y,
+          x.k,
+          0,
+        ]);
     }
     return {
       x0,
@@ -1594,7 +2528,14 @@ window.QWorldArt = (() => {
       rowH = 0,
       W0 = 0;
     for (const t of list)
-      for (const ol of t.ol ? [1, 0] : [0]) {
+      for (const ol of t.ol
+        ? [
+            1,
+            0,
+          ]
+        : [
+            0,
+          ]) {
         const w = Math.ceil((t.bb[2] - t.bb[0]) * sc) + pad * 2,
           h = Math.ceil((t.bb[3] - t.bb[1]) * sc) + pad * 2;
         if (x + w > 2048) {
@@ -1604,7 +2545,14 @@ window.QWorldArt = (() => {
         }
         const ox = -t.bb[0] * sc + pad,
           oy = -t.bb[1] * sc + pad;
-        cells.set(t.id + (ol ? "o" : "b"), [x, y, w, h, ox, oy]);
+        cells.set(t.id + (ol ? "o" : "b"), [
+          x,
+          y,
+          w,
+          h,
+          ox,
+          oy,
+        ]);
         parts.push(
           `<g transform="translate(${f1(x + ox)} ${f1(y + oy)}) scale(${sc})">${ol ? `<g fill="${INK}" stroke="${INK}" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round">${t.ol}</g>` : t.body}</g>`,
         );
@@ -1624,7 +2572,10 @@ window.QWorldArt = (() => {
   const FLAG = {
     w: 64,
     h: 92,
-    foot: [12, 88],
+    foot: [
+      12,
+      88,
+    ],
     pole: "M10.2 10 L13.8 10 L13.8 88 L10.2 88 Z",
     cloth:
       "M13.8 13 C22 9.5 30 16.5 39 13.5 C45 11.5 51 11 60 13 L53.5 27 L60 41 C51 39 45 39.5 39 41.5 C30 44.5 22 37.5 13.8 41 Z",
@@ -1641,7 +2592,13 @@ window.QWorldArt = (() => {
       f = (v) => Math.max(0, Math.min(255, Math.round(v * k)));
     return (
       "#" +
-      [n >> 16, (n >> 8) & 255, n & 255].map((v) => f(v).toString(16).padStart(2, "0")).join("")
+      [
+        n >> 16,
+        (n >> 8) & 255,
+        n & 255,
+      ]
+        .map((v) => f(v).toString(16).padStart(2, "0"))
+        .join("")
     );
   };
   const flagColor = (c) => (/^#[0-9a-f]{6}$/i.test(String(c || "")) ? c : "#c8102e");
@@ -1674,7 +2631,17 @@ window.QWorldArt = (() => {
       c = flagColor(color);
     if (!FP)
       FP = Object.fromEntries(
-        ["pole", "cloth", "fold", "shine", "shield", "sword"].map((n) => [n, new Path2D(F[n])]),
+        [
+          "pole",
+          "cloth",
+          "fold",
+          "shine",
+          "shield",
+          "sword",
+        ].map((n) => [
+          n,
+          new Path2D(F[n]),
+        ]),
       );
     g.save();
     g.translate(x - F.foot[0] * k, y - F.foot[1] * k);
@@ -1728,19 +2695,50 @@ window.QWorldArt = (() => {
     worldtree: {
       k: 0.62,
       e: [
-        [0, -1900, 912, 572],
-        [-620, -1500, 572, 392],
-        [620, -1500, 572, 392],
-        [-300, -2300, 612, 392],
-        [380, -2300, 572, 372],
+        [
+          0,
+          -1900,
+          912,
+          572,
+        ],
+        [
+          -620,
+          -1500,
+          572,
+          392,
+        ],
+        [
+          620,
+          -1500,
+          572,
+          392,
+        ],
+        [
+          -300,
+          -2300,
+          612,
+          392,
+        ],
+        [
+          380,
+          -2300,
+          572,
+          372,
+        ],
       ],
-      d: ["M-212 6 Q-130 -900 -48 -1512 L48 -1512 Q130 -900 232 6 Z"],
+      d: [
+        "M-212 6 Q-130 -900 -48 -1512 L48 -1512 Q130 -900 232 6 Z",
+      ],
     },
   };
   const covers = () =>
     (W ? W.towns : [])
       .filter((tw) => COVER[tw.kind])
-      .map((tw) => ({ x: tw.x, y: tw.y, ...COVER[tw.kind] }));
+      .map((tw) => ({
+        x: tw.x,
+        y: tw.y,
+        ...COVER[tw.kind],
+      }));
   return {
     init,
     tileParts,

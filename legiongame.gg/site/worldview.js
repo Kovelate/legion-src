@@ -9,7 +9,14 @@ window.QWorldView = (() => {
 
   const FOG_A = 0.62,
     HID_A = 0.5;
-  const DANGER_RU = ["", "Спокойно", "Неспокойно", "Опасно", "Очень опасно", "Смертельно"];
+  const DANGER_RU = [
+    "",
+    "Спокойно",
+    "Неспокойно",
+    "Опасно",
+    "Очень опасно",
+    "Смертельно",
+  ];
 
   const money = (n) => {
     n = Math.max(0, Math.floor(+n || 0));
@@ -25,7 +32,14 @@ window.QWorldView = (() => {
   const esc = (s) =>
     String(s ?? "").replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const sstep = (a, b, x) => {
@@ -43,7 +57,10 @@ window.QWorldView = (() => {
   function regrowNote(i, now = Date.now()) {
     if (!i || i.regrowAt == null) return null;
     if (now < i.regrowAt)
-      return { state: "calm", text: `восстановится через ${leftRu(i.regrowAt - now)}` };
+      return {
+        state: "calm",
+        text: `восстановится через ${leftRu(i.regrowAt - now)}`,
+      };
     return {
       state: "restless",
       text: "Снова неспокойно — можно зачистить",
@@ -117,14 +134,30 @@ window.QWorldView = (() => {
       im = g.createImageData(N, N);
     const rnd = window.QArt.rng(424242),
       oct = [
-        [8, 0.5],
-        [16, 0.28],
-        [32, 0.14],
-        [64, 0.08],
+        [
+          8,
+          0.5,
+        ],
+        [
+          16,
+          0.28,
+        ],
+        [
+          32,
+          0.14,
+        ],
+        [
+          64,
+          0.08,
+        ],
       ].map(([n, a]) => {
         const v = new Float32Array(n * n);
         for (let i = 0; i < v.length; i++) v[i] = rnd();
-        return { n, a, v };
+        return {
+          n,
+          a,
+          v,
+        };
       });
     let ts = 0;
     for (let y = 0; y < N; y++)
@@ -160,12 +193,26 @@ window.QWorldView = (() => {
 
   function fogSea(ocean) {
     fogTex();
-    const o = [1, 3, 5].map((i) => parseInt(ocean.slice(i, i + 2), 16)),
-      f = [186 + FOG_T * 48, 182 + FOG_T * 48, 200 + FOG_T * 40];
+    const o = [
+        1,
+        3,
+        5,
+      ].map((i) => parseInt(ocean.slice(i, i + 2), 16)),
+      f = [
+        186 + FOG_T * 48,
+        182 + FOG_T * 48,
+        200 + FOG_T * 40,
+      ];
     return `rgb(${o.map((v, i) => Math.round(v * (1 - FOG_A) + f[i] * FOG_A)).join(",")})`;
   }
 
-  const SPRITES = { map: new Map(), px: 0, q: Promise.resolve(), users: 0, dropT: 0 };
+  const SPRITES = {
+    map: new Map(),
+    px: 0,
+    q: Promise.resolve(),
+    users: 0,
+    dropT: 0,
+  };
   function create(host, opt = {}) {
     addCss();
     const D = opt.data || window.QWorldData,
@@ -177,7 +224,12 @@ window.QWorldView = (() => {
       INTER = MODE === "interactive";
 
     const BK = opt.bake && opt.bake.man && opt.bake.man.tiles ? opt.bake : null,
-      bkStat = { hit: 0, miss: 0, bytes: 0, empty: 0 };
+      bkStat = {
+        hit: 0,
+        miss: 0,
+        bytes: 0,
+        empty: 0,
+      };
 
     let pageK = 1;
     const DPR = () => Math.min(opt.maxDpr || 2, (window.devicePixelRatio || 1) * pageK);
@@ -231,7 +283,12 @@ window.QWorldView = (() => {
 
     const T = W.T,
       R = W.R,
-      byId = new Map(T.map((t) => [t.id, t]));
+      byId = new Map(
+        T.map((t) => [
+          t.id,
+          t,
+        ]),
+      );
     let states = {},
       info = {},
       avail = new Set(),
@@ -273,13 +330,29 @@ window.QWorldView = (() => {
           d = Math.max(d, t.bb[3]);
         }
         const p = 600;
-        return [a - p, b - p, c + p, d + p];
+        return [
+          a - p,
+          b - p,
+          c + p,
+          d + p,
+        ];
       })();
 
-    let ins = { l: 0, t: 0, r: 0, b: 0 },
+    let ins = {
+        l: 0,
+        t: 0,
+        r: 0,
+        b: 0,
+      },
       fitted = true;
     const insOf = () => {
-      if (!INTER || !opt.inset) return { l: 0, t: 0, r: 0, b: 0 };
+      if (!INTER || !opt.inset)
+        return {
+          l: 0,
+          t: 0,
+          r: 0,
+          b: 0,
+        };
       try {
         const o = opt.inset() || {},
           f = (v, m) => clamp(+v || 0, 0, m);
@@ -290,7 +363,12 @@ window.QWorldView = (() => {
           b: f(o.b, vh * 0.6),
         };
       } catch (e) {
-        return { l: 0, t: 0, r: 0, b: 0 };
+        return {
+          l: 0,
+          t: 0,
+          r: 0,
+          b: 0,
+        };
       }
     };
     const ew = () => Math.max(1, vw - ins.l - ins.r),
@@ -305,7 +383,11 @@ window.QWorldView = (() => {
     const fitIns = () => {
       if (!FOGX || !opt.center || ins.l === ins.r) return ins;
       const m = Math.max(ins.l, ins.r),
-        J = { ...ins, l: m, r: m },
+        J = {
+          ...ins,
+          l: m,
+          r: m,
+        },
         z = Math.min(zCover(), Math.max(1, vw - 2 * m) / LW, eh() / LH);
       return z >= zFree() * clamp(+opt.center || 0, 0, 1) ? J : ins;
     };
@@ -348,8 +430,14 @@ window.QWorldView = (() => {
     };
     let marks = {};
 
-    const gatesD = (D.gates || []).map((g) => ({ ...g, d: byId.get(g.district || g.inner).i }));
-    let season = { ...(D.season || {}), ...(opt.season || {}) };
+    const gatesD = (D.gates || []).map((g) => ({
+      ...g,
+      d: byId.get(g.district || g.inner).i,
+    }));
+    let season = {
+      ...(D.season || {}),
+      ...(opt.season || {}),
+    };
     const opensAt = (g) =>
       g.opensAt != null
         ? g.opensAt
@@ -379,7 +467,12 @@ window.QWorldView = (() => {
     };
 
     const lairsD = T.filter((t) => t.lair && !t.prologue);
-    const LAIR_H = { spire: 780, citadel: 540, skull: 520, tower: 545 };
+    const LAIR_H = {
+      spire: 780,
+      citadel: 540,
+      skull: 520,
+      tower: 545,
+    };
     let lairsOver;
     const lairOpensAt = () => {
       if (lairsOver !== undefined) return lairsOver;
@@ -433,7 +526,14 @@ window.QWorldView = (() => {
       );
 
     const coverClips = (WA.covers ? WA.covers() : []).flatMap((c) => {
-      const m = new DOMMatrix([c.k, 0, 0, c.k, c.x, c.y]),
+      const m = new DOMMatrix([
+          c.k,
+          0,
+          0,
+          c.k,
+          c.x,
+          c.y,
+        ]),
         out = [];
       const hole = (add) => {
         const p = new Path2D();
@@ -500,7 +600,16 @@ window.QWorldView = (() => {
         return;
       }
       const G0 = WA.groundSvg(),
-        u = URL.createObjectURL(new Blob([G0.svg], { type: "image/svg+xml" })),
+        u = URL.createObjectURL(
+          new Blob(
+            [
+              G0.svg,
+            ],
+            {
+              type: "image/svg+xml",
+            },
+          ),
+        ),
         im = new Image();
       im.onload = () => {
         try {
@@ -542,7 +651,14 @@ window.QWorldView = (() => {
         t.used = frameNo;
         return t;
       }
-      queue.push({ L, tx, ty, k, pri, keep });
+      queue.push({
+        L,
+        tx,
+        ty,
+        k,
+        pri,
+        keep,
+      });
       return null;
     }
     function pump() {
@@ -554,7 +670,12 @@ window.QWorldView = (() => {
         pump();
         return;
       }
-      const rec = { st: 1, c: null, used: frameNo, L: q.L };
+      const rec = {
+        st: 1,
+        c: null,
+        used: frameNo,
+        L: q.L,
+      };
       tiles.set(q.k, rec);
       busy++;
       setTimeout(async () => {
@@ -604,7 +725,16 @@ window.QWorldView = (() => {
 
     const raster = (svg, w, h) =>
       new Promise((ok, no) => {
-        const u = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })),
+        const u = URL.createObjectURL(
+            new Blob(
+              [
+                svg,
+              ],
+              {
+                type: "image/svg+xml",
+              },
+            ),
+          ),
           im = new Image();
         im.onload = () => {
           try {
@@ -624,14 +754,29 @@ window.QWorldView = (() => {
         };
         im.src = u;
       });
-    const BKT = [0.125, 0.25, 0.5, 1, 2, 2.83];
+    const BKT = [
+      0.125,
+      0.25,
+      0.5,
+      1,
+      2,
+      2.83,
+    ];
     const bucketOf = (n) => BKT.find((b) => b >= n * 0.98) || BKT[BKT.length - 1];
 
     const SP = SPRITES;
     SP.users++;
     clearTimeout(SP.dropT);
     const sprites = SP.map;
-    const prof = { parts: 0, atlas: 0, base: 0, stamps: 0, sites: 0, draw: 0, frames: 0 };
+    const prof = {
+      parts: 0,
+      atlas: 0,
+      base: 0,
+      stamps: 0,
+      sites: 0,
+      draw: 0,
+      frames: 0,
+    };
     function buildAtlas(list, b) {
       const A0 = WA.atlas(list, b);
       if (A0.h > 2048 && list.length > 1) {
@@ -666,7 +811,15 @@ window.QWorldView = (() => {
             set.add(t);
           }
           let p = Promise.resolve();
-          for (const [b, set] of need) p = p.then(whenOn).then(() => buildAtlas([...set], b));
+          for (const [b, set] of need)
+            p = p.then(whenOn).then(() =>
+              buildAtlas(
+                [
+                  ...set,
+                ],
+                b,
+              ),
+            );
           return p;
         })
         .catch((e) => console.warn("[карта мира] заготовки", e)));
@@ -742,7 +895,9 @@ window.QWorldView = (() => {
       const cap = CAP();
       if (tiles.size <= cap) return;
 
-      const list = [...tiles.entries()]
+      const list = [
+        ...tiles.entries(),
+      ]
         .filter(([, t]) => t.st !== 1 && t.L > 0 && t.used !== frameNo)
         .sort((a, b) => (a[1].seen || 0) - (b[1].seen || 0) || a[1].used - b[1].used);
       for (let i = 0; i < list.length && tiles.size > cap; i++) {
@@ -760,7 +915,12 @@ window.QWorldView = (() => {
     };
 
     const MK = 1 / 32,
-      MB = [W.vb[0] - ME, W.vb[1] - ME, W.vb[2] + 2 * ME, W.vb[3] + 2 * ME],
+      MB = [
+        W.vb[0] - ME,
+        W.vb[1] - ME,
+        W.vb[2] + 2 * ME,
+        W.vb[3] + 2 * ME,
+      ],
       mask = document.createElement("canvas");
     mask.width = Math.ceil(MB[2] * MK);
     mask.height = Math.ceil(MB[3] * MK);
@@ -879,9 +1039,16 @@ window.QWorldView = (() => {
       if (alpha < 0.03) return false;
       const w = measure(font, text);
       let box = null;
-      for (const dy of alt || [0]) {
+      for (const dy of alt || [
+        0,
+      ]) {
         const yy = y + dy * px,
-          b0 = [x - w / 2 - pad, yy - px * 0.8 - pad, x + w / 2 + pad, yy + px * 0.3 + pad];
+          b0 = [
+            x - w / 2 - pad,
+            yy - px * 0.8 - pad,
+            x + w / 2 + pad,
+            yy + px * 0.3 + pad,
+          ];
         if (b0[0] < 2 || b0[2] > vw - 2 || b0[1] < 2 || b0[3] > vh - 2) continue;
         if (L.some((b) => b0[0] < b[2] && b0[2] > b[0] && b0[1] < b[3] && b0[3] > b[1])) continue;
         box = b0;
@@ -922,12 +1089,28 @@ window.QWorldView = (() => {
         h.stroke();
       }
       const p = g.createPattern(hatchC, "repeat");
-      if (p.setTransform) p.setTransform(new DOMMatrix([px, 0, 0, px, 0, 0]));
+      if (p.setTransform)
+        p.setTransform(
+          new DOMMatrix([
+            px,
+            0,
+            0,
+            px,
+            0,
+            0,
+          ]),
+        );
       return p;
     }
 
-    const toS = (x, y) => [(x - cx) * S + vw / 2, (y - cy) * S + vh / 2];
-    const toW = (sx, sy) => [(sx - vw / 2) / S + cx, (sy - vh / 2) / S + cy];
+    const toS = (x, y) => [
+      (x - cx) * S + vw / 2,
+      (y - cy) * S + vh / 2,
+    ];
+    const toW = (sx, sy) => [
+      (sx - vw / 2) / S + cx,
+      (sy - vh / 2) / S + cy,
+    ];
 
     const CSSM = !!opt.cssMove;
     let dv = null,
@@ -948,7 +1131,11 @@ window.QWorldView = (() => {
       frameNo++;
       lastDraw = performance.now();
       if (CSSM) {
-        dv = { cx, cy, S };
+        dv = {
+          cx,
+          cy,
+          S,
+        };
         if (cv.style.transform) cv.style.transform = pc.style.transform = "";
       }
       if (maskDirty) buildMask(true);
@@ -1006,7 +1193,14 @@ window.QWorldView = (() => {
             drawTile(t.c, 0, 0, TS, sx, sy, d);
             continue;
           }
-          if (bakedOf({ L, tx, ty }) === 0) continue;
+          if (
+            bakedOf({
+              L,
+              tx,
+              ty,
+            }) === 0
+          )
+            continue;
 
           const fine = fineN(L, tx, ty);
           if (fine < 4)
@@ -1036,7 +1230,14 @@ window.QWorldView = (() => {
             ) {
               const k2 = key(L, tx, ty);
               if (tiles.has(k2)) want(L, tx, ty, 50);
-              else if (room > 0 && bakedOf({ L, tx, ty }) !== 0) {
+              else if (
+                room > 0 &&
+                bakedOf({
+                  L,
+                  tx,
+                  ty,
+                }) !== 0
+              ) {
                 room--;
                 want(L, tx, ty, 50);
               }
@@ -1080,7 +1281,10 @@ window.QWorldView = (() => {
         g.globalAlpha = 0.75 * tierD;
         g.strokeStyle = "#2a2236";
         g.lineWidth = 1.5 * px;
-        g.setLineDash([5 * px, 6 * px]);
+        g.setLineDash([
+          5 * px,
+          6 * px,
+        ]);
         g.lineCap = "round";
         g.stroke(districtBorders);
         g.setLineDash([]);
@@ -1215,7 +1419,12 @@ window.QWorldView = (() => {
       }
       if (opt.onFrame)
         try {
-          opt.onFrame({ S, cx, cy, L });
+          opt.onFrame({
+            S,
+            cx,
+            cy,
+            L,
+          });
         } catch (e) {}
     }
 
@@ -1237,7 +1446,14 @@ window.QWorldView = (() => {
       if (!pat) return;
       if (pat.setTransform)
         pat.setTransform(
-          new DOMMatrix([k, 0, 0, k, vw / 2 + (MB[0] - cx) * S, vh / 2 + (MB[1] - cy) * S]),
+          new DOMMatrix([
+            k,
+            0,
+            0,
+            k,
+            vw / 2 + (MB[0] - cx) * S,
+            vh / 2 + (MB[1] - cy) * S,
+          ]),
         );
       g.fillStyle = pat;
       const t = clamp(ay, 0, vh),
@@ -1317,7 +1533,12 @@ window.QWorldView = (() => {
         for (const a of opt.avoidWorld) {
           const [p0, q0] = toS(a[0], a[1]),
             [p1, q1] = toS(a[2], a[3]);
-          B.push([p0 - (a[4] || 0), q0 - (a[5] || 0), p1 + (a[4] || 0), q1 + (a[5] || 0)]);
+          B.push([
+            p0 - (a[4] || 0),
+            q0 - (a[5] || 0),
+            p1 + (a[4] || 0),
+            q1 + (a[5] || 0),
+          ]);
         }
 
       if (opt.squad !== false)
@@ -1325,7 +1546,12 @@ window.QWorldView = (() => {
           if (stOf(t) === "current") {
             const [x, y] = toS(t.town.x, t.town.y);
             flag(x, y);
-            B.push([x - 12, y - 72, x + 40, y + 4]);
+            B.push([
+              x - 12,
+              y - 72,
+              x + 40,
+              y + 4,
+            ]);
           }
 
       const gK = 1,
@@ -1365,9 +1591,17 @@ window.QWorldView = (() => {
             "rgba(246,236,210,.95)",
             1,
             2,
-            [0, -0.6],
+            [
+              0,
+              -0.6,
+            ],
           );
-        B.push([x - r0 - 2, by - r0 - 2, x + r0 + 2, by + r0 + 2]);
+        B.push([
+          x - r0 - 2,
+          by - r0 - 2,
+          x + r0 + 2,
+          by + r0 + 2,
+        ]);
       }
 
       for (const t of lairsD) {
@@ -1423,9 +1657,17 @@ window.QWorldView = (() => {
             "rgba(246,236,210,.95)",
             hid ? HID_A : 1,
             2,
-            [0, -0.6],
+            [
+              0,
+              -0.6,
+            ],
           );
-        B.push([x - r0 - 2, by - r0 - 2, x + r0 + 2, by + r0 + 2]);
+        B.push([
+          x - r0 - 2,
+          by - r0 - 2,
+          x + r0 + 2,
+          by + r0 + 2,
+        ]);
       }
 
       if (aReg > 0.03)
@@ -1449,7 +1691,13 @@ window.QWorldView = (() => {
             "rgba(246,236,210,.92)",
             aReg * (known || opt.showAllNames ? 1 : HID_A),
             6,
-            [0, 1.4, -1.4, 2.6, -2.6],
+            [
+              0,
+              1.4,
+              -1.4,
+              2.6,
+              -2.6,
+            ],
           );
         }
 
@@ -1467,7 +1715,10 @@ window.QWorldView = (() => {
             "rgba(255,231,168,.95)",
             1,
             3,
-            [0, 1.2],
+            [
+              0,
+              1.2,
+            ],
           );
         }
       if (aCap > 0.03)
@@ -1665,11 +1916,23 @@ window.QWorldView = (() => {
       g.restore();
     }
 
-    const DZC = ["#6a8a4a", "#6a8a4a", "#8a8a3a", "#b0782a", "#b04a2a", "#8a1a2a"];
+    const DZC = [
+      "#6a8a4a",
+      "#6a8a4a",
+      "#8a8a3a",
+      "#b0782a",
+      "#b04a2a",
+      "#8a1a2a",
+    ];
     function badge(Bx, text, x, y, alpha, dz) {
       const f = F_T(11),
         w = measure(f, text) + 10,
-        box = [x - w / 2, y - 8, x + w / 2, y + 7];
+        box = [
+          x - w / 2,
+          y - 8,
+          x + w / 2,
+          y + 7,
+        ];
       for (const b of Bx)
         if (box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]) return;
       Bx.push(box);
@@ -1692,7 +1955,12 @@ window.QWorldView = (() => {
       const f = F_T(12),
         w = measure(f, txt) + 16,
         x0 = x - w / 2;
-      const box = [x0 - 3, y - 13, x0 + w + 3, y + 8];
+      const box = [
+        x0 - 3,
+        y - 13,
+        x0 + w + 3,
+        y + 8,
+      ];
 
       if (box[0] < 2 || box[2] > vw - 2 || box[1] < 2 || box[3] > vh - 2) return false;
       if (Bx.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]))
@@ -1735,7 +2003,12 @@ window.QWorldView = (() => {
           (names.length > 1 ? ` +${names.length - 1}` : ""),
         f = F_T(11),
         w = measure(f, txt);
-      const box = [x - 2, y - 30, x + 14 + w, y + 2];
+      const box = [
+        x - 2,
+        y - 30,
+        x + 14 + w,
+        y + 2,
+      ];
       if (box[0] < 2 || box[2] > vw - 2 || box[1] < 2 || box[3] > vh - 2) return;
       if (Bx.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) return;
       Bx.push(box);
@@ -1794,7 +2067,10 @@ window.QWorldView = (() => {
         pg.restore();
         pg.strokeStyle = "rgba(255,215,106,.9)";
         pg.lineWidth = 1.6 * px;
-        pg.setLineDash([8 * px, 6 * px]);
+        pg.setLineDash([
+          8 * px,
+          6 * px,
+        ]);
         pg.stroke(P2[i]);
         pg.setLineDash([]);
       }
@@ -1951,21 +2227,37 @@ window.QWorldView = (() => {
           inertia = null;
           zoomAt(f, e.clientX - r.left, e.clientY - r.top, 160);
         },
-        { passive: false },
+        {
+          passive: false,
+        },
       );
       host.addEventListener("pointerdown", (e) => {
         if (e.target !== cv && e.target !== pc && e.target !== host) return;
         host.setPointerCapture(e.pointerId);
-        pts.set(e.pointerId, [e.clientX, e.clientY]);
+        pts.set(e.pointerId, [
+          e.clientX,
+          e.clientY,
+        ]);
         anim = null;
         inertia = null;
         moved = 0;
         if (pts.size === 1)
-          drag = { x: e.clientX, y: e.clientY, t: performance.now(), vx: 0, vy: 0 };
+          drag = {
+            x: e.clientX,
+            y: e.clientY,
+            t: performance.now(),
+            vx: 0,
+            vy: 0,
+          };
         gest = true;
         if (pts.size === 2) {
-          const [a, b] = [...pts.values()];
-          pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), s: S };
+          const [a, b] = [
+            ...pts.values(),
+          ];
+          pinch = {
+            d: Math.hypot(a[0] - b[0], a[1] - b[1]),
+            s: S,
+          };
           drag = null;
         }
       });
@@ -1979,9 +2271,14 @@ window.QWorldView = (() => {
           return;
         }
         const prev = pts.get(e.pointerId);
-        pts.set(e.pointerId, [e.clientX, e.clientY]);
+        pts.set(e.pointerId, [
+          e.clientX,
+          e.clientY,
+        ]);
         if (pinch && pts.size >= 2) {
-          const [a, b] = [...pts.values()],
+          const [a, b] = [
+              ...pts.values(),
+            ],
             d = Math.hypot(a[0] - b[0], a[1] - b[1]),
             mx = (a[0] + b[0]) / 2 - r.left,
             my = (a[1] + b[1]) / 2 - r.top;
@@ -2023,8 +2320,18 @@ window.QWorldView = (() => {
         }
         if (pinch && pts.size < 2) {
           pinch = null;
-          const rest = [...pts.values()][0];
-          drag = rest ? { x: rest[0], y: rest[1], t: performance.now(), vx: 0, vy: 0 } : null;
+          const rest = [
+            ...pts.values(),
+          ][0];
+          drag = rest
+            ? {
+                x: rest[0],
+                y: rest[1],
+                t: performance.now(),
+                vx: 0,
+                vy: 0,
+              }
+            : null;
           return;
         }
         if (drag && !pts.size) {
@@ -2032,7 +2339,10 @@ window.QWorldView = (() => {
             const r = host.getBoundingClientRect();
             select(pick(e.clientX - r.left, e.clientY - r.top), true);
           } else if (Math.hypot(drag.vx, drag.vy) > 2) {
-            inertia = { vx: drag.vx, vy: drag.vy };
+            inertia = {
+              vx: drag.vx,
+              vy: drag.vy,
+            };
             kick();
           }
           drag = null;
@@ -2218,7 +2528,9 @@ window.QWorldView = (() => {
     }
     function fillFind() {
       if (!find) return;
-      const opts = ['<option value="">Перейти к округу…</option>'];
+      const opts = [
+        '<option value="">Перейти к округу…</option>',
+      ];
       for (const rg of R) {
         const ds = rg.districts.map((id) => byId.get(id));
         opts.push(
@@ -2339,7 +2651,11 @@ window.QWorldView = (() => {
         const i = info[t.id];
         if (!i) continue;
         if (i.owner) {
-          const o = own.get(i.owner) || { n: 0, c: i.color || "#c8102e", mine: !!i.mine };
+          const o = own.get(i.owner) || {
+            n: 0,
+            c: i.color || "#c8102e",
+            mine: !!i.mine,
+          };
           o.n++;
           own.set(i.owner, o);
         } else if (i.by && i.by.length) none++;
@@ -2352,7 +2668,9 @@ window.QWorldView = (() => {
         `${n} ${n % 10 === 1 && n % 100 !== 11 ? "округ" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? "округа" : "округов"}`;
       leg.innerHTML =
         "<b>Земли каналов</b>" +
-        [...own.entries()]
+        [
+          ...own.entries(),
+        ]
           .sort((a, b) => b[1].n - a[1].n)
           .slice(0, 6)
           .map(
@@ -2365,7 +2683,9 @@ window.QWorldView = (() => {
       leg.hidden = false;
     }
     function setStates(st, inf) {
-      states = { ...(st || {}) };
+      states = {
+        ...(st || {}),
+      };
       info = inf || {};
       stVer++;
       restlessWas = -1;
@@ -2425,16 +2745,27 @@ window.QWorldView = (() => {
           kick();
         }
       },
-      bakeStats: () => ({ on: !!BK, ...bkStat }),
+      bakeStats: () => ({
+        on: !!BK,
+        ...bkStat,
+      }),
 
-      _tile: (L, tx, ty) => renderTile({ L, tx, ty }),
+      _tile: (L, tx, ty) =>
+        renderTile({
+          L,
+          tx,
+          ty,
+        }),
       _ground: () =>
         new Promise((ok, no) => {
           const G0 = WA.groundSvg();
           raster(G0.svg, G0.w, G0.h).then(ok, no);
         }),
       setSeason(v) {
-        season = { ...season, ...(v || {}) };
+        season = {
+          ...season,
+          ...(v || {}),
+        };
         computeAvail();
         stVer++;
         if (sel >= 0) select(sel, true);
@@ -2442,7 +2773,9 @@ window.QWorldView = (() => {
         kick();
       },
       setMarks(m) {
-        marks = { ...(m || {}) };
+        marks = {
+          ...(m || {}),
+        };
         dirty = true;
         kick();
       },
@@ -2481,13 +2814,32 @@ window.QWorldView = (() => {
         const t = byId.get(id);
         if (t) focusOn(t);
       },
-      select: (id) => select(id == null ? -1 : (byId.get(id) || { i: -1 }).i, true),
+      select: (id) =>
+        select(
+          id == null
+            ? -1
+            : (
+                byId.get(id) || {
+                  i: -1,
+                }
+              ).i,
+          true,
+        ),
 
       idAt: (sx, sy) => {
         const i = pick(sx, sy);
         return i >= 0 && T[i] ? T[i].id : null;
       },
-      hover: (id) => setHover(id == null ? -1 : (byId.get(id) || { i: -1 }).i),
+      hover: (id) =>
+        setHover(
+          id == null
+            ? -1
+            : (
+                byId.get(id) || {
+                  i: -1,
+                }
+              ).i,
+        ),
 
       preload(views, ms = 8000, b = bias) {
         const need = [],
@@ -2514,7 +2866,11 @@ window.QWorldView = (() => {
               const k = key(L, tx, ty);
               if (!seen.has(k)) {
                 seen.add(k);
-                need.push([L, tx, ty]);
+                need.push([
+                  L,
+                  tx,
+                  ty,
+                ]);
               }
             }
         }
@@ -2523,7 +2879,11 @@ window.QWorldView = (() => {
           for (let y = 0; y < n0y; y++)
             if (!seen.has(key(0, x, y))) {
               seen.add(key(0, x, y));
-              need.push([0, x, y]);
+              need.push([
+                0,
+                x,
+                y,
+              ]);
             }
         need.forEach(([L, tx, ty], i) => want(L, tx, ty, (L === 0 ? -200 : -100) + i * 0.01, true));
         setTimeout(pump, 0);
@@ -2541,14 +2901,27 @@ window.QWorldView = (() => {
         });
       },
       get view() {
-        return { cx, cy, S, w: vw / S, L: levelFor(S) };
+        return {
+          cx,
+          cy,
+          S,
+          w: vw / S,
+          L: levelFor(S),
+        };
       },
       stats: () => ({
-        tiles: [...tiles.values()].filter((t) => t.st === 2).length,
+        tiles: [
+          ...tiles.values(),
+        ].filter((t) => t.st === 2).length,
         made,
         avgMs: made ? Math.round(madeMs / made) : 0,
         mb: Math.round(
-          ([...tiles.values()].filter((t) => t.st === 2).length * TS * TS * 4 +
+          ([
+            ...tiles.values(),
+          ].filter((t) => t.st === 2).length *
+            TS *
+            TS *
+            4 +
             SP.px * 4 +
             (ground ? ground.width * ground.height * 4 : 0) +
             mask.width * mask.height * 4 +
@@ -2558,7 +2931,13 @@ window.QWorldView = (() => {
       }),
       spriteMB: () => Math.round((SP.px * 4) / 1048576),
       tileMap: () => tiles,
-      prof: () => Object.fromEntries(Object.entries(prof).map(([k, v]) => [k, Math.round(v)])),
+      prof: () =>
+        Object.fromEntries(
+          Object.entries(prof).map(([k, v]) => [
+            k,
+            Math.round(v),
+          ]),
+        ),
 
       cam: () => ({
         cx,
@@ -2566,7 +2945,9 @@ window.QWorldView = (() => {
         S,
         vw,
         vh,
-        ins: { ...ins },
+        ins: {
+          ...ins,
+        },
         fitted,
         zMin: zMin(),
         zCover: zCover(),
@@ -2574,8 +2955,15 @@ window.QWorldView = (() => {
         land: LB.slice(),
         sea: SEA,
         box: seaBox().slice(),
-        fitIns: { ...fitIns() },
-        view: [cx - vw / 2 / S, cy - vh / 2 / S, cx + vw / 2 / S, cy + vh / 2 / S],
+        fitIns: {
+          ...fitIns(),
+        },
+        view: [
+          cx - vw / 2 / S,
+          cy - vh / 2 / S,
+          cx + vw / 2 / S,
+          cy + vh / 2 / S,
+        ],
       }),
       debug: () => ({
         frames: frameNo,
@@ -2644,5 +3032,10 @@ window.QWorldView = (() => {
     for (const t of D.territories) if (t.prologue) for (const o of t.nb) if (!st[o]) st[o] = "open";
     return st;
   }
-  return { create, prologueStates, regrowNote, money };
+  return {
+    create,
+    prologueStates,
+    regrowNote,
+    money,
+  };
 })();

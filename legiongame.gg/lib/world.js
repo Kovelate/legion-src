@@ -54,35 +54,141 @@
 
   const YB = Y0 + GRID_H;
   const FOOT = [
-    { k: "lift", r: [30, 2340, 246, 2422], s: [30, 2200, 246, 2422], z: 2406 },
-    { k: "cart", r: [216, 2276, 444, 2350], s: [216, 2236, 444, 2350], z: 2342 },
-    { k: "board", r: [414, 2370, 590, 2430], s: [414, 2200, 590, 2430], z: 2416, at: [502, 2440] },
+    {
+      k: "lift",
+      r: [
+        30,
+        2340,
+        246,
+        2422,
+      ],
+      s: [
+        30,
+        2200,
+        246,
+        2422,
+      ],
+      z: 2406,
+    },
+    {
+      k: "cart",
+      r: [
+        216,
+        2276,
+        444,
+        2350,
+      ],
+      s: [
+        216,
+        2236,
+        444,
+        2350,
+      ],
+      z: 2342,
+    },
+    {
+      k: "board",
+      r: [
+        414,
+        2370,
+        590,
+        2430,
+      ],
+      s: [
+        414,
+        2200,
+        590,
+        2430,
+      ],
+      z: 2416,
+      at: [
+        502,
+        2440,
+      ],
+    },
     {
       k: "buyer",
-      r: [650, 2300, 1000, 2400],
-      s: [650, 2180, 1000, 2400],
+      r: [
+        650,
+        2300,
+        1000,
+        2400,
+      ],
+      s: [
+        650,
+        2180,
+        1000,
+        2400,
+      ],
       z: 2392,
-      at: [770, 2434],
+      at: [
+        770,
+        2434,
+      ],
     },
-    { k: "npcBuy", npc: "buy", r: [636, 2400, 692, 2432], s: [636, 2400, 692, 2432], z: 2426 },
+    {
+      k: "npcBuy",
+      npc: "buy",
+      r: [
+        636,
+        2400,
+        692,
+        2432,
+      ],
+      s: [
+        636,
+        2400,
+        692,
+        2432,
+      ],
+      z: 2426,
+    },
     {
       k: "lamp",
       lamp: 1,
-      r: [264, 2120, 380, 2168],
-      s: [264, 2090, 380, 2168],
+      r: [
+        264,
+        2120,
+        380,
+        2168,
+      ],
+      s: [
+        264,
+        2090,
+        380,
+        2168,
+      ],
       z: 2156,
-      at: [490, 2176],
+      at: [
+        490,
+        2176,
+      ],
     },
     {
       k: "npcLamp",
       npc: "lamp",
       lamp: 1,
-      r: [397, 2140, 453, 2172],
-      s: [397, 2140, 453, 2172],
+      r: [
+        397,
+        2140,
+        453,
+        2172,
+      ],
+      s: [
+        397,
+        2140,
+        453,
+        2172,
+      ],
       z: 2166,
     },
   ];
-  const ZONE = [56, YB + 20, 968, 2440];
+  const ZONE = [
+    56,
+    YB + 20,
+    968,
+    2440,
+  ];
   const feet = (o = {}) => FOOT.filter((f) => !f.lamp || o.lamp);
   const inR = (r, x, y) => x > r[0] && x < r[2] && y > r[1] && y < r[3];
 
@@ -93,10 +199,22 @@
       dy = b.y - a.y,
       e = 0.5;
     for (const [p, q] of [
-      [-dx, a.x - (r[0] + e)],
-      [dx, r[2] - e - a.x],
-      [-dy, a.y - (r[1] + e)],
-      [dy, r[3] - e - a.y],
+      [
+        -dx,
+        a.x - (r[0] + e),
+      ],
+      [
+        dx,
+        r[2] - e - a.x,
+      ],
+      [
+        -dy,
+        a.y - (r[1] + e),
+      ],
+      [
+        dy,
+        r[3] - e - a.y,
+      ],
     ]) {
       if (p === 0) {
         if (q < 0) return false;
@@ -117,15 +235,35 @@
   function free(x, y, F = FOOT, stop = true) {
     x = +x || 0;
     y = +y || 0;
-    if (y < YB) return { x, y };
+    if (y < YB)
+      return {
+        x,
+        y,
+      };
     const cl = (px, py) => [
       Math.round(Math.max(ZONE[0], Math.min(ZONE[2], px))),
       Math.round(Math.max(ZONE[1], Math.min(ZONE[3], py))),
     ];
     const R = F.map((f) => (stop ? f.s : f.r)),
-      bad = (px, py) => R.some((r) => inR([r[0] - 3, r[1] - 3, r[2] + 3, r[3] + 3], px, py));
+      bad = (px, py) =>
+        R.some((r) =>
+          inR(
+            [
+              r[0] - 3,
+              r[1] - 3,
+              r[2] + 3,
+              r[3] + 3,
+            ],
+            px,
+            py,
+          ),
+        );
     const [cx, cy] = cl(x, y);
-    if (!bad(cx, cy)) return { x: cx, y: cy };
+    if (!bad(cx, cy))
+      return {
+        x: cx,
+        y: cy,
+      };
     let best = null,
       bd = Infinity;
     const tryP = (px, py) => {
@@ -134,7 +272,10 @@
       const d = Math.hypot(qx - x, qy - y);
       if (d < bd) {
         bd = d;
-        best = { x: qx, y: qy };
+        best = {
+          x: qx,
+          y: qy,
+        };
       }
     };
     for (const r of R) {
@@ -142,25 +283,56 @@
       tryP(r[2] + 4, cy);
       tryP(cx, r[1] - 4);
       tryP(cx, r[3] + 4);
-      for (const px of [r[0] - 4, r[2] + 4]) for (const py of [r[1] - 4, r[3] + 4]) tryP(px, py);
+      for (const px of [
+        r[0] - 4,
+        r[2] + 4,
+      ])
+        for (const py of [
+          r[1] - 4,
+          r[3] + 4,
+        ])
+          tryP(px, py);
     }
     for (let d = 24; !best && d < 700; d += 24)
       for (let a = 0; a < 24; a++)
         tryP(cx + Math.cos((a / 24) * Math.PI * 2) * d, cy + Math.sin((a / 24) * Math.PI * 2) * d);
-    return best || { x: W / 2, y: YB + 56 };
+    return (
+      best || {
+        x: W / 2,
+        y: YB + 56,
+      }
+    );
   }
 
   function route(a, b, F = FOOT) {
     const R = F.map((f) => f.r).filter((r) => !inR(r, a.x, a.y) && !inR(r, b.x, b.y));
     const clear = (p, q) => !R.some((r) => segHit(p, q, r));
-    if (clear(a, b)) return [b];
-    const N = [a, b];
+    if (clear(a, b))
+      return [
+        b,
+      ];
+    const N = [
+      a,
+      b,
+    ];
     for (const r of R)
       for (const [x, y] of [
-        [r[0] - 6, r[1] - 6],
-        [r[2] + 6, r[1] - 6],
-        [r[0] - 6, r[3] + 6],
-        [r[2] + 6, r[3] + 6],
+        [
+          r[0] - 6,
+          r[1] - 6,
+        ],
+        [
+          r[2] + 6,
+          r[1] - 6,
+        ],
+        [
+          r[0] - 6,
+          r[3] + 6,
+        ],
+        [
+          r[2] + 6,
+          r[3] + 6,
+        ],
       ])
         if (
           x >= ZONE[0] - 8 &&
@@ -169,7 +341,10 @@
           y <= ZONE[3] &&
           !R.some((q) => inR(q, x, y))
         )
-          N.push({ x, y });
+          N.push({
+            x,
+            y,
+          });
     const D = N.map(() => Infinity),
       P = N.map(() => -1),
       done = N.map(() => false);
@@ -189,7 +364,10 @@
         }
       }
     }
-    if (P[1] < 0) return [b];
+    if (P[1] < 0)
+      return [
+        b,
+      ];
     const out = [];
     for (let k = 1; k > 0; k = P[k]) out.unshift(N[k]);
     return out;
@@ -207,10 +385,16 @@
   const centerOf = (i) => {
     if (i >= GW * GH) {
       const gx = i - GW * GH;
-      return { x: (W - GW * CW) / 2 + gx * CW + CW / 2, y: Y0 + GH * RH + 56 };
+      return {
+        x: (W - GW * CW) / 2 + gx * CW + CW / 2,
+        y: Y0 + GH * RH + 56,
+      };
     }
     const p = cellXY(i);
-    return { x: p.cx, y: p.cy + 34 };
+    return {
+      x: p.cx,
+      y: p.cy + 34,
+    };
   };
   function nbrs(i) {
     if (i >= GW * GH) {
@@ -232,9 +416,19 @@
   }
 
   function pathTo(dug, from, to) {
-    if (from === to) return [to];
-    const prev = new Map([[from, -1]]),
-      q = [from];
+    if (from === to)
+      return [
+        to,
+      ];
+    const prev = new Map([
+        [
+          from,
+          -1,
+        ],
+      ]),
+      q = [
+        from,
+      ];
     while (q.length) {
       const i = q.shift();
       if (i === to) break;
@@ -269,9 +463,21 @@
     return free(Math.max(VX0 + 40, Math.min(W - 40, p.x)), Y0 + GH * RH + 56, F, true);
   }
 
-  const AREA = { x0: 40, x1: 984, y0: 200, y1: 2440 };
+  const AREA = {
+    x0: 40,
+    x1: 984,
+    y0: 200,
+    y1: 2440,
+  };
 
-  const GEO = { CW, RH, SIDE, Y0, GW, GH };
+  const GEO = {
+    CW,
+    RH,
+    SIDE,
+    Y0,
+    GW,
+    GH,
+  };
 
   const cellCenter = (i) => ({
     x: GEO.SIDE + (i % GEO.GW) * GEO.CW + GEO.CW / 2,
@@ -289,7 +495,15 @@
     typeof d === "string" ? d.split("").map((c) => (c === "1" ? 1 : 0)) : d || [];
 
   function mineStand(dug, x, y, stop = true, F = FOOT) {
-    return walkPt(dugOf(dug), { x: +x || 0, y: +y || 0 }, stop, F);
+    return walkPt(
+      dugOf(dug),
+      {
+        x: +x || 0,
+        y: +y || 0,
+      },
+      stop,
+      F,
+    );
   }
 
   const mine = {
@@ -336,7 +550,12 @@
   function mine3(info) {
     const w = Math.max(1, +info.w || 1),
       h = Math.max(1, +info.h || 1),
-      hb = info.hallBox || [0, 0, 4, 3],
+      hb = info.hallBox || [
+        0,
+        0,
+        4,
+        3,
+      ],
       key = `${w}x${h}:${hb.join(",")}`;
     if (M3C.has(key)) return M3C.get(key);
     const PAD = 2,
@@ -364,7 +583,12 @@
       hy = Y0 + hb[1] * RH,
       hw = hb[2] * CW,
       hh = hb[3] * RH;
-    const ZONE = [hx + 12, hy + 40, hx + hw - 12, hy + hh - 10];
+    const ZONE = [
+      hx + 12,
+      hy + 40,
+      hx + hw - 12,
+      hy + hh - 10,
+    ];
     const inHall = (i) => {
       if (i < 0) return false;
       const gx = i % w,
@@ -375,46 +599,115 @@
     const FOOT = [
       {
         k: "lift",
-        r: [hx + 266, hy + 60, hx + 386, hy + 168],
-        s: [hx + 266, hy, hx + 386, hy + 168],
+        r: [
+          hx + 266,
+          hy + 60,
+          hx + 386,
+          hy + 168,
+        ],
+        s: [
+          hx + 266,
+          hy,
+          hx + 386,
+          hy + 168,
+        ],
         z: hy + 164,
       },
       {
         k: "lamp",
         lamp: 1,
-        r: [hx + 20, hy + 92, hx + 138, hy + 150],
-        s: [hx + 20, hy + 40, hx + 138, hy + 150],
+        r: [
+          hx + 20,
+          hy + 92,
+          hx + 138,
+          hy + 150,
+        ],
+        s: [
+          hx + 20,
+          hy + 40,
+          hx + 138,
+          hy + 150,
+        ],
         z: hy + 146,
-        at: [hx + 96, hy + 186],
+        at: [
+          hx + 96,
+          hy + 186,
+        ],
       },
       {
         k: "npcLamp",
         npc: "lamp",
         lamp: 1,
-        r: [hx + 138, hy + 118, hx + 174, hy + 150],
-        s: [hx + 138, hy + 118, hx + 174, hy + 150],
+        r: [
+          hx + 138,
+          hy + 118,
+          hx + 174,
+          hy + 150,
+        ],
+        s: [
+          hx + 138,
+          hy + 118,
+          hx + 174,
+          hy + 150,
+        ],
         z: hy + 146,
       },
       {
         k: "buyer",
-        r: [hx + 20, hy + 280, hx + 176, hy + 344],
-        s: [hx + 20, hy + 220, hx + 176, hy + 344],
+        r: [
+          hx + 20,
+          hy + 280,
+          hx + 176,
+          hy + 344,
+        ],
+        s: [
+          hx + 20,
+          hy + 220,
+          hx + 176,
+          hy + 344,
+        ],
         z: hy + 340,
-        at: [hx + 120, hy + 366],
+        at: [
+          hx + 120,
+          hy + 366,
+        ],
       },
       {
         k: "npcBuy",
         npc: "buy",
-        r: [hx + 176, hy + 312, hx + 212, hy + 344],
-        s: [hx + 176, hy + 312, hx + 212, hy + 344],
+        r: [
+          hx + 176,
+          hy + 312,
+          hx + 212,
+          hy + 344,
+        ],
+        s: [
+          hx + 176,
+          hy + 312,
+          hx + 212,
+          hy + 344,
+        ],
         z: hy + 340,
       },
       {
         k: "board",
-        r: [hx + 356, hy + 300, hx + 492, hy + 350],
-        s: [hx + 356, hy + 230, hx + 492, hy + 350],
+        r: [
+          hx + 356,
+          hy + 300,
+          hx + 492,
+          hy + 350,
+        ],
+        s: [
+          hx + 356,
+          hy + 230,
+          hx + 492,
+          hy + 350,
+        ],
         z: hy + 346,
-        at: [hx + 424, hy + 370],
+        at: [
+          hx + 424,
+          hy + 370,
+        ],
       },
     ];
     const feet = (o = {}) => FOOT.filter((f) => !f.lamp || o.lamp);
@@ -426,9 +719,25 @@
         Math.round(Math.max(ZONE[1], Math.min(ZONE[3], py))),
       ];
       const R = F.map((f) => (stop ? f.s : f.r)),
-        bad = (px, py) => R.some((r) => inR([r[0] - 3, r[1] - 3, r[2] + 3, r[3] + 3], px, py));
+        bad = (px, py) =>
+          R.some((r) =>
+            inR(
+              [
+                r[0] - 3,
+                r[1] - 3,
+                r[2] + 3,
+                r[3] + 3,
+              ],
+              px,
+              py,
+            ),
+          );
       const [cx, cy] = cl(x, y);
-      if (!bad(cx, cy)) return { x: cx, y: cy };
+      if (!bad(cx, cy))
+        return {
+          x: cx,
+          y: cy,
+        };
       let best = null,
         bd = Infinity;
       const tryP = (px, py) => {
@@ -437,7 +746,10 @@
         const d = Math.hypot(qx - x, qy - y);
         if (d < bd) {
           bd = d;
-          best = { x: qx, y: qy };
+          best = {
+            x: qx,
+            y: qy,
+          };
         }
       };
       for (const r of R) {
@@ -452,21 +764,48 @@
             cx + Math.cos((a / 24) * Math.PI * 2) * d,
             cy + Math.sin((a / 24) * Math.PI * 2) * d,
           );
-      return best || { x: hx + hw / 2, y: hy + hh - 70 };
+      return (
+        best || {
+          x: hx + hw / 2,
+          y: hy + hh - 70,
+        }
+      );
     }
     function route(a, b, F = FOOT) {
       const R = F.map((f) => f.r).filter((r) => !inR(r, a.x, a.y) && !inR(r, b.x, b.y)),
         clear = (p, q) => !R.some((r) => segHit(p, q, r));
-      if (clear(a, b)) return [b];
-      const P = [a, b];
+      if (clear(a, b))
+        return [
+          b,
+        ];
+      const P = [
+        a,
+        b,
+      ];
       for (const r of R)
         for (const [x, y] of [
-          [r[0] - 6, r[1] - 6],
-          [r[2] + 6, r[1] - 6],
-          [r[0] - 6, r[3] + 6],
-          [r[2] + 6, r[3] + 6],
+          [
+            r[0] - 6,
+            r[1] - 6,
+          ],
+          [
+            r[2] + 6,
+            r[1] - 6,
+          ],
+          [
+            r[0] - 6,
+            r[3] + 6,
+          ],
+          [
+            r[2] + 6,
+            r[3] + 6,
+          ],
         ])
-          if (!R.some((q) => inR(q, x, y))) P.push({ x, y });
+          if (!R.some((q) => inR(q, x, y)))
+            P.push({
+              x,
+              y,
+            });
       const D = P.map(() => Infinity),
         PR = P.map(() => -1),
         done = P.map(() => false);
@@ -486,7 +825,10 @@
           }
         }
       }
-      if (PR[1] < 0) return [b];
+      if (PR[1] < 0)
+        return [
+          b,
+        ];
       const out = [];
       for (let k = 1; k > 0; k = PR[k]) out.unshift(P[k]);
       return out;
@@ -495,7 +837,10 @@
     const cellOfPt = (x, y) => cellAt(x, y);
     const centerOf = (i) => {
       const p = cellXY(i);
-      return { x: p.cx, y: p.cy + 34 };
+      return {
+        x: p.cx,
+        y: p.cy + 34,
+      };
     };
     const nbrs = (i) => {
       const gx = i % w,
@@ -508,10 +853,20 @@
       return out;
     };
     function pathTo(dug, from, to) {
-      if (from === to) return [to];
+      if (from === to)
+        return [
+          to,
+        ];
       if (from < 0) return null;
-      const prev = new Map([[from, -1]]),
-        q = [from];
+      const prev = new Map([
+          [
+            from,
+            -1,
+          ],
+        ]),
+        q = [
+          from,
+        ];
       for (let k = 0; k < q.length; k++) {
         const i = q[k];
         if (i === to) break;
@@ -563,7 +918,12 @@
       cellXY,
       cellAt,
       hallBox: hb,
-      hall: [hx, hy, hw, hh],
+      hall: [
+        hx,
+        hy,
+        hw,
+        hh,
+      ],
       liftX: hx + 326,
       inHall,
       FOOT,
@@ -582,11 +942,27 @@
       walkPt,
       dugOf: dugOf3,
       stand: (dug, x, y, stop = true, F = FOOT) =>
-        walkPt(dugOf3(dug), { x: +x || 0, y: +y || 0 }, stop, F),
-      AREA: { x0: X0 + 20, x1: X0 + w * CW - 20, y0: Y0 + 20, y1: Y0 + h * RH - 10 },
+        walkPt(
+          dugOf3(dug),
+          {
+            x: +x || 0,
+            y: +y || 0,
+          },
+          stop,
+          F,
+        ),
+      AREA: {
+        x0: X0 + 20,
+        x1: X0 + w * CW - 20,
+        y0: Y0 + 20,
+        y1: Y0 + h * RH - 10,
+      },
       cellCenter: (i) => {
         const p = cellXY(i);
-        return { x: p.cx, y: p.cy };
+        return {
+          x: p.cx,
+          y: p.cy,
+        };
       },
       spawn: spawnAt,
       REACH,
@@ -597,9 +973,20 @@
   }
 
   function stand(map, x, y) {
-    if (map.free(x, y)) return [x, y];
+    if (map.free(x, y))
+      return [
+        x,
+        y,
+      ];
     return map.nearest(x, y);
   }
 
-  return { hash, rng, pick, mine, mine3, stand };
+  return {
+    hash,
+    rng,
+    pick,
+    mine,
+    mine3,
+    stand,
+  };
 });

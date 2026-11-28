@@ -2,7 +2,14 @@ window.LGArenaField = (() => {
   const esc = (s) =>
     String(s == null ? "" : s).replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
   const ROLE = {
     legionary: "Легионер",
@@ -24,18 +31,49 @@ window.LGArenaField = (() => {
     necromancer: "magic",
     priest: "heal",
   };
-  const SLOT_LINE = [0, 1, 1, 2, 2];
-  const LINE_RU = ["Впереди", "Середина", "Сзади"];
-
-  const POS = [
-    [38, 50],
-    [24, 31],
-    [24, 69],
-    [10, 21],
-    [10, 79],
+  const SLOT_LINE = [
+    0,
+    1,
+    1,
+    2,
+    2,
+  ];
+  const LINE_RU = [
+    "Впереди",
+    "Середина",
+    "Сзади",
   ];
 
-  const FY = [50, 32, 68, 18, 82];
+  const POS = [
+    [
+      38,
+      50,
+    ],
+    [
+      24,
+      31,
+    ],
+    [
+      24,
+      69,
+    ],
+    [
+      10,
+      21,
+    ],
+    [
+      10,
+      79,
+    ],
+  ];
+
+  const FY = [
+    50,
+    32,
+    68,
+    18,
+    82,
+  ];
   const FY_PC = FY.map((y) => 50 + (y - 50) * 0.75);
   const ICON = {
     melee: '<path d="M5 19l9-9m-6 9l-3-3m4-1l9-9 3-1-1 3-9 9" />',
@@ -74,7 +112,12 @@ window.LGArenaField = (() => {
             seed,
             "stern",
             false,
-            { alive: true, armed: true, gear: h.gear || {}, who: String(h.login).toLowerCase() },
+            {
+              alive: true,
+              armed: true,
+              gear: h.gear || {},
+              who: String(h.login).toLowerCase(),
+            },
             h.look || null,
           ) || "",
         ).replace(
@@ -105,20 +148,37 @@ window.LGArenaField = (() => {
       sel = -1,
       drag = null,
       tapAt = 0;
-    const byL = () => Object.fromEntries((o.heroes || []).map((h) => [h.login, h]));
+    const byL = () =>
+      Object.fromEntries(
+        (o.heroes || []).map((h) => [
+          h.login,
+          h,
+        ]),
+      );
     function render() {
       const H = byL(),
         ord = luckOrder(slots.map((l) => H[l]));
       const hasLuck = slots.some((l) => H[l] && H[l].luck != null);
 
       const zones = o.skin
-        ? [2, 1, 0].map((z) => `<span class="aw-z z${z}" aria-hidden="true"></span>`).join("")
+        ? [
+            2,
+            1,
+            0,
+          ]
+            .map((z) => `<span class="aw-z z${z}" aria-hidden="true"></span>`)
+            .join("")
         : "";
       const uid = "awt" + Math.random().toString(36).slice(2, 7);
       el.innerHTML = `<div class="aw${o.mirror ? " mirror" : ""}${o.skin ? " aw-b" : ""}" role="group" aria-label="${esc(o.title || "Расстановка клином")}">
         <div class="aw-field">${o.skin ? o.bg || "" : ""}${zones}${slots
           .map((l, i) => {
-            const h = H[l] || { login: l, name: l, role: "recruit", level: 1 };
+            const h = H[l] || {
+              login: l,
+              name: l,
+              role: "recruit",
+              level: 1,
+            };
             const [x, y] = POS[i];
             return `<div class="aw-s" data-i="${i}" style="left:${o.mirror ? 100 - (x / 0.48) : x / 0.48}%;top:${y}%">
             <button type="button" class="aw-c${sel === i ? " sel" : ""}" data-i="${i}" aria-pressed="${sel === i}" ${o.readonly ? "disabled" : ""}
@@ -156,7 +216,10 @@ window.LGArenaField = (() => {
     }
     function swap(a, b) {
       if (a === b || a < 0 || b < 0) return;
-      [slots[a], slots[b]] = [slots[b], slots[a]];
+      [slots[a], slots[b]] = [
+        slots[b],
+        slots[a],
+      ];
       sel = -1;
       render();
       if (o.onChange) o.onChange(slots.slice());
@@ -550,8 +613,21 @@ window.LGArenaField = (() => {
     }
   };
 
-  const BIO_OF = { taiga: "ice", ash: "mount", blight: "swamp", ruin: "mount" };
-  const NAT_BIO = ["forest", "meadow", "mount", "swamp", "desert", "ice", "coast"];
+  const BIO_OF = {
+    taiga: "ice",
+    ash: "mount",
+    blight: "swamp",
+    ruin: "mount",
+  };
+  const NAT_BIO = [
+    "forest",
+    "meadow",
+    "mount",
+    "swamp",
+    "desert",
+    "ice",
+    "coast",
+  ];
   const natBio = (b) => (NAT_BIO.includes(b) ? b : NAT_BIO.includes(BIO_OF[b]) ? BIO_OF[b] : null);
   const NBG = {};
   function natBg(bio) {
@@ -590,7 +666,12 @@ window.LGArenaField = (() => {
         const x = 140 + i * 260 + nz(i) * 80;
         hz += `<path class="nb-near" d="M${r(x - 3)} 160v-26h6v26zM${r(x)} ${r(118 - nz(i + 5) * 10)}a22 18 0 1 1 0.1 0z"/>`;
       }
-      hz += `<path class="nb-line" d="M0 146H3200${Array.from({ length: 40 }, (_, i) => `M${i * 80 + 10} 138v20`).join("")}"/>`;
+      hz += `<path class="nb-line" d="M0 146H3200${Array.from(
+        {
+          length: 40,
+        },
+        (_, i) => `M${i * 80 + 10} 138v20`,
+      ).join("")}"/>`;
     } else if (bio === "mount") {
       let d = "M-10 160V90";
       for (let x = -10, i = 0; x < 3220; x += 220, i++)
@@ -756,7 +837,11 @@ window.LGArenaField = (() => {
     judged: "☀",
     vuln: "◎",
   };
-  const SPEEDS = [1, 2, 4];
+  const SPEEDS = [
+    1,
+    2,
+    4,
+  ];
 
   const ST_RU = {
     mark: "Метка: получает больше урона",
@@ -771,8 +856,14 @@ window.LGArenaField = (() => {
     const units = {},
       order = {};
     const all = [
-      ...F.teams.atk.map((h) => ({ ...h, side: "atk" })),
-      ...F.teams.def.map((h) => ({ ...h, side: "def" })),
+      ...F.teams.atk.map((h) => ({
+        ...h,
+        side: "atk",
+      })),
+      ...F.teams.def.map((h) => ({
+        ...h,
+        side: "def",
+      })),
     ];
     const hasAb = (F.log || []).some((e) => e.t === "ab");
     const me = F.me;
@@ -806,12 +897,35 @@ window.LGArenaField = (() => {
               y = FY_PC[i] == null ? 50 : FY_PC[i],
               dy = FY[i] == null ? 0 : FY[i] - 50;
 
-            return `<div class="af-u ${h.side}${h.shadow ? " shadow" : ""}${me && h.side === me ? " mine" : ""}${y < 30 ? " af-up" : ""}${ln === 2 ? " af-b2" : ""}${y <= 50 ? " af-oc" : ""}" data-k="${h.k}" style="--ln:${ln};--z:${1 + [2, 1, 3, 0, 4][i]};--dy:${dy}">
+            return `<div class="af-u ${h.side}${h.shadow ? " shadow" : ""}${me && h.side === me ? " mine" : ""}${y < 30 ? " af-up" : ""}${ln === 2 ? " af-b2" : ""}${y <= 50 ? " af-oc" : ""}" data-k="${h.k}" style="--ln:${ln};--z:${
+              1 +
+              [
+                2,
+                1,
+                3,
+                0,
+                4,
+              ][i]
+            };--dy:${dy}">
             <b class="af-ord" hidden></b><div class="af-st"></div><div class="af-cap" hidden></div>
             <div class="af-fig">${(o.figure && o.figure(h)) || figure(h)}</div>
             <div class="af-hp" role="meter" aria-label="Здоровье ${esc(h.name)}" aria-valuemin="0" aria-valuemax="${h.hp}" aria-valuenow="${h.hp}"><i></i><i class="w"></i></div>
             <span class="af-nm">${esc(h.name)}</span>
-            ${hasAb ? '<div class="af-cnt" aria-hidden="true"><span class="d"><i></i><i></i><i></i></span><svg class="r" viewBox="0 0 20 20">' + [0, 1, 2, 3, 4].map((n) => `<path data-n="${n}" d="${arc(n)}"/>`).join("") + "</svg></div>" : ""}
+            ${
+              hasAb
+                ? '<div class="af-cnt" aria-hidden="true"><span class="d"><i></i><i></i><i></i></span><svg class="r" viewBox="0 0 20 20">' +
+                  [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                  ]
+                    .map((n) => `<path data-n="${n}" d="${arc(n)}"/>`)
+                    .join("") +
+                  "</svg></div>"
+                : ""
+            }
           </div>`;
           })
           .join("")}
@@ -900,7 +1014,13 @@ window.LGArenaField = (() => {
 
     function pos(k) {
       const u = units[k] || skAt[k];
-      if (!u) return { x: 0, y: 0, w: 60, h: 66 };
+      if (!u)
+        return {
+          x: 0,
+          y: 0,
+          w: 60,
+          h: 66,
+        };
       const f = u.el.querySelector(units[k] ? ".af-fig" : ".af-skf"),
         fr = field.getBoundingClientRect(),
         r = f.getBoundingClientRect();
@@ -946,10 +1066,25 @@ window.LGArenaField = (() => {
       el.className = `af-sk ${U.h.side}${dy < 0 ? " up" : ""}`;
       el.dataset.s = e.s;
       el.dataset.a = e.a;
-      el.style.cssText = `--ln:${ln};--dy:${dy};--z:${1 + [2, 1, 3, 0, 4][i]}`;
+      el.style.cssText = `--ln:${ln};--dy:${dy};--z:${
+        1 +
+        [
+          2,
+          1,
+          3,
+          0,
+          4,
+        ][i]
+      }`;
       el.innerHTML = `<div class="af-skf">${sk === "den" ? SVG.skelCat : SVG.skelMan}</div><div class="af-skhp" role="meter" aria-label="Здоровье скелета ${esc(U.h.name)}" aria-valuemin="0" aria-valuemax="${+e.hp || 1}" aria-valuenow="${+e.hp || 1}"><i></i></div>`;
       cam.insertBefore(el, layer);
-      const x = { s: e.s, a: e.a, el, hp: +e.hp || 1, max: +e.hp || 1 };
+      const x = {
+        s: e.s,
+        a: e.a,
+        el,
+        hp: +e.hp || 1,
+        max: +e.hp || 1,
+      };
       (skels[e.a] = skels[e.a] || []).push(x);
       skAt[e.s] = x;
       skLayout(e.a);
@@ -957,24 +1092,56 @@ window.LGArenaField = (() => {
       if (!live) return 0;
 
       const p = pos(e.s);
-      X.ring(p, "nec", { k: 1.4, ms: 600, foot: 0.4 });
-      X.parts({ x: p.x, y: p.y + p.h * 0.35, w: p.w }, "dirt", {
-        n: 5,
-        up: -0.5,
-        spread: 0.6,
-        ms: 520,
+      X.ring(p, "nec", {
+        k: 1.4,
+        ms: 600,
+        foot: 0.4,
       });
+      X.parts(
+        {
+          x: p.x,
+          y: p.y + p.h * 0.35,
+          w: p.w,
+        },
+        "dirt",
+        {
+          n: 5,
+          up: -0.5,
+          spread: 0.6,
+          ms: 520,
+        },
+      );
       X.play(
         el.querySelector(".af-skf"),
         RM()
-          ? [{ opacity: 0 }, { opacity: 1 }]
+          ? [
+              {
+                opacity: 0,
+              },
+              {
+                opacity: 1,
+              },
+            ]
           : [
-              { transform: "translateY(55%) scaleY(.15)", opacity: 0 },
-              { transform: "translateY(-6%) scaleY(1.08)", opacity: 1, offset: 0.6 },
-              { transform: "translateY(0) scaleY(1)", opacity: 1 },
+              {
+                transform: "translateY(55%) scaleY(.15)",
+                opacity: 0,
+              },
+              {
+                transform: "translateY(-6%) scaleY(1.08)",
+                opacity: 1,
+                offset: 0.6,
+              },
+              {
+                transform: "translateY(0) scaleY(1)",
+                opacity: 1,
+              },
             ],
         480,
-        { keep: true, ease: "ease-out" },
+        {
+          keep: true,
+          ease: "ease-out",
+        },
       );
       return 480;
     }
@@ -992,46 +1159,102 @@ window.LGArenaField = (() => {
         f = x.el.querySelector(".af-skf");
       x.el.classList.add("gone");
       if (e.why === "kill") {
-        X.parts(p, "bone", { n: 6, from: 1, spread: 0.8, up: 0.45, ms: 620, stagger: 15, end: 1 });
-        X.parts({ x: p.x, y: p.y + p.h * 0.3, w: p.w }, "dust", {
-          n: 3,
-          up: -0.2,
-          spread: 0.5,
-          ms: 520,
+        X.parts(p, "bone", {
+          n: 6,
+          from: 1,
+          spread: 0.8,
+          up: 0.45,
+          ms: 620,
+          stagger: 15,
+          end: 1,
         });
+        X.parts(
+          {
+            x: p.x,
+            y: p.y + p.h * 0.3,
+            w: p.w,
+          },
+          "dust",
+          {
+            n: 3,
+            up: -0.2,
+            spread: 0.5,
+            ms: 520,
+          },
+        );
         X.play(
           f,
           RM()
-            ? [{ opacity: 1 }, { opacity: 0 }]
+            ? [
+                {
+                  opacity: 1,
+                },
+                {
+                  opacity: 0,
+                },
+              ]
             : [
-                { transform: "none", opacity: 1 },
+                {
+                  transform: "none",
+                  opacity: 1,
+                },
                 {
                   transform: "translateY(10%) rotate(-10deg) scaleY(.75)",
                   opacity: 0.9,
                   offset: 0.35,
                 },
-                { transform: "translateY(40%) rotate(8deg) scaleY(.15)", opacity: 0 },
+                {
+                  transform: "translateY(40%) rotate(8deg) scaleY(.15)",
+                  opacity: 0,
+                },
               ],
           520,
-          { keep: true, ease: "ease-in" },
+          {
+            keep: true,
+            ease: "ease-in",
+          },
         );
       } else {
-        X.parts({ x: p.x, y: p.y + p.h * 0.35, w: p.w }, "dirt", {
-          n: 3,
-          up: -0.3,
-          spread: 0.5,
-          ms: 480,
-        });
+        X.parts(
+          {
+            x: p.x,
+            y: p.y + p.h * 0.35,
+            w: p.w,
+          },
+          "dirt",
+          {
+            n: 3,
+            up: -0.3,
+            spread: 0.5,
+            ms: 480,
+          },
+        );
         X.play(
           f,
           RM()
-            ? [{ opacity: 1 }, { opacity: 0 }]
+            ? [
+                {
+                  opacity: 1,
+                },
+                {
+                  opacity: 0,
+                },
+              ]
             : [
-                { transform: "none", opacity: 1 },
-                { transform: "translateY(55%) scaleY(.15)", opacity: 0 },
+                {
+                  transform: "none",
+                  opacity: 1,
+                },
+                {
+                  transform: "translateY(55%) scaleY(.15)",
+                  opacity: 0,
+                },
               ],
           520,
-          { keep: true, ease: "ease-in" },
+          {
+            keep: true,
+            ease: "ease-in",
+          },
         );
       }
       x.el.querySelector(".af-skhp").style.opacity = "0";
@@ -1063,7 +1286,9 @@ window.LGArenaField = (() => {
     function stopFx() {
       layer.textContent = "";
       try {
-        for (const a of field.getAnimations({ subtree: true }))
+        for (const a of field.getAnimations({
+          subtree: true,
+        }))
           if (
             !(
               a.effect &&
@@ -1090,14 +1315,21 @@ window.LGArenaField = (() => {
       if (!slot || !units[k]) return;
       glowK = k;
       const cls = slot === "ult" ? "glow-ult" : "glow-ab";
-      for (const q of [".af-nm", ".af-hp"]) units[k].el.querySelector(q).classList.add(cls);
+      for (const q of [
+        ".af-nm",
+        ".af-hp",
+      ])
+        units[k].el.querySelector(q).classList.add(cls);
     }
     function unglow() {
       if (!glowK || !units[glowK]) {
         glowK = null;
         return;
       }
-      for (const q of [".af-nm", ".af-hp"])
+      for (const q of [
+        ".af-nm",
+        ".af-hp",
+      ])
         units[glowK].el.querySelector(q).classList.remove("glow-ab", "glow-ult");
       glowK = null;
     }
@@ -1107,7 +1339,15 @@ window.LGArenaField = (() => {
       const el = elOf(k),
         W = field.clientWidth || 1,
         H = field.clientHeight || 1;
-      return el ? { x: (el.offsetLeft / W) * 100, y: (el.offsetTop / H) * 100 } : { x: 50, y: 50 };
+      return el
+        ? {
+            x: (el.offsetLeft / W) * 100,
+            y: (el.offsetTop / H) * 100,
+          }
+        : {
+            x: 50,
+            y: 50,
+          };
     }
 
     function float(k, text, cls, o = {}) {
@@ -1137,32 +1377,96 @@ window.LGArenaField = (() => {
             ? Math.sign(u.el.offsetLeft - units[o.from].el.offsetLeft) || 0
             : 0,
         dr = away * fs * 0.5;
-      u.nums.push({ x: lx + dr / 2, w: w + Math.abs(dr), end: now + dur, el: f });
+      u.nums.push({
+        x: lx + dr / 2,
+        w: w + Math.abs(dr),
+        end: now + dur,
+        el: f,
+      });
       const tr = (x, y, sc) =>
         `translate(calc(-50% + ${(lx + x).toFixed(1)}px), ${y}%) scale(${sc})`;
       const fr = RM()
         ? [
-            { transform: tr(0, -120, 1), opacity: 0 },
-            { transform: tr(0, -120, 1), opacity: 1, offset: 0.15 },
-            { transform: tr(0, -120, 1), opacity: 1, offset: 0.75 },
-            { transform: tr(0, -120, 1), opacity: 0 },
+            {
+              transform: tr(0, -120, 1),
+              opacity: 0,
+            },
+            {
+              transform: tr(0, -120, 1),
+              opacity: 1,
+              offset: 0.15,
+            },
+            {
+              transform: tr(0, -120, 1),
+              opacity: 1,
+              offset: 0.75,
+            },
+            {
+              transform: tr(0, -120, 1),
+              opacity: 0,
+            },
           ]
         : big
           ? [
-              { transform: tr(0, -60, 0.4), opacity: 0, easing: EASE.back },
-              { transform: tr(dr * 0.4, -125, 1.3), opacity: 1, offset: 0.16, easing: EASE.out },
-              { transform: tr(dr * 0.6, -130, 1), opacity: 1, offset: 0.3 },
-              { transform: tr(dr, -165, 1), opacity: 1, offset: 0.75, easing: EASE.in },
-              { transform: tr(dr, -190, 0.95), opacity: 0 },
+              {
+                transform: tr(0, -60, 0.4),
+                opacity: 0,
+                easing: EASE.back,
+              },
+              {
+                transform: tr(dr * 0.4, -125, 1.3),
+                opacity: 1,
+                offset: 0.16,
+                easing: EASE.out,
+              },
+              {
+                transform: tr(dr * 0.6, -130, 1),
+                opacity: 1,
+                offset: 0.3,
+              },
+              {
+                transform: tr(dr, -165, 1),
+                opacity: 1,
+                offset: 0.75,
+                easing: EASE.in,
+              },
+              {
+                transform: tr(dr, -190, 0.95),
+                opacity: 0,
+              },
             ]
           : [
-              { transform: tr(0, -50, 0.6), opacity: 0, easing: EASE.back },
-              { transform: tr(dr * 0.5, -115, 1.08), opacity: 1, offset: 0.18, easing: EASE.out },
-              { transform: tr(dr * 0.7, -125, 1), opacity: 1, offset: 0.3 },
-              { transform: tr(dr, -160, 1), opacity: 1, offset: 0.72, easing: EASE.in },
-              { transform: tr(dr, -185, 0.95), opacity: 0 },
+              {
+                transform: tr(0, -50, 0.6),
+                opacity: 0,
+                easing: EASE.back,
+              },
+              {
+                transform: tr(dr * 0.5, -115, 1.08),
+                opacity: 1,
+                offset: 0.18,
+                easing: EASE.out,
+              },
+              {
+                transform: tr(dr * 0.7, -125, 1),
+                opacity: 1,
+                offset: 0.3,
+              },
+              {
+                transform: tr(dr, -160, 1),
+                opacity: 1,
+                offset: 0.72,
+                easing: EASE.in,
+              },
+              {
+                transform: tr(dr, -185, 0.95),
+                opacity: 0,
+              },
             ];
-      const a = f.animate(fr, { duration: dur, easing: "linear" });
+      const a = f.animate(fr, {
+        duration: dur,
+        easing: "linear",
+      });
       a.onfinish = () => f.remove();
       setTimeout(() => f.remove(), dur + 200);
     }
@@ -1190,7 +1494,10 @@ window.LGArenaField = (() => {
       setTimeout(() => u.classList.remove(cls), 450 / speed);
     }
     function addLog(text, cls) {
-      logLines.push([text, cls]);
+      logLines.push([
+        text,
+        cls,
+      ]);
       const ol = root.querySelector(".af-log"),
         li = document.createElement("li");
       li.className = cls || "";
@@ -1304,15 +1611,21 @@ window.LGArenaField = (() => {
           X.play(
             skAt[from].el.querySelector(".af-skf"),
             [
-              { transform: "none" },
+              {
+                transform: "none",
+              },
               {
                 transform: `translateX(${X.dir(e.a) * 14}%) translateY(-8%) rotate(${X.dir(e.a) * 8}deg)`,
                 offset: 0.4,
               },
-              { transform: "none" },
+              {
+                transform: "none",
+              },
             ],
             300,
-            { keep: true },
+            {
+              keep: true,
+            },
           );
         const c = X.proj(pos(from), pos(e.d), "bone", {
           ms: 300,
@@ -1321,12 +1634,20 @@ window.LGArenaField = (() => {
           miss: e.dodged,
         });
         impact(X, e.d, e, "steel", c);
-        return { imp: c, wait: 520 };
+        return {
+          imp: c,
+          wait: 520,
+        };
       }
       if (e.cl) {
-        X.slash(pos(e.d), 30 * X.dir(e.a), "sl-glad", { ms: 220 });
+        X.slash(pos(e.d), 30 * X.dir(e.a), "sl-glad", {
+          ms: 220,
+        });
         impact(X, e.d, e, "steel", 60);
-        return { imp: 60, wait: 380 };
+        return {
+          imp: 60,
+          wait: 380,
+        };
       }
       const d = e.sk ? abFx(e.sk, actName(e.sk, e), role) : null;
       if (d) {
@@ -1334,11 +1655,27 @@ window.LGArenaField = (() => {
           wait = d.chain || 320;
         if (!sameAb(e, e.sk) && ENGINE_ID.test(String(e.sk))) {
           impact(X, e.d, e, "steel", 0);
-          return { imp: 0, wait: 420 };
+          return {
+            imp: 0,
+            wait: 420,
+          };
         }
         if (!sameAb(e, e.sk)) {
-          lastAb = { a: e.a, id: e.sk, d, n: 0, auto: 1 };
-          imp = runAb(d, e.a, [e.d], e);
+          lastAb = {
+            a: e.a,
+            id: e.sk,
+            d,
+            n: 0,
+            auto: 1,
+          };
+          imp = runAb(
+            d,
+            e.a,
+            [
+              e.d,
+            ],
+            e,
+          );
           wait = Math.max(BASE.hit, imp + 300);
           if (typeof d.hit !== "function") {
             if (d.hit === "atk") {
@@ -1346,7 +1683,10 @@ window.LGArenaField = (() => {
             } else if (!e.dodged && !imp) impact(X, e.d, e, "steel", 0);
             else if (e.crit || e.dodged) impact(X, e.d, e, "steel", imp);
             lastAb.n++;
-            return { imp, wait: Math.max(wait, imp + 300) };
+            return {
+              imp,
+              wait: Math.max(wait, imp + 300),
+            };
           }
         }
         const i = lastAb.n++;
@@ -1359,7 +1699,10 @@ window.LGArenaField = (() => {
         } else if (lastAb.auto && i === 0) {
           if (e.crit || e.dodged) impact(X, e.d, e, "steel", 0);
         } else impact(X, e.d, e, "steel", 0);
-        return { imp, wait: Math.max(wait, imp + 160) };
+        return {
+          imp,
+          wait: Math.max(wait, imp + 160),
+        };
       }
       if (chain) {
         const k = KIND[role] || "melee";
@@ -1379,11 +1722,22 @@ window.LGArenaField = (() => {
             miss: e.dodged,
           });
         else if (k === "magic")
-          c = X.proj(pos(e.a), pos(e.d), "orb-arc", { ms: 300, arc: 0.08, miss: e.dodged });
+          c = X.proj(pos(e.a), pos(e.d), "orb-arc", {
+            ms: 300,
+            arc: 0.08,
+            miss: e.dodged,
+          });
         else if (k === "heal") {
-          X.column(pos(e.d), "beam-light", { sky: true, ms: 420, k: 0.35 });
+          X.column(pos(e.d), "beam-light", {
+            sky: true,
+            ms: 420,
+            k: 0.35,
+          });
           c = 120;
-        } else X.slash(pos(e.d), 30 * X.dir(e.a), "sl-glad", { ms: 220 });
+        } else
+          X.slash(pos(e.d), 30 * X.dir(e.a), "sl-glad", {
+            ms: 220,
+          });
         impact(
           X,
           e.d,
@@ -1399,10 +1753,16 @@ window.LGArenaField = (() => {
                 : "steel",
           c,
         );
-        return { imp: c, wait: Math.max(420, c + 160) };
+        return {
+          imp: c,
+          wait: Math.max(420, c + 160),
+        };
       }
       const imp = safe(() => (ATK[role] || ATK.recruit)(X, e.a, e.d, e), 0);
-      return { imp, wait: Math.max(BASE.hit, imp + 300) };
+      return {
+        imp,
+        wait: Math.max(BASE.hit, imp + 300),
+      };
     }
 
     function apply(e, live) {
@@ -1426,12 +1786,20 @@ window.LGArenaField = (() => {
             : null;
 
           const SG = e.sg ? skAt[e.sg] || null : null;
-          const ev = SG ? { ...e, d: e.sg } : e;
+          const ev = SG
+            ? {
+                ...e,
+                d: e.sg,
+              }
+            : e;
           let imp = 0,
             wait = BASE.hit;
           if (live && A) {
             const ab0 = !!(lastAb && lastAb.a === e.a && sameAb(e, e.sk));
-            const r = safe(() => hitFx(ev, chain), { imp: 0, wait: BASE.hit });
+            const r = safe(() => hitFx(ev, chain), {
+              imp: 0,
+              wait: BASE.hit,
+            });
             imp = r.imp;
             wait = r.wait;
 
@@ -1456,7 +1824,9 @@ window.LGArenaField = (() => {
                   kx,
                   (e.crit ? "КРИТ! " : "") + "−" + e.dmg,
                   (e.crit ? "crit" : "dmg") + " dt-" + dtOf(e, roleOf(e.a)),
-                  { from: e.a },
+                  {
+                    from: e.a,
+                  },
                 );
                 flash(kx, e.crit ? "f-crit" : "f-hit");
               }, imp);
@@ -1474,7 +1844,9 @@ window.LGArenaField = (() => {
           if (e.dodged) {
             if (live)
               later(() => {
-                float(e.d, "Уклон", "dodge", { from: e.a });
+                float(e.d, "Уклон", "dodge", {
+                  from: e.a,
+                });
                 flash(e.d, "f-dodge");
               }, imp);
             addLog(`${nameOf(e.a)} → ${nameOf(e.d)}: уклонение`, "dg");
@@ -1489,7 +1861,9 @@ window.LGArenaField = (() => {
                   e.d,
                   (e.crit ? "КРИТ! " : "") + "−" + e.dmg + (blk ? " ⛨" : ""),
                   (e.crit ? "crit" : "dmg") + " dt-" + dt + (blk ? " blk" : ""),
-                  { from: e.a },
+                  {
+                    from: e.a,
+                  },
                 );
               flash(e.d, e.crit ? "f-crit" : "f-hit");
               if (e.last) caption(e.d, "Последний рубеж!");
@@ -1511,7 +1885,12 @@ window.LGArenaField = (() => {
           if (live && e.a && e.sk !== "regen" && e.sk !== "leech" && e.sk !== "drain" && !e.au)
             setActor(e.a);
           const nm =
-            e.sk && !["regen", "leech", "drain"].includes(e.sk)
+            e.sk &&
+            ![
+              "regen",
+              "leech",
+              "drain",
+            ].includes(e.sk)
               ? actName(e.sk, e) || (abFx(e.sk, null, roleOf(e.a)) || {}).name || null
               : null;
           let imp = 0;
@@ -1520,13 +1899,43 @@ window.LGArenaField = (() => {
             if (d && sameAb(e, e.sk) && typeof d.heal === "function")
               imp = safe(() => +d.heal(X, e.a, e.d, e) || 0, 0);
             else if (d && !sameAb(e, e.sk) && ENGINE_ID.test(String(e.sk)))
-              X.parts(pos(e.d), "plus gold", { n: 2, up: -0.6, html: "+", ms: 600 });
-            else if (d && !sameAb(e, e.sk) && !["regen", "leech"].includes(e.sk)) {
-              lastAb = { a: e.a, id: e.sk, d, n: 0, auto: 1 };
-              imp = runAb(d, e.a, [e.d], e);
+              X.parts(pos(e.d), "plus gold", {
+                n: 2,
+                up: -0.6,
+                html: "+",
+                ms: 600,
+              });
+            else if (
+              d &&
+              !sameAb(e, e.sk) &&
+              ![
+                "regen",
+                "leech",
+              ].includes(e.sk)
+            ) {
+              lastAb = {
+                a: e.a,
+                id: e.sk,
+                d,
+                n: 0,
+                auto: 1,
+              };
+              imp = runAb(
+                d,
+                e.a,
+                [
+                  e.d,
+                ],
+                e,
+              );
               if (typeof d.heal === "function") safe(() => d.heal(X, e.a, e.d, e));
             } else if (e.sk === "regen" || e.au)
-              X.parts(pos(e.d), "plus", { n: 2, up: -0.6, html: "+", ms: 600 });
+              X.parts(pos(e.d), "plus", {
+                n: 2,
+                up: -0.6,
+                html: "+",
+                ms: 600,
+              });
             else
               imp = safe(
                 () =>
@@ -1584,10 +1993,28 @@ window.LGArenaField = (() => {
             const d =
               e.sk === "skel" ? abFx("podnyat", null, "necromancer") : abFx(e.sk, nm, roleOf(e.a));
             if (d && !sameAb(e, e.sk === "skel" ? "podnyat" : e.sk)) {
-              lastAb = { a: e.a, id: e.sk, d, n: 0, auto: 1 };
+              lastAb = {
+                a: e.a,
+                id: e.sk,
+                d,
+                n: 0,
+                auto: 1,
+              };
               wait = Math.max(
                 wait,
-                runAb(d, e.a, e.to && units[e.to] ? [e.to] : [], { ...e, act: 1 }) + 200,
+                runAb(
+                  d,
+                  e.a,
+                  e.to && units[e.to]
+                    ? [
+                        e.to,
+                      ]
+                    : [],
+                  {
+                    ...e,
+                    act: 1,
+                  },
+                ) + 200,
               );
             } else if (d && e.to && units[e.to]) safe(() => ST_FX.ward(X, e.to));
             if (!(lastAb && lastAb.a === e.a && !lastAb.auto && sameAb(e, e.sk))) caption(e.a, nm);
@@ -1603,10 +2030,30 @@ window.LGArenaField = (() => {
           const burn = !!(e.burn || e.kind === "burn" || T.burn || T.st.burn);
           setHp(T, e.hp, !live, live ? 120 : 0);
           if (live) {
-            if (burn) X.parts(pos(e.d), "flame", { n: 3, up: -0.6, spread: 0.35, ms: 520 });
-            else X.parts(pos(e.d), "drop-poison", { n: 3, up: 0.5, spread: 0.4, ms: 520 });
-            if (e.kill) X.fall(e.d, null, { delay: 120 });
-            else X.react(e.d, null, { delay: 120, k: 0.04, ms: 320 });
+            if (burn)
+              X.parts(pos(e.d), "flame", {
+                n: 3,
+                up: -0.6,
+                spread: 0.35,
+                ms: 520,
+              });
+            else
+              X.parts(pos(e.d), "drop-poison", {
+                n: 3,
+                up: 0.5,
+                spread: 0.4,
+                ms: 520,
+              });
+            if (e.kill)
+              X.fall(e.d, null, {
+                delay: 120,
+              });
+            else
+              X.react(e.d, null, {
+                delay: 120,
+                k: 0.04,
+                ms: 320,
+              });
             later(() => {
               float(e.d, "−" + e.dmg, burn ? "dot burn" : "dot");
               flash(e.d, "f-hit");
@@ -1626,8 +2073,16 @@ window.LGArenaField = (() => {
           if (live) {
             float(e.d, "Феникс!", "heal crit");
             caption(e.d, "Слеза Феникса");
-            X.column(pos(e.d), "col-fire", { ms: 900, k: 1.2 });
-            X.parts(pos(e.d), "ember", { n: 6, up: -1, spread: 0.5, ms: 800 });
+            X.column(pos(e.d), "col-fire", {
+              ms: 900,
+              k: 1.2,
+            });
+            X.parts(pos(e.d), "ember", {
+              n: 6,
+              up: -1,
+              spread: 0.5,
+              ms: 800,
+            });
           }
           addLog(`${nameOf(e.d)}: Слеза Феникса - снова в строю`, "h");
           return BASE.phoenix;
@@ -1639,13 +2094,26 @@ window.LGArenaField = (() => {
           const d = abFx(e.id, actName(e.id, e), A.h.role);
           const nm = actName(e.id, e) || (d && d.name) || e.id;
           const ult = e.slot === "ult";
-          lastAb = { a: e.a, id: e.id, d, n: 0 };
+          lastAb = {
+            a: e.a,
+            id: e.id,
+            d,
+            n: 0,
+          };
           let wait = ult ? BASE.ult : BASE.ab;
           if (live) {
             const col = abCol(d);
             caption(e.a, nm.toUpperCase() + "!", ult, col);
 
-            const ts = (Array.isArray(e.to) ? e.to : e.to ? [e.to] : [])
+            const ts = (
+              Array.isArray(e.to)
+                ? e.to
+                : e.to
+                  ? [
+                      e.to,
+                    ]
+                  : []
+            )
               .filter((k) => units[k])
               .map((k) => (X.side(k) !== A.h.side && skFront(k) ? skFront(k).s : k));
             if (ult) {
@@ -1665,21 +2133,36 @@ window.LGArenaField = (() => {
                 X.play(
                   b,
                   [
-                    { opacity: 0, transform: `${tf}${mv} scale(.9)`, easing: EASE.back },
+                    {
+                      opacity: 0,
+                      transform: `${tf}${mv} scale(.9)`,
+                      easing: EASE.back,
+                    },
                     {
                       opacity: 1,
                       transform: `${tf}translate(0, 0) scale(${ov})`,
                       offset: 0.6,
                       easing: EASE.out,
                     },
-                    { opacity: 1, transform: `${tf}scale(1)` },
+                    {
+                      opacity: 1,
+                      transform: `${tf}scale(1)`,
+                    },
                   ],
                   320,
-                  { keep: true, ease: "linear" },
+                  {
+                    keep: true,
+                    ease: "linear",
+                  },
                 );
               safe(() => {
-                X.spot(e.a, col, { ms: 1450 });
-                X.gather(e.a, col, { ms: 360, k: 2.6 });
+                X.spot(e.a, col, {
+                  ms: 1450,
+                });
+                X.gather(e.a, col, {
+                  ms: 360,
+                  k: 2.6,
+                });
               });
               X.shake(3, 300, 120);
               const my = run;
@@ -1694,9 +2177,18 @@ window.LGArenaField = (() => {
               X.off = 0;
               wait = Math.max(wait, imp + 300);
             } else if (d) {
-              safe(() => X.gather(e.a, col, { ms: 300, k: 1.8 }));
+              safe(() =>
+                X.gather(e.a, col, {
+                  ms: 300,
+                  k: 1.8,
+                }),
+              );
               wait = Math.max(wait, runAb(d, e.a, ts, e) + 260);
-            } else X.pulse(e.a, { k: 1.1, ms: 400 });
+            } else
+              X.pulse(e.a, {
+                k: 1.1,
+                ms: 400,
+              });
           }
           addLog(
             `${nameOf(e.a)}: ${ult ? "ульта" : "способность"} «${nm}»${Array.isArray(e.to) && e.to.length ? ` → ${e.to.map(nameOf).join(", ")}` : ""}`,
@@ -1719,19 +2211,43 @@ window.LGArenaField = (() => {
           if (live) {
             float(e.d, "Воскрешён", "heal");
             flash(e.d, "f-heal");
-            X.column(pos(e.d), "col-revive", { ms: 1000, k: 1.2 });
+            X.column(pos(e.d), "col-revive", {
+              ms: 1000,
+              k: 1.2,
+            });
             X.fig(
               e.d,
               [
-                { transform: "rotate(-80deg) translateY(30%)", opacity: 0.4 },
-                { transform: "rotate(-30deg) translateY(10%)", opacity: 0.8, offset: 0.4 },
-                { transform: "rotate(4deg) translateY(-6%)", opacity: 1, offset: 0.75 },
-                { transform: "rotate(0) translateY(0)", opacity: 1 },
+                {
+                  transform: "rotate(-80deg) translateY(30%)",
+                  opacity: 0.4,
+                },
+                {
+                  transform: "rotate(-30deg) translateY(10%)",
+                  opacity: 0.8,
+                  offset: 0.4,
+                },
+                {
+                  transform: "rotate(4deg) translateY(-6%)",
+                  opacity: 1,
+                  offset: 0.75,
+                },
+                {
+                  transform: "rotate(0) translateY(0)",
+                  opacity: 1,
+                },
               ],
               900,
-              { ease: "ease-out" },
+              {
+                ease: "ease-out",
+              },
             );
-            X.parts(pos(e.d), "plus", { n: 4, delay: 400, up: -0.9, html: "+" });
+            X.parts(pos(e.d), "plus", {
+              n: 4,
+              delay: 400,
+              up: -0.9,
+              html: "+",
+            });
           }
           addLog(`${e.a ? nameOf(e.a) + " воскрешает " : ""}${nameOf(e.d)}`, "h");
           return BASE.revive;
@@ -1814,7 +2330,10 @@ window.LGArenaField = (() => {
 
     function marks(on) {
       if (!o.marks) return;
-      for (const sd of ["atk", "def"]) {
+      for (const sd of [
+        "atk",
+        "def",
+      ]) {
         const b = root.querySelector(`.af-side.${sd}`);
         if (!b) continue;
         const won = on && F.winner === sd,
@@ -1951,7 +2470,13 @@ window.LGArenaField = (() => {
       e.t === "hit" || e.t === "act" || e.t === "ab"
         ? e.a
         : e.t === "heal"
-          ? e.a && !["regen", "leech", "drain"].includes(e.sk) && !e.au
+          ? e.a &&
+            ![
+              "regen",
+              "leech",
+              "drain",
+            ].includes(e.sk) &&
+            !e.au
             ? e.a
             : null
           : e.t === "dot"
@@ -1962,7 +2487,12 @@ window.LGArenaField = (() => {
       from = 0,
       slot = null;
     const close = (to) => {
-      if (k && slot) for (let j = from; j < to; j++) out[j] = { k, slot };
+      if (k && slot)
+        for (let j = from; j < to; j++)
+          out[j] = {
+            k,
+            slot,
+          };
     };
     for (let i = 0; i < L.length; i++) {
       const e = L[i],
@@ -2053,7 +2583,11 @@ window.LGArenaField = (() => {
     guard: "#9fe6ff",
     heal: "#7be3a0",
   };
-  const CLS_DT = { mage: "arc", necromancer: "dark", priest: "light" };
+  const CLS_DT = {
+    mage: "arc",
+    necromancer: "dark",
+    priest: "light",
+  };
 
   function fxKit(c) {
     const T = (s) => `translate(-50%, -50%) ${s || ""}`;
@@ -2144,7 +2678,10 @@ window.LGArenaField = (() => {
             opacity: i === 0 ? 0.3 : o.miss && t > 0.75 ? Math.max(0, 1 - (t - 0.75) * 4) : 1,
           });
         }
-        X.play(el, fr, ms, { delay: del, ease: "linear" });
+        X.play(el, fr, ms, {
+          delay: del,
+          ease: "linear",
+        });
         return del + ms;
       },
 
@@ -2160,17 +2697,39 @@ window.LGArenaField = (() => {
           el,
           rm
             ? [
-                { opacity: 0, transform: T() },
-                { opacity: 1, transform: T(), offset: 0.3 },
-                { opacity: 0, transform: T() },
+                {
+                  opacity: 0,
+                  transform: T(),
+                },
+                {
+                  opacity: 1,
+                  transform: T(),
+                  offset: 0.3,
+                },
+                {
+                  opacity: 0,
+                  transform: T(),
+                },
               ]
             : [
-                { opacity: 0, transform: T(`scale(.3) rotate(${o.rot || 0}deg)`) },
-                { opacity: 1, transform: T(`scale(1) rotate(${o.rot || 0}deg)`), offset: 0.3 },
-                { opacity: 0, transform: T(`scale(${o.grow || 1.35}) rotate(${o.rot || 0}deg)`) },
+                {
+                  opacity: 0,
+                  transform: T(`scale(.3) rotate(${o.rot || 0}deg)`),
+                },
+                {
+                  opacity: 1,
+                  transform: T(`scale(1) rotate(${o.rot || 0}deg)`),
+                  offset: 0.3,
+                },
+                {
+                  opacity: 0,
+                  transform: T(`scale(${o.grow || 1.35}) rotate(${o.rot || 0}deg)`),
+                },
               ],
           o.ms || 380,
-          { delay: o.delay },
+          {
+            delay: o.delay,
+          },
         );
         return el;
       },
@@ -2186,17 +2745,39 @@ window.LGArenaField = (() => {
           el,
           X.rm()
             ? [
-                { opacity: 0, transform: T(`rotate(${deg}deg)`) },
-                { opacity: 1, transform: T(`rotate(${deg}deg)`), offset: 0.3 },
-                { opacity: 0, transform: T(`rotate(${deg}deg)`) },
+                {
+                  opacity: 0,
+                  transform: T(`rotate(${deg}deg)`),
+                },
+                {
+                  opacity: 1,
+                  transform: T(`rotate(${deg}deg)`),
+                  offset: 0.3,
+                },
+                {
+                  opacity: 0,
+                  transform: T(`rotate(${deg}deg)`),
+                },
               ]
             : [
-                { opacity: 0, transform: T(`rotate(${deg}deg) scaleX(.1)`) },
-                { opacity: 1, transform: T(`rotate(${deg}deg) scaleX(1.1)`), offset: 0.35 },
-                { opacity: 0, transform: T(`rotate(${deg}deg) scaleX(1.25)`) },
+                {
+                  opacity: 0,
+                  transform: T(`rotate(${deg}deg) scaleX(.1)`),
+                },
+                {
+                  opacity: 1,
+                  transform: T(`rotate(${deg}deg) scaleX(1.1)`),
+                  offset: 0.35,
+                },
+                {
+                  opacity: 0,
+                  transform: T(`rotate(${deg}deg) scaleX(1.25)`),
+                },
               ],
           o.ms || 260,
-          { delay: o.delay },
+          {
+            delay: o.delay,
+          },
         );
       },
 
@@ -2205,15 +2786,29 @@ window.LGArenaField = (() => {
           w = (p.w || 60) * (o.k || 1),
           foot = p.y + (p.h || p.w || 60) * 0.5;
         const h = sky ? foot : (p.h || p.w || 60) * 2.2;
-        const el = X.el("co " + cls, { x: p.x, y: foot - h / 2, w });
+        const el = X.el("co " + cls, {
+          x: p.x,
+          y: foot - h / 2,
+          w,
+        });
         el.style.height = Math.round(h) + "px";
         X.play(
           el,
           X.rm()
             ? [
-                { opacity: 0, transform: T() },
-                { opacity: 1, transform: T(), offset: 0.25 },
-                { opacity: 0, transform: T() },
+                {
+                  opacity: 0,
+                  transform: T(),
+                },
+                {
+                  opacity: 1,
+                  transform: T(),
+                  offset: 0.25,
+                },
+                {
+                  opacity: 0,
+                  transform: T(),
+                },
               ]
             : [
                 {
@@ -2240,7 +2835,9 @@ window.LGArenaField = (() => {
                 },
               ],
           o.ms || 700,
-          { delay: o.delay },
+          {
+            delay: o.delay,
+          },
         );
       },
 
@@ -2260,36 +2857,92 @@ window.LGArenaField = (() => {
           el,
           rm
             ? [
-                { opacity: 0, transform: T() },
-                { opacity: 1, transform: T(), offset: 0.2 },
-                { opacity: 1, transform: T(), offset: 0.8 },
-                { opacity: 0, transform: T() },
+                {
+                  opacity: 0,
+                  transform: T(),
+                },
+                {
+                  opacity: 1,
+                  transform: T(),
+                  offset: 0.2,
+                },
+                {
+                  opacity: 1,
+                  transform: T(),
+                  offset: 0.8,
+                },
+                {
+                  opacity: 0,
+                  transform: T(),
+                },
               ]
             : [
-                { opacity: 0, transform: T(`scale(.2) rotate(${-sp}deg)`) },
-                { opacity: 1, transform: T("scale(1.2) rotate(0deg)"), offset: 0.2 },
-                { opacity: 1, transform: T("scale(1)"), offset: 0.3 },
-                { opacity: 1, transform: T(`scale(1) translateY(-6%)`), offset: 0.8 },
-                { opacity: 0, transform: T(`scale(.8) translateY(-14%)`) },
+                {
+                  opacity: 0,
+                  transform: T(`scale(.2) rotate(${-sp}deg)`),
+                },
+                {
+                  opacity: 1,
+                  transform: T("scale(1.2) rotate(0deg)"),
+                  offset: 0.2,
+                },
+                {
+                  opacity: 1,
+                  transform: T("scale(1)"),
+                  offset: 0.3,
+                },
+                {
+                  opacity: 1,
+                  transform: T(`scale(1) translateY(-6%)`),
+                  offset: 0.8,
+                },
+                {
+                  opacity: 0,
+                  transform: T(`scale(.8) translateY(-14%)`),
+                },
               ],
           o.ms || 900,
-          { delay: o.delay },
+          {
+            delay: o.delay,
+          },
         );
         return el;
       },
 
       rise(p, cls, html, o = {}) {
         const w = (p.w || 60) * (o.k || 1),
-          el = X.el("ri " + cls, { x: p.x, y: p.y, w }, html);
+          el = X.el(
+            "ri " + cls,
+            {
+              x: p.x,
+              y: p.y,
+              w,
+            },
+            html,
+          );
         const rm = X.rm();
         X.play(
           el,
           rm
             ? [
-                { opacity: 0, transform: T() },
-                { opacity: 1, transform: T(), offset: 0.2 },
-                { opacity: 1, transform: T(), offset: 0.8 },
-                { opacity: 0, transform: T() },
+                {
+                  opacity: 0,
+                  transform: T(),
+                },
+                {
+                  opacity: 1,
+                  transform: T(),
+                  offset: 0.2,
+                },
+                {
+                  opacity: 1,
+                  transform: T(),
+                  offset: 0.8,
+                },
+                {
+                  opacity: 0,
+                  transform: T(),
+                },
               ]
             : [
                 {
@@ -2322,7 +2975,9 @@ window.LGArenaField = (() => {
                 },
               ],
           o.ms || 1000,
-          { delay: o.delay },
+          {
+            delay: o.delay,
+          },
         );
         return el;
       },
@@ -2339,7 +2994,11 @@ window.LGArenaField = (() => {
             oy = (rr(i, seed + 3) - 0.5) * sp * w;
           const el = X.el(
             "pt " + cls,
-            { x: p.x + (o.from ? 0 : ox), y: p.y + (o.from ? 0 : oy), w },
+            {
+              x: p.x + (o.from ? 0 : ox),
+              y: p.y + (o.from ? 0 : oy),
+              w,
+            },
             o.html,
           );
           const ex = o.from ? ox * 1.6 : ox * 0.15,
@@ -2347,8 +3006,15 @@ window.LGArenaField = (() => {
           X.play(
             el,
             [
-              { opacity: 0, transform: T("scale(.4)") },
-              { opacity: 1, transform: T("scale(1)"), offset: 0.2 },
+              {
+                opacity: 0,
+                transform: T("scale(.4)"),
+              },
+              {
+                opacity: 1,
+                transform: T("scale(1)"),
+                offset: 0.2,
+              },
               {
                 opacity: 0,
                 transform: T(
@@ -2376,17 +3042,39 @@ window.LGArenaField = (() => {
           el,
           X.rm()
             ? [
-                { opacity: 0, transform: T() },
-                { opacity: 1, transform: T(), offset: 0.3 },
-                { opacity: 0, transform: T() },
+                {
+                  opacity: 0,
+                  transform: T(),
+                },
+                {
+                  opacity: 1,
+                  transform: T(),
+                  offset: 0.3,
+                },
+                {
+                  opacity: 0,
+                  transform: T(),
+                },
               ]
             : [
-                { opacity: 0.9, transform: T("scale(.2)") },
-                { opacity: 0.8, transform: T("scale(1)"), offset: 0.6 },
-                { opacity: 0, transform: T(`scale(${o.grow || 1.3})`) },
+                {
+                  opacity: 0.9,
+                  transform: T("scale(.2)"),
+                },
+                {
+                  opacity: 0.8,
+                  transform: T("scale(1)"),
+                  offset: 0.6,
+                },
+                {
+                  opacity: 0,
+                  transform: T(`scale(${o.grow || 1.3})`),
+                },
               ],
           o.ms || 600,
-          { delay: o.delay },
+          {
+            delay: o.delay,
+          },
         );
       },
 
@@ -2397,26 +3085,60 @@ window.LGArenaField = (() => {
           x1 = Math.max(...ps.map((p) => p.x + p.w * 0.7));
         const y0 = Math.min(...ps.map((p) => p.y - p.h * 0.75)),
           y1 = Math.max(...ps.map((p) => p.y + p.h * 0.6));
-        const el = X.el("dm " + cls, { x: (x0 + x1) / 2, y: (y0 + y1) / 2, w: x1 - x0 });
+        const el = X.el("dm " + cls, {
+          x: (x0 + x1) / 2,
+          y: (y0 + y1) / 2,
+          w: x1 - x0,
+        });
         el.style.width = Math.round(x1 - x0) + "px";
         el.style.height = Math.round(y1 - y0) + "px";
         X.play(
           el,
           X.rm()
             ? [
-                { opacity: 0, transform: T() },
-                { opacity: 1, transform: T(), offset: 0.25 },
-                { opacity: 1, transform: T(), offset: 0.75 },
-                { opacity: 0, transform: T() },
+                {
+                  opacity: 0,
+                  transform: T(),
+                },
+                {
+                  opacity: 1,
+                  transform: T(),
+                  offset: 0.25,
+                },
+                {
+                  opacity: 1,
+                  transform: T(),
+                  offset: 0.75,
+                },
+                {
+                  opacity: 0,
+                  transform: T(),
+                },
               ]
             : [
-                { opacity: 0, transform: T("scale(.6)") },
-                { opacity: 1, transform: T("scale(1.04)"), offset: 0.25 },
-                { opacity: 1, transform: T("scale(1)"), offset: 0.75 },
-                { opacity: 0, transform: T("scale(1.1)") },
+                {
+                  opacity: 0,
+                  transform: T("scale(.6)"),
+                },
+                {
+                  opacity: 1,
+                  transform: T("scale(1.04)"),
+                  offset: 0.25,
+                },
+                {
+                  opacity: 1,
+                  transform: T("scale(1)"),
+                  offset: 0.75,
+                },
+                {
+                  opacity: 0,
+                  transform: T("scale(1.1)"),
+                },
               ],
           o.ms || 1100,
-          { delay: o.delay },
+          {
+            delay: o.delay,
+          },
         );
       },
 
@@ -2434,20 +3156,39 @@ window.LGArenaField = (() => {
         X.play(
           el,
           [
-            { opacity: 0, transform: T() },
-            { opacity: o.op || 1, transform: T(), offset: 0.2 },
-            { opacity: o.op || 1, transform: T(), offset: 0.7 },
-            { opacity: 0, transform: T() },
+            {
+              opacity: 0,
+              transform: T(),
+            },
+            {
+              opacity: o.op || 1,
+              transform: T(),
+              offset: 0.2,
+            },
+            {
+              opacity: o.op || 1,
+              transform: T(),
+              offset: 0.7,
+            },
+            {
+              opacity: 0,
+              transform: T(),
+            },
           ],
           o.ms || 900,
-          { delay: o.delay },
+          {
+            delay: o.delay,
+          },
         );
       },
 
       fig(k, frames, ms, o = {}) {
         if (X.rm() || !c.units[k]) return null;
         const f = c.units[k].el.querySelector(".af-fig");
-        return X.play(f, frames, ms, { ...o, keep: true });
+        return X.play(f, frames, ms, {
+          ...o,
+          keep: true,
+        });
       },
 
       lunge(a, t, o = {}) {
@@ -2466,7 +3207,11 @@ window.LGArenaField = (() => {
         X.fig(
           a,
           [
-            { transform: f(0, 0, 0), easing: EASE.out, transformOrigin: "50% 92%" },
+            {
+              transform: f(0, 0, 0),
+              easing: EASE.out,
+              transformOrigin: "50% 92%",
+            },
             {
               transform: f(-dx * 0.12, -dy * 0.12, -ln * 0.8, 1.04, 0.93),
               offset: 0.26,
@@ -2491,10 +3236,16 @@ window.LGArenaField = (() => {
               easing: EASE.io,
               transformOrigin: "50% 92%",
             },
-            { transform: f(0, 0, 0), transformOrigin: "50% 92%" },
+            {
+              transform: f(0, 0, 0),
+              transformOrigin: "50% 92%",
+            },
           ],
           ms,
-          { delay: del, ease: "linear" },
+          {
+            delay: del,
+            ease: "linear",
+          },
         );
         return del + ms * 0.48;
       },
@@ -2510,12 +3261,24 @@ window.LGArenaField = (() => {
           X.play(
             el,
             [
-              { opacity: 0, transform: T(`rotate(${to}deg)`) },
-              { opacity: 0.9, transform: T(`rotate(${to}deg)`), offset: 0.3 },
-              { opacity: 0, transform: T(`rotate(${to}deg)`) },
+              {
+                opacity: 0,
+                transform: T(`rotate(${to}deg)`),
+              },
+              {
+                opacity: 0.9,
+                transform: T(`rotate(${to}deg)`),
+                offset: 0.3,
+              },
+              {
+                opacity: 0,
+                transform: T(`rotate(${to}deg)`),
+              },
             ],
             o.ms || 240,
-            { delay: o.delay },
+            {
+              delay: o.delay,
+            },
           );
           return;
         }
@@ -2523,16 +3286,25 @@ window.LGArenaField = (() => {
         X.play(
           el,
           [
-            { opacity: 0, transform: T(`rotate(${from}deg)${fl} scale(.85)`) },
+            {
+              opacity: 0,
+              transform: T(`rotate(${from}deg)${fl} scale(.85)`),
+            },
             {
               opacity: 1,
               transform: T(`rotate(${from + (to - from) * 0.55}deg)${fl} scale(1)`),
               offset: 0.35,
             },
-            { opacity: 0, transform: T(`rotate(${to}deg)${fl} scale(1.06)`) },
+            {
+              opacity: 0,
+              transform: T(`rotate(${to}deg)${fl} scale(1.06)`),
+            },
           ],
           o.ms || 240,
-          { delay: o.delay, ease: EASE.out },
+          {
+            delay: o.delay,
+            ease: EASE.out,
+          },
         );
       },
 
@@ -2543,7 +3315,24 @@ window.LGArenaField = (() => {
           s = A ? Math.sign(B.x - A.x) || -X.dir(t) : -X.dir(t),
           kb = B.w * (o.k || 0.12);
         if (X.rm()) {
-          X.fig(t, [{ opacity: 1 }, { opacity: 0.5 }, { opacity: 1 }], 200, { delay: o.delay });
+          X.fig(
+            t,
+            [
+              {
+                opacity: 1,
+              },
+              {
+                opacity: 0.5,
+              },
+              {
+                opacity: 1,
+              },
+            ],
+            200,
+            {
+              delay: o.delay,
+            },
+          );
           return;
         }
         X.fig(
@@ -2574,10 +3363,17 @@ window.LGArenaField = (() => {
               easing: EASE.io,
               transformOrigin: "50% 92%",
             },
-            { transform: "translate(0,0) rotate(0deg)", opacity: 1, transformOrigin: "50% 92%" },
+            {
+              transform: "translate(0,0) rotate(0deg)",
+              opacity: 1,
+              transformOrigin: "50% 92%",
+            },
           ],
           o.ms || 420,
-          { delay: o.delay, ease: "linear" },
+          {
+            delay: o.delay,
+            ease: "linear",
+          },
         );
       },
 
@@ -2589,11 +3385,19 @@ window.LGArenaField = (() => {
         const v = B.y < X.H() * 0.5 ? 1 : -1,
           sx = s * B.w * 0.22,
           sy = v * B.h * 0.32;
-        X.burst(B, "ghost", { delay: o.delay, ms: 420, k: 0.9 });
+        X.burst(B, "ghost", {
+          delay: o.delay,
+          ms: 420,
+          k: 0.9,
+        });
         X.fig(
           t,
           [
-            { transform: "translate(0,0) rotate(0deg)", easing: EASE.out, opacity: 1 },
+            {
+              transform: "translate(0,0) rotate(0deg)",
+              easing: EASE.out,
+              opacity: 1,
+            },
             {
               transform: `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px) rotate(${-s * 8}deg)`,
               opacity: 0.8,
@@ -2605,10 +3409,16 @@ window.LGArenaField = (() => {
               offset: 0.6,
               easing: EASE.io,
             },
-            { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+            {
+              transform: "translate(0,0) rotate(0deg)",
+              opacity: 1,
+            },
           ],
           o.ms || 560,
-          { delay: o.delay, ease: "linear" },
+          {
+            delay: o.delay,
+            ease: "linear",
+          },
         );
       },
 
@@ -2616,14 +3426,22 @@ window.LGArenaField = (() => {
         const B = X.P(t),
           A = a && c.units[a] ? X.P(a) : null,
           s = A ? Math.sign(A.x - B.x) || X.dir(t) : X.dir(t),
-          q = { ...B, x: B.x + s * B.w * 0.34 };
+          q = {
+            ...B,
+            x: B.x + s * B.w * 0.34,
+          };
         X.burst(q, "clang" + (o.ward ? " ward" : ""), {
           delay: o.delay,
           k: 0.95,
           ms: 340,
           grow: 1.25,
         });
-        X.burst(q, "clang-star", { delay: o.delay, k: 0.9, ms: 260, rot: 22 });
+        X.burst(q, "clang-star", {
+          delay: o.delay,
+          k: 0.9,
+          ms: 260,
+          rot: 22,
+        });
         X.parts(q, "spark steel", {
           n: 4,
           delay: o.delay,
@@ -2633,7 +3451,11 @@ window.LGArenaField = (() => {
           ms: 360,
           stagger: 10,
         });
-        X.react(t, a, { delay: o.delay, k: 0.05, ms: 300 });
+        X.react(t, a, {
+          delay: o.delay,
+          k: 0.05,
+          ms: 300,
+        });
       },
 
       fall(t, a, o = {}) {
@@ -2641,16 +3463,27 @@ window.LGArenaField = (() => {
         const B = X.P(t),
           A = a && c.units[a] ? X.P(a) : null,
           s = A ? Math.sign(B.x - A.x) || -X.dir(t) : -X.dir(t);
-        X.ring(B, "dust", { delay: (o.delay || 0) + 260, k: 1.4, ms: 520 });
-        X.parts({ ...B, y: B.y - B.h * 0.1 }, "soul-up", {
-          n: 4,
-          delay: (o.delay || 0) + 320,
-          up: -1.1,
-          spread: 0.35,
-          ms: 900,
-          stagger: 70,
-          keepRm: true,
+        X.ring(B, "dust", {
+          delay: (o.delay || 0) + 260,
+          k: 1.4,
+          ms: 520,
         });
+        X.parts(
+          {
+            ...B,
+            y: B.y - B.h * 0.1,
+          },
+          "soul-up",
+          {
+            n: 4,
+            delay: (o.delay || 0) + 320,
+            up: -1.1,
+            spread: 0.35,
+            ms: 900,
+            stagger: 70,
+            keepRm: true,
+          },
+        );
         if (X.rm()) return;
         X.fig(
           t,
@@ -2694,7 +3527,10 @@ window.LGArenaField = (() => {
             },
           ],
           o.ms || 900,
-          { delay: o.delay, ease: "linear" },
+          {
+            delay: o.delay,
+            ease: "linear",
+          },
         );
       },
 
@@ -2704,7 +3540,9 @@ window.LGArenaField = (() => {
           let as = [];
           try {
             as = c.field
-              .getAnimations({ subtree: true })
+              .getAnimations({
+                subtree: true,
+              })
               .filter(
                 (x) =>
                   x.playState === "running" &&
@@ -2737,40 +3575,87 @@ window.LGArenaField = (() => {
 
       gather(a, col, o = {}) {
         const p = X.P(a),
-          el = X.el("gather", { x: p.x, y: p.y, w: p.w * (o.k || 2.2) });
+          el = X.el("gather", {
+            x: p.x,
+            y: p.y,
+            w: p.w * (o.k || 2.2),
+          });
         if (col) el.style.setProperty("--c", col);
         X.play(
           el,
           X.rm()
             ? [
-                { opacity: 0, transform: T() },
-                { opacity: 0.8, transform: T(), offset: 0.4 },
-                { opacity: 0, transform: T() },
+                {
+                  opacity: 0,
+                  transform: T(),
+                },
+                {
+                  opacity: 0.8,
+                  transform: T(),
+                  offset: 0.4,
+                },
+                {
+                  opacity: 0,
+                  transform: T(),
+                },
               ]
             : [
-                { opacity: 0, transform: T("scale(1.3)") },
-                { opacity: 0.9, transform: T("scale(.9)"), offset: 0.45 },
-                { opacity: 0, transform: T("scale(.25)") },
+                {
+                  opacity: 0,
+                  transform: T("scale(1.3)"),
+                },
+                {
+                  opacity: 0.9,
+                  transform: T("scale(.9)"),
+                  offset: 0.45,
+                },
+                {
+                  opacity: 0,
+                  transform: T("scale(.25)"),
+                },
               ],
           o.ms || 420,
-          { delay: o.delay, ease: EASE.in },
+          {
+            delay: o.delay,
+            ease: EASE.in,
+          },
         );
       },
 
       spot(a, col, o = {}) {
         const p = X.P(a),
-          el = X.el("spot", { x: p.x, y: p.y, w: p.w * 3 });
+          el = X.el("spot", {
+            x: p.x,
+            y: p.y,
+            w: p.w * 3,
+          });
         if (col) el.style.setProperty("--c", col);
         X.play(
           el,
           [
-            { opacity: 0, transform: T("scale(.7)") },
-            { opacity: 1, transform: T("scale(1)"), offset: 0.2 },
-            { opacity: 0.85, transform: T("scale(1)"), offset: 0.75 },
-            { opacity: 0, transform: T("scale(1.05)") },
+            {
+              opacity: 0,
+              transform: T("scale(.7)"),
+            },
+            {
+              opacity: 1,
+              transform: T("scale(1)"),
+              offset: 0.2,
+            },
+            {
+              opacity: 0.85,
+              transform: T("scale(1)"),
+              offset: 0.75,
+            },
+            {
+              opacity: 0,
+              transform: T("scale(1.05)"),
+            },
           ],
           o.ms || 1300,
-          { delay: o.delay },
+          {
+            delay: o.delay,
+          },
         );
       },
 
@@ -2799,10 +3684,16 @@ window.LGArenaField = (() => {
               easing: EASE.io,
               transformOrigin: "50% 92%",
             },
-            { transform: "translate(0,0) rotate(0deg)", transformOrigin: "50% 92%" },
+            {
+              transform: "translate(0,0) rotate(0deg)",
+              transformOrigin: "50% 92%",
+            },
           ],
           o.ms || 300,
-          { delay: o.delay, ease: "linear" },
+          {
+            delay: o.delay,
+            ease: "linear",
+          },
         );
       },
 
@@ -2810,17 +3701,27 @@ window.LGArenaField = (() => {
         X.fig(
           a,
           [
-            { transform: "scale(1)", easing: EASE.back, transformOrigin: "50% 92%" },
+            {
+              transform: "scale(1)",
+              easing: EASE.back,
+              transformOrigin: "50% 92%",
+            },
             {
               transform: `scale(${o.k || 1.12}) translateY(-4%)`,
               offset: 0.4,
               easing: EASE.io,
               transformOrigin: "50% 92%",
             },
-            { transform: "scale(1)", transformOrigin: "50% 92%" },
+            {
+              transform: "scale(1)",
+              transformOrigin: "50% 92%",
+            },
           ],
           o.ms || 420,
-          { delay: o.delay, ease: "linear" },
+          {
+            delay: o.delay,
+            ease: "linear",
+          },
         );
       },
 
@@ -2832,31 +3733,68 @@ window.LGArenaField = (() => {
         X.play(
           c.cam || c.field,
           [
-            { transform: "translate(0,0)" },
-            { transform: `translate(${b}px, ${a / 2}px)` },
-            { transform: `translate(${a * 0.8}px, ${b / 2}px)` },
-            { transform: `translate(${b * 0.5}px, ${a * 0.3}px)` },
-            { transform: `translate(${a * 0.25}px, 0)` },
-            { transform: "translate(0,0)" },
+            {
+              transform: "translate(0,0)",
+            },
+            {
+              transform: `translate(${b}px, ${a / 2}px)`,
+            },
+            {
+              transform: `translate(${a * 0.8}px, ${b / 2}px)`,
+            },
+            {
+              transform: `translate(${b * 0.5}px, ${a * 0.3}px)`,
+            },
+            {
+              transform: `translate(${a * 0.25}px, 0)`,
+            },
+            {
+              transform: "translate(0,0)",
+            },
           ],
           ms || 260,
-          { delay, keep: true, ease: EASE.out },
+          {
+            delay,
+            keep: true,
+            ease: EASE.out,
+          },
         );
       },
 
       mid(a, b, t = 0.5) {
         const A = X.P(a),
           B = X.P(b);
-        return { x: A.x + (B.x - A.x) * t, y: A.y + (B.y - A.y) * t, w: A.w, h: A.h };
+        return {
+          x: A.x + (B.x - A.x) * t,
+          y: A.y + (B.y - A.y) * t,
+          w: A.w,
+          h: A.h,
+        };
       },
       center(keys) {
         const ps = keys.map(X.P);
-        if (!ps.length) return { x: X.W() / 2, y: X.H() / 2, w: 60, h: 66 };
+        if (!ps.length)
+          return {
+            x: X.W() / 2,
+            y: X.H() / 2,
+            w: 60,
+            h: 66,
+          };
         const s = (f) => ps.reduce((m, p) => m + f(p), 0) / ps.length;
-        return { x: s((p) => p.x), y: s((p) => p.y), w: ps[0].w, h: ps[0].h };
+        return {
+          x: s((p) => p.x),
+          y: s((p) => p.y),
+          w: ps[0].w,
+          h: ps[0].h,
+        };
       },
       sky(p, dx) {
-        return { x: p.x + (dx || 0) * p.w, y: -p.h * 0.6, w: p.w, h: p.h };
+        return {
+          x: p.x + (dx || 0) * p.w,
+          y: -p.h * 0.6,
+          w: p.w,
+          h: p.h,
+        };
       },
     };
     return X;
@@ -2865,16 +3803,27 @@ window.LGArenaField = (() => {
   function impact(X, t, e, theme, at) {
     const p = X.P(t);
     if (e.dodged) {
-      X.burst(p, "miss", { delay: at, dx: X.dir(t) * 0.35, ms: 300 });
+      X.burst(p, "miss", {
+        delay: at,
+        dx: X.dir(t) * 0.35,
+        ms: 300,
+      });
       return;
     }
     if (e.ward && !e.dmg) {
-      X.burst(p, "ward-hit", { delay: at, k: 1.2 });
+      X.burst(p, "ward-hit", {
+        delay: at,
+        k: 1.2,
+      });
       return;
     }
 
     const s = e.a ? Math.sign(X.P(e.a).x - p.x) || X.dir(t) : X.dir(t),
-      q = { ...p, x: p.x + s * p.w * 0.14, y: p.y - p.h * 0.04 };
+      q = {
+        ...p,
+        x: p.x + s * p.w * 0.14,
+        y: p.y - p.h * 0.04,
+      };
     X.burst(q, "imp " + theme, {
       delay: at,
       k: e.crit ? 1.8 : 1.05,
@@ -2882,8 +3831,19 @@ window.LGArenaField = (() => {
       ms: e.crit ? 420 : 340,
     });
     if (e.crit) {
-      X.burst(q, "crit-star", { delay: at, k: 2.1, ms: 520, grow: 1.6, rot: 12 });
-      X.burst(q, "crit-ring", { delay: at, k: 2.4, ms: 460, grow: 1.5 });
+      X.burst(q, "crit-star", {
+        delay: at,
+        k: 2.1,
+        ms: 520,
+        grow: 1.6,
+        rot: 12,
+      });
+      X.burst(q, "crit-ring", {
+        delay: at,
+        k: 2.4,
+        ms: 460,
+        grow: 1.5,
+      });
       X.shake(5, 300, at + 90);
     }
   }
@@ -2902,14 +3862,36 @@ window.LGArenaField = (() => {
       };
     switch (dt) {
       case "fire":
-        X.parts(p, "ember", { ...o, from: 0, up: -0.75, spread: 0.45, ms: 640 });
-        X.parts(p, "flame", { ...o, n: 2, from: 0, up: -0.5, spread: 0.3, ms: 520 });
+        X.parts(p, "ember", {
+          ...o,
+          from: 0,
+          up: -0.75,
+          spread: 0.45,
+          ms: 640,
+        });
+        X.parts(p, "flame", {
+          ...o,
+          n: 2,
+          from: 0,
+          up: -0.5,
+          spread: 0.3,
+          ms: 520,
+        });
         break;
       case "ice":
-        X.parts(p, "shard-p", { ...o, ms: 480 });
+        X.parts(p, "shard-p", {
+          ...o,
+          ms: 480,
+        });
         break;
       case "poison":
-        X.parts(p, "drop-poison", { ...o, from: 0, up: 0.45, spread: 0.42, ms: 600 });
+        X.parts(p, "drop-poison", {
+          ...o,
+          from: 0,
+          up: 0.45,
+          spread: 0.42,
+          ms: 600,
+        });
         break;
       case "light":
         X.burst(p, "rays", {
@@ -2918,24 +3900,47 @@ window.LGArenaField = (() => {
           ms: 440,
           rot: Math.round(rr(at) * 40),
         });
-        X.parts(p, "spark gold", { ...o, n: n - 1 });
+        X.parts(p, "spark gold", {
+          ...o,
+          n: n - 1,
+        });
         break;
       case "dark":
-        X.parts(p, "smoke-nec", { ...o, n: 3, from: 0, up: -0.5, ms: 660 });
-        X.parts(p, "mote dark", { ...o, n: 3 });
+        X.parts(p, "smoke-nec", {
+          ...o,
+          n: 3,
+          from: 0,
+          up: -0.5,
+          ms: 660,
+        });
+        X.parts(p, "mote dark", {
+          ...o,
+          n: 3,
+        });
         break;
       case "arc":
-        X.parts(p, "mote", { ...o });
+        X.parts(p, "mote", {
+          ...o,
+        });
         break;
       default:
-        X.parts(p, "spark", { ...o });
-        X.parts({ ...p, y: p.y + p.h * 0.4 }, "dust", {
-          n: 2,
-          delay: at,
-          up: -0.12,
-          spread: 0.5,
-          ms: 480,
+        X.parts(p, "spark", {
+          ...o,
         });
+        X.parts(
+          {
+            ...p,
+            y: p.y + p.h * 0.4,
+          },
+          "dust",
+          {
+            n: 2,
+            delay: at,
+            up: -0.12,
+            spread: 0.5,
+            ms: 480,
+          },
+        );
     }
   }
 
@@ -2951,75 +3956,190 @@ window.LGArenaField = (() => {
       a = e.a,
       p = X.P(t);
     if (e.dodged) {
-      X.evade(t, a, { delay: Math.max(0, at - 150) });
+      X.evade(t, a, {
+        delay: Math.max(0, at - 150),
+      });
       return;
     }
     if (e.ward && !e.dmg) {
-      X.clang(t, a, { delay: at, ward: 1 });
+      X.clang(t, a, {
+        delay: at,
+        ward: 1,
+      });
       return;
     }
     dtParts(X, p, dt, at, e.crit);
-    if (blk) X.clang(t, a, { delay: at, ward: !!e.ward });
+    if (blk)
+      X.clang(t, a, {
+        delay: at,
+        ward: !!e.ward,
+      });
     if (e.crit) X.hitstop(at + 50, 90);
-    if (e.kill) X.fall(t, a, { delay: at });
-    else if (!blk) X.react(t, a, { delay: at, k: e.crit ? 0.2 : 0.11, ms: e.crit ? 520 : 420 });
+    if (e.kill)
+      X.fall(t, a, {
+        delay: at,
+      });
+    else if (!blk)
+      X.react(t, a, {
+        delay: at,
+        k: e.crit ? 0.2 : 0.11,
+        ms: e.crit ? 520 : 420,
+      });
   }
 
   const ATK = {
     legionary(X, a, t, e) {
-      const c = X.lunge(a, t, { k: 0.5, ms: 470 }),
+      const c = X.lunge(a, t, {
+          k: 0.5,
+          ms: 470,
+        }),
         d = X.dir(a),
         dx = e.dodged ? d * 0.4 : 0;
-      X.burst(X.mid(a, t, 0.62), "shield-flash", { delay: c - 90, ms: 260, k: 0.7 });
-      X.swing(X.P(t), -95, 55, "steel", { delay: c - 70, ms: 230, dx: dx - d * 0.12, flip: d < 0 });
-      X.slash(X.P(t), -35 * d, "sl-glad", { delay: c - 20, dx });
+      X.burst(X.mid(a, t, 0.62), "shield-flash", {
+        delay: c - 90,
+        ms: 260,
+        k: 0.7,
+      });
+      X.swing(X.P(t), -95, 55, "steel", {
+        delay: c - 70,
+        ms: 230,
+        dx: dx - d * 0.12,
+        flip: d < 0,
+      });
+      X.slash(X.P(t), -35 * d, "sl-glad", {
+        delay: c - 20,
+        dx,
+      });
       impact(X, t, e, "steel", c);
       return c;
     },
     paladin(X, a, t, e) {
-      const c = X.lunge(a, t, { k: 0.42, ms: 520, hop: 0.14, lean: 12 }),
+      const c = X.lunge(a, t, {
+          k: 0.42,
+          ms: 520,
+          hop: 0.14,
+          lean: 12,
+        }),
         p = X.P(t),
         d = X.dir(a);
       if (!X.rm())
         X.play(
-          X.el("hammer", { x: p.x - d * p.w * 0.25, y: p.y - p.h * 0.3, w: p.w }, SVG.hammer),
+          X.el(
+            "hammer",
+            {
+              x: p.x - d * p.w * 0.25,
+              y: p.y - p.h * 0.3,
+              w: p.w,
+            },
+            SVG.hammer,
+          ),
           [
-            { opacity: 0, transform: X.T(`rotate(${-95 * d}deg)`), easing: EASE.out },
-            { opacity: 1, transform: X.T(`rotate(${-110 * d}deg)`), offset: 0.4, easing: EASE.in },
-            { opacity: 1, transform: X.T(`rotate(${28 * d}deg)`), offset: 0.75 },
-            { opacity: 0, transform: X.T(`rotate(${34 * d}deg)`) },
+            {
+              opacity: 0,
+              transform: X.T(`rotate(${-95 * d}deg)`),
+              easing: EASE.out,
+            },
+            {
+              opacity: 1,
+              transform: X.T(`rotate(${-110 * d}deg)`),
+              offset: 0.4,
+              easing: EASE.in,
+            },
+            {
+              opacity: 1,
+              transform: X.T(`rotate(${28 * d}deg)`),
+              offset: 0.75,
+            },
+            {
+              opacity: 0,
+              transform: X.T(`rotate(${34 * d}deg)`),
+            },
           ],
           360,
-          { delay: c - 250, ease: "linear" },
+          {
+            delay: c - 250,
+            ease: "linear",
+          },
         );
-      X.swing(p, -120, 30, "gold", { delay: c - 80, ms: 240, k: 1.25, dx: -d * 0.15, flip: d < 0 });
+      X.swing(p, -120, 30, "gold", {
+        delay: c - 80,
+        ms: 240,
+        k: 1.25,
+        dx: -d * 0.15,
+        flip: d < 0,
+      });
       impact(X, t, e, "gold", c);
       if (!e.dodged) {
-        X.ring(p, "gold", { delay: c, k: 1.4, ms: 520 });
-        X.parts({ ...p, y: p.y + p.h * 0.42 }, "dust", {
-          n: 3,
+        X.ring(p, "gold", {
           delay: c,
-          up: -0.15,
-          spread: 0.6,
+          k: 1.4,
           ms: 520,
         });
+        X.parts(
+          {
+            ...p,
+            y: p.y + p.h * 0.42,
+          },
+          "dust",
+          {
+            n: 3,
+            delay: c,
+            up: -0.15,
+            spread: 0.6,
+            ms: 520,
+          },
+        );
       }
       return c;
     },
     rogue(X, a, t, e) {
-      const c = X.lunge(a, t, { k: 0.52, ms: 380, hop: 0.32, lean: 14 }),
+      const c = X.lunge(a, t, {
+          k: 0.52,
+          ms: 380,
+          hop: 0.32,
+          lean: 14,
+        }),
         d = X.dir(a),
         dx = e.dodged ? d * 0.4 : 0;
-      X.swing(X.P(t), -60, 70, "dag", { delay: c - 50, ms: 170, k: 0.95, dx, flip: d < 0 });
-      X.swing(X.P(t), 60, -70, "dag", { delay: c + 30, ms: 170, k: 0.95, dx, flip: d < 0 });
-      X.slash(X.P(t), 40, "sl-dag", { delay: c - 30, ms: 200, dx });
-      X.slash(X.P(t), -40, "sl-dag", { delay: c + 50, ms: 200, dx });
+      X.swing(X.P(t), -60, 70, "dag", {
+        delay: c - 50,
+        ms: 170,
+        k: 0.95,
+        dx,
+        flip: d < 0,
+      });
+      X.swing(X.P(t), 60, -70, "dag", {
+        delay: c + 30,
+        ms: 170,
+        k: 0.95,
+        dx,
+        flip: d < 0,
+      });
+      X.slash(X.P(t), 40, "sl-dag", {
+        delay: c - 30,
+        ms: 200,
+        dx,
+      });
+      X.slash(X.P(t), -40, "sl-dag", {
+        delay: c + 50,
+        ms: 200,
+        dx,
+      });
       impact(X, t, e, "dag", c);
       return c;
     },
     archer(X, a, t, e) {
-      X.draw(a, t, { ms: 340, k: 0.13, tilt: -6 });
-      X.burst(X.P(a), "twang", { delay: 190, ms: 220, k: 0.6, dx: X.dir(a) * 0.3 });
+      X.draw(a, t, {
+        ms: 340,
+        k: 0.13,
+        tilt: -6,
+      });
+      X.burst(X.P(a), "twang", {
+        delay: 190,
+        ms: 220,
+        k: 0.6,
+        dx: X.dir(a) * 0.3,
+      });
       const c = X.proj(X.P(a), X.P(t), "arrow", {
         delay: 200,
         ms: 320,
@@ -3031,9 +4151,22 @@ window.LGArenaField = (() => {
       return c;
     },
     mage(X, a, t, e) {
-      X.gather(a, DT_COL.arc, { ms: 300, k: 1.6 });
-      X.draw(a, t, { ms: 340, k: 0.07, tilt: -12, delay: 60 });
-      X.burst(X.P(a), "charge arc", { ms: 260, k: 0.7, dy: -0.3, delay: 80 });
+      X.gather(a, DT_COL.arc, {
+        ms: 300,
+        k: 1.6,
+      });
+      X.draw(a, t, {
+        ms: 340,
+        k: 0.07,
+        tilt: -12,
+        delay: 60,
+      });
+      X.burst(X.P(a), "charge arc", {
+        ms: 260,
+        k: 0.7,
+        dy: -0.3,
+        delay: 80,
+      });
       const c = X.proj(X.P(a), X.P(t), "orb-arc", {
         delay: 220,
         ms: 300,
@@ -3044,8 +4177,16 @@ window.LGArenaField = (() => {
       return c;
     },
     necromancer(X, a, t, e) {
-      X.gather(a, DT_COL.dark, { ms: 300, k: 1.6 });
-      X.draw(a, t, { ms: 320, k: 0.06, tilt: -8, delay: 40 });
+      X.gather(a, DT_COL.dark, {
+        ms: 300,
+        k: 1.6,
+      });
+      X.draw(a, t, {
+        ms: 320,
+        k: 0.06,
+        tilt: -8,
+        delay: 40,
+      });
       const c = X.proj(X.P(a), X.P(t), "orb-nec", {
         delay: 200,
         ms: 340,
@@ -3058,24 +4199,53 @@ window.LGArenaField = (() => {
       return c;
     },
     priest(X, a, t, e) {
-      X.pulse(a, { ms: 360, k: 1.07 });
-      X.sigil(X.P(t), "", "sun", { ms: 420, k: 0.7, up: 0.85 });
-      X.column(X.P(t), "beam-light", { sky: true, delay: 140, ms: 440, k: 0.38 });
+      X.pulse(a, {
+        ms: 360,
+        k: 1.07,
+      });
+      X.sigil(X.P(t), "", "sun", {
+        ms: 420,
+        k: 0.7,
+        up: 0.85,
+      });
+      X.column(X.P(t), "beam-light", {
+        sky: true,
+        delay: 140,
+        ms: 440,
+        k: 0.38,
+      });
       impact(X, t, e, "light", 250);
       return 250;
     },
 
     mbeast(X, a, t, e) {
-      const c = X.lunge(a, t, { k: 0.5, ms: 400, hop: 0.22, lean: 10 }),
+      const c = X.lunge(a, t, {
+          k: 0.5,
+          ms: 400,
+          hop: 0.22,
+          lean: 10,
+        }),
         d = X.dir(a),
         dx = e.dodged ? d * 0.4 : 0;
-      X.slash(X.P(t), 50, "sl-dag", { delay: c - 30, ms: 200, dx });
-      X.slash(X.P(t), 20, "sl-dag", { delay: c + 20, ms: 200, dx });
+      X.slash(X.P(t), 50, "sl-dag", {
+        delay: c - 30,
+        ms: 200,
+        dx,
+      });
+      X.slash(X.P(t), 20, "sl-dag", {
+        delay: c + 20,
+        ms: 200,
+        dx,
+      });
       impact(X, t, e, "dag", c);
       return c;
     },
     mspit(X, a, t, e) {
-      X.draw(a, t, { ms: 300, k: 0.1, tilt: -8 });
+      X.draw(a, t, {
+        ms: 300,
+        k: 0.1,
+        tilt: -8,
+      });
       const c = X.proj(X.P(a), X.P(t), "orb-nec", {
         delay: 180,
         ms: 320,
@@ -3086,8 +4256,16 @@ window.LGArenaField = (() => {
       return c;
     },
     recruit(X, a, t, e) {
-      const c = X.lunge(a, t, { k: 0.4, ms: 380 });
-      X.swing(X.P(t), -70, 50, "steel", { delay: c - 60, ms: 200, k: 0.9, flip: X.dir(a) < 0 });
+      const c = X.lunge(a, t, {
+        k: 0.4,
+        ms: 380,
+      });
+      X.swing(X.P(t), -70, 50, "steel", {
+        delay: c - 60,
+        ms: 200,
+        k: 0.9,
+        flip: X.dir(a) < 0,
+      });
       impact(X, t, e, "steel", c);
       return c;
     },
@@ -3097,8 +4275,15 @@ window.LGArenaField = (() => {
     const p = X.P(t);
     let at = 0;
     if (a && a !== t && !e.au && X.side(a) === X.side(t))
-      at = X.proj(X.P(a), p, "orb-heal " + (theme || ""), { ms: 260, arc: 0.2 });
-    X.column(p, "col-heal " + (theme || ""), { delay: at, ms: 720, k: 0.9 });
+      at = X.proj(X.P(a), p, "orb-heal " + (theme || ""), {
+        ms: 260,
+        arc: 0.2,
+      });
+    X.column(p, "col-heal " + (theme || ""), {
+      delay: at,
+      ms: 720,
+      k: 0.9,
+    });
     X.parts(p, "plus " + (theme || ""), {
       n: e.crit ? 5 : 3,
       delay: at + 80,
@@ -3110,29 +4295,53 @@ window.LGArenaField = (() => {
     return at;
   }
 
-  const B = (X, t, cls, at, k) => X.burst(X.P(t), "imp " + cls, { delay: at || 0, k: k || 1 });
+  const B = (X, t, cls, at, k) =>
+    X.burst(X.P(t), "imp " + cls, {
+      delay: at || 0,
+      k: k || 1,
+    });
   const AB = [
     {
       cls: "legionary",
       br: "Клинок",
       slot: "ab",
-      ids: ["leg_natisk", "natisk", "onslaught", "charge"],
+      ids: [
+        "leg_natisk",
+        "natisk",
+        "onslaught",
+        "charge",
+      ],
       name: "Натиск",
       dt: "phys",
       col: "#ffb070",
       tg: "one",
       ab(X, a, ts) {
         const t = ts[0];
-        X.parts(X.P(a), "dust", { n: 3, up: -0.1, spread: 0.4, ms: 500 });
-        const c = X.lunge(a, t, { k: 0.66, ms: 540, lean: 12 });
+        X.parts(X.P(a), "dust", {
+          n: 3,
+          up: -0.1,
+          spread: 0.4,
+          ms: 500,
+        });
+        const c = X.lunge(a, t, {
+          k: 0.66,
+          ms: 540,
+          lean: 12,
+        });
         X.swing(X.P(t), -110, 60, "steel big", {
           delay: c - 80,
           ms: 260,
           k: 1.45,
           flip: X.dir(a) < 0,
         });
-        X.slash(X.P(t), -30 * X.dir(a), "sl-glad big", { delay: c - 40, k: 1.3 });
-        X.burst(X.P(t), "imp steel", { delay: c, k: 1.4 });
+        X.slash(X.P(t), -30 * X.dir(a), "sl-glad big", {
+          delay: c - 40,
+          k: 1.3,
+        });
+        X.burst(X.P(t), "imp steel", {
+          delay: c,
+          k: 1.4,
+        });
         X.shake(3, 220, c);
         return c;
       },
@@ -3141,24 +4350,59 @@ window.LGArenaField = (() => {
       cls: "legionary",
       br: "Клинок",
       slot: "ult",
-      ids: ["leg_empire", "imperium", "empire", "imperial_strike", "udar_imperii"],
+      ids: [
+        "leg_empire",
+        "imperium",
+        "empire",
+        "imperial_strike",
+        "udar_imperii",
+      ],
       name: "Удар Империи",
       dt: "phys",
       col: "#ffd36a",
       tg: "two",
       ab(X, a, ts) {
         const t = ts[0];
-        X.sigil(X.P(a), SVG.eagle, "eagle", { ms: 900, k: 1.1 });
-        const c = X.lunge(a, t, { k: 0.66, ms: 640, delay: 260 }),
+        X.sigil(X.P(a), SVG.eagle, "eagle", {
+          ms: 900,
+          k: 1.1,
+        });
+        const c = X.lunge(a, t, {
+            k: 0.66,
+            ms: 640,
+            delay: 260,
+          }),
           d = X.dir(a);
-        X.swing(X.P(t), -120, 60, "gold big", { delay: c - 90, ms: 280, k: 1.7, flip: d < 0 });
-        X.swing(X.P(t), 120, -60, "gold big", { delay: c, ms: 280, k: 1.7, flip: d < 0 });
-        X.slash(X.P(t), -35 * d, "sl-glad big gold", { delay: c - 30, k: 1.6 });
-        X.slash(X.P(t), 35 * d, "sl-glad big gold", { delay: c + 40, k: 1.6 });
-        X.burst(X.P(t), "imp gold", { delay: c, k: 2 });
+        X.swing(X.P(t), -120, 60, "gold big", {
+          delay: c - 90,
+          ms: 280,
+          k: 1.7,
+          flip: d < 0,
+        });
+        X.swing(X.P(t), 120, -60, "gold big", {
+          delay: c,
+          ms: 280,
+          k: 1.7,
+          flip: d < 0,
+        });
+        X.slash(X.P(t), -35 * d, "sl-glad big gold", {
+          delay: c - 30,
+          k: 1.6,
+        });
+        X.slash(X.P(t), 35 * d, "sl-glad big gold", {
+          delay: c + 40,
+          k: 1.6,
+        });
+        X.burst(X.P(t), "imp gold", {
+          delay: c,
+          k: 2,
+        });
         X.shake(5, 300, c);
         if (ts[1]) {
-          X.proj(X.P(t), X.P(ts[1]), "shock", { delay: c + 40, ms: 260 });
+          X.proj(X.P(t), X.P(ts[1]), "shock", {
+            delay: c + 40,
+            ms: 260,
+          });
           B(X, ts[1], "steel", c + 300);
         }
         return c;
@@ -3169,7 +4413,13 @@ window.LGArenaField = (() => {
       cls: "legionary",
       br: "Щит",
       slot: "ab",
-      ids: ["leg_bash", "shieldbash", "shield_bash", "shitovoy", "stoyka"],
+      ids: [
+        "leg_bash",
+        "shieldbash",
+        "shield_bash",
+        "shitovoy",
+        "stoyka",
+      ],
       name: "Щитовой удар",
       dt: "phys",
       col: "#9fe6ff",
@@ -3178,23 +4428,48 @@ window.LGArenaField = (() => {
       ab(X, a, ts) {
         const t = ts[0];
         if (!t) {
-          X.burst(X.P(a), "guard-pop", { ms: 600, k: 1.3 });
+          X.burst(X.P(a), "guard-pop", {
+            ms: 600,
+            k: 1.3,
+          });
           return 200;
         }
-        const c = X.lunge(a, t, { k: 0.5, ms: 440 });
+        const c = X.lunge(a, t, {
+          k: 0.5,
+          ms: 440,
+        });
         if (!X.rm())
           X.play(
             X.el("shieldbash", X.mid(a, t, 0.7), SVG.shield),
             [
-              { opacity: 0, transform: X.T("scale(.5)") },
-              { opacity: 1, transform: X.T("scale(1.15)"), offset: 0.5 },
-              { opacity: 0, transform: X.T("scale(1.3)") },
+              {
+                opacity: 0,
+                transform: X.T("scale(.5)"),
+              },
+              {
+                opacity: 1,
+                transform: X.T("scale(1.15)"),
+                offset: 0.5,
+              },
+              {
+                opacity: 0,
+                transform: X.T("scale(1.3)"),
+              },
             ],
             320,
-            { delay: c - 120 },
+            {
+              delay: c - 120,
+            },
           );
-        X.burst(X.P(t), "imp steel", { delay: c, k: 1.3 });
-        X.burst(X.P(a), "guard-pop", { delay: c + 180, ms: 600, k: 1.3 });
+        X.burst(X.P(t), "imp steel", {
+          delay: c,
+          k: 1.3,
+        });
+        X.burst(X.P(a), "guard-pop", {
+          delay: c + 180,
+          ms: 600,
+          k: 1.3,
+        });
         return c;
       },
     },
@@ -3202,7 +4477,12 @@ window.LGArenaField = (() => {
       cls: "legionary",
       br: "Щит",
       slot: "ult",
-      ids: ["leg_wall", "wall", "legion_wall", "stena"],
+      ids: [
+        "leg_wall",
+        "wall",
+        "legion_wall",
+        "stena",
+      ],
       name: "Стена Легиона",
       dt: "phys",
       col: "#9fe6ff",
@@ -3214,19 +4494,38 @@ window.LGArenaField = (() => {
           d = X.dir(a);
         al.forEach((k, i) => {
           const p = X.P(k);
-          X.rise({ x: p.x + d * p.w * 0.45, y: p.y + p.h * 0.05, w: p.w }, "tower", SVG.tower, {
-            delay: i * 70,
-            ms: 1300,
-            k: 0.55,
-          });
+          X.rise(
+            {
+              x: p.x + d * p.w * 0.45,
+              y: p.y + p.h * 0.05,
+              w: p.w,
+            },
+            "tower",
+            SVG.tower,
+            {
+              delay: i * 70,
+              ms: 1300,
+              k: 0.55,
+            },
+          );
         });
-        X.dome(al, "blue", { delay: 200, ms: 1300 });
-        X.burst(X.P(a), "guard-pop", { delay: 300, ms: 700, k: 1.3 });
+        X.dome(al, "blue", {
+          delay: 200,
+          ms: 1300,
+        });
+        X.burst(X.P(a), "guard-pop", {
+          delay: 300,
+          ms: 700,
+          k: 1.3,
+        });
         X.shake(3, 240, 250);
         return 650;
       },
       hit(X, a, t) {
-        const c = X.lunge(a, t, { k: 0.35, ms: 360 });
+        const c = X.lunge(a, t, {
+          k: 0.35,
+          ms: 360,
+        });
         B(X, t, "steel", c);
         return c;
       },
@@ -3235,7 +4534,13 @@ window.LGArenaField = (() => {
       cls: "legionary",
       br: "Ветеран",
       slot: "ab",
-      ids: ["leg_cry", "warcry", "battlecry", "battle_cry", "klich"],
+      ids: [
+        "leg_cry",
+        "warcry",
+        "battlecry",
+        "battle_cry",
+        "klich",
+      ],
       name: "Боевой клич",
       dt: "phys",
       col: "#ff7a6a",
@@ -3243,9 +4548,21 @@ window.LGArenaField = (() => {
       st: "buff",
       stTo: "team",
       ab(X, a) {
-        X.pulse(a, { k: 1.16, ms: 460 });
-        [0, 120, 240].forEach((dl) =>
-          X.ring(X.P(a), "cry", { delay: dl, k: 2.4, foot: 0, ms: 520 }),
+        X.pulse(a, {
+          k: 1.16,
+          ms: 460,
+        });
+        [
+          0,
+          120,
+          240,
+        ].forEach((dl) =>
+          X.ring(X.P(a), "cry", {
+            delay: dl,
+            k: 2.4,
+            foot: 0,
+            ms: 520,
+          }),
         );
         X.allies(a).forEach((k, i) =>
           X.parts(X.P(k), "buff-up", {
@@ -3265,7 +4582,13 @@ window.LGArenaField = (() => {
       cls: "legionary",
       br: "Ветеран",
       slot: "ult",
-      ids: ["leg_stand", "laststand", "last_stand", "legion_stand", "rubezh"],
+      ids: [
+        "leg_stand",
+        "laststand",
+        "last_stand",
+        "legion_stand",
+        "rubezh",
+      ],
       name: "Последний рубеж легиона",
       dt: "phys",
       col: "#ff5a6a",
@@ -3274,15 +4597,39 @@ window.LGArenaField = (() => {
       stTo: "team",
       ab(X, a) {
         const p = X.P(a);
-        X.rise({ x: p.x - X.dir(a) * p.w * 0.5, y: p.y - p.h * 0.2, w: p.w }, "flag", SVG.flag, {
-          ms: 1500,
-          k: 0.8,
+        X.rise(
+          {
+            x: p.x - X.dir(a) * p.w * 0.5,
+            y: p.y - p.h * 0.2,
+            w: p.w,
+          },
+          "flag",
+          SVG.flag,
+          {
+            ms: 1500,
+            k: 0.8,
+          },
+        );
+        X.pulse(a, {
+          k: 1.2,
+          ms: 600,
+          delay: 150,
         });
-        X.pulse(a, { k: 1.2, ms: 600, delay: 150 });
-        X.column(p, "col-gold", { delay: 150, ms: 900, k: 1.1 });
+        X.column(p, "col-gold", {
+          delay: 150,
+          ms: 900,
+          k: 1.1,
+        });
         X.allies(a).forEach((k, i) => {
-          X.sigil(X.P(k), SVG.heart, "heart-sh", { delay: 300 + i * 80, ms: 900, k: 0.4 });
-          X.ring(X.P(k), "gold", { delay: 300 + i * 80, ms: 600 });
+          X.sigil(X.P(k), SVG.heart, "heart-sh", {
+            delay: 300 + i * 80,
+            ms: 900,
+            k: 0.4,
+          });
+          X.ring(X.P(k), "gold", {
+            delay: 300 + i * 80,
+            ms: 600,
+          });
         });
         return 700;
       },
@@ -3293,22 +4640,36 @@ window.LGArenaField = (() => {
       cls: "paladin",
       br: "Свет",
       slot: "ab",
-      ids: ["pal_judge", "judgement", "judgment", "pravosudie"],
+      ids: [
+        "pal_judge",
+        "judgement",
+        "judgment",
+        "pravosudie",
+      ],
       name: "Правосудие",
       dt: "light",
       tg: "one",
       hl: "wounded1",
       ab(X, a, ts) {
         const t = ts.find((k) => X.side(k) !== X.side(a)) || ts[0];
-        X.pulse(a, { k: 1.08, ms: 360 });
+        X.pulse(a, {
+          k: 1.08,
+          ms: 360,
+        });
         const c = X.proj(X.sky(X.P(t), -0.3), X.P(t), "hammer-fall", {
           delay: 120,
           ms: 340,
           html: SVG.hammer,
           spin: 200,
         });
-        X.burst(X.P(t), "imp gold", { delay: c, k: 1.5 });
-        X.ring(X.P(t), "gold", { delay: c, k: 1.6 });
+        X.burst(X.P(t), "imp gold", {
+          delay: c,
+          k: 1.5,
+        });
+        X.ring(X.P(t), "gold", {
+          delay: c,
+          k: 1.6,
+        });
         return c;
       },
       hit: () => 0,
@@ -3318,16 +4679,35 @@ window.LGArenaField = (() => {
       cls: "paladin",
       br: "Свет",
       slot: "ult",
-      ids: ["pal_smite", "heavens", "heaven_smite", "kara_nebes", "divine_smite"],
+      ids: [
+        "pal_smite",
+        "heavens",
+        "heaven_smite",
+        "kara_nebes",
+        "divine_smite",
+      ],
       name: "Кара небес",
       dt: "light",
       tg: "fm",
       ab(X, a, ts) {
-        X.pulse(a, { k: 1.14, ms: 500 });
-        X.column(X.P(a), "col-gold", { ms: 700 });
+        X.pulse(a, {
+          k: 1.14,
+          ms: 500,
+        });
+        X.column(X.P(a), "col-gold", {
+          ms: 700,
+        });
         ts.forEach((t, i) => {
-          X.column(X.P(t), "beam-gold", { sky: true, delay: 300 + i * 110, ms: 700, k: 0.9 });
-          X.ring(X.P(t), "gold", { delay: 420 + i * 110, k: 1.6 });
+          X.column(X.P(t), "beam-gold", {
+            sky: true,
+            delay: 300 + i * 110,
+            ms: 700,
+            k: 0.9,
+          });
+          X.ring(X.P(t), "gold", {
+            delay: 420 + i * 110,
+            k: 1.6,
+          });
         });
         X.shake(4, 300, 450);
         return 520;
@@ -3342,7 +4722,13 @@ window.LGArenaField = (() => {
       cls: "paladin",
       br: "Милость",
       slot: "ab",
-      ids: ["pal_dlan", "dlan", "hand_of_light", "lay_on_hands", "dlan_sveta"],
+      ids: [
+        "pal_dlan",
+        "dlan",
+        "hand_of_light",
+        "lay_on_hands",
+        "dlan_sveta",
+      ],
       name: "Длань света",
       dt: "light",
       tg: "wounded",
@@ -3351,11 +4737,22 @@ window.LGArenaField = (() => {
         const al = ts.filter((k) => X.side(k) === X.side(a)),
           fo = ts.filter((k) => X.side(k) !== X.side(a));
         al.forEach((k) => {
-          X.sigil(X.P(k), SVG.palm, "palm", { ms: 900, k: 0.7, up: 0.1 });
-          X.column(X.P(k), "col-gold", { delay: 150, ms: 800 });
+          X.sigil(X.P(k), SVG.palm, "palm", {
+            ms: 900,
+            k: 0.7,
+            up: 0.1,
+          });
+          X.column(X.P(k), "col-gold", {
+            delay: 150,
+            ms: 800,
+          });
         });
         fo.forEach((k, i) =>
-          X.proj(X.P(a), X.P(k), "orb-gold", { delay: 250 + i * 80, ms: 280, arc: 0.12 }),
+          X.proj(X.P(a), X.P(k), "orb-gold", {
+            delay: 250 + i * 80,
+            ms: 280,
+            arc: 0.12,
+          }),
         );
         return 300;
       },
@@ -3364,7 +4761,11 @@ window.LGArenaField = (() => {
         return 0;
       },
       heal: (X, a, t) => {
-        X.parts(X.P(t), "plus gold", { n: 3, up: -0.8, html: "+" });
+        X.parts(X.P(t), "plus gold", {
+          n: 3,
+          up: -0.8,
+          html: "+",
+        });
         return 0;
       },
       chain: 260,
@@ -3373,7 +4774,13 @@ window.LGArenaField = (() => {
       cls: "paladin",
       br: "Милость",
       slot: "ult",
-      ids: ["pal_aegis", "aegis", "divine_shield", "bozh_shield", "bozhestvenny"],
+      ids: [
+        "pal_aegis",
+        "aegis",
+        "divine_shield",
+        "bozh_shield",
+        "bozhestvenny",
+      ],
       name: "Божественный щит",
       dt: "light",
       col: "#ffd36a",
@@ -3382,10 +4789,21 @@ window.LGArenaField = (() => {
       stTo: "team",
       ab(X, a) {
         const al = X.allies(a);
-        X.pulse(a, { k: 1.15, ms: 520 });
-        X.dome(al, "gold", { delay: 150, ms: 1400 });
+        X.pulse(a, {
+          k: 1.15,
+          ms: 520,
+        });
+        X.dome(al, "gold", {
+          delay: 150,
+          ms: 1400,
+        });
         al.forEach((k, i) =>
-          X.parts(X.P(k), "spark gold", { n: 4, delay: 300 + i * 60, up: -0.9, ms: 700 }),
+          X.parts(X.P(k), "spark gold", {
+            n: 4,
+            delay: 300 + i * 60,
+            up: -0.9,
+            ms: 700,
+          }),
         );
         return 650;
       },
@@ -3394,7 +4812,12 @@ window.LGArenaField = (() => {
       cls: "paladin",
       br: "Оплот",
       slot: "ab",
-      ids: ["pal_aura", "aura", "aura_guard", "bulwark_aura"],
+      ids: [
+        "pal_aura",
+        "aura",
+        "aura_guard",
+        "bulwark_aura",
+      ],
       name: "Аура защиты",
       dt: "phys",
       col: "#ffd36a",
@@ -3402,9 +4825,18 @@ window.LGArenaField = (() => {
       st: "buff",
       stTo: "team",
       ab(X, a) {
-        X.ring(X.P(a), "aura", { k: 4, ms: 800, grow: 1.1 });
+        X.ring(X.P(a), "aura", {
+          k: 4,
+          ms: 800,
+          grow: 1.1,
+        });
         X.allies(a).forEach((k, i) =>
-          X.sigil(X.P(k), "", "halo", { delay: 200 + i * 50, ms: 700, up: 0.6, k: 0.6 }),
+          X.sigil(X.P(k), "", "halo", {
+            delay: 200 + i * 50,
+            ms: 700,
+            up: 0.6,
+            k: 0.6,
+          }),
         );
         return 300;
       },
@@ -3414,7 +4846,14 @@ window.LGArenaField = (() => {
       cls: "paladin",
       br: "Оплот",
       slot: "ult",
-      ids: ["pal_firm", "unshaken", "steadfast", "unbreakable", "nekolebimy", "zastupnik"],
+      ids: [
+        "pal_firm",
+        "unshaken",
+        "steadfast",
+        "unbreakable",
+        "nekolebimy",
+        "zastupnik",
+      ],
       name: "Заступник",
       dt: "phys",
       col: "#ffe9a0",
@@ -3422,15 +4861,33 @@ window.LGArenaField = (() => {
       st: "guard",
       ab(X, a) {
         const p = X.P(a);
-        X.column(p, "col-gold", { ms: 1000, k: 1.2 });
-        X.pulse(a, { k: 1.18, ms: 600 });
-        X.sigil({ ...p, y: p.y + p.h * 0.72 }, SVG.rune, "rune", {
-          delay: 200,
-          ms: 1200,
-          k: 1.5,
-          spin: 90,
+        X.column(p, "col-gold", {
+          ms: 1000,
+          k: 1.2,
         });
-        X.ring(p, "quake", { delay: 260, k: 2.4, ms: 600 });
+        X.pulse(a, {
+          k: 1.18,
+          ms: 600,
+        });
+        X.sigil(
+          {
+            ...p,
+            y: p.y + p.h * 0.72,
+          },
+          SVG.rune,
+          "rune",
+          {
+            delay: 200,
+            ms: 1200,
+            k: 1.5,
+            spin: 90,
+          },
+        );
+        X.ring(p, "quake", {
+          delay: 260,
+          k: 2.4,
+          ms: 600,
+        });
         X.shake(4, 260, 280);
         return 600;
       },
@@ -3440,7 +4897,12 @@ window.LGArenaField = (() => {
       cls: "rogue",
       br: "Клинки",
       slot: "ab",
-      ids: ["rog_step", "shadowstep", "shadow_step", "shag_v_ten"],
+      ids: [
+        "rog_step",
+        "shadowstep",
+        "shadow_step",
+        "shag_v_ten",
+      ],
       name: "Шаг в тень",
       dt: "phys",
       col: "#9aa6ff",
@@ -3452,30 +4914,77 @@ window.LGArenaField = (() => {
           d = X.dir(a),
           bx = P.x - A.x - d * P.w * 0.55,
           by = P.y - A.y;
-        X.parts(A, "smoke", { n: 4, up: -0.4, spread: 0.4, ms: 600 });
+        X.parts(A, "smoke", {
+          n: 4,
+          up: -0.4,
+          spread: 0.4,
+          ms: 600,
+        });
         X.fig(
           a,
           [
-            { transform: "translate(0,0)", opacity: 1 },
-            { transform: "translate(0,0)", opacity: 0, offset: 0.15 },
-            { transform: `translate(${bx}px, ${by}px)`, opacity: 0, offset: 0.25 },
-            { transform: `translate(${bx}px, ${by}px)`, opacity: 1, offset: 0.35 },
-            { transform: `translate(${bx}px, ${by}px)`, opacity: 1, offset: 0.7 },
-            { transform: `translate(${bx}px, ${by}px)`, opacity: 0, offset: 0.8 },
-            { transform: "translate(0,0)", opacity: 1 },
+            {
+              transform: "translate(0,0)",
+              opacity: 1,
+            },
+            {
+              transform: "translate(0,0)",
+              opacity: 0,
+              offset: 0.15,
+            },
+            {
+              transform: `translate(${bx}px, ${by}px)`,
+              opacity: 0,
+              offset: 0.25,
+            },
+            {
+              transform: `translate(${bx}px, ${by}px)`,
+              opacity: 1,
+              offset: 0.35,
+            },
+            {
+              transform: `translate(${bx}px, ${by}px)`,
+              opacity: 1,
+              offset: 0.7,
+            },
+            {
+              transform: `translate(${bx}px, ${by}px)`,
+              opacity: 0,
+              offset: 0.8,
+            },
+            {
+              transform: "translate(0,0)",
+              opacity: 1,
+            },
           ],
           900,
         );
-        X.parts({ ...P, x: P.x - d * P.w * 0.55 }, "smoke", {
-          n: 3,
-          delay: 200,
-          up: -0.3,
-          spread: 0.3,
-          ms: 500,
+        X.parts(
+          {
+            ...P,
+            x: P.x - d * P.w * 0.55,
+          },
+          "smoke",
+          {
+            n: 3,
+            delay: 200,
+            up: -0.3,
+            spread: 0.3,
+            ms: 500,
+          },
+        );
+        X.slash(P, 45, "sl-dag big", {
+          delay: 330,
+          ms: 220,
         });
-        X.slash(P, 45, "sl-dag big", { delay: 330, ms: 220 });
-        X.slash(P, -45, "sl-dag big", { delay: 390, ms: 220 });
-        X.burst(P, "imp dag", { delay: 360, k: 1.3 });
+        X.slash(P, -45, "sl-dag big", {
+          delay: 390,
+          ms: 220,
+        });
+        X.burst(P, "imp dag", {
+          delay: 360,
+          k: 1.3,
+        });
         return 360;
       },
     },
@@ -3483,7 +4992,12 @@ window.LGArenaField = (() => {
       cls: "rogue",
       br: "Клинки",
       slot: "ult",
-      ids: ["rog_dance", "dance", "blade_dance", "tanets_klinkov"],
+      ids: [
+        "rog_dance",
+        "dance",
+        "blade_dance",
+        "tanets_klinkov",
+      ],
       name: "Танец клинков",
       dt: "phys",
       col: "#e6f0ff",
@@ -3493,28 +5007,61 @@ window.LGArenaField = (() => {
         X.fig(
           a,
           [
-            { transform: "rotate(0deg) scale(1)", easing: EASE.in },
-            { transform: "rotate(360deg) scale(1.12)", offset: 0.5, easing: EASE.out },
-            { transform: "rotate(720deg) scale(1)" },
+            {
+              transform: "rotate(0deg) scale(1)",
+              easing: EASE.in,
+            },
+            {
+              transform: "rotate(360deg) scale(1.12)",
+              offset: 0.5,
+              easing: EASE.out,
+            },
+            {
+              transform: "rotate(720deg) scale(1)",
+            },
           ],
           600,
-          { ease: "linear" },
+          {
+            ease: "linear",
+          },
         );
-        X.burst(X.P(a), "blade-ring", { ms: 700, k: 2.2 });
-        [0, 120, 240].forEach((r, i) =>
-          X.swing(X.P(a), r, r + 200, "dag big", { delay: 80 + i * 90, ms: 260, k: 1.8 }),
+        X.burst(X.P(a), "blade-ring", {
+          ms: 700,
+          k: 2.2,
+        });
+        [
+          0,
+          120,
+          240,
+        ].forEach((r, i) =>
+          X.swing(X.P(a), r, r + 200, "dag big", {
+            delay: 80 + i * 90,
+            ms: 260,
+            k: 1.8,
+          }),
         );
         return 300;
       },
       hit(X, a, t, e, i) {
-        const c = X.lunge(a, t, { k: 0.3, ms: 300, hop: 0.2, lean: 16 });
+        const c = X.lunge(a, t, {
+          k: 0.3,
+          ms: 300,
+          hop: 0.2,
+          lean: 16,
+        });
         X.swing(X.P(t), -60 + i * 40, 80 + i * 40, "dag", {
           delay: c - 60,
           ms: 180,
           flip: X.dir(a) < 0,
         });
-        X.slash(X.P(t), 40 + i * 25, "sl-dag big", { delay: c - 30, ms: 200 });
-        X.slash(X.P(t), -40 - i * 25, "sl-dag big", { delay: c + 30, ms: 200 });
+        X.slash(X.P(t), 40 + i * 25, "sl-dag big", {
+          delay: c - 30,
+          ms: 200,
+        });
+        X.slash(X.P(t), -40 - i * 25, "sl-dag big", {
+          delay: c + 30,
+          ms: 200,
+        });
         return c;
       },
       chain: 340,
@@ -3523,18 +5070,42 @@ window.LGArenaField = (() => {
       cls: "rogue",
       br: "Яды",
       slot: "ab",
-      ids: ["rog_venom", "poisonblade", "poison_blade", "yad", "venom_blade"],
+      ids: [
+        "rog_venom",
+        "poisonblade",
+        "poison_blade",
+        "yad",
+        "venom_blade",
+      ],
       name: "Ядовитый клинок",
       dt: "poison",
       tg: "one",
       st: "poison",
       ab(X, a, ts) {
         const t = ts[0],
-          c = X.lunge(a, t, { k: 0.5, ms: 380, hop: 0.25 });
-        X.slash(X.P(t), 35, "sl-poison", { delay: c - 30, ms: 240 });
-        X.slash(X.P(t), -35, "sl-poison", { delay: c + 40, ms: 240 });
-        X.burst(X.P(t), "imp poison", { delay: c });
-        X.parts(X.P(t), "drop-poison", { n: 4, delay: c + 60, up: 0.5, spread: 0.4, ms: 700 });
+          c = X.lunge(a, t, {
+            k: 0.5,
+            ms: 380,
+            hop: 0.25,
+          });
+        X.slash(X.P(t), 35, "sl-poison", {
+          delay: c - 30,
+          ms: 240,
+        });
+        X.slash(X.P(t), -35, "sl-poison", {
+          delay: c + 40,
+          ms: 240,
+        });
+        X.burst(X.P(t), "imp poison", {
+          delay: c,
+        });
+        X.parts(X.P(t), "drop-poison", {
+          n: 4,
+          delay: c + 60,
+          up: 0.5,
+          spread: 0.4,
+          ms: 700,
+        });
         return c;
       },
     },
@@ -3542,7 +5113,13 @@ window.LGArenaField = (() => {
       cls: "rogue",
       br: "Яды",
       slot: "ult",
-      ids: ["rog_cloud", "poisoncloud", "poison_cloud", "toxic_cloud", "oblako_yada"],
+      ids: [
+        "rog_cloud",
+        "poisoncloud",
+        "poison_cloud",
+        "toxic_cloud",
+        "oblako_yada",
+      ],
       name: "Облако яда",
       dt: "poison",
       tg: "all",
@@ -3550,8 +5127,16 @@ window.LGArenaField = (() => {
       nohit: 1,
       ab(X, a, ts) {
         const ce = X.center(ts.length ? ts : X.foes(a)),
-          c = X.proj(X.P(a), ce, "flask", { ms: 480, arc: 0.35, html: SVG.flask, spin: 540 });
-        X.burst(ce, "imp poison", { delay: c, k: 2.2 });
+          c = X.proj(X.P(a), ce, "flask", {
+            ms: 480,
+            arc: 0.35,
+            html: SVG.flask,
+            spin: 540,
+          });
+        X.burst(ce, "imp poison", {
+          delay: c,
+          k: 2.2,
+        });
         (ts.length ? ts : X.foes(a)).forEach((k, i) => {
           X.parts(X.P(k), "cloud-poison", {
             n: 3,
@@ -3563,7 +5148,12 @@ window.LGArenaField = (() => {
             stagger: 90,
             keepRm: true,
           });
-          X.parts(X.P(k), "drop-poison", { n: 2, delay: c + 300 + i * 60, up: 0.5, ms: 600 });
+          X.parts(X.P(k), "drop-poison", {
+            n: 2,
+            delay: c + 300 + i * 60,
+            up: 0.5,
+            ms: 600,
+          });
         });
         return c + 200;
       },
@@ -3572,7 +5162,13 @@ window.LGArenaField = (() => {
       cls: "rogue",
       br: "Тень",
       slot: "ab",
-      ids: ["rog_back", "backstab", "vspinu", "back_stab", "udar_v_spinu"],
+      ids: [
+        "rog_back",
+        "backstab",
+        "vspinu",
+        "back_stab",
+        "udar_v_spinu",
+      ],
       name: "Удар в спину",
       dt: "phys",
       col: "#8a7cff",
@@ -3587,23 +5183,56 @@ window.LGArenaField = (() => {
         X.fig(
           a,
           [
-            { transform: "translate(0,0)", opacity: 1 },
-            { transform: "translate(0,0)", opacity: 0, offset: 0.15 },
-            { transform: `translate(${bx}px, ${by}px) scaleX(-1)`, opacity: 0, offset: 0.25 },
-            { transform: `translate(${bx}px, ${by}px) scaleX(-1)`, opacity: 1, offset: 0.35 },
+            {
+              transform: "translate(0,0)",
+              opacity: 1,
+            },
+            {
+              transform: "translate(0,0)",
+              opacity: 0,
+              offset: 0.15,
+            },
+            {
+              transform: `translate(${bx}px, ${by}px) scaleX(-1)`,
+              opacity: 0,
+              offset: 0.25,
+            },
+            {
+              transform: `translate(${bx}px, ${by}px) scaleX(-1)`,
+              opacity: 1,
+              offset: 0.35,
+            },
             {
               transform: `translate(${bx - d * P.w * 0.2}px, ${by}px) scaleX(-1)`,
               opacity: 1,
               offset: 0.45,
             },
-            { transform: `translate(${bx}px, ${by}px) scaleX(-1)`, opacity: 0, offset: 0.8 },
-            { transform: "translate(0,0)", opacity: 1 },
+            {
+              transform: `translate(${bx}px, ${by}px) scaleX(-1)`,
+              opacity: 0,
+              offset: 0.8,
+            },
+            {
+              transform: "translate(0,0)",
+              opacity: 1,
+            },
           ],
           900,
         );
-        X.parts(A, "smoke", { n: 3, up: -0.3, ms: 500 });
-        X.slash(P, 0, "sl-dag big stab", { delay: 380, ms: 220, dx: d * 0.15 });
-        X.burst(P, "imp dag", { delay: 400, k: 1.4 });
+        X.parts(A, "smoke", {
+          n: 3,
+          up: -0.3,
+          ms: 500,
+        });
+        X.slash(P, 0, "sl-dag big stab", {
+          delay: 380,
+          ms: 220,
+          dx: d * 0.15,
+        });
+        X.burst(P, "imp dag", {
+          delay: 400,
+          k: 1.4,
+        });
         return 400;
       },
     },
@@ -3611,7 +5240,12 @@ window.LGArenaField = (() => {
       cls: "rogue",
       br: "Тень",
       slot: "ult",
-      ids: ["rog_vanish", "vanish", "disappear", "ischeznovenie"],
+      ids: [
+        "rog_vanish",
+        "vanish",
+        "disappear",
+        "ischeznovenie",
+      ],
       name: "Исчезновение",
       dt: "phys",
       col: "#aab4c8",
@@ -3619,16 +5253,39 @@ window.LGArenaField = (() => {
       st: "dodge",
       ab(X, a) {
         const p = X.P(a);
-        X.burst(p, "smokebomb", { ms: 700, k: 2.4 });
-        X.parts(p, "smoke", { n: 7, up: -0.5, spread: 0.8, ms: 900, end: 1.6, keepRm: true });
+        X.burst(p, "smokebomb", {
+          ms: 700,
+          k: 2.4,
+        });
+        X.parts(p, "smoke", {
+          n: 7,
+          up: -0.5,
+          spread: 0.8,
+          ms: 900,
+          end: 1.6,
+          keepRm: true,
+        });
         X.fig(
           a,
           [
-            { opacity: 1 },
-            { opacity: 0, offset: 0.2 },
-            { opacity: 0.15, offset: 0.6 },
-            { opacity: 0.5, offset: 0.8 },
-            { opacity: 1 },
+            {
+              opacity: 1,
+            },
+            {
+              opacity: 0,
+              offset: 0.2,
+            },
+            {
+              opacity: 0.15,
+              offset: 0.6,
+            },
+            {
+              opacity: 0.5,
+              offset: 0.8,
+            },
+            {
+              opacity: 1,
+            },
           ],
           1100,
         );
@@ -3640,19 +5297,39 @@ window.LGArenaField = (() => {
       cls: "archer",
       br: "Меткость",
       slot: "ab",
-      ids: ["arc_pierce", "pierce", "piercing_arrow", "pronzayushchaya", "pricel"],
+      ids: [
+        "arc_pierce",
+        "pierce",
+        "piercing_arrow",
+        "pronzayushchaya",
+        "pricel",
+      ],
       name: "Пронзающая стрела",
       dt: "phys",
       col: "#ffe9a8",
       tg: "two",
       ab(X, a, ts) {
         const t = ts[0];
-        X.draw(a, t, { ms: 420, k: 0.14 });
-        X.burst(X.P(a), "charge gold", { ms: 360, k: 0.7 });
+        X.draw(a, t, {
+          ms: 420,
+          k: 0.14,
+        });
+        X.burst(X.P(a), "charge gold", {
+          ms: 360,
+          k: 0.7,
+        });
         const A = X.P(a),
           P = X.P(t),
-          c = X.proj(A, P, "arrow long", { delay: 300, ms: 200, rot: true });
-        const tr = X.el("trail", { x: (A.x + P.x) / 2, y: (A.y + P.y) / 2, w: A.w });
+          c = X.proj(A, P, "arrow long", {
+            delay: 300,
+            ms: 200,
+            rot: true,
+          });
+        const tr = X.el("trail", {
+          x: (A.x + P.x) / 2,
+          y: (A.y + P.y) / 2,
+          w: A.w,
+        });
         tr.style.width = Math.hypot(P.x - A.x, P.y - A.y) + "px";
         X.play(
           tr,
@@ -3672,10 +5349,20 @@ window.LGArenaField = (() => {
             },
           ],
           420,
-          { delay: 300 },
+          {
+            delay: 300,
+          },
         );
-        if (ts[1]) X.proj(P, X.P(ts[1]), "arrow long", { delay: c, ms: 180, rot: true });
-        X.burst(P, "imp arrow", { delay: c, k: 1.3 });
+        if (ts[1])
+          X.proj(P, X.P(ts[1]), "arrow long", {
+            delay: c,
+            ms: 180,
+            rot: true,
+          });
+        X.burst(P, "imp arrow", {
+          delay: c,
+          k: 1.3,
+        });
         return c;
       },
       hit: (X, a, t, e, i) => {
@@ -3687,19 +5374,48 @@ window.LGArenaField = (() => {
       cls: "archer",
       br: "Меткость",
       slot: "ult",
-      ids: ["arc_heart", "heartshot", "heart_shot", "vystrel_v_serdce"],
+      ids: [
+        "arc_heart",
+        "heartshot",
+        "heart_shot",
+        "vystrel_v_serdce",
+      ],
       name: "Выстрел в сердце",
       dt: "phys",
       col: "#ff4d5a",
       tg: "one",
       ab(X, a, ts) {
         const t = ts[0];
-        X.sigil(X.P(t), SVG.cross, "crosshair", { ms: 900, k: 1.3, up: 0, spin: 180 });
-        X.draw(a, t, { ms: 700, k: 0.18 });
-        X.burst(X.P(a), "charge red", { ms: 640, k: 0.9 });
-        const c = X.proj(X.P(a), X.P(t), "arrow big", { delay: 640, ms: 180, rot: true });
-        X.burst(X.P(t), "heart-burst", { delay: c, k: 1.4, html: SVG.heart, ms: 520 });
-        X.burst(X.P(t), "crit-star", { delay: c, k: 2.4, ms: 500 });
+        X.sigil(X.P(t), SVG.cross, "crosshair", {
+          ms: 900,
+          k: 1.3,
+          up: 0,
+          spin: 180,
+        });
+        X.draw(a, t, {
+          ms: 700,
+          k: 0.18,
+        });
+        X.burst(X.P(a), "charge red", {
+          ms: 640,
+          k: 0.9,
+        });
+        const c = X.proj(X.P(a), X.P(t), "arrow big", {
+          delay: 640,
+          ms: 180,
+          rot: true,
+        });
+        X.burst(X.P(t), "heart-burst", {
+          delay: c,
+          k: 1.4,
+          html: SVG.heart,
+          ms: 520,
+        });
+        X.burst(X.P(t), "crit-star", {
+          delay: c,
+          k: 2.4,
+          ms: 500,
+        });
         X.shake(6, 300, c);
         return c;
       },
@@ -3708,32 +5424,61 @@ window.LGArenaField = (() => {
       cls: "archer",
       br: "Охотник",
       slot: "ab",
-      ids: ["arc_grad", "grad", "arrow_hail", "volley", "grad_strel"],
+      ids: [
+        "arc_grad",
+        "grad",
+        "arrow_hail",
+        "volley",
+        "grad_strel",
+      ],
       name: "Град стрел",
       dt: "phys",
       col: "#e8d8b0",
       tg: "r3",
       hits: 3,
       ab(X, a) {
-        X.draw(a, null, { ms: 320, k: 0.12 });
+        X.draw(a, null, {
+          ms: 320,
+          k: 0.12,
+        });
         const A = X.P(a);
-        [0, 1, 2].forEach((i) =>
-          X.proj(A, { x: A.x + X.dir(a) * A.w * (0.6 + i * 0.4), y: -A.h }, "arrow", {
-            delay: 120 + i * 50,
-            ms: 300,
-            rot: true,
-          }),
+        [
+          0,
+          1,
+          2,
+        ].forEach((i) =>
+          X.proj(
+            A,
+            {
+              x: A.x + X.dir(a) * A.w * (0.6 + i * 0.4),
+              y: -A.h,
+            },
+            "arrow",
+            {
+              delay: 120 + i * 50,
+              ms: 300,
+              rot: true,
+            },
+          ),
         );
         return 250;
       },
       hit(X, a, t, e, i) {
         const P = X.P(t);
-        const c = X.proj({ x: P.x - X.dir(a) * P.w * 0.8, y: -P.h * 0.5 }, P, "arrow", {
-          ms: 260,
-          rot: true,
-          miss: e.dodged,
-          delay: i ? 0 : 150,
-        });
+        const c = X.proj(
+          {
+            x: P.x - X.dir(a) * P.w * 0.8,
+            y: -P.h * 0.5,
+          },
+          P,
+          "arrow",
+          {
+            ms: 260,
+            rot: true,
+            miss: e.dodged,
+            delay: i ? 0 : 150,
+          },
+        );
         B(X, t, "arrow", c);
         return c;
       },
@@ -3743,30 +5488,61 @@ window.LGArenaField = (() => {
       cls: "archer",
       br: "Охотник",
       slot: "ult",
-      ids: ["arc_rain", "rain", "arrow_rain", "liven_strel"],
+      ids: [
+        "arc_rain",
+        "rain",
+        "arrow_rain",
+        "liven_strel",
+      ],
       name: "Ливень стрел",
       dt: "phys",
       col: "#e8d8b0",
       tg: "all",
       ab(X, a, ts) {
-        X.draw(a, null, { ms: 420, k: 0.15 });
+        X.draw(a, null, {
+          ms: 420,
+          k: 0.15,
+        });
         const A = X.P(a);
         for (let i = 0; i < 5; i++)
-          X.proj(A, { x: A.x + X.dir(a) * A.w * (0.3 + i * 0.3), y: -A.h }, "arrow", {
-            delay: 100 + i * 40,
-            ms: 280,
-            rot: true,
-          });
+          X.proj(
+            A,
+            {
+              x: A.x + X.dir(a) * A.w * (0.3 + i * 0.3),
+              y: -A.h,
+            },
+            "arrow",
+            {
+              delay: 100 + i * 40,
+              ms: 280,
+              rot: true,
+            },
+          );
         (ts.length ? ts : X.foes(a)).forEach((k, j) => {
           const P = X.P(k);
           for (let i = 0; i < 3; i++)
             X.proj(
-              { x: P.x + (rr(i + j * 3) - 0.6) * P.w - X.dir(a) * P.w * 0.4, y: -P.h * 0.5 },
-              { x: P.x + (rr(i + j * 3, 2) - 0.5) * P.w * 0.6, y: P.y + P.h * 0.1 },
+              {
+                x: P.x + (rr(i + j * 3) - 0.6) * P.w - X.dir(a) * P.w * 0.4,
+                y: -P.h * 0.5,
+              },
+              {
+                x: P.x + (rr(i + j * 3, 2) - 0.5) * P.w * 0.6,
+                y: P.y + P.h * 0.1,
+              },
               "arrow fall",
-              { delay: 420 + j * 50 + i * 70, ms: 260, rot: true },
+              {
+                delay: 420 + j * 50 + i * 70,
+                ms: 260,
+                rot: true,
+              },
             );
-          X.parts(P, "dust", { n: 2, delay: 700 + j * 50, up: -0.1, ms: 400 });
+          X.parts(P, "dust", {
+            n: 2,
+            delay: 700 + j * 50,
+            up: -0.1,
+            ms: 400,
+          });
         });
         X.shake(3, 300, 700);
         return 720;
@@ -3781,7 +5557,14 @@ window.LGArenaField = (() => {
       cls: "archer",
       br: "Тень",
       slot: "ab",
-      ids: ["arc_leap", "backstep", "leap_back", "otskok", "disengage", "podsechka"],
+      ids: [
+        "arc_leap",
+        "backstep",
+        "leap_back",
+        "otskok",
+        "disengage",
+        "podsechka",
+      ],
       name: "Подсечка",
       dt: "phys",
       col: "#a8d8ff",
@@ -3793,26 +5576,45 @@ window.LGArenaField = (() => {
           A = X.P(a),
           d = X.dir(a),
           bx = -d * A.w * 0.5;
-        X.burst(A, "ghost", { ms: 500, k: 1 });
+        X.burst(A, "ghost", {
+          ms: 500,
+          k: 1,
+        });
         X.fig(
           a,
           [
-            { transform: "translate(0,0)" },
+            {
+              transform: "translate(0,0)",
+            },
             {
               transform: `translate(${bx}px, ${-A.h * 0.3}px) rotate(${-12 * d}deg)`,
               offset: 0.35,
             },
-            { transform: `translate(${bx}px, 0)`, offset: 0.6 },
-            { transform: "translate(0,0)" },
+            {
+              transform: `translate(${bx}px, 0)`,
+              offset: 0.6,
+            },
+            {
+              transform: "translate(0,0)",
+            },
           ],
           700,
         );
-        const c = X.proj({ ...A, x: A.x + bx, y: A.y - A.h * 0.3 }, X.P(t), "arrow", {
-          delay: 230,
-          ms: 300,
-          rot: true,
-          arc: 0.1,
-        });
+        const c = X.proj(
+          {
+            ...A,
+            x: A.x + bx,
+            y: A.y - A.h * 0.3,
+          },
+          X.P(t),
+          "arrow",
+          {
+            delay: 230,
+            ms: 300,
+            rot: true,
+            arc: 0.1,
+          },
+        );
         B(X, t, "arrow", c);
         return c;
       },
@@ -3821,7 +5623,13 @@ window.LGArenaField = (() => {
       cls: "archer",
       br: "Тень",
       slot: "ult",
-      ids: ["arc_ghost", "ghostarrows", "ghost_arrows", "spectral_arrows", "prizrachnye"],
+      ids: [
+        "arc_ghost",
+        "ghostarrows",
+        "ghost_arrows",
+        "spectral_arrows",
+        "prizrachnye",
+      ],
       name: "Призрачные стрелы",
       dt: "arc",
       col: "#7fd8ff",
@@ -3829,24 +5637,43 @@ window.LGArenaField = (() => {
       hits: 5,
       ab(X, a) {
         const A = X.P(a);
-        X.burst(A, "charge ghost", { ms: 600, k: 1.3 });
+        X.burst(A, "charge ghost", {
+          ms: 600,
+          k: 1.3,
+        });
         for (let i = 0; i < 5; i++)
-          X.sigil({ ...A, x: A.x + (i - 2) * A.w * 0.25 }, "", "ghost-arrow", {
-            delay: i * 60,
-            ms: 700,
-            up: 0.9,
-            k: 0.5,
-          });
+          X.sigil(
+            {
+              ...A,
+              x: A.x + (i - 2) * A.w * 0.25,
+            },
+            "",
+            "ghost-arrow",
+            {
+              delay: i * 60,
+              ms: 700,
+              up: 0.9,
+              k: 0.5,
+            },
+          );
         return 400;
       },
       hit(X, a, t, e) {
         const A = X.P(a),
-          c = X.proj({ ...A, y: A.y - A.h * 0.9 }, X.P(t), "arrow ghost", {
-            ms: 300,
-            rot: true,
-            arc: 0.15,
-            miss: e.dodged,
-          });
+          c = X.proj(
+            {
+              ...A,
+              y: A.y - A.h * 0.9,
+            },
+            X.P(t),
+            "arrow ghost",
+            {
+              ms: 300,
+              rot: true,
+              arc: 0.15,
+              miss: e.dodged,
+            },
+          );
         B(X, t, "ghost", c);
         return c;
       },
@@ -3857,13 +5684,27 @@ window.LGArenaField = (() => {
       cls: "mage",
       br: "Пламя",
       slot: "ab",
-      ids: ["mag_fireball", "fireball", "fire_ball", "vspyshka", "ogneny_shar"],
+      ids: [
+        "mag_fireball",
+        "fireball",
+        "fire_ball",
+        "vspyshka",
+        "ogneny_shar",
+      ],
       name: "Огненный шар",
       dt: "fire",
       tg: "line",
       ab(X, a) {
-        X.draw(a, null, { ms: 380, k: 0.08, tilt: -14 });
-        X.burst(X.P(a), "charge fire", { ms: 380, k: 1, dy: -0.3 });
+        X.draw(a, null, {
+          ms: 380,
+          k: 0.08,
+          tilt: -14,
+        });
+        X.burst(X.P(a), "charge fire", {
+          ms: 380,
+          k: 1,
+          dy: -0.3,
+        });
         return 160;
       },
       hit(X, a, t, e, i) {
@@ -3874,8 +5715,18 @@ window.LGArenaField = (() => {
           miss: e.dodged,
         });
         if (!e.dodged) {
-          X.burst(X.P(t), "boom", { delay: c, k: 1.6 });
-          X.parts(X.P(t), "ember", { n: 4, delay: c, from: 1, spread: 0.7, up: -0.4, ms: 520 });
+          X.burst(X.P(t), "boom", {
+            delay: c,
+            k: 1.6,
+          });
+          X.parts(X.P(t), "ember", {
+            n: 4,
+            delay: c,
+            from: 1,
+            spread: 0.7,
+            up: -0.4,
+            ms: 520,
+          });
         }
         return c;
       },
@@ -3885,7 +5736,11 @@ window.LGArenaField = (() => {
       cls: "mage",
       br: "Пламя",
       slot: "ult",
-      ids: ["mag_meteor", "meteor", "meteor_strike"],
+      ids: [
+        "mag_meteor",
+        "meteor",
+        "meteor_strike",
+      ],
       name: "Метеор",
       dt: "fire",
       tg: "all",
@@ -3894,16 +5749,50 @@ window.LGArenaField = (() => {
       ab(X, a, ts) {
         const fo = ts.length ? ts : X.foes(a),
           ce = X.center(fo);
-        X.pulse(a, { k: 1.15, ms: 600 });
-        X.burst(X.P(a), "charge fire", { ms: 600, k: 1.4, dy: -0.4 });
-        X.burst({ ...ce, y: ce.y + ce.h * 0.4 }, "meteor-shadow", { ms: 900, k: 3, grow: 1.05 });
-        const c = X.proj({ x: ce.x - X.dir(a) * X.W() * 0.3, y: -ce.h }, ce, "meteor", {
-          delay: 250,
+        X.pulse(a, {
+          k: 1.15,
           ms: 600,
-          html: SVG.meteor,
         });
-        X.burst(ce, "boom big", { delay: c, k: 4.5, ms: 600 });
-        X.ring(ce, "shock", { delay: c, k: 6, ms: 700 });
+        X.burst(X.P(a), "charge fire", {
+          ms: 600,
+          k: 1.4,
+          dy: -0.4,
+        });
+        X.burst(
+          {
+            ...ce,
+            y: ce.y + ce.h * 0.4,
+          },
+          "meteor-shadow",
+          {
+            ms: 900,
+            k: 3,
+            grow: 1.05,
+          },
+        );
+        const c = X.proj(
+          {
+            x: ce.x - X.dir(a) * X.W() * 0.3,
+            y: -ce.h,
+          },
+          ce,
+          "meteor",
+          {
+            delay: 250,
+            ms: 600,
+            html: SVG.meteor,
+          },
+        );
+        X.burst(ce, "boom big", {
+          delay: c,
+          k: 4.5,
+          ms: 600,
+        });
+        X.ring(ce, "shock", {
+          delay: c,
+          k: 6,
+          ms: 700,
+        });
         X.shake(8, 420, c);
         fo.forEach((k, i) =>
           X.parts(X.P(k), "flame", {
@@ -3926,22 +5815,45 @@ window.LGArenaField = (() => {
       cls: "mage",
       br: "Лёд",
       slot: "ab",
-      ids: ["mag_ice", "icebolt", "ice_bolt", "frostbolt", "oznob", "ledyanaya", "kopye"],
+      ids: [
+        "mag_ice",
+        "icebolt",
+        "ice_bolt",
+        "frostbolt",
+        "oznob",
+        "ledyanaya",
+        "kopye",
+      ],
       name: "Ледяное копьё",
       dt: "ice",
       tg: "line",
       st: "chill",
 
       ab(X, a, ts) {
-        X.draw(a, ts[0], { ms: 320, k: 0.08, tilt: -10 });
-        X.burst(X.P(a), "charge ice", { ms: 300, k: 0.8, dy: -0.3 });
+        X.draw(a, ts[0], {
+          ms: 320,
+          k: 0.08,
+          tilt: -10,
+        });
+        X.burst(X.P(a), "charge ice", {
+          ms: 300,
+          k: 0.8,
+          dy: -0.3,
+        });
         let c = 0;
         ts.forEach((t, i) => {
           c = Math.max(
             c,
-            X.proj(X.P(a), X.P(t), "shard", { delay: 150 + i * 60, ms: 300, rot: true }),
+            X.proj(X.P(a), X.P(t), "shard", {
+              delay: 150 + i * 60,
+              ms: 300,
+              rot: true,
+            }),
           );
-          X.burst(X.P(t), "imp ice", { delay: c, k: 1.4 });
+          X.burst(X.P(t), "imp ice", {
+            delay: c,
+            k: 1.4,
+          });
           X.parts(X.P(t), "flake-p", {
             n: 4,
             delay: c,
@@ -3959,7 +5871,12 @@ window.LGArenaField = (() => {
       cls: "mage",
       br: "Лёд",
       slot: "ult",
-      ids: ["mag_blizzard", "blizzard", "buran", "snowstorm"],
+      ids: [
+        "mag_blizzard",
+        "blizzard",
+        "buran",
+        "snowstorm",
+      ],
       name: "Буран",
       dt: "ice",
       tg: "all",
@@ -3970,20 +5887,43 @@ window.LGArenaField = (() => {
           W = X.W(),
           H = X.H(),
           d = X.dir(a);
-        X.pulse(a, { k: 1.14, ms: 600 });
-        X.band(side, "frost", { ms: 1300, op: 0.85 });
+        X.pulse(a, {
+          k: 1.14,
+          ms: 600,
+        });
+        X.band(side, "frost", {
+          ms: 1300,
+          op: 0.85,
+        });
         if (!X.rm())
           for (let i = 0; i < 14; i++) {
             const x0 = (side === "def" ? W * 0.45 : W * 0.05) + rr(i, 5) * W * 0.5,
               y0 = rr(i, 9) * H * 0.4;
-            X.proj({ x: x0, y: y0, w: 20 }, { x: x0 + d * W * 0.12, y: y0 + H * 0.6 }, "flake-pj", {
-              delay: i * 45,
-              ms: 800,
-              html: SVG.flake,
-              spin: 240,
-            });
+            X.proj(
+              {
+                x: x0,
+                y: y0,
+                w: 20,
+              },
+              {
+                x: x0 + d * W * 0.12,
+                y: y0 + H * 0.6,
+              },
+              "flake-pj",
+              {
+                delay: i * 45,
+                ms: 800,
+                html: SVG.flake,
+                spin: 240,
+              },
+            );
           }
-        fo.forEach((k, i) => X.burst(X.P(k), "imp ice", { delay: 450 + i * 50, k: 1.4 }));
+        fo.forEach((k, i) =>
+          X.burst(X.P(k), "imp ice", {
+            delay: 450 + i * 50,
+            k: 1.4,
+          }),
+        );
         return 520;
       },
       hit: (X, a, t) => {
@@ -3996,16 +5936,35 @@ window.LGArenaField = (() => {
       cls: "mage",
       br: "Тайное знание",
       slot: "ab",
-      ids: ["mag_shield", "arcshield", "arcane_shield", "mana_shield", "chardeysky"],
+      ids: [
+        "mag_shield",
+        "arcshield",
+        "arcane_shield",
+        "mana_shield",
+        "chardeysky",
+      ],
       name: "Чародейский щит",
       dt: "arc",
       col: "#c8b6ff",
       tg: "selfn",
       st: "shield",
       ab(X, a, ts) {
-        X.draw(a, null, { ms: 300, k: 0.05, tilt: -10 });
-        (ts.length ? ts : [a]).forEach((k, i) => {
-          if (k !== a) X.proj(X.P(a), X.P(k), "orb-arc", { delay: 100, ms: 240 });
+        X.draw(a, null, {
+          ms: 300,
+          k: 0.05,
+          tilt: -10,
+        });
+        (ts.length
+          ? ts
+          : [
+              a,
+            ]
+        ).forEach((k, i) => {
+          if (k !== a)
+            X.proj(X.P(a), X.P(k), "orb-arc", {
+              delay: 100,
+              ms: 240,
+            });
           X.burst(X.P(k), "hex", {
             delay: 150 + i * 120,
             ms: 900,
@@ -4021,26 +5980,55 @@ window.LGArenaField = (() => {
       cls: "mage",
       br: "Тайное знание",
       slot: "ult",
-      ids: ["mag_siphon", "siphon", "lifesteal", "life_steal", "pohishchenie"],
+      ids: [
+        "mag_siphon",
+        "siphon",
+        "lifesteal",
+        "life_steal",
+        "pohishchenie",
+      ],
       name: "Похищение жизни",
       dt: "arc",
       tg: "r3",
       hl: "team",
       ab(X, a, ts) {
         const fo = ts.filter((k) => X.side(k) !== X.side(a));
-        X.pulse(a, { k: 1.14, ms: 600 });
-        X.burst(X.P(a), "charge arc", { ms: 500, k: 1.3 });
+        X.pulse(a, {
+          k: 1.14,
+          ms: 600,
+        });
+        X.burst(X.P(a), "charge arc", {
+          ms: 500,
+          k: 1.3,
+        });
         fo.forEach((k, i) => {
-          const c = X.proj(X.P(a), X.P(k), "orb-arc", { delay: 150 + i * 70, ms: 280 });
-          X.burst(X.P(k), "imp arc", { delay: c });
-          X.proj(X.P(k), X.P(a), "soul red", { delay: c + 120, ms: 380, arc: 0.25 });
+          const c = X.proj(X.P(a), X.P(k), "orb-arc", {
+            delay: 150 + i * 70,
+            ms: 280,
+          });
+          X.burst(X.P(k), "imp arc", {
+            delay: c,
+          });
+          X.proj(X.P(k), X.P(a), "soul red", {
+            delay: c + 120,
+            ms: 380,
+            arc: 0.25,
+          });
         });
         return 470;
       },
       hit: () => 0,
       heal(X, a, t) {
-        const c = X.proj(X.P(a), X.P(t), "orb-heal", { ms: 300, arc: 0.2 });
-        X.parts(X.P(t), "plus", { n: 2, delay: c, up: -0.8, html: "+" });
+        const c = X.proj(X.P(a), X.P(t), "orb-heal", {
+          ms: 300,
+          arc: 0.2,
+        });
+        X.parts(X.P(t), "plus", {
+          n: 2,
+          delay: c,
+          up: -0.8,
+          html: "+",
+        });
         return c;
       },
       chain: 220,
@@ -4050,23 +6038,53 @@ window.LGArenaField = (() => {
       cls: "necromancer",
       br: "Кости",
       slot: "ab",
-      ids: ["nec_raise", "podnyat", "raise", "raise_skeleton", "skeleton"],
+      ids: [
+        "nec_raise",
+        "podnyat",
+        "raise",
+        "raise_skeleton",
+        "skeleton",
+      ],
       name: "Поднять скелета",
       dt: "dark",
       tg: "one",
       ab(X, a, ts) {
         const A = X.P(a),
           d = X.dir(a),
-          sp = { x: A.x + d * A.w * 0.75, y: A.y + A.h * 0.1, w: A.w };
+          sp = {
+            x: A.x + d * A.w * 0.75,
+            y: A.y + A.h * 0.1,
+            w: A.w,
+          };
 
         if (X.skelLive) {
-          X.pulse(a, { k: 1.12, ms: 420 });
-          X.burst(A, "charge nec", { ms: 420, k: 1.1 });
+          X.pulse(a, {
+            k: 1.12,
+            ms: 420,
+          });
+          X.burst(A, "charge nec", {
+            ms: 420,
+            k: 1.1,
+          });
           return 260;
         }
-        X.ring(sp, "nec", { k: 1.2, ms: 600, foot: 0.3 });
-        X.rise(sp, "skel", SVG.skel, { delay: 80, ms: 1300, k: 0.6 });
-        X.parts(sp, "dirt", { n: 4, delay: 80, up: -0.3, spread: 0.4, ms: 500 });
+        X.ring(sp, "nec", {
+          k: 1.2,
+          ms: 600,
+          foot: 0.3,
+        });
+        X.rise(sp, "skel", SVG.skel, {
+          delay: 80,
+          ms: 1300,
+          k: 0.6,
+        });
+        X.parts(sp, "dirt", {
+          n: 4,
+          delay: 80,
+          up: -0.3,
+          spread: 0.4,
+          ms: 500,
+        });
         if (!ts[0]) return 400;
         const c = X.proj(A, X.P(ts[0]), "orb-nec", {
           delay: 250,
@@ -4074,7 +6092,9 @@ window.LGArenaField = (() => {
           arc: 0.1,
           html: SVG.skull,
         });
-        X.burst(X.P(ts[0]), "imp nec", { delay: c });
+        X.burst(X.P(ts[0]), "imp nec", {
+          delay: c,
+        });
         return c;
       },
       hit(X, a, t, e) {
@@ -4097,7 +6117,13 @@ window.LGArenaField = (() => {
       cls: "necromancer",
       br: "Кости",
       slot: "ult",
-      ids: ["nec_army", "legion", "army", "army_of_dead", "armiya_myortvyh"],
+      ids: [
+        "nec_army",
+        "legion",
+        "army",
+        "army_of_dead",
+        "armiya_myortvyh",
+      ],
       name: "Армия мёртвых",
       dt: "dark",
       tg: "all",
@@ -4106,22 +6132,58 @@ window.LGArenaField = (() => {
       ab(X, a, ts) {
         const A = X.P(a),
           d = X.dir(a);
-        X.pulse(a, { k: 1.16, ms: 700 });
-        X.ring(A, "nec", { k: 3.5, ms: 900 });
+        X.pulse(a, {
+          k: 1.16,
+          ms: 700,
+        });
+        X.ring(A, "nec", {
+          k: 3.5,
+          ms: 900,
+        });
         if (!X.skelLive)
           [
-            [0.8, 0],
-            [1.25, -0.55],
-            [1.25, 0.55],
+            [
+              0.8,
+              0,
+            ],
+            [
+              1.25,
+              -0.55,
+            ],
+            [
+              1.25,
+              0.55,
+            ],
           ].forEach(([fx, fy], i) => {
-            const sp = { x: A.x + d * A.w * fx, y: A.y + A.h * fy * 0.5, w: A.w };
-            X.rise(sp, "skel", SVG.skel, { delay: 150 + i * 160, ms: 1500, k: 0.6 });
-            X.parts(sp, "dirt", { n: 3, delay: 150 + i * 160, up: -0.3, ms: 500 });
+            const sp = {
+              x: A.x + d * A.w * fx,
+              y: A.y + A.h * fy * 0.5,
+              w: A.w,
+            };
+            X.rise(sp, "skel", SVG.skel, {
+              delay: 150 + i * 160,
+              ms: 1500,
+              k: 0.6,
+            });
+            X.parts(sp, "dirt", {
+              n: 3,
+              delay: 150 + i * 160,
+              up: -0.3,
+              ms: 500,
+            });
           });
         const side = X.side(a) === "atk" ? "def" : "atk";
-        X.band(side, "fog-nec", { delay: 300, ms: 1200, op: 0.8 });
+        X.band(side, "fog-nec", {
+          delay: 300,
+          ms: 1200,
+          op: 0.8,
+        });
         (ts.length ? ts : X.foes(a)).forEach((k, i) =>
-          X.sigil(X.P(k), "✶", "curse-s", { delay: 500 + i * 60, ms: 800, k: 0.5 }),
+          X.sigil(X.P(k), "✶", "curse-s", {
+            delay: 500 + i * 60,
+            ms: 800,
+            k: 0.5,
+          }),
         );
         return 750;
       },
@@ -4130,15 +6192,28 @@ window.LGArenaField = (() => {
       cls: "necromancer",
       br: "Жизнь",
       slot: "ab",
-      ids: ["nec_drain", "vytyanut", "drain", "life_drain", "vytyagivanie"],
+      ids: [
+        "nec_drain",
+        "vytyanut",
+        "drain",
+        "life_drain",
+        "vytyagivanie",
+      ],
       name: "Вытягивание",
       dt: "dark",
       tg: "one",
       hl: "self",
       ab(X, a, ts) {
         const t = ts[0],
-          c = X.proj(X.P(a), X.P(t), "orb-nec", { delay: 120, ms: 320, arc: 0.1, html: SVG.skull });
-        X.burst(X.P(t), "imp nec", { delay: c });
+          c = X.proj(X.P(a), X.P(t), "orb-nec", {
+            delay: 120,
+            ms: 320,
+            arc: 0.1,
+            html: SVG.skull,
+          });
+        X.burst(X.P(t), "imp nec", {
+          delay: c,
+        });
         for (let i = 0; i < 4; i++)
           X.proj(X.P(t), X.P(a), "soul", {
             delay: c + 100 + i * 70,
@@ -4148,7 +6223,10 @@ window.LGArenaField = (() => {
         return c;
       },
       heal(X, a, t) {
-        X.column(X.P(t), "col-nec", { ms: 600, k: 0.8 });
+        X.column(X.P(t), "col-nec", {
+          ms: 600,
+          k: 0.8,
+        });
         return 0;
       },
     },
@@ -4156,7 +6234,13 @@ window.LGArenaField = (() => {
       cls: "necromancer",
       br: "Жизнь",
       slot: "ult",
-      ids: ["nec_harvest", "reap", "soul_harvest", "harvest", "zhatva_dush"],
+      ids: [
+        "nec_harvest",
+        "reap",
+        "soul_harvest",
+        "harvest",
+        "zhatva_dush",
+      ],
       name: "Жатва душ",
       dt: "dark",
       tg: "all",
@@ -4165,29 +6249,68 @@ window.LGArenaField = (() => {
         const fo = ts.length ? ts : X.foes(a),
           ce = X.center(fo),
           d = X.dir(a);
-        X.pulse(a, { k: 1.15, ms: 600 });
+        X.pulse(a, {
+          k: 1.15,
+          ms: 600,
+        });
         if (!X.rm())
           X.play(
-            X.el("scythe", { ...ce, w: ce.w * 3.2 }, SVG.scythe),
+            X.el(
+              "scythe",
+              {
+                ...ce,
+                w: ce.w * 3.2,
+              },
+              SVG.scythe,
+            ),
             [
-              { opacity: 0, transform: X.T(`scaleX(${-d}) rotate(-70deg)`) },
-              { opacity: 1, transform: X.T(`scaleX(${-d}) rotate(-50deg)`), offset: 0.2 },
-              { opacity: 1, transform: X.T(`scaleX(${-d}) rotate(60deg)`), offset: 0.7 },
-              { opacity: 0, transform: X.T(`scaleX(${-d}) rotate(80deg)`) },
+              {
+                opacity: 0,
+                transform: X.T(`scaleX(${-d}) rotate(-70deg)`),
+              },
+              {
+                opacity: 1,
+                transform: X.T(`scaleX(${-d}) rotate(-50deg)`),
+                offset: 0.2,
+              },
+              {
+                opacity: 1,
+                transform: X.T(`scaleX(${-d}) rotate(60deg)`),
+                offset: 0.7,
+              },
+              {
+                opacity: 0,
+                transform: X.T(`scaleX(${-d}) rotate(80deg)`),
+              },
             ],
             800,
-            { delay: 150 },
+            {
+              delay: 150,
+            },
           );
-        X.band(X.side(a) === "atk" ? "def" : "atk", "fog-nec", { delay: 200, ms: 900, op: 0.5 });
+        X.band(X.side(a) === "atk" ? "def" : "atk", "fog-nec", {
+          delay: 200,
+          ms: 900,
+          op: 0.5,
+        });
         fo.forEach((k, i) => {
-          X.burst(X.P(k), "imp nec", { delay: 450 + i * 40 });
-          X.proj(X.P(k), X.P(a), "soul", { delay: 600 + i * 60, ms: 500, arc: 0.3 });
+          X.burst(X.P(k), "imp nec", {
+            delay: 450 + i * 40,
+          });
+          X.proj(X.P(k), X.P(a), "soul", {
+            delay: 600 + i * 60,
+            ms: 500,
+            arc: 0.3,
+          });
         });
         return 480;
       },
       hit: () => 0,
       heal(X, a, t) {
-        X.column(X.P(t), "col-nec", { ms: 600, k: 0.8 });
+        X.column(X.P(t), "col-nec", {
+          ms: 600,
+          k: 0.8,
+        });
         return 0;
       },
       chain: 200,
@@ -4196,7 +6319,13 @@ window.LGArenaField = (() => {
       cls: "necromancer",
       br: "Тьма",
       slot: "ab",
-      ids: ["nec_mark", "mark", "death_mark", "metka_smerti", "proklyat"],
+      ids: [
+        "nec_mark",
+        "mark",
+        "death_mark",
+        "metka_smerti",
+        "proklyat",
+      ],
       name: "Метка смерти",
       dt: "dark",
       tg: "one",
@@ -4209,9 +6338,19 @@ window.LGArenaField = (() => {
             arc: 0.12,
             html: SVG.skull,
           });
-        X.burst(X.P(t), "imp nec", { delay: c, k: 1.4 });
-        X.sigil(X.P(t), SVG.skull, "mark-s", { delay: c + 60, ms: 1000, k: 0.55 });
-        X.ring(X.P(t), "nec", { delay: c, k: 1.4 });
+        X.burst(X.P(t), "imp nec", {
+          delay: c,
+          k: 1.4,
+        });
+        X.sigil(X.P(t), SVG.skull, "mark-s", {
+          delay: c + 60,
+          ms: 1000,
+          k: 0.55,
+        });
+        X.ring(X.P(t), "nec", {
+          delay: c,
+          k: 1.4,
+        });
         return c;
       },
     },
@@ -4219,7 +6358,12 @@ window.LGArenaField = (() => {
       cls: "necromancer",
       br: "Тьма",
       slot: "ult",
-      ids: ["nec_plague", "plague", "plague_curse", "chumnoe"],
+      ids: [
+        "nec_plague",
+        "plague",
+        "plague_curse",
+        "chumnoe",
+      ],
       name: "Чумное проклятие",
       dt: "poison",
       tg: "all",
@@ -4227,8 +6371,15 @@ window.LGArenaField = (() => {
       st2: "poison",
       nohit: 1,
       ab(X, a, ts) {
-        X.pulse(a, { k: 1.18, ms: 700 });
-        X.burst(X.P(a), "charge nec", { ms: 600, k: 1.4, dy: -0.3 });
+        X.pulse(a, {
+          k: 1.18,
+          ms: 700,
+        });
+        X.burst(X.P(a), "charge nec", {
+          ms: 600,
+          k: 1.4,
+          dy: -0.3,
+        });
         (ts.length ? ts : X.foes(a)).forEach((k, i) => {
           const p = X.P(k);
           X.parts(p, "cloud-plague", {
@@ -4241,8 +6392,17 @@ window.LGArenaField = (() => {
             stagger: 90,
             keepRm: true,
           });
-          X.sigil(p, "✶", "curse-s", { delay: 400 + i * 70, ms: 800, k: 0.5 });
-          X.parts(p, "drop-poison", { n: 2, delay: 600 + i * 70, up: 0.5, ms: 600 });
+          X.sigil(p, "✶", "curse-s", {
+            delay: 400 + i * 70,
+            ms: 800,
+            k: 0.5,
+          });
+          X.parts(p, "drop-poison", {
+            n: 2,
+            delay: 600 + i * 70,
+            up: 0.5,
+            ms: 600,
+          });
         });
         return 700;
       },
@@ -4252,20 +6412,43 @@ window.LGArenaField = (() => {
       cls: "priest",
       br: "Исцеление",
       slot: "ab",
-      ids: ["pri_prayer", "prayer", "molitva", "siyanie", "mass_heal"],
+      ids: [
+        "pri_prayer",
+        "prayer",
+        "molitva",
+        "siyanie",
+        "mass_heal",
+      ],
       name: "Молитва",
       dt: "light",
       col: "#7be3a0",
       tg: "wounded",
       hl: "tg",
       ab(X, a, ts) {
-        X.sigil(X.P(a), "", "halo", { ms: 800, up: 0.62, k: 0.8 });
-        X.pulse(a, { k: 1.1, ms: 500 });
-        ts.forEach((k, i) => X.column(X.P(k), "col-heal", { delay: 200 + i * 80, ms: 900 }));
+        X.sigil(X.P(a), "", "halo", {
+          ms: 800,
+          up: 0.62,
+          k: 0.8,
+        });
+        X.pulse(a, {
+          k: 1.1,
+          ms: 500,
+        });
+        ts.forEach((k, i) =>
+          X.column(X.P(k), "col-heal", {
+            delay: 200 + i * 80,
+            ms: 900,
+          }),
+        );
         return 300;
       },
       heal(X, a, t) {
-        X.parts(X.P(t), "plus", { n: 3, up: -0.8, spread: 0.45, html: "+" });
+        X.parts(X.P(t), "plus", {
+          n: 3,
+          up: -0.8,
+          spread: 0.45,
+          html: "+",
+        });
         return 0;
       },
       chain: 200,
@@ -4275,7 +6458,12 @@ window.LGArenaField = (() => {
       cls: "priest",
       br: "Исцеление",
       slot: "ult",
-      ids: ["pri_bless", "bless", "blessing", "blagoslovenie"],
+      ids: [
+        "pri_bless",
+        "bless",
+        "blessing",
+        "blagoslovenie",
+      ],
       name: "Благословение",
       dt: "light",
       col: "#ffe08a",
@@ -4285,20 +6473,54 @@ window.LGArenaField = (() => {
       ab(X, a, ts) {
         const al = X.allies(a),
           P = X.P(a);
-        X.pulse(a, { k: 1.16, ms: 700 });
-        X.sigil(P, "", "halo", { ms: 1100, up: 0.62, k: 1 });
-        X.ring(P, "aura", { k: 5, ms: 900, grow: 1.1 });
-        X.dome(al, "gold", { delay: 150, ms: 1100 });
+        X.pulse(a, {
+          k: 1.16,
+          ms: 700,
+        });
+        X.sigil(P, "", "halo", {
+          ms: 1100,
+          up: 0.62,
+          k: 1,
+        });
+        X.ring(P, "aura", {
+          k: 5,
+          ms: 900,
+          grow: 1.1,
+        });
+        X.dome(al, "gold", {
+          delay: 150,
+          ms: 1100,
+        });
         (ts.length ? ts : al).forEach((k, i) => {
           const p = X.P(k);
-          X.column(p, "col-heal gold", { sky: true, delay: 250 + i * 80, ms: 900, k: 0.9 });
-          X.parts(p, "cleanse", { n: 3, delay: 350 + i * 80, up: -0.9, spread: 0.4, ms: 700 });
-          X.parts(p, "spark gold", { n: 3, delay: 450 + i * 80, up: -1, ms: 800 });
+          X.column(p, "col-heal gold", {
+            sky: true,
+            delay: 250 + i * 80,
+            ms: 900,
+            k: 0.9,
+          });
+          X.parts(p, "cleanse", {
+            n: 3,
+            delay: 350 + i * 80,
+            up: -0.9,
+            spread: 0.4,
+            ms: 700,
+          });
+          X.parts(p, "spark gold", {
+            n: 3,
+            delay: 450 + i * 80,
+            up: -1,
+            ms: 800,
+          });
         });
         return 500;
       },
       heal(X, a, t) {
-        X.parts(X.P(t), "plus gold", { n: 3, up: -0.8, html: "+" });
+        X.parts(X.P(t), "plus gold", {
+          n: 3,
+          up: -0.8,
+          html: "+",
+        });
         return 0;
       },
       chain: 200,
@@ -4307,18 +6529,40 @@ window.LGArenaField = (() => {
       cls: "priest",
       br: "Вера",
       slot: "ab",
-      ids: ["pri_ward", "obereg", "ward", "blessing_ward"],
+      ids: [
+        "pri_ward",
+        "obereg",
+        "ward",
+        "blessing_ward",
+      ],
       name: "Оберег",
       dt: "light",
       col: "#9fe6ff",
       tg: "a3",
       st: "shield",
       ab(X, a, ts) {
-        X.pulse(a, { k: 1.08, ms: 400 });
-        (ts.length ? ts : [a]).forEach((k, i) => {
+        X.pulse(a, {
+          k: 1.08,
+          ms: 400,
+        });
+        (ts.length
+          ? ts
+          : [
+              a,
+            ]
+        ).forEach((k, i) => {
           if (k !== a)
-            X.proj(X.P(a), X.P(k), "orb-light", { delay: 100 + i * 70, ms: 260, arc: 0.2 });
-          X.burst(X.P(k), "ward-pop", { delay: 340 + i * 70, ms: 800, k: 1.3, grow: 1.05 });
+            X.proj(X.P(a), X.P(k), "orb-light", {
+              delay: 100 + i * 70,
+              ms: 260,
+              arc: 0.2,
+            });
+          X.burst(X.P(k), "ward-pop", {
+            delay: 340 + i * 70,
+            ms: 800,
+            k: 1.3,
+            grow: 1.05,
+          });
         });
         return 450;
       },
@@ -4327,7 +6571,13 @@ window.LGArenaField = (() => {
       cls: "priest",
       br: "Вера",
       slot: "ult",
-      ids: ["pri_ground", "holyground", "holy_ground", "sacred_ground", "svyataya_zemlya"],
+      ids: [
+        "pri_ground",
+        "holyground",
+        "holy_ground",
+        "sacred_ground",
+        "svyataya_zemlya",
+      ],
       name: "Святая земля",
       dt: "light",
       col: "#ffe08a",
@@ -4339,8 +6589,15 @@ window.LGArenaField = (() => {
           ce = X.center(al),
           ps = al.map(X.P),
           w = Math.max(...ps.map((p) => p.x)) - Math.min(...ps.map((p) => p.x)) + ce.w * 2;
-        X.pulse(a, { k: 1.14, ms: 600 });
-        const g = X.el("holy-circle", { x: ce.x, y: ce.y + ce.h * 0.3, w });
+        X.pulse(a, {
+          k: 1.14,
+          ms: 600,
+        });
+        const g = X.el("holy-circle", {
+          x: ce.x,
+          y: ce.y + ce.h * 0.3,
+          w,
+        });
         g.style.width = Math.round(w) + "px";
         g.style.height =
           Math.round(
@@ -4349,15 +6606,34 @@ window.LGArenaField = (() => {
         X.play(
           g,
           [
-            { opacity: 0, transform: X.T("scale(.5)") },
-            { opacity: 1, transform: X.T("scale(1)"), offset: 0.3 },
-            { opacity: 1, transform: X.T("scale(1)"), offset: 0.75 },
-            { opacity: 0, transform: X.T("scale(1.05)") },
+            {
+              opacity: 0,
+              transform: X.T("scale(.5)"),
+            },
+            {
+              opacity: 1,
+              transform: X.T("scale(1)"),
+              offset: 0.3,
+            },
+            {
+              opacity: 1,
+              transform: X.T("scale(1)"),
+              offset: 0.75,
+            },
+            {
+              opacity: 0,
+              transform: X.T("scale(1.05)"),
+            },
           ],
           1500,
         );
         al.forEach((k, i) =>
-          X.parts(X.P(k), "spark gold", { n: 4, delay: 300 + i * 60, up: -1, ms: 900 }),
+          X.parts(X.P(k), "spark gold", {
+            n: 4,
+            delay: 300 + i * 60,
+            up: -1,
+            ms: 900,
+          }),
         );
         return 650;
       },
@@ -4366,17 +6642,38 @@ window.LGArenaField = (() => {
       cls: "priest",
       br: "Кара",
       slot: "ab",
-      ids: ["pri_smite", "smite", "kara", "svet", "retribution"],
+      ids: [
+        "pri_smite",
+        "smite",
+        "kara",
+        "svet",
+        "retribution",
+      ],
       name: "Кара",
       dt: "light",
       tg: "one",
       st: "judged",
       ab(X, a, ts) {
         const t = ts[0];
-        X.pulse(a, { k: 1.1, ms: 400 });
-        X.sigil(X.P(t), "", "sun", { ms: 900, k: 0.9, up: 0.8 });
-        X.column(X.P(t), "beam-light big", { sky: true, delay: 200, ms: 520, k: 0.6 });
-        X.burst(X.P(t), "imp light", { delay: 320, k: 1.5 });
+        X.pulse(a, {
+          k: 1.1,
+          ms: 400,
+        });
+        X.sigil(X.P(t), "", "sun", {
+          ms: 900,
+          k: 0.9,
+          up: 0.8,
+        });
+        X.column(X.P(t), "beam-light big", {
+          sky: true,
+          delay: 200,
+          ms: 520,
+          k: 0.6,
+        });
+        X.burst(X.P(t), "imp light", {
+          delay: 320,
+          k: 1.5,
+        });
         X.shake(3, 200, 320);
         return 320;
       },
@@ -4385,30 +6682,73 @@ window.LGArenaField = (() => {
       cls: "priest",
       br: "Кара",
       slot: "ult",
-      ids: ["pri_heaven", "wrath", "heavens_wrath", "gnev_nebes"],
+      ids: [
+        "pri_heaven",
+        "wrath",
+        "heavens_wrath",
+        "gnev_nebes",
+      ],
       name: "Гнев небес",
       dt: "light",
       tg: "all",
       ab(X, a, ts) {
-        X.pulse(a, { k: 1.16, ms: 600 });
-        X.band("all", "flash", { delay: 250, ms: 380, op: 0.7 });
+        X.pulse(a, {
+          k: 1.16,
+          ms: 600,
+        });
+        X.band("all", "flash", {
+          delay: 250,
+          ms: 380,
+          op: 0.7,
+        });
         (ts.length ? ts : X.foes(a)).forEach((k, i) => {
           const p = X.P(k),
-            el = X.el("bolt", { x: p.x, y: (p.y + p.h * 0.5) / 2, w: p.w * 0.5 }, SVG.bolt);
+            el = X.el(
+              "bolt",
+              {
+                x: p.x,
+                y: (p.y + p.h * 0.5) / 2,
+                w: p.w * 0.5,
+              },
+              SVG.bolt,
+            );
           el.style.height = Math.round(p.y + p.h * 0.5) + "px";
           X.play(
             el,
             [
-              { opacity: 0, transform: X.T() },
-              { opacity: 1, transform: X.T(), offset: 0.1 },
-              { opacity: 0.2, transform: X.T(), offset: 0.3 },
-              { opacity: 1, transform: X.T(), offset: 0.45 },
-              { opacity: 0, transform: X.T() },
+              {
+                opacity: 0,
+                transform: X.T(),
+              },
+              {
+                opacity: 1,
+                transform: X.T(),
+                offset: 0.1,
+              },
+              {
+                opacity: 0.2,
+                transform: X.T(),
+                offset: 0.3,
+              },
+              {
+                opacity: 1,
+                transform: X.T(),
+                offset: 0.45,
+              },
+              {
+                opacity: 0,
+                transform: X.T(),
+              },
             ],
             520,
-            { delay: 300 + i * 80 },
+            {
+              delay: 300 + i * 80,
+            },
           );
-          X.burst(p, "imp light", { delay: 340 + i * 80, k: 1.5 });
+          X.burst(p, "imp light", {
+            delay: 340 + i * 80,
+            k: 1.5,
+          });
         });
         X.shake(6, 380, 320);
         return 520;
@@ -4462,17 +6802,60 @@ window.LGArenaField = (() => {
   }
 
   const ST_FX = {
-    guard: (X, k) => X.burst(X.P(k), "guard-pop", { ms: 520, k: 1.3 }),
-    shield: (X, k) => X.burst(X.P(k), "ward-pop", { ms: 520, k: 1.3, grow: 1.05 }),
-    ward: (X, k) => X.burst(X.P(k), "ward-pop", { ms: 520, k: 1.3, grow: 1.05 }),
-    mark: (X, k) => X.sigil(X.P(k), SVG.skull, "mark-s", { ms: 600, k: 0.5 }),
+    guard: (X, k) =>
+      X.burst(X.P(k), "guard-pop", {
+        ms: 520,
+        k: 1.3,
+      }),
+    shield: (X, k) =>
+      X.burst(X.P(k), "ward-pop", {
+        ms: 520,
+        k: 1.3,
+        grow: 1.05,
+      }),
+    ward: (X, k) =>
+      X.burst(X.P(k), "ward-pop", {
+        ms: 520,
+        k: 1.3,
+        grow: 1.05,
+      }),
+    mark: (X, k) =>
+      X.sigil(X.P(k), SVG.skull, "mark-s", {
+        ms: 600,
+        k: 0.5,
+      }),
     curse: (X, k) => {
-      X.sigil(X.P(k), "✶", "curse-s", { ms: 600, k: 0.5 });
-      X.parts(X.P(k), "smoke-nec", { n: 2, up: -0.4, ms: 600 });
+      X.sigil(X.P(k), "✶", "curse-s", {
+        ms: 600,
+        k: 0.5,
+      });
+      X.parts(X.P(k), "smoke-nec", {
+        n: 2,
+        up: -0.4,
+        ms: 600,
+      });
     },
-    poison: (X, k) => X.parts(X.P(k), "drop-poison", { n: 3, up: 0.5, ms: 600 }),
-    burn: (X, k) => X.parts(X.P(k), "flame", { n: 3, up: -0.6, spread: 0.35, ms: 600 }),
-    buff: (X, k) => X.parts(X.P(k), "buff-up", { n: 2, up: -0.9, spread: 0.3, ms: 600, html: "▲" }),
+    poison: (X, k) =>
+      X.parts(X.P(k), "drop-poison", {
+        n: 3,
+        up: 0.5,
+        ms: 600,
+      }),
+    burn: (X, k) =>
+      X.parts(X.P(k), "flame", {
+        n: 3,
+        up: -0.6,
+        spread: 0.35,
+        ms: 600,
+      }),
+    buff: (X, k) =>
+      X.parts(X.P(k), "buff-up", {
+        n: 2,
+        up: -0.9,
+        spread: 0.3,
+        ms: 600,
+        html: "▲",
+      }),
     chill: (X, k) =>
       X.parts(X.P(k), "flake-p", {
         n: 3,
@@ -4482,14 +6865,40 @@ window.LGArenaField = (() => {
         ms: 600,
         html: SVG.flake,
       }),
-    dodge: (X, k) => X.burst(X.P(k), "ghost", { ms: 500 }),
-    holy: (X, k) => X.ring(X.P(k), "gold", { ms: 500 }),
-    last: (X, k) => X.sigil(X.P(k), SVG.heart, "heart-sh", { ms: 600, k: 0.4 }),
-    judged: (X, k) => X.sigil(X.P(k), "", "sun", { ms: 600, k: 0.8, up: 0.8 }),
-    vuln: (X, k) => X.ring(X.P(k), "nec", { ms: 500 }),
+    dodge: (X, k) =>
+      X.burst(X.P(k), "ghost", {
+        ms: 500,
+      }),
+    holy: (X, k) =>
+      X.ring(X.P(k), "gold", {
+        ms: 500,
+      }),
+    last: (X, k) =>
+      X.sigil(X.P(k), SVG.heart, "heart-sh", {
+        ms: 600,
+        k: 0.4,
+      }),
+    judged: (X, k) =>
+      X.sigil(X.P(k), "", "sun", {
+        ms: 600,
+        k: 0.8,
+        up: 0.8,
+      }),
+    vuln: (X, k) =>
+      X.ring(X.P(k), "nec", {
+        ms: 500,
+      }),
   };
 
-  const SHOW_CLS = ["legionary", "paladin", "rogue", "archer", "mage", "necromancer", "priest"];
+  const SHOW_CLS = [
+    "legionary",
+    "paladin",
+    "rogue",
+    "archer",
+    "mage",
+    "necromancer",
+    "priest",
+  ];
 
   function showList() {
     const out = [];
@@ -4500,9 +6909,22 @@ window.LGArenaField = (() => {
         kind: "atk",
         name: "Обычная атака: попадание, крит, уклон",
       });
-      if (cls === "priest") out.push({ key: cls + ":heal", cls, kind: "heal", name: "Лечение" });
+      if (cls === "priest")
+        out.push({
+          key: cls + ":heal",
+          cls,
+          kind: "heal",
+          name: "Лечение",
+        });
       for (const d of AB.filter((x) => x.cls === cls))
-        out.push({ key: d.key, cls, kind: d.slot, name: d.name, br: d.br, id: d.ids[0] });
+        out.push({
+          key: d.key,
+          cls,
+          kind: d.slot,
+          name: d.name,
+          br: d.br,
+          id: d.ids[0],
+        });
     }
     return out;
   }
@@ -4511,9 +6933,27 @@ window.LGArenaField = (() => {
     const [cls, what] = String(key).split(":");
     const kind = KIND[cls] || "melee",
       slot = kind === "melee" ? 0 : kind === "heal" ? 3 : 1;
-    const fill = ["legionary", "rogue", "archer", "mage", "priest"],
-      foes = ["paladin", "legionary", "necromancer", "archer", "priest"];
-    const atk = [0, 1, 2, 3, 4].map((i) => ({
+    const fill = [
+        "legionary",
+        "rogue",
+        "archer",
+        "mage",
+        "priest",
+      ],
+      foes = [
+        "paladin",
+        "legionary",
+        "necromancer",
+        "archer",
+        "priest",
+      ];
+    const atk = [
+      0,
+      1,
+      2,
+      3,
+      4,
+    ].map((i) => ({
       k: "a" + i,
       login: `show-a${i}`,
       name: i === slot ? ROLE[cls] : `Синий ${i + 1}`,
@@ -4522,7 +6962,13 @@ window.LGArenaField = (() => {
       line: SLOT_LINE[i],
       hp: 300,
     }));
-    const def = [0, 1, 2, 3, 4].map((i) => ({
+    const def = [
+      0,
+      1,
+      2,
+      3,
+      4,
+    ].map((i) => ({
       k: "d" + i,
       login: `show-d${i}`,
       name: `Красный ${i + 1}`,
@@ -4533,8 +6979,14 @@ window.LGArenaField = (() => {
     }));
     if (typeof dress === "function")
       for (const [side, L] of [
-        ["atk", atk],
-        ["def", def],
+        [
+          "atk",
+          atk,
+        ],
+        [
+          "def",
+          def,
+        ],
       ])
         L.forEach((h, i) => {
           try {
@@ -4542,12 +6994,21 @@ window.LGArenaField = (() => {
           } catch (e) {}
         });
     const hp = {};
-    [...atk, ...def].forEach((h) => {
+    [
+      ...atk,
+      ...def,
+    ].forEach((h) => {
       hp[h.k] = h.hp;
     });
     const log = [],
       a = "a" + slot,
-      D = ["d0", "d1", "d2", "d3", "d4"];
+      D = [
+        "d0",
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+      ];
     const hit = (x, d, dmg, o = {}) => {
       if (!o.dodged) hp[d] = Math.max(0, hp[d] - dmg);
       log.push({
@@ -4558,16 +7019,41 @@ window.LGArenaField = (() => {
         dmg: o.dodged ? 0 : dmg,
         hp: hp[d],
         ...o,
-        ...(hp[d] <= 0 && !o.dodged ? { kill: 1 } : {}),
+        ...(hp[d] <= 0 && !o.dodged
+          ? {
+              kill: 1,
+            }
+          : {}),
       });
     };
     const heal = (x, d, amt, o = {}) => {
       const got = Math.min(300 - hp[d], amt);
       hp[d] += got;
-      log.push({ t: "heal", r: 1, a: x, d, amt: got, hp: hp[d], ...o });
+      log.push({
+        t: "heal",
+        r: 1,
+        a: x,
+        d,
+        amt: got,
+        hp: hp[d],
+        ...o,
+      });
     };
-    const st = (d, s) => log.push({ t: "st", r: 1, d, st: s, on: 1 });
-    log.push({ t: "round", r: 1, order: [a] });
+    const st = (d, s) =>
+      log.push({
+        t: "st",
+        r: 1,
+        d,
+        st: s,
+        on: 1,
+      });
+    log.push({
+      t: "round",
+      r: 1,
+      order: [
+        a,
+      ],
+    });
 
     const wound = () => {
       hit("d0", "a0" === a ? "a1" : "a0", 120);
@@ -4576,77 +7062,188 @@ window.LGArenaField = (() => {
     let acts = {};
     if (what === "atk") {
       hit(a, kind === "melee" || kind === "heal" ? "d0" : "d3", 34);
-      log.push({ t: "round", r: 2, order: [a] });
-      hit(a, kind === "melee" || kind === "heal" ? "d0" : "d4", 71, { crit: 1 });
-      log.push({ t: "round", r: 3, order: [a] });
-      hit(a, kind === "melee" || kind === "heal" ? "d0" : "d1", 0, { dodged: 1 });
+      log.push({
+        t: "round",
+        r: 2,
+        order: [
+          a,
+        ],
+      });
+      hit(a, kind === "melee" || kind === "heal" ? "d0" : "d4", 71, {
+        crit: 1,
+      });
+      log.push({
+        t: "round",
+        r: 3,
+        order: [
+          a,
+        ],
+      });
+      hit(a, kind === "melee" || kind === "heal" ? "d0" : "d1", 0, {
+        dodged: 1,
+      });
 
       const tb = kind === "melee" || kind === "heal" ? "d0" : "d3";
-      log.push({ t: "round", r: 4, order: [a] });
-      log.push({ t: "st", r: 4, d: tb, st: "guard", on: 1 });
-      hit(a, tb, 14, { blk: 1 });
-      log.push({ t: "st", r: 4, d: tb, st: "guard", on: 0 });
-      log.push({ t: "round", r: 5, order: [a] });
+      log.push({
+        t: "round",
+        r: 4,
+        order: [
+          a,
+        ],
+      });
+      log.push({
+        t: "st",
+        r: 4,
+        d: tb,
+        st: "guard",
+        on: 1,
+      });
+      hit(a, tb, 14, {
+        blk: 1,
+      });
+      log.push({
+        t: "st",
+        r: 4,
+        d: tb,
+        st: "guard",
+        on: 0,
+      });
+      log.push({
+        t: "round",
+        r: 5,
+        order: [
+          a,
+        ],
+      });
       hit(a, tb, hp[tb]);
     } else if (what === "heal") {
       wound();
-      log.push({ t: "round", r: 2, order: [a] });
+      log.push({
+        t: "round",
+        r: 2,
+        order: [
+          a,
+        ],
+      });
       heal(a, "a0", 64);
-      heal(a, "a2", 88, { crit: 1 });
+      heal(a, "a2", 88, {
+        crit: 1,
+      });
     } else {
       const d = AB.find((x) => x.key === key);
       if (!d) return null;
       const id = d.ids[0];
-      acts = { [id]: d.name };
-      const allies = ["a0", "a1", "a2", "a3", "a4"];
+      acts = {
+        [id]: d.name,
+      };
+      const allies = [
+        "a0",
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+      ];
       let to = [];
       if (d.hl || d.tg === "wounded" || d.tg === "dead") wound();
       if (d.tg === "dead") {
         hit("d0", "a0" === a ? "a1" : "a0", 400);
       }
-      if (log.length > 1) log.push({ t: "round", r: 2, order: [a] });
+      if (log.length > 1)
+        log.push({
+          t: "round",
+          r: 2,
+          order: [
+            a,
+          ],
+        });
       switch (d.tg) {
         case "one":
-          to = [kind === "melee" || kind === "heal" ? "d0" : "d3"];
+          to = [
+            kind === "melee" || kind === "heal" ? "d0" : "d3",
+          ];
           break;
         case "two":
-          to = [kind === "melee" ? "d0" : "d3", kind === "melee" ? "d1" : "d4"];
+          to = [
+            kind === "melee" ? "d0" : "d3",
+            kind === "melee" ? "d1" : "d4",
+          ];
           break;
         case "line":
-          to = ["d3", "d4"];
+          to = [
+            "d3",
+            "d4",
+          ];
           break;
         case "fm":
-          to = ["d0", "d1", "d2"];
+          to = [
+            "d0",
+            "d1",
+            "d2",
+          ];
           break;
         case "all":
           to = D.slice();
           break;
         case "r3":
-          to = ["d1", "d3", "d0"];
+          to = [
+            "d1",
+            "d3",
+            "d0",
+          ];
           break;
         case "self":
-          to = [a];
+          to = [
+            a,
+          ];
           break;
         case "selfn":
-          to = [a, a === "a1" ? "a2" : "a1"];
+          to = [
+            a,
+            a === "a1" ? "a2" : "a1",
+          ];
           break;
         case "team":
           to = allies.slice();
           break;
         case "a3":
-          to = ["a0", "a1", "a2"];
+          to = [
+            "a0",
+            "a1",
+            "a2",
+          ];
           break;
         case "wounded":
-          to = ["a0" === a ? "a1" : "a0", "a2"];
+          to = [
+            "a0" === a ? "a1" : "a0",
+            "a2",
+          ];
           break;
         case "dead":
-          to = ["a0" === a ? "a1" : "a0"];
+          to = [
+            "a0" === a ? "a1" : "a0",
+          ];
           break;
         default:
-          to = ["d0"];
+          to = [
+            "d0",
+          ];
       }
-      const tAll = d.also === "foes2" ? [...to, "d0", "d1"] : to;
-      log.push({ t: "ab", r: log[log.length - 1].r, a, id, slot: d.slot, to: tAll });
+      const tAll =
+        d.also === "foes2"
+          ? [
+              ...to,
+              "d0",
+              "d1",
+            ]
+          : to;
+      log.push({
+        t: "ab",
+        r: log[log.length - 1].r,
+        a,
+        id,
+        slot: d.slot,
+        to: tAll,
+      });
 
       const nSk = id === "nec_raise" ? 1 : id === "nec_army" ? 3 : 0;
       for (let i = 0; i < nSk; i++)
@@ -4665,31 +7262,66 @@ window.LGArenaField = (() => {
       for (let i = 0; i < n && foesHit.length; i++)
         hit(a, foesHit[i % foesHit.length], big - i * 4, {
           sk: id,
-          ...(i === 0 && d.slot === "ult" && n === 1 ? { crit: 1 } : {}),
+          ...(i === 0 && d.slot === "ult" && n === 1
+            ? {
+                crit: 1,
+              }
+            : {}),
         });
       if (d.hit === "atk" && !foesHit.length)
-        hit(a, kind === "melee" ? "d0" : "d3", 40, { sk: id });
-      if (d.tg === "dead") log.push({ t: "revive", r: 2, a, d: to[0], hp: 90 });
+        hit(a, kind === "melee" ? "d0" : "d3", 40, {
+          sk: id,
+        });
+      if (d.tg === "dead")
+        log.push({
+          t: "revive",
+          r: 2,
+          a,
+          d: to[0],
+          hp: 90,
+        });
       const healTo =
         d.hl === "self"
-          ? [a]
+          ? [
+              a,
+            ]
           : d.hl === "team"
             ? allies
             : d.hl === "wounded1"
-              ? ["a0" === a ? "a1" : "a0"]
+              ? [
+                  "a0" === a ? "a1" : "a0",
+                ]
               : d.hl === "tg" || d.tg === "wounded"
                 ? tAll.filter((k) => k[0] === "a")
                 : [];
-      for (const k of healTo) heal(a, k, 40, { sk: id });
+      for (const k of healTo)
+        heal(a, k, 40, {
+          sk: id,
+        });
       if (d.st) {
-        const sTo = d.stTo === "team" ? allies : d.stTo === "self" ? [a] : to;
+        const sTo =
+          d.stTo === "team"
+            ? allies
+            : d.stTo === "self"
+              ? [
+                  a,
+                ]
+              : to;
         for (const k of sTo) st(k, d.st);
       }
       if (d.st2) for (const k of to) st(k, d.st2);
       if (nSk) {
         const r3 = log[log.length - 1].r + 1,
           s1 = `${a}s1`;
-        log.push({ t: "round", r: r3, order: ["d3", "d4", a] });
+        log.push({
+          t: "round",
+          r: r3,
+          order: [
+            "d3",
+            "d4",
+            a,
+          ],
+        });
         log.push({
           t: "hit",
           r: r3,
@@ -4710,14 +7342,36 @@ window.LGArenaField = (() => {
           sg: s1,
           shp: 0,
         });
-        log.push({ t: "skeld", r: r3, a, s: s1, why: "kill" });
+        log.push({
+          t: "skeld",
+          r: r3,
+          a,
+          s: s1,
+          why: "kill",
+        });
         if (nSk > 1)
-          log.push({ t: "hit", r: r3, a: "d3", d: a, dmg: 12, hp: hp[a], sg: `${a}s2`, shp: 12 });
-        hit(a, "d1", 9, { sk: "skel", s: `${a}s${nSk}` });
+          log.push({
+            t: "hit",
+            r: r3,
+            a: "d3",
+            d: a,
+            dmg: 12,
+            hp: hp[a],
+            sg: `${a}s2`,
+            shp: 12,
+          });
+        hit(a, "d1", 9, {
+          sk: "skel",
+          s: `${a}s${nSk}`,
+        });
         if (nSk === 1) hit("d3", a, 18);
       }
       if (d.st === "poison" || d.st2 === "poison" || d.st === "burn") {
-        log.push({ t: "round", r: 3, order: to.filter((k) => k[0] === "d") });
+        log.push({
+          t: "round",
+          r: 3,
+          order: to.filter((k) => k[0] === "d"),
+        });
         for (const k of to.filter((x) => x[0] === "d" && hp[x] > 0)) {
           hp[k] = Math.max(1, hp[k] - 12);
           log.push({
@@ -4726,15 +7380,31 @@ window.LGArenaField = (() => {
             d: k,
             dmg: 12,
             hp: hp[k],
-            ...(d.st === "burn" ? { burn: 1 } : {}),
+            ...(d.st === "burn"
+              ? {
+                  burn: 1,
+                }
+              : {}),
           });
         }
       }
     }
-    log.push({ t: "end", winner: "atk", rounds: 1, why: "limit", hp: { atk: 100, def: 80 } });
+    log.push({
+      t: "end",
+      winner: "atk",
+      rounds: 1,
+      why: "limit",
+      hp: {
+        atk: 100,
+        def: 80,
+      },
+    });
     return {
       kind: "lab",
-      teams: { atk, def },
+      teams: {
+        atk,
+        def,
+      },
       log,
       acts,
       winner: "atk",

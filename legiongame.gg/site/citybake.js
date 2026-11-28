@@ -26,7 +26,10 @@
       const b = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
       return (b >>> 0).toString(16).padStart(8, "0") + (a >>> 0).toString(16).padStart(8, "0");
     };
-    const api = { add, hex };
+    const api = {
+      add,
+      hex,
+    };
     return api;
   }
 
@@ -105,7 +108,9 @@
 
   const indexFresh = (V) =>
     IDXR ||
-    (IDXR = getIdx(V, { cache: "reload" })
+    (IDXR = getIdx(V, {
+      cache: "reload",
+    })
       .then((j) => {
         IDX = Promise.resolve(j);
         return j;
@@ -118,7 +123,9 @@
   const manifest = (f) => {
     let p = MAN.get(f);
     if (!p) {
-      p = fetch(BASE + f, { credentials: "same-origin" }).then((r) => {
+      p = fetch(BASE + f, {
+        credentials: "same-origin",
+      }).then((r) => {
         if (!r.ok) throw new Error(f + ": " + r.status);
         return r.json();
       });
@@ -127,9 +134,16 @@
     }
     return p;
   };
-  const stat = { bytes: 0, imgs: 0, decMs: 0, px: 0 };
+  const stat = {
+    bytes: 0,
+    imgs: 0,
+    decMs: 0,
+    px: 0,
+  };
   async function image(f) {
-    const r = await fetch(BASE + f, { credentials: "same-origin" });
+    const r = await fetch(BASE + f, {
+      credentials: "same-origin",
+    });
     if (!r.ok) throw new Error(f + ": " + r.status);
     const b = await r.blob(),
       t0 = performance.now();
@@ -177,15 +191,35 @@
     const P = env.P,
       need = env.need;
     let dead = false;
-    const g = { s: "wait", m: null, key: gKey(o) },
-      d = { s: "wait", m: null, key: "", da: undefined, p: null };
+    const g = {
+        s: "wait",
+        m: null,
+        key: gKey(o),
+      },
+      d = {
+        s: "wait",
+        m: null,
+        key: "",
+        da: undefined,
+        p: null,
+      };
     const tiles = new Map();
     const sheets = new Map();
     const ptex = new Map();
-    const st = { hit: 0, miss: 0, olHit: 0, tl: 0, reuse: 0 };
+    const st = {
+      hit: 0,
+      miss: 0,
+      olHit: 0,
+      tl: 0,
+      reuse: 0,
+    };
 
     const MISS = new Map();
-    const B = { o, g, d };
+    const B = {
+      o,
+      g,
+      d,
+    };
     LIVE.add(B);
 
     B.ready = withTimeout(
@@ -281,8 +315,13 @@
                 freeImg(im);
                 return;
               }
-              const src = new P.ImageSource({ resource: im });
-              const tex = new P.Texture({ source: src, frame: new P.Rectangle(1, 1, t.T, t.T) });
+              const src = new P.ImageSource({
+                resource: im,
+              });
+              const tex = new P.Texture({
+                source: src,
+                frame: new P.Rectangle(1, 1, t.T, t.T),
+              });
               const spr = new P.Sprite(tex);
               spr.position.set(t.x, t.y);
               spr.scale.set(1 / t.L);
@@ -311,14 +350,20 @@
     }
     const dropTile = (key, t) => {
       if (t.spr) {
-        t.spr.destroy({ texture: true, textureSource: true });
+        t.spr.destroy({
+          texture: true,
+          textureSource: true,
+        });
         t.spr = null;
       }
       freeImg(t.img);
       t.img = null;
       tiles.delete(key);
     };
-    const cur = { "": 0, d: 0 };
+    const cur = {
+      "": 0,
+      d: 0,
+    };
 
     B.tiles = (cont, vx, vy, vw, vh, md, k, now) => {
       const M = md === "d" ? d.m : g.m;
@@ -334,7 +379,12 @@
       }
       cur[md] = L;
 
-      const [X0, Y0, X1, Y1] = o.ext || [0, 0, o.W, o.H];
+      const [X0, Y0, X1, Y1] = o.ext || [
+        0,
+        0,
+        o.W,
+        o.H,
+      ];
       const i0 = Math.max(Math.floor(X0 / s), Math.floor((vx - s * 0.25) / s)),
         i1 = Math.min(Math.ceil(X1 / s) - 1, Math.floor((vx + vw + s * 0.25) / s));
       const j0 = Math.max(
@@ -399,7 +449,9 @@
       let px = 0;
       for (const t of tiles.values()) if (t.spr) px += (T + 2) * (T + 2);
       if (px > BUDGET) {
-        const far = [...tiles.entries()]
+        const far = [
+          ...tiles.entries(),
+        ]
           .filter(([, t]) => t.spr && t.used < now)
           .sort((a, b) => a[1].used - b[1].used);
         while (px > BUDGET && far.length) {
@@ -426,7 +478,12 @@
             freeImg(im);
             return null;
           }
-          return { img: im, src: new P.ImageSource({ resource: im }) };
+          return {
+            img: im,
+            src: new P.ImageSource({
+              resource: im,
+            }),
+          };
         });
         p.catch((e) => {
           sheets.delete(key);
@@ -446,10 +503,22 @@
       const tk = M.key + "|" + table + "|" + key + "|" + L;
       let tex = ptex.get(tk);
       if (!tex) {
-        tex = new P.Texture({ source: sh.src, frame: new P.Rectangle(fr[1], fr[2], fr[3], fr[4]) });
+        tex = new P.Texture({
+          source: sh.src,
+          frame: new P.Rectangle(fr[1], fr[2], fr[3], fr[4]),
+        });
         ptex.set(tk, tex);
       }
-      return { tex, x0: fr[5], y0: fr[6], k: fr[7] || L, cw: fr[3], ch: fr[4], sh, fr };
+      return {
+        tex,
+        x0: fr[5],
+        y0: fr[6],
+        k: fr[7] || L,
+        cw: fr[3],
+        ch: fr[4],
+        sh,
+        fr,
+      };
     }
     B.prop = async (p, k, md) => {
       if (dead) return null;
@@ -509,7 +578,12 @@
         c.height = r.ch;
         c.getContext("2d").drawImage(r.sh.img, r.fr[1], r.fr[2], r.cw, r.ch, 0, 0, r.cw, r.ch);
         st.olHit++;
-        return { c, x: r.x0, y: r.y0, k: r.k };
+        return {
+          c,
+          x: r.x0,
+          y: r.y0,
+          k: r.k,
+        };
       });
     };
 
@@ -525,7 +599,11 @@
         s: g.s,
         d: d.s,
         key: g.key,
-        ...(g.why ? { why: g.why } : {}),
+        ...(g.why
+          ? {
+              why: g.why,
+            }
+          : {}),
         lv: cur[""],
         lvD: cur.d,
         tiles: n,
@@ -539,13 +617,18 @@
         px: stat.px,
       };
     };
-    B.misses = () => [...MISS.values()];
+    B.misses = () => [
+      ...MISS.values(),
+    ];
     B.inIdx = () => (B.idx ? !!B.idx.m[g.key] : null);
     B.destroy = () => {
       if (dead) return;
       dead = true;
       LIVE.delete(B);
-      for (const [key, t] of [...tiles]) dropTile(key, t);
+      for (const [key, t] of [
+        ...tiles,
+      ])
+        dropTile(key, t);
       for (const tex of ptex.values()) tex.destroy(false);
       ptex.clear();
       for (const p of sheets.values())
@@ -576,7 +659,9 @@
   }
 
   function report() {
-    const out = [...LIVE].map((B) => ({
+    const out = [
+      ...LIVE,
+    ].map((B) => ({
       ...B.stats(),
       inIdx: B.inIdx(),
       idxKeys: B.idx ? Object.keys(B.idx.m).length : null,
@@ -597,5 +682,17 @@
     return out;
   }
 
-  window.LGCityBake = { attach, olReady, olMask, gKey, dKey, pKey, oKey, pick, KV, stat, report };
+  window.LGCityBake = {
+    attach,
+    olReady,
+    olMask,
+    gKey,
+    dKey,
+    pKey,
+    oKey,
+    pick,
+    KV,
+    stat,
+    report,
+  };
 })();

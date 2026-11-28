@@ -23,7 +23,15 @@
     "не вышло - нет связи";
   const nm = (u) => esc(u.name || u.login || "?");
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     let s = "";
     try {
@@ -112,7 +120,9 @@
         clearInterval(F.pollT);
         F.pollT = 0;
         try {
-          F.btn.focus({ preventScroll: true });
+          F.btn.focus({
+            preventScroll: true,
+          });
         } catch {}
       },
     });
@@ -130,7 +140,9 @@
       const i = e.target.querySelector("input"),
         v = i.value.trim().replace(/^@/, "");
       if (v)
-        act("add", { login: v }).then((ok) => {
+        act("add", {
+          login: v,
+        }).then((ok) => {
           if (ok) i.value = "";
         });
     };
@@ -149,7 +161,14 @@
     in: "зовёт тебя",
     blocked: "в блоке",
   };
-  const SG = { t: 0, n: 0, q: "", list: [], i: -1, form: null };
+  const SG = {
+    t: 0,
+    n: 0,
+    q: "",
+    list: [],
+    i: -1,
+    form: null,
+  };
   function sugInit(form) {
     SG.form = form;
     SG.q = "";
@@ -246,7 +265,9 @@
     SG.q = u.login.toLowerCase();
     sugHide();
     try {
-      inp.focus({ preventScroll: true });
+      inp.focus({
+        preventScroll: true,
+      });
     } catch (e) {}
   }
   function sugHide() {
@@ -284,9 +305,16 @@
     for (const f of r.blocks || []) F.known.set(f.login, "blocked");
   }
 
-  const FL = { at: 0, p: null };
+  const FL = {
+    at: 0,
+    p: null,
+  };
   const friendLogins = () =>
-    [...F.known].filter(([, st]) => st === "friends").map(([l]) => String(l).toLowerCase());
+    [
+      ...F.known,
+    ]
+      .filter(([, st]) => st === "friends")
+      .map(([l]) => String(l).toLowerCase());
   function friends() {
     if (!F.ctx) return Promise.resolve([]);
     if (FL.p) return FL.p;
@@ -330,11 +358,26 @@
   };
   function render() {
     if (!F.box) return;
-    const D = F.data || { friends: [], in: [], out: [], blocks: [], max: 100 };
+    const D = F.data || {
+      friends: [],
+      in: [],
+      out: [],
+      blocks: [],
+      max: 100,
+    };
     const tabs = [
-      ["f", `Друзья ${D.friends.length}/${D.max || 100}`],
-      ["r", `Заявки${D.in.length ? ` <b class="fr-tn">${D.in.length}</b>` : ""}`],
-      ["b", "Блок"],
+      [
+        "f",
+        `Друзья ${D.friends.length}/${D.max || 100}`,
+      ],
+      [
+        "r",
+        `Заявки${D.in.length ? ` <b class="fr-tn">${D.in.length}</b>` : ""}`,
+      ],
+      [
+        "b",
+        "Блок",
+      ],
     ];
     F.box.querySelector(".fr-tabs").innerHTML = tabs
       .map(
@@ -394,7 +437,12 @@
     if (!b || b.disabled) return;
     const op = b.dataset.fa;
     if (op === "dm") {
-      if (window.LGDm && window.LGDm.open(b.dataset.l, { name: b.dataset.n })) {
+      if (
+        window.LGDm &&
+        window.LGDm.open(b.dataset.l, {
+          name: b.dataset.n,
+        })
+      ) {
         if (F.shut) F.shut();
       } else msg("личные пока закрыты");
       return;
@@ -409,10 +457,16 @@
     }
     if (
       op === "remove" &&
-      !SU.confirmTwice(b, { text: "Точно удалить?", cls: "warn", mark: "sure" })
+      !SU.confirmTwice(b, {
+        text: "Точно удалить?",
+        cls: "warn",
+        mark: "sure",
+      })
     )
       return;
-    act(op, { id: b.dataset.id });
+    act(op, {
+      id: b.dataset.id,
+    });
   }
   const DONE = {
     add: "Заявка отправлена",
@@ -426,7 +480,10 @@
   async function act(op, who) {
     if (F.busy) return false;
     F.busy = true;
-    const r = await F.ctx.api("/api/friends", { op, ...who });
+    const r = await F.ctx.api("/api/friends", {
+      op,
+      ...who,
+    });
     F.busy = false;
     if (!r || !r.ok) {
       msg(er(r));
@@ -452,7 +509,18 @@
     if (F.busy) return;
     F.busy = true;
     const rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-    const r = await F.ctx.api("/api/friends/coin", id ? { to: id, rid } : { all: 1, rid });
+    const r = await F.ctx.api(
+      "/api/friends/coin",
+      id
+        ? {
+            to: id,
+            rid,
+          }
+        : {
+            all: 1,
+            rid,
+          },
+    );
     F.busy = false;
     if (!r || !r.ok) {
       msg(er(r));
@@ -491,25 +559,68 @@
   function menuItems(nk) {
     const st = F.known.get(String(nk || "").toLowerCase());
     const out = [];
-    if (st === "friends") out.push(["fr-on", "В друзьях", true]);
-    else if (st === "out") out.push(["fr-on", "Заявка отправлена", true]);
-    else if (st === "in") out.push(["fr-acc", "Принять в друзья"]);
-    else if (st !== "blocked") out.push(["fr-add", "Добавить в друзья"]);
-    out.push(st === "blocked" ? ["fr-unb", "Разблокировать"] : ["fr-blk", "Заблокировать"]);
+    if (st === "friends")
+      out.push([
+        "fr-on",
+        "В друзьях",
+        true,
+      ]);
+    else if (st === "out")
+      out.push([
+        "fr-on",
+        "Заявка отправлена",
+        true,
+      ]);
+    else if (st === "in")
+      out.push([
+        "fr-acc",
+        "Принять в друзья",
+      ]);
+    else if (st !== "blocked")
+      out.push([
+        "fr-add",
+        "Добавить в друзья",
+      ]);
+    out.push(
+      st === "blocked"
+        ? [
+            "fr-unb",
+            "Разблокировать",
+          ]
+        : [
+            "fr-blk",
+            "Заблокировать",
+          ],
+    );
     return out;
   }
   function menuAct(k, nk) {
     const login = String(nk || "").toLowerCase();
-    if (k === "fr-add") return act("add", { login });
-    if (k === "fr-acc") return act("accept", { login });
-    if (k === "fr-unb") return act("unblock", { login });
+    if (k === "fr-add")
+      return act("add", {
+        login,
+      });
+    if (k === "fr-acc")
+      return act("accept", {
+        login,
+      });
+    if (k === "fr-unb")
+      return act("unblock", {
+        login,
+      });
     if (k === "fr-blk")
       return window.LGSiteUi.ask({
         title: `Заблокировать ${nk}?`,
         text: "Он не сможет писать тебе в личку и звать в друзья, а дружба и заявки между вами пропадут.",
         yes: "Заблокировать",
         danger: true,
-      }).then((ok) => (ok ? act("block", { login }) : undefined));
+      }).then((ok) =>
+        ok
+          ? act("block", {
+              login,
+            })
+          : undefined,
+      );
     if (k === "fr-on") open("f");
   }
   window.LGFriends = {

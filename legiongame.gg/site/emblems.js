@@ -5,7 +5,11 @@
 })(typeof self !== "undefined" ? self : this, (root) => {
   const hx = (c) => {
     const n = parseInt(c.slice(1), 16);
-    return [n >> 16, (n >> 8) & 255, n & 255];
+    return [
+      n >> 16,
+      (n >> 8) & 255,
+      n & 255,
+    ];
   };
   const tone = (c, k) =>
     "#" +
@@ -19,9 +23,26 @@
   const esc = (s) =>
     String(s).replace(
       /[&<>"]/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+        })[c],
     );
-  const IDS = ["e1", "e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"];
+  const IDS = [
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8",
+    "e9",
+    "e10",
+  ];
   const ICONS = [
     "daily",
     "gift",
@@ -52,8 +73,17 @@
       `<path d="M10 8 L54 8 Q57 8 57 11 L57 30 Q57 47 32 58 Q7 47 7 30 L7 11 Q7 8 10 8 Z" fill="${f}" ${O(3)}/>` +
       `<path d="M13 12.5 L51 12.5 L52.5 14 L52.5 30 Q52.5 43.5 32 53 Q11.5 43.5 11.5 30 L11.5 14 Z" fill="none" stroke="${tone(f, 0.28)}" stroke-width="1.8" stroke-linejoin="round"/>` +
       `<path d="M10 9.5 L54 9.5 L55.5 11 L55.5 14 L8.5 14 L8.5 11 Z" fill="${tone(f, 0.18)}" opacity=".7"/>`,
-    tile: { bg: "#f3e2b3", edge: "#b8893a", shape: "shield" },
-    pal: { a: "#c9952e", b: "#8c1f2b", c: "#2f4a8a", l: "#fff3d6" },
+    tile: {
+      bg: "#f3e2b3",
+      edge: "#b8893a",
+      shape: "shield",
+    },
+    pal: {
+      a: "#c9952e",
+      b: "#8c1f2b",
+      c: "#2f4a8a",
+      l: "#fff3d6",
+    },
     list: [
       [
         "Волк",
@@ -134,8 +164,17 @@
       `<path d="M12 18 L10 4 L22 11 Q32 8 42 11 L54 4 L52 18 Q58 26 57 36 Q54 56 32 59 Q10 56 7 36 Q6 26 12 18 Z" fill="${f}" ${O(3)}/>` +
       `<path d="M13.5 9.5 L20 13.5 L15 17 Z M50.5 9.5 L44 13.5 L49 17 Z" fill="#ffb3c4"/>` +
       `<path d="M14 22 Q10 30 12 38 Q16 52 32 54 Q48 52 52 38 Q54 30 50 22" fill="none" stroke="${tone(f, 0.35)}" stroke-width="1.8" stroke-linecap="round"/>`,
-    tile: { bg: "#fff1e0", edge: "#e88aa0", shape: "blob" },
-    pal: { a: "#ff8fa3", b: "#f2a64a", c: "#8a5a3c", l: "#fffaf2" },
+    tile: {
+      bg: "#fff1e0",
+      edge: "#e88aa0",
+      shape: "blob",
+    },
+    pal: {
+      a: "#ff8fa3",
+      b: "#f2a64a",
+      c: "#8a5a3c",
+      l: "#fffaf2",
+    },
     list: [
       [
         "Лапка",
@@ -143,10 +182,22 @@
         "#fff6ee",
         (c, O) =>
           `<ellipse cx="32" cy="38" rx="10" ry="8.5" fill="${c}" ${O()}/>${[
-            [20, 27],
-            [27, 21],
-            [37, 21],
-            [44, 27],
+            [
+              20,
+              27,
+            ],
+            [
+              27,
+              21,
+            ],
+            [
+              37,
+              21,
+            ],
+            [
+              44,
+              27,
+            ],
           ]
             .map(
               ([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="4.4" ry="5.2" fill="${c}" ${O(2.2)}/>`,
@@ -214,7 +265,18 @@
         "#c9a0dc",
         "#f4f1ea",
         (c, O, I) =>
-          `<path d="M14 32 Q20 26 26 30 L44 30 L50 24 L50 40 L44 34 L26 34 Q20 38 14 32 Z" fill="none"/><path d="M18 32 L44 32" ${O(3)}/><path d="M18 32 L44 32" stroke="${c}" stroke-width="1.6"/>${[24, 30, 36].map((x) => `<path d="M${x} 32 Q${x - 2} 24 ${x + 2} 21 M${x} 32 Q${x - 2} 40 ${x + 2} 43" fill="none" stroke="${I}" stroke-width="4.2" stroke-linecap="round"/><path d="M${x} 32 Q${x - 2} 24 ${x + 2} 21 M${x} 32 Q${x - 2} 40 ${x + 2} 43" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`).join("")}<path d="M44 32 L52 24 L52 40 Z" fill="${c}" ${O(2.2)}/><circle cx="14" cy="32" r="5.4" fill="${c}" ${O(2.2)}/><circle cx="12.6" cy="31" r="1.3" fill="${I}"/>`,
+          `<path d="M14 32 Q20 26 26 30 L44 30 L50 24 L50 40 L44 34 L26 34 Q20 38 14 32 Z" fill="none"/><path d="M18 32 L44 32" ${O(3)}/><path d="M18 32 L44 32" stroke="${c}" stroke-width="1.6"/>${[
+            24,
+            30,
+            36,
+          ]
+            .map(
+              (x) =>
+                `<path d="M${x} 32 Q${x - 2} 24 ${x + 2} 21 M${x} 32 Q${x - 2} 40 ${x + 2} 43" fill="none" stroke="${I}" stroke-width="4.2" stroke-linecap="round"/><path d="M${x} 32 Q${x - 2} 24 ${x + 2} 21 M${x} 32 Q${x - 2} 40 ${x + 2} 43" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"/>`,
+            )
+            .join(
+              "",
+            )}<path d="M44 32 L52 24 L52 40 Z" fill="${c}" ${O(2.2)}/><circle cx="14" cy="32" r="5.4" fill="${c}" ${O(2.2)}/><circle cx="12.6" cy="31" r="1.3" fill="${I}"/>`,
       ],
     ],
   };
@@ -227,8 +289,17 @@
       `<path d="M8 31 L56 30" stroke="${tone(f, -0.35)}" stroke-width="2" stroke-linecap="round"/>` +
       `<path d="M12 18 Q20 16 26 19 M38 44 Q46 42 52 45" fill="none" stroke="${tone(f, 0.25)}" stroke-width="1.6" stroke-linecap="round"/>` +
       `<circle cx="12" cy="15" r="1.6" fill="#2a1a0e"/><circle cx="52" cy="14" r="1.6" fill="#2a1a0e"/><circle cx="13" cy="50" r="1.6" fill="#2a1a0e"/><circle cx="52" cy="49" r="1.6" fill="#2a1a0e"/>`,
-    tile: { bg: "#c08a4e", edge: "#6b4423", shape: "plank" },
-    pal: { a: "#ffd23f", b: "#e0302a", c: "#4f8a3a", l: "#fff0c8" },
+    tile: {
+      bg: "#c08a4e",
+      edge: "#6b4423",
+      shape: "plank",
+    },
+    pal: {
+      a: "#ffd23f",
+      b: "#e0302a",
+      c: "#4f8a3a",
+      l: "#fff0c8",
+    },
     list: [
       [
         "Банан",
@@ -257,10 +328,26 @@
         "#9ad04a",
         (c, O) =>
           `<path d="M14 14 Q30 22 22 34 Q16 44 32 50" fill="none" stroke="${tone(c, -0.3)}" stroke-width="4" stroke-linecap="round"/>${[
-            [20, 19, -30],
-            [26, 30, 20],
-            [20, 40, -20],
-            [28, 47, 30],
+            [
+              20,
+              19,
+              -30,
+            ],
+            [
+              26,
+              30,
+              20,
+            ],
+            [
+              20,
+              40,
+              -20,
+            ],
+            [
+              28,
+              47,
+              30,
+            ],
           ]
             .map(
               ([x, y, r]) =>
@@ -283,10 +370,22 @@
         "#4f8a3a",
         (c, O) =>
           `<path d="M31 48 Q30 36 34 26" fill="none" stroke="#8a5a33" stroke-width="4.2" stroke-linecap="round"/><path d="M31 48 Q30 36 34 26" fill="none" stroke="#2a1a0e" stroke-width="1" opacity=".4"/>${[
-            [-60, 0],
-            [-20, 0],
-            [20, 0],
-            [60, 0],
+            [
+              -60,
+              0,
+            ],
+            [
+              -20,
+              0,
+            ],
+            [
+              20,
+              0,
+            ],
+            [
+              60,
+              0,
+            ],
           ]
             .map(
               ([r]) =>
@@ -339,8 +438,17 @@
       }
       return `<path d="M${pts.join(" L")} Z" fill="${f}" ${O(2.6)}/><circle cx="32" cy="33" r="20.5" fill="none" stroke="${tone(f, 0.45)}" stroke-width="1.6" stroke-dasharray="3 2.4"/>`;
     },
-    tile: { bg: "#fff6dc", edge: "#6fae4a", shape: "card" },
-    pal: { a: "#ff7a2f", b: "#e5383b", c: "#5aa83a", l: "#fffbea" },
+    tile: {
+      bg: "#fff6dc",
+      edge: "#6fae4a",
+      shape: "card",
+    },
+    pal: {
+      a: "#ff7a2f",
+      b: "#e5383b",
+      c: "#5aa83a",
+      l: "#fffbea",
+    },
     list: [
       [
         "Морковь",
@@ -396,7 +504,16 @@
         "#fff1d0",
         "#7cc25a",
         (c, O) =>
-          `<path d="M14 36 Q30 20 50 28 Q46 40 32 42 Q20 44 14 36 Z" fill="${c}" ${O()}/>${[22, 30, 38].map((x, i) => `<circle cx="${x + i}" cy="${35 - i * 2}" r="3.6" fill="${tone(c, 0.3)}" ${O(1.5)}/>`).join("")}<path d="M50 28 Q54 22 52 18" fill="none" ${O(2)}/>`,
+          `<path d="M14 36 Q30 20 50 28 Q46 40 32 42 Q20 44 14 36 Z" fill="${c}" ${O()}/>${[
+            22,
+            30,
+            38,
+          ]
+            .map(
+              (x, i) =>
+                `<circle cx="${x + i}" cy="${35 - i * 2}" r="3.6" fill="${tone(c, 0.3)}" ${O(1.5)}/>`,
+            )
+            .join("")}<path d="M50 28 Q54 22 52 18" fill="none" ${O(2)}/>`,
       ],
       [
         "Лук",
@@ -421,19 +538,52 @@
       `<path d="M22 6 L42 6 L57 21 L57 43 L42 58 L22 58 L7 43 L7 21 Z" fill="#f4c542" ${O(3)}/>` +
       `<path d="M24 10.5 L40 10.5 L52.5 23 L52.5 41 L40 53.5 L24 53.5 L11.5 41 L11.5 23 Z" fill="${f}" ${O(1.8)}/>` +
       [
-        [22, 8],
-        [42, 8],
-        [55, 22],
-        [55, 42],
-        [42, 56],
-        [22, 56],
-        [9, 42],
-        [9, 22],
+        [
+          22,
+          8,
+        ],
+        [
+          42,
+          8,
+        ],
+        [
+          55,
+          22,
+        ],
+        [
+          55,
+          42,
+        ],
+        [
+          42,
+          56,
+        ],
+        [
+          22,
+          56,
+        ],
+        [
+          9,
+          42,
+        ],
+        [
+          9,
+          22,
+        ],
       ]
         .map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`)
         .join(""),
-    tile: { bg: "#ffd1ea", edge: "#d4a017", shape: "octa" },
-    pal: { a: "#f4c542", b: "#ff4fa3", c: "#7a3fd0", l: "#fff4fb" },
+    tile: {
+      bg: "#ffd1ea",
+      edge: "#d4a017",
+      shape: "octa",
+    },
+    pal: {
+      a: "#f4c542",
+      b: "#ff4fa3",
+      c: "#7a3fd0",
+      l: "#fff4fb",
+    },
     list: [
       [
         "Бриллиант",
@@ -448,10 +598,22 @@
         "#f4c542",
         (c, O) =>
           [
-            [16, 24],
-            [26, 30],
-            [36, 36],
-            [46, 42],
+            [
+              16,
+              24,
+            ],
+            [
+              26,
+              30,
+            ],
+            [
+              36,
+              36,
+            ],
+            [
+              46,
+              42,
+            ],
           ]
             .map(
               ([x, y], i) =>
@@ -459,10 +621,22 @@
             )
             .join("") +
           [
-            [16, 24],
-            [26, 30],
-            [36, 36],
-            [46, 42],
+            [
+              16,
+              24,
+            ],
+            [
+              26,
+              30,
+            ],
+            [
+              36,
+              36,
+            ],
+            [
+              46,
+              42,
+            ],
           ]
             .map(
               ([x, y], i) =>
@@ -504,11 +678,26 @@
         "#2a1030",
         (c, O) =>
           `<path d="M16 26 L15 14 L24 20 Q32 17 40 20 L49 14 L48 26 Q52 34 47 41 Q40 48 32 48 Q24 48 17 41 Q12 34 16 26 Z" fill="#f2b632" ${O()}/>${[
-            [22, 27],
-            [42, 27],
-            [26, 41],
-            [38, 41],
-            [32, 23],
+            [
+              22,
+              27,
+            ],
+            [
+              42,
+              27,
+            ],
+            [
+              26,
+              41,
+            ],
+            [
+              38,
+              41,
+            ],
+            [
+              32,
+              23,
+            ],
           ]
             .map(
               ([x, y]) => `<path d="M${x - 2.4} ${y} q2.4 -3 4.8 0 q-2.4 3 -4.8 0" fill="${c}"/>`,
@@ -546,8 +735,17 @@
     frame: (f, O) =>
       `<path d="M9 9 L22 6 L32 9 L43 5 L56 10 L57 32 Q55 48 32 58 Q9 48 7 32 Z" fill="${f}" ${O(3)}/>` +
       `<path d="M10 16 L13 19 L11 23 M54 18 L51 21 L53 25 M13 38 L16 41" fill="none" stroke="#ff6a2a" stroke-width="1.8" stroke-linecap="round"/>`,
-    tile: { bg: "#3a2626", edge: "#ff6a2a", shape: "stone" },
-    pal: { a: "#ff6a2a", b: "#d81e1e", c: "#ffc23d", l: "#ffd9b8" },
+    tile: {
+      bg: "#3a2626",
+      edge: "#ff6a2a",
+      shape: "stone",
+    },
+    pal: {
+      a: "#ff6a2a",
+      b: "#d81e1e",
+      c: "#ffc23d",
+      l: "#ffd9b8",
+    },
     list: [
       [
         "Рога",
@@ -628,8 +826,17 @@
       `<path d="M12 8 L52 8 L52 10 L56 10 L56 46 L54 46 L54 50 L46 50 L46 54 L18 54 L18 50 L10 50 L10 46 L8 46 L8 10 L12 10 Z" fill="${f}" ${O(3)}/>` +
       `<path d="M14 16 L18 14 M48 20 L44 22 M16 44 L22 46 M42 46 L46 42" stroke="${tone(f, -0.3)}" stroke-width="1.8" stroke-linecap="round"/>` +
       `<path d="M10 12 L54 12" stroke="#a07a4a" stroke-width="3" stroke-dasharray="2 2"/>`,
-    tile: { bg: "#b9b1a3", edge: "#6d5f4c", shape: "pixel" },
-    pal: { a: "#f2a63b", b: "#c8423a", c: "#6b4423", l: "#efe6d4" },
+    tile: {
+      bg: "#b9b1a3",
+      edge: "#6d5f4c",
+      shape: "pixel",
+    },
+    pal: {
+      a: "#f2a63b",
+      b: "#c8423a",
+      c: "#6b4423",
+      l: "#efe6d4",
+    },
     list: [
       [
         "Кость",
@@ -644,9 +851,18 @@
         "#8a5a33",
         (c, O) =>
           `<path d="M22 46 L28 44 L38 22 Q42 12 34 12 Q26 14 30 24 L20 42 Z" fill="${c}" ${O()}/>${[
-            [33, 16],
-            [37, 20],
-            [31, 22],
+            [
+              33,
+              16,
+            ],
+            [
+              37,
+              20,
+            ],
+            [
+              31,
+              22,
+            ],
           ]
             .map(([x, y]) => `<path d="M${x} ${y} l2 -3 l1 3 z" fill="#efe6d4" ${O(1)}/>`)
             .join("")}`,
@@ -835,7 +1051,11 @@
     (ink) =>
     (w = 2.6) =>
       `stroke="${ink}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
-  const listOf = (st) => S[styleOf(st)].list.map((x, i) => ({ id: IDS[i], name: x[0] }));
+  const listOf = (st) =>
+    S[styleOf(st)].list.map((x, i) => ({
+      id: IDS[i],
+      name: x[0],
+    }));
   function svg(id, size, title, style) {
     const st = S[style === undefined ? curStyle() : styleOf(style)],
       i = Math.max(0, IDS.indexOf(String(id))),
@@ -876,6 +1096,9 @@
     icon,
   };
 
-  Object.defineProperty(api, "list", { enumerable: true, get: () => listOf(curStyle()) });
+  Object.defineProperty(api, "list", {
+    enumerable: true,
+    get: () => listOf(curStyle()),
+  });
   return api;
 });

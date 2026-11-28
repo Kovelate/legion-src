@@ -2,7 +2,13 @@ window.LGMiniMap = (() => {
   const NS = "http://www.w3.org/2000/svg";
   const REFRESH_MS = 60000;
   const CARRY_MS = 15 * 60000;
-  const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+  const ESC = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  };
   const esc =
     (window.LGSiteUi && window.LGSiteUi.esc) ||
     ((s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ESC[c]));
@@ -25,7 +31,15 @@ window.LGMiniMap = (() => {
   };
   const OCEAN = "#18222b";
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     let s = "";
     try {
@@ -68,7 +82,12 @@ window.LGMiniMap = (() => {
     const chs = (d && d.ch) || [],
       key = chs.map((c) => c[0]).join("|") + "#" + ((d && d.top) || []).map((r) => r.ch).join("|");
     if (key === palKey) return palMap;
-    const inf = new Map(((d && d.top) || []).map((r) => [String(r.ch), +r.inf || 0]));
+    const inf = new Map(
+      ((d && d.top) || []).map((r) => [
+        String(r.ch),
+        +r.inf || 0,
+      ]),
+    );
     const order = chs
       .map((c) => String(c[0]))
       .sort(
@@ -92,8 +111,14 @@ window.LGMiniMap = (() => {
   }
   const chCol = (ch, fb) => palMap.get(String(ch)) || col(fb);
   const TABS = [
-    ["map", "Карта"],
-    ["rating", "Рейтинг"],
+    [
+      "map",
+      "Карта",
+    ],
+    [
+      "rating",
+      "Рейтинг",
+    ],
   ];
   const ERR = {
     world_closed: "Карта мира пока закрыта",
@@ -115,9 +140,24 @@ window.LGMiniMap = (() => {
   let X = null;
   let G = null,
     geoP = null;
-  const W = { d: null, err: "", at: 0, p: null };
-  const SOC = { d: null, err: "", at: 0, p: null };
-  const CAR = { d: null, err: "", at: 0, p: null };
+  const W = {
+    d: null,
+    err: "",
+    at: 0,
+    p: null,
+  };
+  const SOC = {
+    d: null,
+    err: "",
+    at: 0,
+    p: null,
+  };
+  const CAR = {
+    d: null,
+    err: "",
+    at: 0,
+    p: null,
+  };
   let svgKey = "",
     svgBody = "";
   let win = null,
@@ -143,7 +183,10 @@ window.LGMiniMap = (() => {
   };
   const dateRu = (t) => {
     try {
-      return new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+      return new Date(t).toLocaleDateString("ru-RU", {
+        day: "numeric",
+        month: "long",
+      });
     } catch (e) {
       return "";
     }
@@ -151,12 +194,20 @@ window.LGMiniMap = (() => {
 
   const pairs = (f) => {
     const o = [];
-    for (let i = 0; i + 1 < f.length; i += 2) o.push([f[i], f[i + 1]]);
+    for (let i = 0; i + 1 < f.length; i += 2)
+      o.push([
+        f[i],
+        f[i + 1],
+      ]);
     return o;
   };
   const lineD = (p) => "M" + p.map(([x, y]) => x + " " + y).join("L");
   function prep(g) {
-    const chains = g.chains.map((c) => ({ l: c.l, r: c.r, p: pairs(c.p) }));
+    const chains = g.chains.map((c) => ({
+      l: c.l,
+      r: c.r,
+      p: pairs(c.p),
+    }));
     const T = g.t.map((t) => {
       const poly = t.rings.map((ring) => {
         const o = [];
@@ -185,11 +236,21 @@ window.LGMiniMap = (() => {
         c: t.c,
         tw: t.tw || null,
         grand: !!t.grand,
-        bb: [a, b, c, d],
+        bb: [
+          a,
+          b,
+          c,
+          d,
+        ],
         dd: poly.map((r) => lineD(r) + "Z").join(""),
       };
     });
-    const byId = new Map(T.map((t) => [t.id, t]));
+    const byId = new Map(
+      T.map((t) => [
+        t.id,
+        t,
+      ]),
+    );
     let a = 1e9,
       b = 1e9,
       c = -1e9,
@@ -208,7 +269,12 @@ window.LGMiniMap = (() => {
     return {
       T,
       byId,
-      land: [a, b, c, d],
+      land: [
+        a,
+        b,
+        c,
+        d,
+      ],
       coast,
       isles: (g.isles || []).map((f) => lineD(pairs(f)) + "Z").join(""),
       wall: Array.isArray(g.barrier) && g.barrier.length > 3 ? lineD(pairs(g.barrier)) : "",
@@ -275,17 +341,49 @@ window.LGMiniMap = (() => {
 
   function hereOf(o) {
     const d = W.d,
-      w = (o && o.at ? { id: String(o.at), name: "" } : null) || (X && X.where ? X.where() : null);
+      w =
+        (o && o.at
+          ? {
+              id: String(o.at),
+              name: "",
+            }
+          : null) || (X && X.where ? X.where() : null);
     if (w && w.id && G) {
       const t = w.id === "fair" ? G.T.find((x) => x.tw && x.tw.k === "fair") : G.byId.get(w.id);
-      if (t) return { t, name: w.name || (t.tw && t.tw.n) || t.n, me: true };
+      if (t)
+        return {
+          t,
+          name: w.name || (t.tw && t.tw.n) || t.n,
+          me: true,
+        };
     }
-    if (w && w.id === "camp") return { t: null, name: w.name || "Лагерь", me: true };
-    if (w && w.id === "fair") return { t: null, name: w.name || "Рябинень", me: true };
-    if (w && w.name) return { t: null, name: w.name, me: true };
+    if (w && w.id === "camp")
+      return {
+        t: null,
+        name: w.name || "Лагерь",
+        me: true,
+      };
+    if (w && w.id === "fair")
+      return {
+        t: null,
+        name: w.name || "Рябинень",
+        me: true,
+      };
+    if (w && w.name)
+      return {
+        t: null,
+        name: w.name,
+        me: true,
+      };
     const at = d && (d.party || d.home),
       t = at && G ? G.byId.get(at) : null;
-    return t ? { t, name: (t.tw && t.tw.n) || t.n, me: false } : null;
+    return t
+      ? {
+          t,
+          name: (t.tw && t.tw.n) || t.n,
+          me: false,
+        }
+      : null;
   }
   const seasonNo = () => (W.d && W.d.season ? +W.d.season.no || 1 : null);
 
@@ -294,12 +392,24 @@ window.LGMiniMap = (() => {
     if (!s || s.o == null) return null;
     const c = d.ch[s.o] || [];
     const ch = String(c[0] || "?");
-    return { ch, color: chCol(ch, c[1]), mine: ch === d.me };
+    return {
+      ch,
+      color: chCol(ch, c[1]),
+      mine: ch === d.me,
+    };
   }
 
   function layers() {
     const d = W.d,
-      key = d ? JSON.stringify([d.rev, d.me, d.t, d.ch, (d.top || []).map((r) => r.ch)]) : "";
+      key = d
+        ? JSON.stringify([
+            d.rev,
+            d.me,
+            d.t,
+            d.ch,
+            (d.top || []).map((r) => r.ch),
+          ])
+        : "";
     if (key === svgKey && svgBody) return svgBody;
     palOf(d);
     const L = G.land,
@@ -325,7 +435,12 @@ window.LGMiniMap = (() => {
         : "") +
       `<g class="lmm-zl">${G.T.filter((t) => !t.grand)
         .map((t) => {
-          const p = t.tw ? [t.tw.x, t.tw.y] : t.c,
+          const p = t.tw
+              ? [
+                  t.tw.x,
+                  t.tw.y,
+                ]
+              : t.c,
             o = ownerOf(d, t.id);
           return (
             `<text class="${t.tw ? "z2" : "z3"}" x="${p[0]}" y="${p[1]}"${t.tw ? ' dy="-.9em"' : ""}>${esc(t.tw ? t.tw.n : t.n)}</text>` +
@@ -344,7 +459,12 @@ window.LGMiniMap = (() => {
 
   const hereMark = (h, label, vb) => {
     if (!h || !h.t) return "";
-    const p = h.t.tw ? [h.t.tw.x, h.t.tw.y] : h.t.c,
+    const p = h.t.tw
+        ? [
+            h.t.tw.x,
+            h.t.tw.y,
+          ]
+        : h.t.c,
       f = vb ? (p[0] - vb[0]) / vb[2] : 0.5;
     const anchor = f < 0.25 ? "start" : f > 0.75 ? "end" : "middle",
       dx = anchor === "start" ? -0.6 : anchor === "end" ? 0.6 : 0;
@@ -362,7 +482,12 @@ window.LGMiniMap = (() => {
     const L = G.land,
       pw = (L[2] - L[0]) * 0.03,
       ph = (L[3] - L[1]) * 0.03;
-    return [L[0] - pw, L[1] - ph, L[2] - L[0] + pw * 2, L[3] - L[1] + ph * 2];
+    return [
+      L[0] - pw,
+      L[1] - ph,
+      L[2] - L[0] + pw * 2,
+      L[3] - L[1] + ph * 2,
+    ];
   };
 
   function fitU(box) {
@@ -378,9 +503,19 @@ window.LGMiniMap = (() => {
     const d = W.d,
       se = (d && d.season) || null,
       t0 = now();
-    if (!se) return { no: 1, line: "сроки сезона неизвестны", k: 0 };
+    if (!se)
+      return {
+        no: 1,
+        line: "сроки сезона неизвестны",
+        k: 0,
+      };
     const no = +se.no || 1;
-    if (se.startsAt == null) return { no, line: "ещё не начат", k: 0 };
+    if (se.startsAt == null)
+      return {
+        no,
+        line: "ещё не начат",
+        k: 0,
+      };
     if (se.over || (se.endsAt != null && t0 >= se.endsAt))
       return {
         no,
@@ -417,7 +552,16 @@ window.LGMiniMap = (() => {
       else {
         const i = (d.ch || []).findIndex((c) => c[0] === d.me);
         if (i >= 0 && +d.ch[i][3] > 0)
-          rows.push(row({ ch: d.me, color: d.ch[i][1], inf: d.ch[i][3] }, "…"));
+          rows.push(
+            row(
+              {
+                ch: d.me,
+                color: d.ch[i][1],
+                inf: d.ch[i][3],
+              },
+              "…",
+            ),
+          );
       }
     }
     return `<ol class="lmm-list">${rows.join("")}</ol>`;
@@ -654,7 +798,12 @@ window.LGMiniMap = (() => {
       Promise.resolve(X.api(`/api/soc/find?q=${encodeURIComponent(q)}`))
         .then((r) => {
           if (seq !== RT.fSeq) return;
-          if (r && r.ok) RT.f = { hit: +r.hit || 0, rows: r.rows || [], more: r.more || [] };
+          if (r && r.ok)
+            RT.f = {
+              hit: +r.hit || 0,
+              rows: r.rows || [],
+              more: r.more || [],
+            };
           else {
             RT.f = null;
             RT.fErr = errText(r && r.error);
@@ -700,7 +849,9 @@ window.LGMiniMap = (() => {
         () => {
           if (list.scrollTop + list.clientHeight > list.scrollHeight - 240) rtMore();
         },
-        { passive: true },
+        {
+          passive: true,
+        },
       );
     el.addEventListener("click", (e) => {
       const b = e.target.closest && e.target.closest("button");
@@ -729,11 +880,20 @@ window.LGMiniMap = (() => {
       h = L[3];
     if (w / h < a) w = h * a;
     else h = w / a;
-    return { x: L[0] + L[2] / 2 - w / 2, y: L[1] + L[3] / 2 - h / 2, w, h };
+    return {
+      x: L[0] + L[2] / 2 - w / 2,
+      y: L[1] + L[3] / 2 - h / 2,
+      w,
+      h,
+    };
   }
   function zVb(box) {
     const B = zBase(box),
-      z = Z || { k: 1, cx: B.x + B.w / 2, cy: B.y + B.h / 2 };
+      z = Z || {
+        k: 1,
+        cx: B.x + B.w / 2,
+        cy: B.y + B.h / 2,
+      };
     const w = B.w / z.k,
       h = B.h / z.k;
 
@@ -743,7 +903,12 @@ window.LGMiniMap = (() => {
       Z.cx = cx;
       Z.cy = cy;
     }
-    return [cx - w / 2, cy - h / 2, w, h];
+    return [
+      cx - w / 2,
+      cy - h / 2,
+      w,
+      h,
+    ];
   }
   function zApply() {
     const box = win && win.el.querySelector(".lmm-map"),
@@ -778,7 +943,11 @@ window.LGMiniMap = (() => {
       k = Math.max(1, Math.min(ZMAX, k0 * f));
     const w = B.w / k,
       h = B.h / k;
-    Z = { k, cx: wx - w * fx + w / 2, cy: wy - h * fy + h / 2 };
+    Z = {
+      k,
+      cx: wx - w * fx + w / 2,
+      cy: wy - h * fy + h / 2,
+    };
     if (k <= 1 + 1e-6) Z = null;
     zApply();
   }
@@ -803,7 +972,9 @@ window.LGMiniMap = (() => {
         e.preventDefault();
         zBy(1.0018 ** (-e.deltaY * (e.deltaMode === 1 ? 33 : 1)), e.clientX, e.clientY);
       },
-      { passive: false },
+      {
+        passive: false,
+      },
     );
     sv.addEventListener("dblclick", (e) => {
       e.preventDefault();
@@ -826,12 +997,17 @@ window.LGMiniMap = (() => {
     sv.style.touchAction = "none";
     sv.addEventListener("pointerdown", (e) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
-      P.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      P.set(e.pointerId, {
+        x: e.clientX,
+        y: e.clientY,
+      });
       try {
         sv.setPointerCapture(e.pointerId);
       } catch (x) {}
       if (P.size === 2) {
-        const [a, b] = [...P.values()];
+        const [a, b] = [
+          ...P.values(),
+        ];
         pinch = Math.hypot(a.x - b.x, a.y - b.y);
       }
       if (Z) box.classList.add("pan");
@@ -840,8 +1016,13 @@ window.LGMiniMap = (() => {
       const p = P.get(e.pointerId);
       if (!p) return;
       if (P.size >= 2) {
-        P.set(e.pointerId, { x: e.clientX, y: e.clientY });
-        const [a, b] = [...P.values()],
+        P.set(e.pointerId, {
+          x: e.clientX,
+          y: e.clientY,
+        });
+        const [a, b] = [
+            ...P.values(),
+          ],
           d = Math.hypot(a.x - b.x, a.y - b.y);
         if (pinch > 0 && d > 0) zBy(d / pinch, (a.x + b.x) / 2, (a.y + b.y) / 2);
         pinch = d;
@@ -849,7 +1030,10 @@ window.LGMiniMap = (() => {
       }
       const dx = e.clientX - p.x,
         dy = e.clientY - p.y;
-      P.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      P.set(e.pointerId, {
+        x: e.clientX,
+        y: e.clientY,
+      });
       if (Z && (dx || dy)) zPan(dx, dy);
     });
     const up = (e) => {
@@ -873,7 +1057,12 @@ window.LGMiniMap = (() => {
 
     const inp = body.querySelector(".lmm-q"),
       focus = inp && document.activeElement === inp,
-      sel = focus ? [inp.selectionStart, inp.selectionEnd] : null;
+      sel = focus
+        ? [
+            inp.selectionStart,
+            inp.selectionEnd,
+          ]
+        : null;
     const lst = body.querySelector(".lmm-rt-list"),
       lTop = lst ? lst.scrollTop : 0,
       sTop = body.scrollTop;
@@ -902,7 +1091,10 @@ window.LGMiniMap = (() => {
     }
   }
   function want() {
-    const ps = [worldLoad(), socLoad()];
+    const ps = [
+      worldLoad(),
+      socLoad(),
+    ];
     if (tabNow === "map") ps.push(carryLoad());
     return Promise.all(ps).then(() => {
       if (win) render();
@@ -927,9 +1119,9 @@ window.LGMiniMap = (() => {
       return;
     }
     if (e.key === "Tab") {
-      const f = [...win.el.querySelectorAll('button, a[href], [tabindex="0"]')].filter(
-        (x) => !x.disabled && x.offsetParent !== null,
-      );
+      const f = [
+        ...win.el.querySelectorAll('button, a[href], [tabindex="0"]'),
+      ].filter((x) => !x.disabled && x.offsetParent !== null);
       if (!f.length) return;
       const a = f[0],
         z = f[f.length - 1];
@@ -976,7 +1168,10 @@ window.LGMiniMap = (() => {
       `<button type="button" class="lmm-x" aria-label="Закрыть">×</button></div><div class="lmm-body" role="tabpanel"></div></section>`;
     document.body.appendChild(el);
     document.documentElement.classList.add("lmm-lock");
-    win = { el, o };
+    win = {
+      el,
+      o,
+    };
     el.addEventListener("click", (e) => {
       const t = e.target;
       if (t === el) {
@@ -1034,12 +1229,34 @@ window.LGMiniMap = (() => {
       w = (L[2] - L[0]) / 8,
       hh = w / a;
     const c =
-      h && h.t ? (h.t.tw ? [h.t.tw.x, h.t.tw.y] : h.t.c) : [(L[0] + L[2]) / 2, (L[1] + L[3]) / 2];
-    return [c[0] - w / 2, c[1] - hh / 2, w, hh];
+      h && h.t
+        ? h.t.tw
+          ? [
+              h.t.tw.x,
+              h.t.tw.y,
+            ]
+          : h.t.c
+        : [
+            (L[0] + L[2]) / 2,
+            (L[1] + L[3]) / 2,
+          ];
+    return [
+      c[0] - w / 2,
+      c[1] - hh / 2,
+      w,
+      hh,
+    ];
   }
   function widgetLabel(h) {
     const no = seasonNo();
-    return [h && h.name, no ? `Сезон ${no}` : ""].filter(Boolean).join(" · ") || "Мини-карта";
+    return (
+      [
+        h && h.name,
+        no ? `Сезон ${no}` : "",
+      ]
+        .filter(Boolean)
+        .join(" · ") || "Мини-карта"
+    );
   }
   function widgetDraw(w) {
     const { el, o } = w;
@@ -1070,7 +1287,9 @@ window.LGMiniMap = (() => {
     } else m.innerHTML = "";
   }
   function widgetsDraw() {
-    for (const w of [...WG]) {
+    for (const w of [
+      ...WG,
+    ]) {
       if (!w.el.isConnected) {
         WG.delete(w);
         continue;
@@ -1089,9 +1308,14 @@ window.LGMiniMap = (() => {
   function widget(el, x, o = {}) {
     X = x || X;
     if (!el || !X) return null;
-    let w = [...WG].find((v) => v.el === el);
+    let w = [
+      ...WG,
+    ].find((v) => v.el === el);
     if (!w) {
-      w = { el, o };
+      w = {
+        el,
+        o,
+      };
       WG.add(w);
     } else w.o = o;
     widgetDraw(w);
@@ -1114,7 +1338,10 @@ window.LGMiniMap = (() => {
     isOpen: () => !!win,
 
     refresh: () =>
-      Promise.all([worldLoad(true), socLoad(true)]).then(() => {
+      Promise.all([
+        worldLoad(true),
+        socLoad(true),
+      ]).then(() => {
         if (win) render();
         widgetsDraw();
       }),

@@ -5,9 +5,20 @@
   const FIELD_MUL = 1.5;
   const MARK_MAX = 5;
   const STACK_MAX = 5;
-  const MARK_ICONS = Object.freeze(["flag", "swords", "warn", "shield", "star", "eye"]);
+  const MARK_ICONS = Object.freeze([
+    "flag",
+    "swords",
+    "warn",
+    "shield",
+    "star",
+    "eye",
+  ]);
   const MARK_NAME_MAX = 24;
-  const LEAD_ROLES = Object.freeze(["leader", "lead", "officer"]);
+  const LEAD_ROLES = Object.freeze([
+    "leader",
+    "lead",
+    "officer",
+  ]);
   const PASS = ".=";
 
   const isPack = (n) => !!n && (n.kind === "pack" || n.kind === "elite");
@@ -47,7 +58,13 @@
     if (n.escort) return b.escort || null;
     const l = b[n.tier] || [];
     if (!l.length) return null;
-    const w = ((best.starWeights || {})[star] || [34, 33, 33]).slice(0, l.length);
+    const w = (
+      (best.starWeights || {})[star] || [
+        34,
+        33,
+        33,
+      ]
+    ).slice(0, l.length);
     let x = r() * w.reduce((a, c) => a + c, 0);
     for (let k = 0; k < l.length; k++) {
       x -= w[k];
@@ -68,7 +85,15 @@
     const L = Math.max(1, Math.round(+level || 1));
     if (n.kind === "lair") return L + 3;
     if (n.kind === "elite" || n.escort) return L + 2;
-    return Math.max(1, L + ({ weak: -1, mid: 0, strong: 1 }[n.tier] || 0));
+    return Math.max(
+      1,
+      L +
+        ({
+          weak: -1,
+          mid: 0,
+          strong: 1,
+        }[n.tier] || 0),
+    );
   }
   const lvlHard = (l, hero) => {
     const d = l - hero;
@@ -78,7 +103,14 @@
   function gridOf(sch) {
     const g = sch && sch.grid;
     return g && g.rows && g.rows.length
-      ? { cell: g.cell, x0: g.x0, y0: g.y0, w: g.w, h: g.h, rows: g.rows }
+      ? {
+          cell: g.cell,
+          x0: g.x0,
+          y0: g.y0,
+          w: g.w,
+          h: g.h,
+          rows: g.rows,
+        }
       : null;
   }
   const chAt = (G, i, j) => (G && G.rows[j] ? G.rows[j][i] || " " : " ");
@@ -88,7 +120,10 @@
     i: Math.floor((p.x - G.x0) / G.cell),
     j: Math.floor((p.y - G.y0) / G.cell),
   });
-  const cellPt = (G, i, j) => ({ x: G.x0 + (i + 0.5) * G.cell, y: G.y0 + (j + 0.5) * G.cell });
+  const cellPt = (G, i, j) => ({
+    x: G.x0 + (i + 0.5) * G.cell,
+    y: G.y0 + (j + 0.5) * G.cell,
+  });
   const keyOf = (G, c) => c.j * G.w + c.i;
 
   function nearPass(G, p, R = 4) {
@@ -97,13 +132,19 @@
       for (let dj = -r; dj <= r; dj++)
         for (let di = -r; di <= r; di++)
           if (Math.max(Math.abs(di), Math.abs(dj)) === r && pass(G, c.i + di, c.j + dj))
-            return { i: c.i + di, j: c.j + dj };
+            return {
+              i: c.i + di,
+              j: c.j + dj,
+            };
     return null;
   }
 
   function fieldK(G, a, b, mul = FIELD_MUL) {
     if (!G || mul === 1) return 1;
-    const c = cellOf(G, { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
+    const c = cellOf(G, {
+      x: (a.x + b.x) / 2,
+      y: (a.y + b.y) / 2,
+    });
     return chAt(G, c.i, c.j) === "." ? 1 / mul : 1;
   }
 
@@ -119,17 +160,32 @@
   function flockCells(G, flocks) {
     const m = new Map();
     for (const f of flocks || [])
-      if (f.alive) m.set(keyOf(G, cellOf(G, f)), { place: f.place, i: f.i });
+      if (f.alive)
+        m.set(keyOf(G, cellOf(G, f)), {
+          place: f.place,
+          i: f.i,
+        });
     return m;
   }
 
   function cellAct(G, flocks, c) {
     if (!pass(G, c.i, c.j)) {
       const ch = chAt(G, c.i, c.j);
-      return { act: "no", why: ch === "~" ? "water" : ch === " " ? "edge" : "wood" };
+      return {
+        act: "no",
+        why: ch === "~" ? "water" : ch === " " ? "edge" : "wood",
+      };
     }
     const f = flockCells(G, flocks).get(keyOf(G, c));
-    return f ? { act: "attack", place: f.place, i: f.i } : { act: "walk" };
+    return f
+      ? {
+          act: "attack",
+          place: f.place,
+          i: f.i,
+        }
+      : {
+          act: "walk",
+        };
   }
 
   function gridRoute(G, from, to, shut, o = {}) {
@@ -155,8 +211,14 @@
       while (c > 0) {
         const p = (c - 1) >> 1;
         if (hf[p] <= hf[c]) break;
-        [hp[p], hp[c]] = [hp[c], hp[p]];
-        [hf[p], hf[c]] = [hf[c], hf[p]];
+        [hp[p], hp[c]] = [
+          hp[c],
+          hp[p],
+        ];
+        [hf[p], hf[c]] = [
+          hf[c],
+          hf[p],
+        ];
         c = p;
       }
     };
@@ -175,8 +237,14 @@
           if (l < hp.length && hf[l] < hf[m]) m = l;
           if (rr < hp.length && hf[rr] < hf[m]) m = rr;
           if (m === c) break;
-          [hp[m], hp[c]] = [hp[c], hp[m]];
-          [hf[m], hf[c]] = [hf[c], hf[m]];
+          [hp[m], hp[c]] = [
+            hp[c],
+            hp[m],
+          ];
+          [hf[m], hf[c]] = [
+            hf[c],
+            hf[m],
+          ];
           c = m;
         }
       }
@@ -223,12 +291,20 @@
     const los = (a, b) => {
       const n = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / (G.cell * 0.4));
       for (let q = 1; q < n; q++) {
-        const c = cellOf(G, { x: a.x + ((b.x - a.x) * q) / n, y: a.y + ((b.y - a.y) * q) / n });
+        const c = cellOf(G, {
+          x: a.x + ((b.x - a.x) * q) / n,
+          y: a.y + ((b.y - a.y) * q) / n,
+        });
         if (!pass(G, c.i, c.j) || shutAt(keyOf(G, c))) return false;
       }
       return true;
     };
-    const out = [{ x: from.x, y: from.y }];
+    const out = [
+      {
+        x: from.x,
+        y: from.y,
+      },
+    ];
     let cur = pts[0],
       k = 0;
     while (k < pts.length - 1) {
@@ -242,11 +318,19 @@
       out.push(cur);
       k = far;
     }
-    out[out.length - 1] = { x: to.x, y: to.y };
+    out[out.length - 1] = {
+      x: to.x,
+      y: to.y,
+    };
     let d = 0;
     for (let q = 1; q < out.length; q++)
       d += Math.hypot(out[q].x - out[q - 1].x, out[q].y - out[q - 1].y);
-    return { path: out, d, through, cells };
+    return {
+      path: out,
+      d,
+      through,
+      cells,
+    };
   }
 
   const canMark = (role) => LEAD_ROLES.includes(String(role || ""));
@@ -256,33 +340,74 @@
       .trim()
       .slice(0, MARK_NAME_MAX) || null;
   function markAdd(marks, m, role) {
-    if (!canMark(role)) return { ok: false, error: "Метки ставят глава и руководство гильдии" };
+    if (!canMark(role))
+      return {
+        ok: false,
+        error: "Метки ставят глава и руководство гильдии",
+      };
     const L = Array.isArray(marks) ? marks : [];
-    if (L.length >= MARK_MAX) return { ok: false, error: `Уже ${MARK_MAX} меток - сними одну` };
+    if (L.length >= MARK_MAX)
+      return {
+        ok: false,
+        error: `Уже ${MARK_MAX} меток - сними одну`,
+      };
     if (!m || !Number.isFinite(+m.x) || !Number.isFinite(+m.y))
-      return { ok: false, error: "Нет места для метки" };
+      return {
+        ok: false,
+        error: "Нет места для метки",
+      };
     const ic = MARK_ICONS.includes(m.ic) ? m.ic : MARK_ICONS[0];
     return {
       ok: true,
       marks: L.concat([
-        { x: +m.x, y: +m.y, ic, name: markName(m.name) || "Метка", by: String(m.by || "") },
+        {
+          x: +m.x,
+          y: +m.y,
+          ic,
+          name: markName(m.name) || "Метка",
+          by: String(m.by || ""),
+        },
       ]),
     };
   }
   function markEdit(marks, k, ch, role) {
-    if (!canMark(role)) return { ok: false, error: "Метки меняют глава и руководство гильдии" };
-    if (!marks || !marks[k]) return { ok: false, error: "Метки нет" };
+    if (!canMark(role))
+      return {
+        ok: false,
+        error: "Метки меняют глава и руководство гильдии",
+      };
+    if (!marks || !marks[k])
+      return {
+        ok: false,
+        error: "Метки нет",
+      };
     const L = marks.slice(),
-      m = { ...L[k] };
+      m = {
+        ...L[k],
+      };
     if (ch && ch.ic != null && MARK_ICONS.includes(ch.ic)) m.ic = ch.ic;
     if (ch && ch.name != null) m.name = markName(ch.name) || m.name;
     L[k] = m;
-    return { ok: true, marks: L };
+    return {
+      ok: true,
+      marks: L,
+    };
   }
   function markDel(marks, k, role) {
-    if (!canMark(role)) return { ok: false, error: "Метки снимают глава и руководство гильдии" };
-    if (!marks || !marks[k]) return { ok: false, error: "Метки нет" };
-    return { ok: true, marks: marks.filter((_, x) => x !== k) };
+    if (!canMark(role))
+      return {
+        ok: false,
+        error: "Метки снимают глава и руководство гильдии",
+      };
+    if (!marks || !marks[k])
+      return {
+        ok: false,
+        error: "Метки нет",
+      };
+    return {
+      ok: true,
+      marks: marks.filter((_, x) => x !== k),
+    };
   }
 
   const plural = (n, a, b, c) => {
@@ -329,7 +454,12 @@
       m && m[1] === String(v || "") ? m[2].split(",").filter((x) => /^[\w-]{1,32}$/.test(x)) : [],
     );
   }
-  const bakeBadWrite = (bad, v) => `${v || ""}|${[...bad].slice(-200).join(",")}`;
+  const bakeBadWrite = (bad, v) =>
+    `${v || ""}|${[
+      ...bad,
+    ]
+      .slice(-200)
+      .join(",")}`;
 
   function bakeProbe(e, L) {
     const tl = e && e.tiles && e.tiles[String(L)];
@@ -384,7 +514,15 @@
 });
 
 window.LGDistrictWin = (() => {
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const style = () => {
     try {
       return (
@@ -452,7 +590,13 @@ window.LGDistrictWin = (() => {
     const esc = (s) =>
       String(s).replace(
         /[&<>"]/g,
-        (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        (c) =>
+          ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+          })[c],
       );
     const MIN = 60e3;
     const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -471,13 +615,34 @@ window.LGDistrictWin = (() => {
     const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
     const STYLES = [
-      ["legion", "Легион"],
-      ["cats", "Котики"],
-      ["monkeys", "Обезьяны"],
-      ["veggies", "Овощи"],
-      ["42brothers", "42 Братухи"],
-      ["cherts", "Чертики"],
-      ["ugabugi", "Уга-Буги"],
+      [
+        "legion",
+        "Легион",
+      ],
+      [
+        "cats",
+        "Котики",
+      ],
+      [
+        "monkeys",
+        "Обезьяны",
+      ],
+      [
+        "veggies",
+        "Овощи",
+      ],
+      [
+        "42brothers",
+        "42 Братухи",
+      ],
+      [
+        "cherts",
+        "Чертики",
+      ],
+      [
+        "ugabugi",
+        "Уга-Буги",
+      ],
     ];
     const BIO = {
       meadow: {
@@ -605,33 +770,116 @@ window.LGDistrictWin = (() => {
     const bio = (b) => BIO[b] || BIO.meadow;
     const MONS = {
       meadow: [
-        ["Волчата", "Полевые крысы", "Шакалы"],
-        ["Стая волков", "Кабаны", "Разбойники", "Дикие псы"],
-        ["Матёрые волки", "Шайка атамана", "Секачи"],
+        [
+          "Волчата",
+          "Полевые крысы",
+          "Шакалы",
+        ],
+        [
+          "Стая волков",
+          "Кабаны",
+          "Разбойники",
+          "Дикие псы",
+        ],
+        [
+          "Матёрые волки",
+          "Шайка атамана",
+          "Секачи",
+        ],
       ],
       forest: [
-        ["Лесные пауки", "Кикиморы", "Барсуки-шатуны"],
-        ["Лешаки", "Паучий выводок", "Вепри", "Лесные тати"],
-        ["Древни", "Пауки-королевы", "Медведь-шатун"],
+        [
+          "Лесные пауки",
+          "Кикиморы",
+          "Барсуки-шатуны",
+        ],
+        [
+          "Лешаки",
+          "Паучий выводок",
+          "Вепри",
+          "Лесные тати",
+        ],
+        [
+          "Древни",
+          "Пауки-королевы",
+          "Медведь-шатун",
+        ],
       ],
       ice: [
-        ["Снежные лисы", "Ледяные духи", "Песцы"],
-        ["Ледяные волки", "Йети", "Мёрзлые мертвецы"],
-        ["Снежные тролли", "Морозные великаны", "Белый медведь"],
+        [
+          "Снежные лисы",
+          "Ледяные духи",
+          "Песцы",
+        ],
+        [
+          "Ледяные волки",
+          "Йети",
+          "Мёрзлые мертвецы",
+        ],
+        [
+          "Снежные тролли",
+          "Морозные великаны",
+          "Белый медведь",
+        ],
       ],
     };
-    const ELITE = { meadow: "Одноглазый вожак", forest: "Лесной кошмар", ice: "Вьюжный ярл" };
-    const BOSS = { meadow: "Вожак Серой стаи", forest: "Хозяин Чащи", ice: "Ледяной король" };
-    const BOSS_N = [0, 10, 20, 30, 45, 60];
+    const ELITE = {
+      meadow: "Одноглазый вожак",
+      forest: "Лесной кошмар",
+      ice: "Вьюжный ярл",
+    };
+    const BOSS = {
+      meadow: "Вожак Серой стаи",
+      forest: "Хозяин Чащи",
+      ice: "Ледяной король",
+    };
+    const BOSS_N = [
+      0,
+      10,
+      20,
+      30,
+      45,
+      60,
+    ];
     const TIER = {
-      weak: { n: "слабая", c: "#7bc96f", pips: 1, base: 0.95, gold: 10 },
-      mid: { n: "обычная", c: "#f2c14e", pips: 2, base: 0.72, gold: 20 },
-      strong: { n: "сильная", c: "#ef7b55", pips: 3, base: 0.5, gold: 35 },
-      elite: { n: "элитный", c: "#b06ae0", pips: 3, base: 0.4, gold: 90 },
+      weak: {
+        n: "слабая",
+        c: "#7bc96f",
+        pips: 1,
+        base: 0.95,
+        gold: 10,
+      },
+      mid: {
+        n: "обычная",
+        c: "#f2c14e",
+        pips: 2,
+        base: 0.72,
+        gold: 20,
+      },
+      strong: {
+        n: "сильная",
+        c: "#ef7b55",
+        pips: 3,
+        base: 0.5,
+        gold: 35,
+      },
+      elite: {
+        n: "элитный",
+        c: "#b06ae0",
+        pips: 3,
+        base: 0.4,
+        gold: 90,
+      },
     };
     const GUILD = {
-      ours: { n: "Знамя", c: "#3d7be0" },
-      enemy: { n: "Чёрный ворон", c: "#8a2fb0" },
+      ours: {
+        n: "Знамя",
+        c: "#3d7be0",
+      },
+      enemy: {
+        n: "Чёрный ворон",
+        c: "#8a2fb0",
+      },
     };
     const KIND = {
       town: "город",
@@ -649,15 +897,35 @@ window.LGDistrictWin = (() => {
     const DAILY = F.FLOCK.DAILY;
 
     const SLOT = [
-      [[0, 0]],
       [
-        [-7.5, 0],
-        [7.5, 0],
+        [
+          0,
+          0,
+        ],
       ],
       [
-        [-8, 4],
-        [8, 4],
-        [0, -8],
+        [
+          -7.5,
+          0,
+        ],
+        [
+          7.5,
+          0,
+        ],
+      ],
+      [
+        [
+          -8,
+          4,
+        ],
+        [
+          8,
+          4,
+        ],
+        [
+          0,
+          -8,
+        ],
       ],
     ];
 
@@ -688,7 +956,11 @@ window.LGDistrictWin = (() => {
       debug: !!X.debug,
       heroLvl: ME.lvl >= 1 ? +ME.lvl : null,
     };
-    const C = { x: 0, y: 0, z: 1 };
+    const C = {
+      x: 0,
+      y: 0,
+      z: 1,
+    };
     let me = null;
 
     const isPack = (n) => n && (n.kind === "pack" || n.kind === "elite");
@@ -711,7 +983,9 @@ window.LGDistrictWin = (() => {
       }
       const boss = S.bossMon;
       if (hasMon(boss)) need.add(boss + "|boss");
-      return [...need]
+      return [
+        ...need,
+      ]
         .map((k) => {
           const [id, t] = k.split("|");
           return `<symbol id="dmmi-${id}-${t}" viewBox="0 0 128 128">${LGMon.iconInner(id, t)}</symbol>`;
@@ -720,7 +994,10 @@ window.LGDistrictWin = (() => {
     }
     const monUse = (id, t, R) =>
       `<use href="#dmmi-${id}-${t}" x="${-R * 1.5}" y="${-R * 1.5}" width="${R * 3}" height="${R * 3}"/>`;
-    const district = () => ({ owned: S.owner !== "none", boss: bossLive() });
+    const district = () => ({
+      owned: S.owner !== "none",
+      boss: bossLive(),
+    });
     function bossLive() {
       return S.owner === "none";
     }
@@ -734,8 +1011,18 @@ window.LGDistrictWin = (() => {
       for (const id of S.P.keys()) if (placeLive(id)) s.add(id);
       return s;
     }
-    const idsOf = (w) => Array.from({ length: w.mine ? S.size : w.size }, (_, k) => `${w.id}:${k}`);
-    const groupOf = (w) => ({ gid: w.id, guild: w.guild, ids: idsOf(w) });
+    const idsOf = (w) =>
+      Array.from(
+        {
+          length: w.mine ? S.size : w.size,
+        },
+        (_, k) => `${w.id}:${k}`,
+      );
+    const groupOf = (w) => ({
+      gid: w.id,
+      guild: w.guild,
+      ids: idsOf(w),
+    });
     const wName = (gid) => {
       const w = S.W.find((x) => x.id === gid);
       return w ? (w.mine ? "моя группа" : w.name) : "группа";
@@ -762,8 +1049,18 @@ window.LGDistrictWin = (() => {
       S.di = i;
       S.d = d;
       const sch = (S.sch = d.sch);
-      S.N = new Map(sch.nodes.map((n) => [n.id, n]));
-      S.A = new Map(sch.nodes.map((n) => [n.id, []]));
+      S.N = new Map(
+        sch.nodes.map((n) => [
+          n.id,
+          n,
+        ]),
+      );
+      S.A = new Map(
+        sch.nodes.map((n) => [
+          n.id,
+          [],
+        ]),
+      );
       S.L = new Map();
       for (const e of sch.edges) {
         S.A.get(e.a).push(e.b);
@@ -773,7 +1070,12 @@ window.LGDistrictWin = (() => {
       }
       const xs = [],
         ys = [];
-      const c = sch.contour || sch.nodes.flatMap((n) => [n.x, n.y]);
+      const c =
+        sch.contour ||
+        sch.nodes.flatMap((n) => [
+          n.x,
+          n.y,
+        ]);
       for (let k = 0; k < c.length; k += 2) {
         xs.push(c[k]);
         ys.push(c[k + 1]);
@@ -861,9 +1163,21 @@ window.LGDistrictWin = (() => {
 
       if (S.debug)
         [
-          ["g2", 4, "Ратибор"],
-          ["g3", 5, "Mirra_ttv"],
-          ["g4", 3, "Северянин"],
+          [
+            "g2",
+            4,
+            "Ратибор",
+          ],
+          [
+            "g3",
+            5,
+            "Mirra_ttv",
+          ],
+          [
+            "g4",
+            3,
+            "Северянин",
+          ],
         ].forEach(([id, sz, ld], k) =>
           mkW({
             id,
@@ -906,7 +1220,15 @@ window.LGDistrictWin = (() => {
     }
     function mkW(o) {
       const w = Object.assign(
-        { state: "idle", pts: null, seg: 0, t: 0, x: 0, y: 0, glades: [] },
+        {
+          state: "idle",
+          pts: null,
+          seg: 0,
+          t: 0,
+          x: 0,
+          y: 0,
+          glades: [],
+        },
         o,
       );
       const n = S.N.get(w.at);
@@ -921,7 +1243,15 @@ window.LGDistrictWin = (() => {
       const g = S.sch.grid;
       G =
         g && g.rows && DG.gridRoute
-          ? { real: true, cell: g.cell, x0: g.x0, y0: g.y0, w: g.w, h: g.h, rows: g.rows }
+          ? {
+              real: true,
+              cell: g.cell,
+              x0: g.x0,
+              y0: g.y0,
+              w: g.w,
+              h: g.h,
+              rows: g.rows,
+            }
           : null;
     }
     const gPass = (i, j) =>
@@ -931,7 +1261,10 @@ window.LGDistrictWin = (() => {
       i: Math.floor((p.x - G.x0) / G.cell),
       j: Math.floor((p.y - G.y0) / G.cell),
     });
-    const cellPt = (i, j) => ({ x: G.x0 + (i + 0.5) * G.cell, y: G.y0 + (j + 0.5) * G.cell });
+    const cellPt = (i, j) => ({
+      x: G.x0 + (i + 0.5) * G.cell,
+      y: G.y0 + (j + 0.5) * G.cell,
+    });
 
     function nearPass(p) {
       const c = cellOf(p);
@@ -939,7 +1272,10 @@ window.LGDistrictWin = (() => {
         for (let dj = -r; dj <= r; dj++)
           for (let di = -r; di <= r; di++)
             if (Math.max(Math.abs(di), Math.abs(dj)) === r && gPass(c.i + di, c.j + dj))
-              return { i: c.i + di, j: c.j + dj };
+              return {
+                i: c.i + di,
+                j: c.j + dj,
+              };
       return null;
     }
 
@@ -954,10 +1290,17 @@ window.LGDistrictWin = (() => {
           if (F.stateOf(S.P.get(id).fl[i], S.now).alive) shut.set(RL.keyOf(G, cellOf(fp)), id);
         });
       }
-      const r = RL.gridRoute(G, from, to, shut, { soft: !!o.soft });
+      const r = RL.gridRoute(G, from, to, shut, {
+        soft: !!o.soft,
+      });
       if (!r) return null;
 
-      const own = new Set([o.target, o.start].filter(Boolean)),
+      const own = new Set(
+          [
+            o.target,
+            o.start,
+          ].filter(Boolean),
+        ),
         glades = [];
       const s = nearPass(from);
       if (s) {
@@ -975,11 +1318,21 @@ window.LGDistrictWin = (() => {
         const g = gladeAt(k % G.w, Math.floor(k / G.w));
         if (g && !own.has(g) && !glades.includes(g)) glades.push(g);
       }
-      return { path: r.path, d: r.d, through: r.through, glades };
+      return {
+        path: r.path,
+        d: r.d,
+        through: r.through,
+        glades,
+      };
     }
 
     function dijkstra(from, blocked, packCost) {
-      const D = new Map([[from, 0]]),
+      const D = new Map([
+          [
+            from,
+            0,
+          ],
+        ]),
         P = new Map(),
         done = new Set();
       for (;;) {
@@ -1001,10 +1354,15 @@ window.LGDistrictWin = (() => {
           }
         }
       }
-      return { D, P };
+      return {
+        D,
+        P,
+      };
     }
     const pathTo = (P, from, to) => {
-      const p = [to];
+      const p = [
+        to,
+      ];
       while (p[0] !== from) {
         const q = P.get(p[0]);
         if (q == null) return null;
@@ -1021,10 +1379,17 @@ window.LGDistrictWin = (() => {
     }
 
     function wPos(w) {
-      if (w.state !== "walk" || !w.pts) return { x: w.x, y: w.y };
+      if (w.state !== "walk" || !w.pts)
+        return {
+          x: w.x,
+          y: w.y,
+        };
       const a = w.pts[w.seg],
         b = w.pts[w.seg + 1];
-      return { x: a.x + (b.x - a.x) * w.t, y: a.y + (b.y - a.y) * w.t };
+      return {
+        x: a.x + (b.x - a.x) * w.t,
+        y: a.y + (b.y - a.y) * w.t,
+      };
     }
 
     function go(w, target, o = {}) {
@@ -1040,7 +1405,11 @@ window.LGDistrictWin = (() => {
         if (r)
           pts = r.path.map((id) => {
             const n = S.N.get(id);
-            return { x: n.x, y: n.y, id };
+            return {
+              x: n.x,
+              y: n.y,
+              id,
+            };
           });
       }
       if (!pts) {
@@ -1059,7 +1428,17 @@ window.LGDistrictWin = (() => {
 
       if (pts.length < 2) {
         const from = wPos(w);
-        pts = [{ x: from.x, y: from.y }, pts[0] || { x: target.x, y: target.y, id: target.id }];
+        pts = [
+          {
+            x: from.x,
+            y: from.y,
+          },
+          pts[0] || {
+            x: target.x,
+            y: target.y,
+            id: target.id,
+          },
+        ];
       }
       if (pts.length === 2 && dist(pts[0], pts[1]) < 0.5 && !target.id) return "группа уже здесь";
       leavePlace(w);
@@ -1121,7 +1500,11 @@ window.LGDistrictWin = (() => {
       }
       if (!S.clickGo && S.preview !== id) {
         S.preview = id;
-        previewRoute({ x: n.x, y: n.y, id });
+        previewRoute({
+          x: n.x,
+          y: n.y,
+          id,
+        });
         renderSide();
         drawMarks();
         return;
@@ -1228,13 +1611,22 @@ window.LGDistrictWin = (() => {
         toast("Идёт бой - дождись конца", true);
         return;
       }
-      const r = go(me, { x: n.x, y: n.y, id });
+      const r = go(me, {
+        x: n.x,
+        y: n.y,
+        id,
+      });
       if (r === true) {
         S.sel = id;
         S.flag = null;
         drawFlag();
       }
-      if (r === "blocked") showBlocked({ x: n.x, y: n.y, id });
+      if (r === "blocked")
+        showBlocked({
+          x: n.x,
+          y: n.y,
+          id,
+        });
       else if (r !== true) toast(r, true);
       renderSide();
       drawRoute();
@@ -1265,8 +1657,18 @@ window.LGDistrictWin = (() => {
         ps = pst(bl[0]);
       hint(`<b>Путь закрывает стая «${esc(p.name)}»</b> (${TIER[tierOf(first)].n}). Обойди её или нападай его стаи.${bl.length > 1 ? ` До ${nm} на пути ещё ${bl.length - 1} ${pl(bl.length - 1, "стоянка", "стоянки", "стоянок")}.` : ""}
         <br><button class="gl-mini" data-act="toBl">Идти к «${esc(p.name)}»</button><button class="gl-mini" data-act="showBl">Показать</button><button class="gl-mini" data-act="hintx">Понятно</button>`);
-      S.blocked = { target: t, list: bl };
-      showSpots([{ x: me.x, y: me.y }].concat(bl.map((id) => S.N.get(id))));
+      S.blocked = {
+        target: t,
+        list: bl,
+      };
+      showSpots(
+        [
+          {
+            x: me.x,
+            y: me.y,
+          },
+        ].concat(bl.map((id) => S.N.get(id))),
+      );
     }
     function showSpots(pts) {
       const top = $("hint").classList.contains("on") ? $("hint").offsetHeight + 50 : 40;
@@ -1318,22 +1720,39 @@ window.LGDistrictWin = (() => {
         L = 1;
       }
       const a = Math.atan2(dy, dx) + (side ? 1.3 : 0);
-      return { x: fp.x + Math.cos(a) * cell * 1.15, y: fp.y + Math.sin(a) * cell * 1.15 };
+      return {
+        x: fp.x + Math.cos(a) * cell * 1.15,
+        y: fp.y + Math.sin(a) * cell * 1.15,
+      };
     }
     function flockPts(n) {
       const P_ = S.P.get(n.id),
         k = P_.fl.length;
       if (P_.pts) return P_.pts;
       if (Array.isArray(n.at) && n.at.length >= k)
-        P_.pts = n.at.slice(0, k).map(([x, y]) => ({ x, y }));
-      else if (k === 1) P_.pts = [{ x: n.x, y: n.y }];
+        P_.pts = n.at.slice(0, k).map(([x, y]) => ({
+          x,
+          y,
+        }));
+      else if (k === 1)
+        P_.pts = [
+          {
+            x: n.x,
+            y: n.y,
+          },
+        ];
       else {
         const R = (S.sch.gap || 75) * 0.45,
           a0 = ((WL.hash("fl:" + n.id) % 360) / 180) * Math.PI;
-        P_.pts = Array.from({ length: k }, (_, i) => ({
-          x: n.x + Math.cos(a0 + (i * 2 * Math.PI) / k) * R,
-          y: n.y + Math.sin(a0 + (i * 2 * Math.PI) / k) * R,
-        }));
+        P_.pts = Array.from(
+          {
+            length: k,
+          },
+          (_, i) => ({
+            x: n.x + Math.cos(a0 + (i * 2 * Math.PI) / k) * R,
+            y: n.y + Math.sin(a0 + (i * 2 * Math.PI) / k) * R,
+          }),
+        );
       }
       return P_.pts;
     }
@@ -1352,7 +1771,9 @@ window.LGDistrictWin = (() => {
       S.fights.set(fKey(place, i), {
         place,
         i,
-        ws: [w],
+        ws: [
+          w,
+        ],
         t: 0,
         dur: w.mine ? 2.4 : w.guild === "enemy" ? 9 : 7,
       });
@@ -1436,7 +1857,12 @@ window.LGDistrictWin = (() => {
       } else {
         if (mine) {
           toast(`Не вышло: стая «${P_.name}» отбилась. Группа отступила.`, true);
-          for (const w of fi.ws) if (w.from) go(w, { ...S.N.get(w.from), id: w.from });
+          for (const w of fi.ws)
+            if (w.from)
+              go(w, {
+                ...S.N.get(w.from),
+                id: w.from,
+              });
         }
         const nb = P_.fl[fi.i].busy;
         if (nb && nb.gid === "me") {
@@ -1458,7 +1884,12 @@ window.LGDistrictWin = (() => {
       const full = TIER[tierOf(n)].gold * S.d.star;
       const lim = S.daily < DAILY;
       if (lim) S.daily++;
-      const split = F.splitReward({ gold: full }, ids);
+      const split = F.splitReward(
+        {
+          gold: full,
+        },
+        ids,
+      );
       const got = lim ? (split["me:0"] || {}).gold || 0 : 0;
       S.gold += got;
       S.last = {
@@ -1493,7 +1924,10 @@ window.LGDistrictWin = (() => {
       if (i >= 0) return i;
       const t = (DATA.W.territories || []).find((x) => x.id === id);
       if (!t) return -1;
-      const sch = DG.generate({ W: DATA.W, id });
+      const sch = DG.generate({
+        W: DATA.W,
+        id,
+      });
       if (!sch) return -1;
       const nb = {};
       for (const n of sch.nodes)
@@ -1528,8 +1962,14 @@ window.LGDistrictWin = (() => {
         `Перейти в округ «${name}»?`,
         `<p>${ex.trail ? "Просёлок" : "Тракт"} уходит в соседний округ${star ? ` ${"★".repeat(star)}` : ""}${lv ? `, монстры от ур. ${lv}` : ""}.</p><p class="mute">Отряд окажется у указателя на этой стороне границы.</p>`,
         [
-          { t: "Перейти", fn: () => goDistrict(to, S.d.id) },
-          { t: "Остаться", cls: "ghost" },
+          {
+            t: "Перейти",
+            fn: () => goDistrict(to, S.d.id),
+          },
+          {
+            t: "Остаться",
+            cls: "ghost",
+          },
         ],
       );
     }
@@ -1660,7 +2100,10 @@ window.LGDistrictWin = (() => {
     function busyHint(id) {
       const P_ = S.P.get(id);
       const fights = P_.fl
-        .map((f, i) => ({ f, i }))
+        .map((f, i) => ({
+          f,
+          i,
+        }))
         .filter((x) => x.f.busy && F.stateOf(x.f, S.now).alive);
       const ours = fights.find(
         (x) => x.f.busy.guild === "ours" && x.f.busy.fight && F.canHelp(x.f, idsOf(me)).ok,
@@ -1694,7 +2137,10 @@ window.LGDistrictWin = (() => {
               }, 20000);
             },
           },
-          { t: "Мимо", cls: "ghost" },
+          {
+            t: "Мимо",
+            cls: "ghost",
+          },
         ],
       );
     }
@@ -1746,7 +2192,9 @@ window.LGDistrictWin = (() => {
             const ahead =
               w.pts.slice(w.seg + 1, -1).some((p) => p.id === id) || (w.glades || []).includes(id);
             if (!ahead || (w.target && w.target.id === id)) continue;
-            const r = go(w, w.target, { autoFight: w.autoFight });
+            const r = go(w, w.target, {
+              autoFight: w.autoFight,
+            });
             if (r !== true) {
               w.pts = w.pts.slice(0, w.seg + 2);
               if (w.mine) toast(`Стая «${P_.name}» вернулась и закрыла дорогу`, true);
@@ -1803,7 +2251,14 @@ window.LGDistrictWin = (() => {
             const t = w.at && nearestFree(w);
             if (t) {
               const n = S.N.get(t);
-              if (go(w, { x: n.x, y: n.y, id: t }) !== true) w.idle = 3;
+              if (
+                go(w, {
+                  x: n.x,
+                  y: n.y,
+                  id: t,
+                }) !== true
+              )
+                w.idle = 3;
             } else w.idle = 3;
           }
         }
@@ -1865,7 +2320,10 @@ window.LGDistrictWin = (() => {
         light = "";
       for (let y = B.y0 - 200; y < B.y1 + 200; y += st)
         for (let x = B.x0 - 200; x < B.x1 + 200; x += st) {
-          const p = { x: x + (r() - 0.5) * st * 0.9, y: y + (r() - 0.5) * st * 0.9 };
+          const p = {
+            x: x + (r() - 0.5) * st * 0.9,
+            y: y + (r() - 0.5) * st * 0.9,
+          };
           if (r() > keep) continue;
           if (poly && !DG.inPoly(poly, p.x, p.y)) continue;
           if (avoid && avoid(p)) continue;
@@ -1904,7 +2362,10 @@ window.LGDistrictWin = (() => {
 
       for (const n of S.sch.nodes)
         if (n.kind === "exit" && !n.trail) {
-          const c = { x: (S.B.x0 + S.B.x1) / 2, y: (S.B.y0 + S.B.y1) / 2 },
+          const c = {
+              x: (S.B.x0 + S.B.x1) / 2,
+              y: (S.B.y0 + S.B.y1) / 2,
+            },
             L = Math.hypot(n.x - c.x, n.y - c.y) || 1;
           const x = n.x + ((n.x - c.x) / L) * 46,
             y = n.y + ((n.y - c.y) / L) * 46;
@@ -1918,7 +2379,11 @@ window.LGDistrictWin = (() => {
         B = S.B,
         N = S.N;
       const poly = sch.contour ? sch.contour.join(" ") : "";
-      const segs = sch.edges.map((e) => [N.get(e.a), N.get(e.b), e]);
+      const segs = sch.edges.map((e) => [
+        N.get(e.a),
+        N.get(e.b),
+        e,
+      ]);
       const avoid = (p) => {
         for (const n of sch.nodes) {
           const lim =
@@ -2017,7 +2482,15 @@ window.LGDistrictWin = (() => {
     function schOf(id) {
       if (!schCache.has(id)) {
         const d = DATA.districts.find((x) => x.id === id);
-        schCache.set(id, d ? d.sch : DG.generate({ W: DATA.W, id }));
+        schCache.set(
+          id,
+          d
+            ? d.sch
+            : DG.generate({
+                W: DATA.W,
+                id,
+              }),
+        );
       }
       return schCache.get(id);
     }
@@ -2037,10 +2510,29 @@ window.LGDistrictWin = (() => {
             neighbors: nb,
           });
 
-          const blob = URL.createObjectURL(new Blob([r.svg], { type: "image/svg+xml" })),
-            box = { x0: r.x0, y0: r.y0, w: r.W / r.k, h: r.H / r.k, live: true };
+          const blob = URL.createObjectURL(
+              new Blob(
+                [
+                  r.svg,
+                ],
+                {
+                  type: "image/svg+xml",
+                },
+              ),
+            ),
+            box = {
+              x0: r.x0,
+              y0: r.y0,
+              w: r.W / r.k,
+              h: r.H / r.k,
+              live: true,
+            };
           const done = (img, how) => {
-            d.art = { img, ...box, how };
+            d.art = {
+              img,
+              ...box,
+              how,
+            };
             d._artBusy = false;
             if (S.d === d) {
               drawMap();
@@ -2398,12 +2890,18 @@ window.LGDistrictWin = (() => {
     }
     function polyOf(w) {
       if (w.state !== "walk" || !w.pts) return "";
-      const pts = [`${w.x.toFixed(1)},${w.y.toFixed(1)}`];
+      const pts = [
+        `${w.x.toFixed(1)},${w.y.toFixed(1)}`,
+      ];
       for (let i = w.seg + 1; i < w.pts.length; i++)
         pts.push(`${w.pts[i].x.toFixed(1)},${w.pts[i].y.toFixed(1)}`);
       return pts.join(" ");
     }
-    const LINE = { me: "#ffcf4a", ally: "#3d7be0", enemy: "#e2392b" };
+    const LINE = {
+      me: "#ffcf4a",
+      ally: "#3d7be0",
+      enemy: "#e2392b",
+    };
     function drawRoute() {
       const g = $("route");
       if (!g) return;
@@ -2441,7 +2939,10 @@ window.LGDistrictWin = (() => {
         if (r) pts = r.path.map((id) => S.N.get(id));
       }
       if (!pts) {
-        const r = gridRoute(wPos(me), t, live, { target: t.id || undefined, start: me.at });
+        const r = gridRoute(wPos(me), t, live, {
+          target: t.id || undefined,
+          start: me.at,
+        });
         if (r) pts = r.path;
       }
       S.previewPath = pts ? pts.map((p) => `${p.x},${p.y}`).join(" ") : null;
@@ -2582,7 +3083,10 @@ window.LGDistrictWin = (() => {
             oy = Math.sin(a) * 15;
           }
         }
-        (S._wdraw || (S._wdraw = new Map())).set(w.id, { x: w.x + ox * ms, y: w.y + oy * ms });
+        (S._wdraw || (S._wdraw = new Map())).set(w.id, {
+          x: w.x + ox * ms,
+          y: w.y + oy * ms,
+        });
         const el = g.querySelector(`[data-w="${w.id}"]`);
         if (el)
           el.setAttribute(
@@ -2638,7 +3142,10 @@ window.LGDistrictWin = (() => {
     function markAt(sx, sy) {
       const h = hitAt(sx, sy);
       if (h && h.mark != null) {
-        S.pop = { medit: h.mark, ic: S.marks[h.mark].ic };
+        S.pop = {
+          medit: h.mark,
+          ic: S.marks[h.mark].ic,
+        };
         renderPop();
         return;
       }
@@ -2653,7 +3160,13 @@ window.LGDistrictWin = (() => {
         return;
       }
       const q = cellPt(c.i, c.j);
-      S.pop = { mnew: { x: q.x, y: q.y }, ic: "flag" };
+      S.pop = {
+        mnew: {
+          x: q.x,
+          y: q.y,
+        },
+        ic: "flag",
+      };
       renderPop();
       const inp = $("pop").querySelector("input");
       if (inp) {
@@ -2693,36 +3206,63 @@ window.LGDistrictWin = (() => {
         pass = G && gPass(c.i, c.j);
       let o = null;
       if (h) {
-        o = { ...h };
+        o = {
+          ...h,
+        };
         if (o.id && isPack(S.N.get(o.id)) && o.i == null) o.i = 0;
       } else {
         const w = S.W.find(
           (x) =>
             !x.mine && !x.hid && x.state !== "walk" && cellOf(x).i === c.i && cellOf(x).j === c.j,
         );
-        if (w) o = { gid: w.id };
+        if (w)
+          o = {
+            gid: w.id,
+          };
         if (!o) {
           const k = S.marks.findIndex((m) => cellOf(m).i === c.i && cellOf(m).j === c.j);
-          if (k >= 0) o = { mark: k };
+          if (k >= 0)
+            o = {
+              mark: k,
+            };
         }
         if (!o) {
           const k = (S.res || []).findIndex((r) => cellOf(r).i === c.i && cellOf(r).j === c.j);
-          if (k >= 0) o = { res: k };
+          if (k >= 0)
+            o = {
+              res: k,
+            };
         }
         if (!o)
           for (const P_ of S.P.values())
             flockPts(S.N.get(P_.id)).forEach((fp, i) => {
-              if (!o && cellOf(fp).i === c.i && cellOf(fp).j === c.j) o = { id: P_.id, i };
+              if (!o && cellOf(fp).i === c.i && cellOf(fp).j === c.j)
+                o = {
+                  id: P_.id,
+                  i,
+                };
             });
         if (!o) {
           const n = S.sch.nodes.find(
             (x) => shown(x) && !isPack(x) && cellOf(x).i === c.i && cellOf(x).j === c.j,
           );
-          if (n) o = { id: n.id, i: null };
+          if (n)
+            o = {
+              id: n.id,
+              i: null,
+            };
         }
       }
       S.pop = {
-        cell: { x: q.x, y: q.y, i: c.i, j: c.j, ch, pass, mine: here.i === c.i && here.j === c.j },
+        cell: {
+          x: q.x,
+          y: q.y,
+          i: c.i,
+          j: c.j,
+          ch,
+          pass,
+          mine: here.i === c.i && here.j === c.j,
+        },
         o,
       };
       renderPop();
@@ -2820,11 +3360,22 @@ window.LGDistrictWin = (() => {
         fake = (pact, pop) => {
           S.pop = pop;
           renderPop();
-          onPopAct({ target: { closest: () => ({ dataset: { pact } }) } });
+          onPopAct({
+            target: {
+              closest: () => ({
+                dataset: {
+                  pact,
+                },
+              }),
+            },
+          });
         };
       if (a === "cgo") {
         closePop();
-        const t = { x: cell.x, y: cell.y },
+        const t = {
+            x: cell.x,
+            y: cell.y,
+          },
           r = go(me, t);
         if (r === true) {
           S.queue = [];
@@ -2837,21 +3388,44 @@ window.LGDistrictWin = (() => {
         drawRoute();
         return;
       }
-      if (a === "catk") return fake("go", { id: o.id, i: o.i });
+      if (a === "catk")
+        return fake("go", {
+          id: o.id,
+          i: o.i,
+        });
       if (a === "cflock") {
         openPop(o.id, o.i);
         return;
       }
-      if (a === "cgatk") return fake("gatk", { gid: o.gid });
-      if (a === "cgcome") return fake("gcome", { gid: o.gid });
-      if (a === "cmgo") return fake("mgo", { mark: o.mark });
+      if (a === "cgatk")
+        return fake("gatk", {
+          gid: o.gid,
+        });
+      if (a === "cgcome")
+        return fake("gcome", {
+          gid: o.gid,
+        });
+      if (a === "cmgo")
+        return fake("mgo", {
+          mark: o.mark,
+        });
       if (a === "cmedit") {
-        S.pop = { medit: o.mark, ic: S.marks[o.mark].ic };
+        S.pop = {
+          medit: o.mark,
+          ic: S.marks[o.mark].ic,
+        };
         renderPop();
         return;
       }
-      if (a === "cgath") return fake("gath", { res: o.res });
-      if (a === "ctown") return fake("tenter", { id: o.id, town: true });
+      if (a === "cgath")
+        return fake("gath", {
+          res: o.res,
+        });
+      if (a === "ctown")
+        return fake("tenter", {
+          id: o.id,
+          town: true,
+        });
       if (a === "cexit") {
         closePop();
         const n = S.N.get(o.id);
@@ -2859,14 +3433,24 @@ window.LGDistrictWin = (() => {
         else walkTo(n.id);
         return;
       }
-      if (a === "crally") return fake("rally", { id: o.id, i: 0 });
+      if (a === "crally")
+        return fake("rally", {
+          id: o.id,
+          i: 0,
+        });
       if (a === "cnode") {
         closePop();
         clickNode(o.id);
         return;
       }
       if (a === "cmark") {
-        S.pop = { mnew: { x: cell.x, y: cell.y }, ic: "flag" };
+        S.pop = {
+          mnew: {
+            x: cell.x,
+            y: cell.y,
+          },
+          ic: "flag",
+        };
         renderPop();
         const inp = $("pop").querySelector("input");
         if (inp) {
@@ -2890,19 +3474,33 @@ window.LGDistrictWin = (() => {
       herb: {
         prof: "Травничество",
         d: "Можно собрать травы.",
-        names: ["Зверобой", "Полынь", "Ромашка", "Кровохлёбка", "Чабрец"],
+        names: [
+          "Зверобой",
+          "Полынь",
+          "Ромашка",
+          "Кровохлёбка",
+          "Чабрец",
+        ],
         c: "#7fbf4a",
       },
       wood: {
         prof: "Лесное дело",
         d: "Сухие стволы и сучья у опушки.",
-        names: ["Валежник", "Сухостой", "Берёзовая кора"],
+        names: [
+          "Валежник",
+          "Сухостой",
+          "Берёзовая кора",
+        ],
         c: "#a8743a",
       },
       dig: {
         prof: "Раскопки",
         d: "Из земли торчат старые камни.",
-        names: ["Старый курган", "Битые черепки", "Каменная россыпь"],
+        names: [
+          "Старый курган",
+          "Битые черепки",
+          "Каменная россыпь",
+        ],
         c: "#9a8f80",
       },
     };
@@ -2913,7 +3511,14 @@ window.LGDistrictWin = (() => {
       if (!G) return;
       const r = WL.rng(WL.hash("res:" + S.d.id)),
         want = 5 + S.d.star * 2,
-        near = (x, y, R) => S.sch.nodes.some((n) => dist(n, { x, y }) < R);
+        near = (x, y, R) =>
+          S.sch.nodes.some(
+            (n) =>
+              dist(n, {
+                x,
+                y,
+              }) < R,
+          );
       for (let t = 0; t < 900 && S.res.length < want; t++) {
         const i = Math.floor(r() * G.w),
           j = Math.floor(r() * G.h);
@@ -2921,14 +3526,32 @@ window.LGDistrictWin = (() => {
         const p = cellPt(i, j);
         if (near(p.x, p.y, G.cell * 1.8) || S.res.some((q) => dist(q, p) < G.cell * 6)) continue;
         const wood = [
-          [1, 0],
-          [-1, 0],
-          [0, 1],
-          [0, -1],
+          [
+            1,
+            0,
+          ],
+          [
+            -1,
+            0,
+          ],
+          [
+            0,
+            1,
+          ],
+          [
+            0,
+            -1,
+          ],
         ].some(([a, b]) => (G.rows[j + b] || "")[i + a] === "#");
         const k = wood && r() < 0.7 ? "wood" : r() < 0.6 ? "herb" : "dig",
           L = RES[k].names;
-        S.res.push({ x: p.x, y: p.y, k, name: L[Math.floor(r() * L.length)], back: 0 });
+        S.res.push({
+          x: p.x,
+          y: p.y,
+          k,
+          name: L[Math.floor(r() * L.length)],
+          back: 0,
+        });
       }
     }
     function resSvg(rr) {
@@ -2952,7 +3575,10 @@ window.LGDistrictWin = (() => {
         toast("Уже собираем", true);
         return;
       }
-      S.gath = { i, end: S.now + RES_SEC * 1000 };
+      S.gath = {
+        i,
+        end: S.now + RES_SEC * 1000,
+      };
       toast(`Собираем: ${S.res[i].name} (${RES_SEC} с, заглушка)`);
     }
     function gatherTick() {
@@ -2985,14 +3611,24 @@ window.LGDistrictWin = (() => {
       dlg(
         `Город ${S.d.town}`,
         `<p>${guest ? "Вы вошли гостем." : "Вы в своём городе."} В игре здесь откроется окно «Город» сайта - тот же город, что с карты мира: лавка, кузня, рынок${guest ? "" : ", ратуша и здание гильдии"}.</p><p class="mute">Выход из города вернёт отряд на карту округа к воротам города.</p>`,
-        [{ t: "Выйти из города", fn: () => toast("Отряд у ворот города") }],
+        [
+          {
+            t: "Выйти из города",
+            fn: () => toast("Отряд у ворот города"),
+          },
+        ],
       );
     }
 
     function queueSvg() {
       if (!S.queue.length) return "";
       const start = me.state === "walk" && me.pts ? me.pts[me.pts.length - 1] : me;
-      const pts = [start, ...S.queue].map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+      const pts = [
+        start,
+        ...S.queue,
+      ]
+        .map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
+        .join(" ");
       return (
         `<polyline points="${pts}" fill="none" stroke="#ffcf4a" stroke-width="2" stroke-dasharray="3 4" opacity=".85"/>` +
         S.queue
@@ -3015,7 +3651,10 @@ window.LGDistrictWin = (() => {
           const d = dist(fp, me);
           if (d < bd) {
             bd = d;
-            best = { id: P_.id, i };
+            best = {
+              id: P_.id,
+              i,
+            };
           }
         });
       }
@@ -3202,7 +3841,10 @@ window.LGDistrictWin = (() => {
       elite: 24,
     };
     function hitAt(sx, sy) {
-      const sp = (p) => ({ x: C.x + (p.x - S.B.x0) * K * C.z, y: C.y + (p.y - S.B.y0) * K * C.z });
+      const sp = (p) => ({
+        x: C.x + (p.x - S.B.x0) * K * C.z,
+        y: C.y + (p.y - S.B.y0) * K * C.z,
+      });
       const kz = Math.max(1, (msNow() * K * C.z) / 2.95);
       let best = null,
         bq = 1;
@@ -3217,16 +3859,46 @@ window.LGDistrictWin = (() => {
       for (const w of S.W)
         if (!w.mine && !w.hid) {
           const p = (S._wdraw && S._wdraw.get(w.id)) || wPos(w);
-          test(p, 18, { gid: w.id });
+          test(p, 18, {
+            gid: w.id,
+          });
         }
-      S.marks.forEach((m, i) => test({ x: m.x, y: m.y - 10 }, 14, { mark: i }));
-      (S.res || []).forEach((r, i) => test(r, 14, { res: i }));
+      S.marks.forEach((m, i) =>
+        test(
+          {
+            x: m.x,
+            y: m.y - 10,
+          },
+          14,
+          {
+            mark: i,
+          },
+        ),
+      );
+      (S.res || []).forEach((r, i) =>
+        test(r, 14, {
+          res: i,
+        }),
+      );
       for (const n of S.sch.nodes) {
         if (isPack(n)) {
           const pts = flockPts(n);
-          pts.forEach((p, i) => test(p, 20, { id: n.id, i: pts.length > 1 ? i : null }));
-          if (pts.length > 1) test(n, 12, { id: n.id, i: null });
-        } else if (shown(n)) test(n, HIT[n.kind] || 20, { id: n.id, i: null });
+          pts.forEach((p, i) =>
+            test(p, 20, {
+              id: n.id,
+              i: pts.length > 1 ? i : null,
+            }),
+          );
+          if (pts.length > 1)
+            test(n, 12, {
+              id: n.id,
+              i: null,
+            });
+        } else if (shown(n))
+          test(n, HIT[n.kind] || 20, {
+            id: n.id,
+            i: null,
+          });
       }
       return best;
     }
@@ -3246,22 +3918,31 @@ window.LGDistrictWin = (() => {
         return;
       }
       if (h.gid) {
-        S.pop = { gid: h.gid };
+        S.pop = {
+          gid: h.gid,
+        };
         renderPop();
         return;
       }
       if (h.mark != null) {
-        S.pop = { mark: h.mark };
+        S.pop = {
+          mark: h.mark,
+        };
         renderPop();
         return;
       }
       if (h.res != null) {
-        S.pop = { res: h.res };
+        S.pop = {
+          res: h.res,
+        };
         renderPop();
         return;
       }
       if (h.id && S.N.get(h.id) && S.N.get(h.id).kind === "town" && !S.guide) {
-        S.pop = { id: h.id, town: true };
+        S.pop = {
+          id: h.id,
+          town: true,
+        };
         renderPop();
         return;
       }
@@ -3289,7 +3970,15 @@ window.LGDistrictWin = (() => {
       if (n.kind === "lair") return distLvl() + 3;
       if (n.kind === "elite") return distLvl() + 2;
       if (n.escort) return distLvl() + 2;
-      return Math.max(1, distLvl() + { weak: -1, mid: 0, strong: 1 }[n.tier]);
+      return Math.max(
+        1,
+        distLvl() +
+          {
+            weak: -1,
+            mid: 0,
+            strong: 1,
+          }[n.tier],
+      );
     }
     const heroLvl = () => (S.heroLvl != null ? S.heroLvl : distLvl());
     function lvlCol(l) {
@@ -3314,34 +4003,80 @@ window.LGDistrictWin = (() => {
 
     const UNITS = {
       meadow: [
-        ["Волчонок", "Полевая крыса", "Шакал"],
-        ["Волк", "Кабан", "Разбойник"],
-        ["Матёрый волк", "Секач", "Атаман"],
+        [
+          "Волчонок",
+          "Полевая крыса",
+          "Шакал",
+        ],
+        [
+          "Волк",
+          "Кабан",
+          "Разбойник",
+        ],
+        [
+          "Матёрый волк",
+          "Секач",
+          "Атаман",
+        ],
       ],
       forest: [
-        ["Лесной паук", "Кикимора", "Барсук"],
-        ["Лешак", "Паук-ткач", "Вепрь"],
-        ["Древень", "Паучиха", "Медведь"],
+        [
+          "Лесной паук",
+          "Кикимора",
+          "Барсук",
+        ],
+        [
+          "Лешак",
+          "Паук-ткач",
+          "Вепрь",
+        ],
+        [
+          "Древень",
+          "Паучиха",
+          "Медведь",
+        ],
       ],
       ice: [
-        ["Снежная лиса", "Ледяной дух", "Песец"],
-        ["Ледяной волк", "Йети", "Мертвец"],
-        ["Снежный тролль", "Великан", "Белый медведь"],
+        [
+          "Снежная лиса",
+          "Ледяной дух",
+          "Песец",
+        ],
+        [
+          "Ледяной волк",
+          "Йети",
+          "Мертвец",
+        ],
+        [
+          "Снежный тролль",
+          "Великан",
+          "Белый медведь",
+        ],
       ],
     };
 
     function squadOf(n, i) {
       {
         const P_ = S.P.get(n.id);
-        if (P_ && P_.stack) return P_.stack.squad.map((q) => [monName(q.mon), q.n]);
+        if (P_ && P_.stack)
+          return P_.stack.squad.map((q) => [
+            monName(q.mon),
+            q.n,
+          ]);
       }
       const t = tierOf(n),
         u = UNITS[S.d.biome] || UNITS.meadow,
         r = WL.rng(WL.hash(`sq:${n.id}:${i}`));
       if (n.kind === "elite")
         return [
-          [ELITE[S.d.biome] || "Элитный", 1],
-          [u[2][Math.floor(r() * 3)], 2],
+          [
+            ELITE[S.d.biome] || "Элитный",
+            1,
+          ],
+          [
+            u[2][Math.floor(r() * 3)],
+            2,
+          ],
         ];
       const lo = t === "weak" ? 0 : t === "mid" ? 1 : 2,
         cnt =
@@ -3356,7 +4091,9 @@ window.LGDistrictWin = (() => {
           nm = u[tier][Math.floor(r() * 3)];
         m.set(nm, (m.get(nm) || 0) + 1);
       }
-      return [...m];
+      return [
+        ...m,
+      ];
     }
     const forGroup = (n) =>
       n.kind === "elite"
@@ -3369,7 +4106,10 @@ window.LGDistrictWin = (() => {
               strong: "по силам группе из 4-5",
             }[n.tier];
     function openPop(id, i) {
-      S.pop = { id, i };
+      S.pop = {
+        id,
+        i,
+      };
       S.sel = id;
       S.selFlock = i;
       drawMarks();
@@ -3677,7 +4417,10 @@ window.LGDistrictWin = (() => {
         return;
       }
       if (a === "medit") {
-        S.pop = { medit: pop.mark, ic: S.marks[pop.mark].ic };
+        S.pop = {
+          medit: pop.mark,
+          ic: S.marks[pop.mark].ic,
+        };
         renderPop();
         return;
       }
@@ -3687,10 +4430,24 @@ window.LGDistrictWin = (() => {
         const r = pop.mnew
           ? RL.markAdd(
               S.marks,
-              { x: pop.mnew.x, y: pop.mnew.y, ic: pop.ic, name: nm, by: me.leader },
+              {
+                x: pop.mnew.x,
+                y: pop.mnew.y,
+                ic: pop.ic,
+                name: nm,
+                by: me.leader,
+              },
               role(),
             )
-          : RL.markEdit(S.marks, pop.medit, { ic: pop.ic, name: nm }, role());
+          : RL.markEdit(
+              S.marks,
+              pop.medit,
+              {
+                ic: pop.ic,
+                name: nm,
+              },
+              role(),
+            );
         if (!r.ok) {
           toast(r.error, true);
           return;
@@ -3729,10 +4486,16 @@ window.LGDistrictWin = (() => {
           renderPop();
           return;
         }
-        const q = go(me, { x: r.x, y: r.y });
+        const q = go(me, {
+          x: r.x,
+          y: r.y,
+        });
         if (q === true) {
           me.gather = i;
-          S.flag = { x: r.x, y: r.y };
+          S.flag = {
+            x: r.x,
+            y: r.y,
+          };
           drawFlag();
           toast("Группа идёт к месту сбора - соберёт сама");
         } else toast(q === "blocked" ? "Туда не пройти: путь закрыт" : q, true);
@@ -3755,10 +4518,22 @@ window.LGDistrictWin = (() => {
         closePop();
         if (!w) return;
         const p = wPos(w),
-          t = w.state !== "walk" && w.at ? { ...S.N.get(w.at), id: w.at } : { x: p.x, y: p.y };
+          t =
+            w.state !== "walk" && w.at
+              ? {
+                  ...S.N.get(w.at),
+                  id: w.at,
+                }
+              : {
+                  x: p.x,
+                  y: p.y,
+                };
         const r = go(me, t);
         if (r === true) {
-          S.flag = { x: t.x, y: t.y };
+          S.flag = {
+            x: t.x,
+            y: t.y,
+          };
           drawFlag();
           if (a === "gatk") {
             me.hunt = w.id;
@@ -3783,9 +4558,17 @@ window.LGDistrictWin = (() => {
       if (a === "come") {
         const p = popAnchor();
         closePop();
-        const r = pop.town ? walkTo(pop.id) : go(me, { x: p.x, y: p.y });
+        const r = pop.town
+          ? walkTo(pop.id)
+          : go(me, {
+              x: p.x,
+              y: p.y,
+            });
         if (r === true) {
-          S.flag = { x: p.x, y: p.y };
+          S.flag = {
+            x: p.x,
+            y: p.y,
+          };
           drawFlag();
         } else if (r) toast(r === "blocked" ? "Туда не пройти: путь закрыт" : r, true);
         renderSide();
@@ -3799,7 +4582,10 @@ window.LGDistrictWin = (() => {
           flockClick(pop.id, pop.i);
           return;
         }
-        me.pend = { id: pop.id, i: pop.i };
+        me.pend = {
+          id: pop.id,
+          i: pop.i,
+        };
         S.selFlock = pop.i;
         walkTo(pop.id);
         if (me.state !== "walk") me.pend = null;
@@ -3842,7 +4628,10 @@ window.LGDistrictWin = (() => {
       if (e.target.closest(".ctl, .mm, .hint, .pop")) return;
       if (e.button === 2) return;
       vp.setPointerCapture(e.pointerId);
-      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      ptrs.set(e.pointerId, {
+        x: e.clientX,
+        y: e.clientY,
+      });
       if (ptrs.size === 1)
         drag = {
           x: e.clientX,
@@ -3853,8 +4642,13 @@ window.LGDistrictWin = (() => {
           tgt: e.target.closest && e.target.closest("[data-id]"),
         };
       else if (ptrs.size === 2) {
-        const [a, b] = [...ptrs.values()];
-        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: C.z };
+        const [a, b] = [
+          ...ptrs.values(),
+        ];
+        pinch = {
+          d: Math.hypot(a.x - b.x, a.y - b.y),
+          z: C.z,
+        };
         if (drag) drag.moved = true;
       }
     });
@@ -3937,10 +4731,15 @@ window.LGDistrictWin = (() => {
     });
     vp.addEventListener("pointermove", (e) => {
       if (!ptrs.has(e.pointerId)) return;
-      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      ptrs.set(e.pointerId, {
+        x: e.clientX,
+        y: e.clientY,
+      });
       const r = vp.getBoundingClientRect();
       if (pinch && ptrs.size >= 2) {
-        const [a, b] = [...ptrs.values()],
+        const [a, b] = [
+            ...ptrs.values(),
+          ],
           d = Math.hypot(a.x - b.x, a.y - b.y);
         zoomAt((pinch.z * d) / pinch.d / C.z, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
       } else if (drag) {
@@ -3996,7 +4795,9 @@ window.LGDistrictWin = (() => {
         zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top);
         drawFlag();
       },
-      { passive: false },
+      {
+        passive: false,
+      },
     );
     $("zin").onclick = () => zoomAt(1.35, vpW() / 2, vpH() / 2, true);
     $("zout").onclick = () => zoomAt(1 / 1.35, vpW() / 2, vpH() / 2, true);
@@ -4164,7 +4965,10 @@ window.LGDistrictWin = (() => {
           }
         }
         if (d == null) {
-          const r = gridRoute(wPos(me), n, live, { target: id, start: me.at });
+          const r = gridRoute(wPos(me), n, live, {
+            target: id,
+            start: me.at,
+          });
           if (r) d = r.d;
         }
         if (d != null)
@@ -4188,13 +4992,15 @@ window.LGDistrictWin = (() => {
         n += S.squadN;
         who.push(`ещё бойцы гильдии (${S.squadN})`);
       }
-      return { n, who };
+      return {
+        n,
+        who,
+      };
     }
     const packsLeft = () =>
-      [...S.P.values()].reduce(
-        (t, p) => t + p.fl.filter((f) => F.stateOf(f, S.now).alive).length,
-        0,
-      );
+      [
+        ...S.P.values(),
+      ].reduce((t, p) => t + p.fl.filter((f) => F.stateOf(f, S.now).alive).length, 0);
     function lairCard(here) {
       if (!bossLive())
         return `<p>Босса нет: ${S.owner === "ours" ? "земля наша" : `земля гильдии «${GUILD.enemy.n}»`}. Землю бросят - босс вернётся через срок.</p><p class="mute">Чужую землю берут осадой города (р. 20), а не через логово.</p>`;
@@ -4202,7 +5008,11 @@ window.LGDistrictWin = (() => {
         { n, who } = atLair();
       const esc_ = S.A.get(S.lair.id)
         .filter((id) => S.P.has(id))
-        .map((id) => ({ id, p: S.P.get(id), ps: pst(id) }));
+        .map((id) => ({
+          id,
+          p: S.P.get(id),
+          ps: pst(id),
+        }));
       const alive = esc_.filter((x) => !x.ps.passable);
       let h = `<p>Босс «${esc(S.bossName)}» рассчитан на <b>${need}</b> бойцов (★${S.d.star}).</p>
         <div class="row"><b>Сбор у логова: ${n} из ${need}</b></div><div class="bar boss"><i style="--w:${Math.min(1, n / need).toFixed(3)}"></i></div>
@@ -4255,16 +5065,43 @@ window.LGDistrictWin = (() => {
         <div class="mute">Обычный переход 70-80 единиц - ${(S.secPer100 * 0.75).toFixed(1).replace(".", ",")} с.</div>
         <div class="row"><span>Уровень героев группы</span><button class="gl-mini" data-act="hl" data-v="-1">−</button><span class="num">${heroLvl()}</span><button class="gl-mini" data-act="hl" data-v="1">+</button></div>
         <div class="mute">Цвет плашек уровня: зелёный - легко (ниже на 1+), жёлтый - вровень, красный - тяжело (выше на 2+). Округ - ур. ${distLvl()}.</div>
-        <div class="row"><span>Поле медленнее дороги</span>${[1, 1.5, 2].map((v) => `<button class="gl-mini ${S.fieldMul === v ? "on" : ""}" data-act="fm" data-v="${v}">×${String(v).replace(".", ",")}</button>`).join("")}</div>
+        <div class="row"><span>Поле медленнее дороги</span>${[
+          1,
+          1.5,
+          2,
+        ]
+          .map(
+            (v) =>
+              `<button class="gl-mini ${S.fieldMul === v ? "on" : ""}" data-act="fm" data-v="${v}">×${String(v).replace(".", ",")}</button>`,
+          )
+          .join("")}</div>
         <div class="mute">Решение 22.11: поле медленнее; по умолчанию ×1,5 (черновое число).</div>
         <div class="row"><span>Ходьба и бой</span><button class="gl-mini ${S.walkMul === 1 ? "on" : ""}" data-act="wm" data-v="1">×1</button><button class="gl-mini ${S.walkMul === 5 ? "on" : ""}" data-act="wm" data-v="5">×5</button></div>
-        <div class="row"><span>Время возврата</span>${[1, 60, 600].map((v) => `<button class="gl-mini ${S.timeMul === v ? "on" : ""}" data-act="tm" data-v="${v}">×${v}</button>`).join("")}</div>
+        <div class="row"><span>Время возврата</span>${[
+          1,
+          60,
+          600,
+        ]
+          .map(
+            (v) =>
+              `<button class="gl-mini ${S.timeMul === v ? "on" : ""}" data-act="tm" data-v="${v}">×${v}</button>`,
+          )
+          .join("")}</div>
         <div class="row"><span>Моя роль</span><button class="gl-mini ${S.lead ? "on" : ""}" data-act="lead" data-v="1">руководство</button><button class="gl-mini ${!S.lead ? "on" : ""}" data-act="lead" data-v="0">игрок</button></div>
         <div class="mute">Метки (ПКМ по клетке) ставят и меняют только глава и руководство гильдии.</div>
         <div class="row"><span>Земля</span>${[
-          ["none", "ничья"],
-          ["ours", "наша"],
-          ["enemy", "чужая"],
+          [
+            "none",
+            "ничья",
+          ],
+          [
+            "ours",
+            "наша",
+          ],
+          [
+            "enemy",
+            "чужая",
+          ],
         ]
           .map(
             ([v, t]) =>
@@ -4380,7 +5217,14 @@ window.LGDistrictWin = (() => {
         if (ps.passable) t.textContent = mmss(ps.backIn);
       }
       const key =
-        me.state + me.at + S.fights.size + [...S.fights.values()].map((f) => f.ws.length).join();
+        me.state +
+        me.at +
+        S.fights.size +
+        [
+          ...S.fights.values(),
+        ]
+          .map((f) => f.ws.length)
+          .join();
       if (S.stateKey !== key) {
         S.stateKey = key;
         renderSide();
@@ -4391,7 +5235,12 @@ window.LGDistrictWin = (() => {
       const groups = S.W.filter((w) => w.guild === "ours" && w.state === "idle" && w.at);
       const taken = new Map(),
         plan = [],
-        cols = ["#ffcf4a", "#3d7be0", "#2fae6a", "#e07a3d"];
+        cols = [
+          "#ffcf4a",
+          "#3d7be0",
+          "#2fae6a",
+          "#e07a3d",
+        ];
       groups.forEach((w, k) => {
         const t = nearestFree(w, taken);
         if (!t) return;
@@ -4422,7 +5271,17 @@ window.LGDistrictWin = (() => {
       if (!S.plan) return;
       for (const a of S.plan) {
         const n = S.N.get(a.target);
-        go(a.w, { x: n.x, y: n.y, id: a.target }, { autoFight: !a.w.mine });
+        go(
+          a.w,
+          {
+            x: n.x,
+            y: n.y,
+            id: a.target,
+          },
+          {
+            autoFight: !a.w.mine,
+          },
+        );
       }
       S.plan = null;
       drawPlan();
@@ -4435,7 +5294,11 @@ window.LGDistrictWin = (() => {
         bl = null;
       for (const w of S.W) {
         if (w.guild !== "ours" || w.at === S.lair.id || w.state === "fight") continue;
-        const r = go(w, { x: S.lair.x, y: S.lair.y, id: S.lair.id });
+        const r = go(w, {
+          x: S.lair.x,
+          y: S.lair.y,
+          id: S.lair.id,
+        });
         if (r === true) sent++;
         else if (r === "blocked" && !bl && w.at) bl = blockersOf(w.at, S.lair.id);
       }
@@ -4487,7 +5350,11 @@ window.LGDistrictWin = (() => {
         dlg(
           "Земля взята!",
           `<p>Босс «${esc(S.bossName)}» побеждён. Округ - гильдии «${GUILD.ours.n}», город ${esc(S.d.town)} освобождён.</p><p class="mute">Теперь стаи возвращаются через 20 минут. Заглушка: в игре - шаг 3.6.6.</p>`,
-          [{ t: "Ура" }],
+          [
+            {
+              t: "Ура",
+            },
+          ],
         );
       } else
         toast(`Отряд не выстоял${ea ? ` (стай свиты: ${ea})` : ""}. Босс восстановился.`, true);
@@ -4736,7 +5603,9 @@ window.LGDistrictWin = (() => {
 
     function standNear(n, from) {
       const { D } = dijkstra(from || me.at, liveSet());
-      return [...S.P.keys()]
+      return [
+        ...S.P.keys(),
+      ]
         .filter(
           (id) =>
             D.has(id) &&
@@ -4770,7 +5639,11 @@ window.LGDistrictWin = (() => {
             if (d > 160 && d < 300) cand.push(p);
           }
       const live = liveSet();
-      const t = cand.find((p) => gridRoute(me, p, live, { start: me.at }));
+      const t = cand.find((p) =>
+        gridRoute(me, p, live, {
+          start: me.at,
+        }),
+      );
       if (t) {
         go(me, t);
         S.flag = t;
@@ -4781,10 +5654,19 @@ window.LGDistrictWin = (() => {
       renderSide();
       if (t)
         showSpots([
-          { x: me.x, y: me.y },
+          {
+            x: me.x,
+            y: me.y,
+          },
           t,
-          { x: me.x + 60, y: me.y + 60 },
-          { x: me.x - 60, y: me.y - 60 },
+          {
+            x: me.x + 60,
+            y: me.y + 60,
+          },
+          {
+            x: me.x - 60,
+            y: me.y - 60,
+          },
         ]);
       else centerOn(me, Z(0.8));
     } else if (st === "blocked") {
@@ -4816,7 +5698,11 @@ window.LGDistrictWin = (() => {
         .slice(1);
       for (const i of others) {
         const P_ = S.P.get(id);
-        P_.fl[i] = { ...P_.fl[i], alive: false, back: S.now + 25 * MIN };
+        P_.fl[i] = {
+          ...P_.fl[i],
+          alive: false,
+          back: S.now + 25 * MIN,
+        };
       }
       putAt(me, id);
       S.sel = id;
@@ -4835,7 +5721,11 @@ window.LGDistrictWin = (() => {
         if (i === 0) attack(en, id, 0);
         else {
           const P_ = S.P.get(id);
-          P_.fl[i] = { ...P_.fl[i], alive: false, back: S.now + 30 * MIN };
+          P_.fl[i] = {
+            ...P_.fl[i],
+            alive: false,
+            back: S.now + 30 * MIN,
+          };
         }
       });
       for (const fi of S.fights.values()) fi.dur = 600;
@@ -4881,12 +5771,20 @@ window.LGDistrictWin = (() => {
       if (ps.length) {
         const cx = ps.reduce((s, n) => s + n.x, 0) / ps.length,
           cy = ps.reduce((s, n) => s + n.y, 0) / ps.length;
-        centerOn({ x: cx, y: cy }, Z(0.7));
+        centerOn(
+          {
+            x: cx,
+            y: cy,
+          },
+          Z(0.7),
+        );
       }
       drawMarks();
       renderSide();
     } else if (st === "pop" || st === "hover" || st === "levels") {
-      const id = [...S.P.values()]
+      const id = [
+        ...S.P.values(),
+      ]
         .filter((p) => p.fl.length >= 1 && pst(p.id).free === p.fl.length && !S.N.get(p.id).escort)
         .map((p) => p.id)
         .sort((a, b) => dist(S.N.get(a), me) - dist(S.N.get(b), me))[0];
@@ -4896,12 +5794,19 @@ window.LGDistrictWin = (() => {
       for (const fi of S.fights.values()) fi.dur = 600;
       const n = S.N.get(id);
       centerOn(
-        st === "levels" ? me : { x: (n.x + me.x) / 2, y: (n.y + me.y) / 2 },
+        st === "levels"
+          ? me
+          : {
+              x: (n.x + me.x) / 2,
+              y: (n.y + me.y) / 2,
+            },
         Z(st === "levels" ? 0.75 : 1.1),
       );
       sim(0.5);
       if (st === "pop") {
-        const id2 = [...S.P.keys()]
+        const id2 = [
+          ...S.P.keys(),
+        ]
           .filter((k) => k !== id && pst(k).free)
           .sort((a, b) => dist(S.N.get(a), me) - dist(S.N.get(b), me))[0];
         openPop(id2, 0);
@@ -4917,17 +5822,26 @@ window.LGDistrictWin = (() => {
         vp.appendChild(tip);
       }
     } else if (st === "lines") {
-      const t = { x: me.x + G.cell * 3, y: me.y - G.cell * 2 };
+      const t = {
+        x: me.x + G.cell * 3,
+        y: me.y - G.cell * 2,
+      };
       go(me, t);
       const g2 = S.W.find((w) => w.id === "g2"),
         en = S.W.find((w) => w.id === "en");
       en.ai = false;
-      go(g2, { x: me.pts[me.pts.length - 1].x + G.cell, y: me.pts[me.pts.length - 1].y });
+      go(g2, {
+        x: me.pts[me.pts.length - 1].x + G.cell,
+        y: me.pts[me.pts.length - 1].y,
+      });
       putAt(en, S.gate.id);
       en.x += G.cell * 6;
       en.y += G.cell * 4;
       en.at = null;
-      go(en, { x: me.pts[me.pts.length - 1].x, y: me.pts[me.pts.length - 1].y + G.cell });
+      go(en, {
+        x: me.pts[me.pts.length - 1].x,
+        y: me.pts[me.pts.length - 1].y + G.cell,
+      });
       S.walkMul = 0.0001;
       drawRoute();
       centerOn(me, Z(0.8));
@@ -4939,7 +5853,15 @@ window.LGDistrictWin = (() => {
       sim(pathLeft(me) / speed() + 0.5);
       centerOn(ex, Z(1));
     } else if (st === "crowd") {
-      const nm = ["Ярополк", "Ведана", "Kot_Bayun", "Горыня", "Lada_TV", "Ворон_12", "Молчун"];
+      const nm = [
+        "Ярополк",
+        "Ведана",
+        "Kot_Bayun",
+        "Горыня",
+        "Lada_TV",
+        "Ворон_12",
+        "Молчун",
+      ];
       nm.forEach((ld, k) =>
         mkW({
           id: "x" + k,
@@ -4952,7 +5874,13 @@ window.LGDistrictWin = (() => {
         }),
       );
       S.marks.push(
-        { x: me.x + G.cell * 4, y: me.y - G.cell * 2, ic: "flag", name: "Сбор", by: "Lievkaz" },
+        {
+          x: me.x + G.cell * 4,
+          y: me.y - G.cell * 2,
+          ic: "flag",
+          name: "Сбор",
+          by: "Lievkaz",
+        },
         {
           x: me.x - G.cell * 5,
           y: me.y + G.cell * 3,
@@ -4976,10 +5904,18 @@ window.LGDistrictWin = (() => {
         by: "Lievkaz",
       });
       drawMarkLayer();
-      S.pop = { mnew: { x: tc.x, y: tc.y }, ic: "flag" };
+      S.pop = {
+        mnew: {
+          x: tc.x,
+          y: tc.y,
+        },
+        ic: "flag",
+      };
       renderPop();
     } else if (st === "rmb") {
-      const P_ = [...S.P.values()]
+      const P_ = [
+          ...S.P.values(),
+        ]
           .filter((p) => !S.N.get(p.id).escort && F.stateOf(p.fl[0], S.now).alive && !p.fl[0].busy)
           .sort((a, b) => dist(S.N.get(a.id), me) - dist(S.N.get(b.id), me))[0],
         fp = flockPts(S.N.get(P_.id))[0];
@@ -5016,7 +5952,12 @@ window.LGDistrictWin = (() => {
           const d = S.d;
           ok(
             S.P.size > 10,
-            `${d.id}: стоянок ${S.P.size}, стай ${[...S.P.values()].reduce((s, p) => s + p.fl.length, 0)}, сетка ${G.w}×${G.h} (${G.real ? "генератор" : "временная"})`,
+            `${d.id}: стоянок ${S.P.size}, стай ${[
+              ...S.P.values(),
+            ].reduce(
+              (s, p) => s + p.fl.length,
+              0,
+            )}, сетка ${G.w}×${G.h} (${G.real ? "генератор" : "временная"})`,
           );
           walkTo(S.lair.id);
           ok(me.state === "walk", `${d.id}: к логову можно дойти полем (стаи обходят, 22.11)`);
@@ -5031,7 +5972,9 @@ window.LGDistrictWin = (() => {
                 G.rows[j][k] === "=" &&
                 !gladeAt(k, j) &&
                 dist(cellPt(k, j), me) > 120 &&
-                gridRoute(me, cellPt(k, j), liveSet(), { start: me.at })
+                gridRoute(me, cellPt(k, j), liveSet(), {
+                  start: me.at,
+                })
               )
                 gp = cellPt(k, j);
           ok(!!gp, `${d.id}: есть свободный квадрат`);
@@ -5043,7 +5986,9 @@ window.LGDistrictWin = (() => {
           }
 
           {
-            const st = [...S.P.keys()]
+            const st = [
+              ...S.P.keys(),
+            ]
               .map((id) => S.N.get(id))
               .find(
                 (n) =>
@@ -5058,7 +6003,10 @@ window.LGDistrictWin = (() => {
             if (st) {
               closePop();
               const before = me.state;
-              clickGround({ x: st.x, y: st.y });
+              clickGround({
+                x: st.x,
+                y: st.y,
+              });
               const cc = cellOf(st);
               ok(
                 !S.pop && me.state === "walk",
@@ -5067,7 +6015,10 @@ window.LGDistrictWin = (() => {
               sim(pathLeft(me) / speed() + 0.5);
               closePop();
               const fp = flockPts(st)[0];
-              clickGround({ x: fp.x, y: fp.y });
+              clickGround({
+                x: fp.x,
+                y: fp.y,
+              });
               ok(
                 !!S.pop && S.pop.id === st.id && me.state !== "walk",
                 `${d.id}: клетка стаи - окно стаи, не идём`,
@@ -5081,8 +6032,13 @@ window.LGDistrictWin = (() => {
           if (me.state !== "walk") {
             const tn = S.N.get(t),
               live = liveSet(),
-              soft = gridRoute(wPos(me), tn, live, { soft: true, target: t }),
-              free = gridRoute(wPos(me), tn, new Set(), { target: t });
+              soft = gridRoute(wPos(me), tn, live, {
+                soft: true,
+                target: t,
+              }),
+              free = gridRoute(wPos(me), tn, new Set(), {
+                target: t,
+              });
             log.push(
               `  отладка: мягкий путь через ${soft ? soft.through.join(",") : "нет"}; без стай ${free ? "есть" : "нет"}; клетка ${JSON.stringify(cellOf(me))} ${JSON.stringify(nearPass(me))}`,
             );
@@ -5133,16 +6089,24 @@ window.LGDistrictWin = (() => {
           ok(S.plan.length > 0, `${d.id}: разойтись - ${S.plan.length}`);
           sendPlan();
           sim(40);
-          const before = [...S.P.keys()].reduce((x, id) => x + pst(id).alive, 0);
+          const before = [
+            ...S.P.keys(),
+          ].reduce((x, id) => x + pst(id).alive, 0);
           S.timeMul = 600;
           sim(8);
           S.timeMul = 1;
-          const after = [...S.P.keys()].reduce((x, id) => x + pst(id).alive, 0);
+          const after = [
+            ...S.P.keys(),
+          ].reduce((x, id) => x + pst(id).alive, 0);
           ok(after > before, `${d.id}: время ×600 - живых стай было ${before}, стало ${after}`);
           S.guide = false;
         }
         load(0);
-        for (const v of ["ours", "enemy", "none"]) {
+        for (const v of [
+          "ours",
+          "enemy",
+          "none",
+        ]) {
           S.owner = v;
           header();
           renderSide();
@@ -5179,7 +6143,10 @@ window.LGDistrictWin = (() => {
             !hitAt(sx, sy) &&
             !(gladeAt(c.i, c.j) && S.P.has(gladeAt(c.i, c.j)))
           )
-            cl = { sx, sy };
+            cl = {
+              sx,
+              sy,
+            };
         }
         ok(!!cl, "есть свободная клетка в 45 px от ворот");
         if (cl) {
@@ -5206,7 +6173,9 @@ window.LGDistrictWin = (() => {
         }
 
         load(0);
-        const sn = [...S.P.values()].find(
+        const sn = [
+            ...S.P.values(),
+          ].find(
             (p) => p.fl.length >= 1 && pst(p.id).free === p.fl.length && !S.N.get(p.id).escort,
           ),
           snode = S.N.get(sn.id);
@@ -5227,7 +6196,9 @@ window.LGDistrictWin = (() => {
 
         load(0);
         {
-          const sn2 = [...S.P.values()]
+          const sn2 = [
+              ...S.P.values(),
+            ]
               .filter(
                 (p) =>
                   p.fl.length >= 1 &&
@@ -5272,12 +6243,22 @@ window.LGDistrictWin = (() => {
           closePop();
           ok(
             HOST.querySelectorAll("#dm-marks [data-f] text").length >=
-              [...S.P.values()].reduce((t, p) => t + p.fl.length, 0),
+              [
+                ...S.P.values(),
+              ].reduce((t, p) => t + p.fl.length, 0),
             "у каждой стаи - плашка уровня",
           );
         }
 
-        for (const kind of ["gate", "exit", "way", "cross", "town", "tract", "spot"]) {
+        for (const kind of [
+          "gate",
+          "exit",
+          "way",
+          "cross",
+          "town",
+          "tract",
+          "spot",
+        ]) {
           load(0);
           const nd = S.sch.nodes.find((n) => n.kind === kind);
           if (!nd) continue;
@@ -5373,7 +6354,14 @@ window.LGDistrictWin = (() => {
         }
         load(0);
         {
-          const nm = ["a1", "a2", "a3", "a4", "a5", "a6"];
+          const nm = [
+            "a1",
+            "a2",
+            "a3",
+            "a4",
+            "a5",
+            "a6",
+          ];
           nm.forEach((ld, k) =>
             mkW({
               id: "y" + k,
@@ -5396,7 +6384,10 @@ window.LGDistrictWin = (() => {
         load(0);
         {
           const tc = cellPt(cellOf(me).i + 3, cellOf(me).j),
-            sp = (p) => [C.x + (p.x - S.B.x0) * K * C.z, C.y + (p.y - S.B.y0) * K * C.z];
+            sp = (p) => [
+              C.x + (p.x - S.B.x0) * K * C.z,
+              C.y + (p.y - S.B.y0) * K * C.z,
+            ];
           centerOn(tc, Z(1));
           cellMenu(...sp(tc));
           ok(
@@ -5442,12 +6433,22 @@ window.LGDistrictWin = (() => {
           closePop();
           const m = S.marks[0];
           centerOn(m, Z(1));
-          markAt(...sp({ x: m.x, y: m.y - 10 }));
+          markAt(
+            ...sp({
+              x: m.x,
+              y: m.y - 10,
+            }),
+          );
           ok(S.pop && S.pop.medit === 0, "ПКМ по метке - изменить");
           $("pop").querySelector('[data-pact="mdel"]').click();
           ok(S.marks.length === MARK_MAX - 1, "метка снята");
           const m2 = S.marks[0];
-          clickAt(...sp({ x: m2.x, y: m2.y - 10 }));
+          clickAt(
+            ...sp({
+              x: m2.x,
+              y: m2.y - 10,
+            }),
+          );
           ok(
             S.pop && S.pop.mark === 0 && /Идти к метке/.test($("pop").textContent),
             "клик по метке - окно «Идти к метке»",
@@ -5498,8 +6499,13 @@ window.LGDistrictWin = (() => {
 
         load(0);
         {
-          const sp = (p) => [C.x + (p.x - S.B.x0) * K * C.z, C.y + (p.y - S.B.y0) * K * C.z];
-          const P_ = [...S.P.values()].find(
+          const sp = (p) => [
+            C.x + (p.x - S.B.x0) * K * C.z,
+            C.y + (p.y - S.B.y0) * K * C.z,
+          ];
+          const P_ = [
+              ...S.P.values(),
+            ].find(
               (p) => !S.N.get(p.id).escort && F.stateOf(p.fl[0], S.now).alive && !p.fl[0].busy,
             ),
             fp = flockPts(S.N.get(P_.id))[0];
@@ -5570,7 +6576,10 @@ window.LGDistrictWin = (() => {
         if (me.at === S.gate.id && !$("dlg").hidden) {
           ok(/Город/.test($("dlgb").textContent), "дошли до ворот - сразу окно города");
           closeDlg();
-          S.pop = { id: S.town.id, town: true };
+          S.pop = {
+            id: S.town.id,
+            town: true,
+          };
           renderPop();
           $("pop").querySelector('[data-pact="tenter"]').click();
           ok(
@@ -5593,7 +6602,9 @@ window.LGDistrictWin = (() => {
         load(0);
         {
           const g = S.W.find((w) => w.guild === "enemy");
-          S.pop = { gid: g.id };
+          S.pop = {
+            gid: g.id,
+          };
           renderPop();
           $("pop").querySelector('[data-pact="gatk"]').click();
           ok(
@@ -5641,7 +6652,15 @@ window.LGDistrictWin = (() => {
     const W = r.w,
       d = r.d,
       DG = DG_();
-    const sch = DG.generate({ W, id: d.id, ...(r.hand ? { hand: r.hand } : {}) });
+    const sch = DG.generate({
+      W,
+      id: d.id,
+      ...(r.hand
+        ? {
+            hand: r.hand,
+          }
+        : {}),
+    });
     if (!sch) return null;
     const nb = {};
     for (const [k, v] of Object.entries(d.nb || {})) nb[k] = v.name;
@@ -5654,7 +6673,14 @@ window.LGDistrictWin = (() => {
       .map((k) => {
         const x = W.territories.find((q) => q.id === k),
           c = x && DG.ringOf ? DG.ringOf(W, k) : null;
-        return x && c ? { id: k, name: x.name, biome: x.biome, contour: c } : null;
+        return x && c
+          ? {
+              id: k,
+              name: x.name,
+              biome: x.biome,
+              contour: c,
+            }
+          : null;
       })
       .filter(Boolean);
     return {
@@ -5678,7 +6704,12 @@ window.LGDistrictWin = (() => {
     for (const [k, v] of Object.entries(r.d.nb || {})) DATA.levels[k] = v.level;
     DATA.levels[r.d.id] = r.d.level;
     if (r.best) {
-      if (!DATA.best) DATA.best = { starWeights: r.best.starWeights, biomes: {}, monsters: {} };
+      if (!DATA.best)
+        DATA.best = {
+          starWeights: r.best.starWeights,
+          biomes: {},
+          monsters: {},
+        };
       Object.assign(DATA.best.biomes, r.best.biomes);
       Object.assign(DATA.best.monsters, r.best.monsters);
     }
@@ -5768,7 +6799,9 @@ window.LGDistrictWin = (() => {
       const man = await bakeMan();
       d.bake = bakeOf(man, d);
       const DATA = {
-        districts: [d],
+        districts: [
+          d,
+        ],
         W: r.w,
         levels: {},
         towns: {},
@@ -5815,5 +6848,11 @@ window.LGDistrictWin = (() => {
       c.close();
     }
   }
-  return { open, close, isOpen: () => !!CUR, _cur: () => CUR, _districtOf: districtOf };
+  return {
+    open,
+    close,
+    isOpen: () => !!CUR,
+    _cur: () => CUR,
+    _districtOf: districtOf,
+  };
 })();

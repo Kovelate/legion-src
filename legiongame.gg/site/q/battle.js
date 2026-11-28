@@ -3,7 +3,11 @@
     { INK, f1, O } = K;
 
   function wolf(x, y, s, o = {}) {
-    const c = o.c || ["#7a7488", "#5a5468", "#a8a2b4"],
+    const c = o.c || [
+        "#7a7488",
+        "#5a5468",
+        "#a8a2b4",
+      ],
       big = o.boss;
     return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(s)})">
       <g class="qb-idle" style="animation-duration:${(1.1 + (x % 7) / 10).toFixed(2)}s">
@@ -24,7 +28,17 @@
     return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(s)})"><g class="qb-idle">
       <path d="M-14 0 l4 -50 M14 0 l-4 -50" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M-14 0 l4 -50 M14 0 l-4 -50" stroke="#e8e2d0" stroke-width="5" stroke-linecap="round"/>
       <path d="M-22 -50 h44 l-6 -58 h-32 Z" fill="#2a2436" ${O(3)}/>
-      ${[0, 1, 2, 3].map((i) => `<path d="M-18 ${-58 - i * 12} q18 -6 36 0" stroke="#e8e2d0" stroke-width="5" fill="none" stroke-linecap="round"/>`).join("")}
+      ${[
+        0,
+        1,
+        2,
+        3,
+      ]
+        .map(
+          (i) =>
+            `<path d="M-18 ${-58 - i * 12} q18 -6 36 0" stroke="#e8e2d0" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+        )
+        .join("")}
       <path d="M0 -108 v58" stroke="#e8e2d0" stroke-width="5"/>
       <g class="qb-arm" style="transform-origin:-18px -100px"><path d="M-18 -100 l-30 20" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M-18 -100 l-30 20" stroke="#e8e2d0" stroke-width="5" stroke-linecap="round"/><path d="M-50 -78 l-46 -10" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M-50 -78 l-46 -10" stroke="#a8a2b4" stroke-width="5" stroke-linecap="round"/><path d="M-46 -86 v16" stroke="#7a5232" stroke-width="6"/></g>
       <path d="M18 -100 l20 26" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M18 -100 l20 26" stroke="#e8e2d0" stroke-width="5" stroke-linecap="round"/>
@@ -55,9 +69,21 @@
       <circle class="qb-eye" cx="-28" cy="-74" r="7" fill="#ffd34d"/><circle class="qb-eye" cx="4" cy="-76" r="7" fill="#ffd34d"/>
       <text x="0" y="-26" text-anchor="middle" font-family="Russo One, sans-serif" font-size="44" fill="#f6e7c8">?</text></g></g>`;
   }
-  const ART = { wolf, skeleton, bandit };
-  const SCALE = { wolf: 1, skeleton: 1.25, bandit: 1 },
-    TOP = { wolf: 96, skeleton: 160, bandit: 164 };
+  const ART = {
+    wolf,
+    skeleton,
+    bandit,
+  };
+  const SCALE = {
+      wolf: 1,
+      skeleton: 1.25,
+      bandit: 1,
+    },
+    TOP = {
+      wolf: 96,
+      skeleton: 160,
+      bandit: 164,
+    };
 
   let fromStyle = null;
   function styleArt() {
@@ -94,7 +120,12 @@
     if (hw) {
       const c0 = own && own.css;
       own = Object.assign({}, own || {}, hw);
-      own.css = [c0, hw.css].filter((x) => typeof x === "string" && x).join("\n");
+      own.css = [
+        c0,
+        hw.css,
+      ]
+        .filter((x) => typeof x === "string" && x)
+        .join("\n");
     }
 
     let dg = null;
@@ -114,9 +145,17 @@
     if (dg) {
       const css0 = (own && own.css) || "";
       own = Object.assign({}, own || {}, dg);
-      own.css = [css0, dg.css || ""].filter(Boolean).join("\n");
+      own.css = [
+        css0,
+        dg.css || "",
+      ]
+        .filter(Boolean)
+        .join("\n");
     }
-    return (fromStyle = { own: own || {}, base: base || {} });
+    return (fromStyle = {
+      own: own || {},
+      base: base || {},
+    });
   }
   const broken = new Set();
   const defOf = (type) => {
@@ -130,7 +169,12 @@
     if (d && typeof d.draw === "function" && !broken.has(type)) {
       try {
         const kk = k * (+d.scale || 1);
-        return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(kk * fx)} ${f1(kk)})">${d.draw({ boss: !!o.boss, seed: o.seed != null ? o.seed : Math.round(x * 7 + y) })}</g>`;
+        return `<g transform="translate(${f1(x)} ${f1(y)}) scale(${f1(kk * fx)} ${f1(kk)})">${d.draw(
+          {
+            boss: !!o.boss,
+            seed: o.seed != null ? o.seed : Math.round(x * 7 + y),
+          },
+        )}</g>`;
       } catch (e) {
         broken.add(type);
         console.error(`[бой] рисунок врага «${type}» с ошибкой, рисую запасной:`, e);
@@ -140,21 +184,61 @@
     return o.flip ? `<g transform="translate(${f1(2 * x)} 0) scale(-1 1)">${g0}</g>` : g0;
   }
 
-  const ATK_DEF = { shield: "lunge", duck: "leap", scatter: "wave" };
+  const ATK_DEF = {
+    shield: "lunge",
+    duck: "leap",
+    scatter: "wave",
+  };
   const ATK_PACK = {
-    wolf: { shield: "lunge", duck: "leap", scatter: "wave" },
-    skeleton: { shield: "lunge", duck: "throw", scatter: "wave" },
-    bandit: { shield: "lunge", duck: "throw", scatter: "burst" },
-    boar: { shield: "charge", duck: "leap", scatter: "charge" },
-    drowner: { shield: "lunge", duck: "spit", scatter: "wave" },
-    spider: { shield: "lunge", duck: "leap", scatter: "spit" },
-    bat: { shield: "swoop", duck: "swoop", scatter: "swoop" },
+    wolf: {
+      shield: "lunge",
+      duck: "leap",
+      scatter: "wave",
+    },
+    skeleton: {
+      shield: "lunge",
+      duck: "throw",
+      scatter: "wave",
+    },
+    bandit: {
+      shield: "lunge",
+      duck: "throw",
+      scatter: "burst",
+    },
+    boar: {
+      shield: "charge",
+      duck: "leap",
+      scatter: "charge",
+    },
+    drowner: {
+      shield: "lunge",
+      duck: "spit",
+      scatter: "wave",
+    },
+    spider: {
+      shield: "lunge",
+      duck: "leap",
+      scatter: "spit",
+    },
+    bat: {
+      shield: "swoop",
+      duck: "swoop",
+      scatter: "swoop",
+    },
   };
   const MISSILE = {
-    skeleton: { emoji: "💀" },
-    bandit: { emoji: "🔪" },
-    drowner: { blob: "#6a7a3a" },
-    spider: { blob: "#7dff6a" },
+    skeleton: {
+      emoji: "💀",
+    },
+    bandit: {
+      emoji: "🔪",
+    },
+    drowner: {
+      blob: "#6a7a3a",
+    },
+    spider: {
+      blob: "#7dff6a",
+    },
   };
 
   function atk(type, kind, sig) {
@@ -169,17 +253,30 @@
           (ATK_PACK[type] || {})[kind] ||
           ATK_DEF[kind] ||
           "lunge",
-        missile: d.missileSig || sig.missile || d.missile || MISSILE[type] || { emoji: "💥" },
+        missile: d.missileSig ||
+          sig.missile ||
+          d.missile ||
+          MISSILE[type] || {
+            emoji: "💥",
+          },
       };
     return {
       move: own || (ATK_PACK[type] || {})[kind] || ATK_DEF[kind] || "lunge",
-      missile: d.missile || MISSILE[type] || { emoji: "💥" },
+      missile: d.missile ||
+        MISSILE[type] || {
+          emoji: "💥",
+        },
     };
   }
 
   const css = () => {
     const A2 = styleArt();
-    return [A2.base.css, A2.own.css].filter((x) => typeof x === "string").join("\n");
+    return [
+      A2.base.css,
+      A2.own.css,
+    ]
+      .filter((x) => typeof x === "string")
+      .join("\n");
   };
 
   const top = (type, boss) => {
@@ -190,7 +287,9 @@
   };
 
   const rank = (k, n, x0, dx, y0, y1, s0) =>
-    [...Array(n)].map((_, i) => {
+    [
+      ...Array(n),
+    ].map((_, i) => {
       const t = n > 1 ? i / (n - 1) : 0.5,
         y = y0 + (y1 - y0) * t;
       return {
@@ -199,12 +298,18 @@
         s: +(s0 + t * 0.16).toFixed(2),
       };
     });
-  const FRONT = [0, 1, 2, 3, 4].flatMap((k) =>
-    rank(k, 4, 900, 86, 806 + k * 5, 1014 + k * 5, 0.96),
-  );
+  const FRONT = [
+    0,
+    1,
+    2,
+    3,
+    4,
+  ].flatMap((k) => rank(k, 4, 900, 86, 806 + k * 5, 1014 + k * 5, 0.96));
 
   const spread = (y0, y1) =>
-    [...Array(30)].map((_, i) => {
+    [
+      ...Array(30),
+    ].map((_, i) => {
       const r = Math.floor(i / 5),
         c = i % 5,
         t = r / 5,
@@ -220,7 +325,9 @@
       };
     });
   const BACK = spread(812, 1000);
-  const LOAF = [...Array(10)].map((_, i) => ({
+  const LOAF = [
+    ...Array(10),
+  ].map((_, i) => ({
     x: 70 + ((i * 97) % 260),
     y: 865 + ((i * 53) % 135),
     s: 0.74 + ((i * 7) % 4) * 0.04,
@@ -228,43 +335,145 @@
   }));
 
   const FOE = [
-    { x: 1195, y: 920, s: 1.1 },
-    { x: 1440, y: 860, s: 1.02 },
-    { x: 1085, y: 770, s: 0.88 },
-    { x: 1310, y: 745, s: 0.86 },
-    { x: 1525, y: 720, s: 0.8 },
-    { x: 1190, y: 670, s: 0.7 },
+    {
+      x: 1195,
+      y: 920,
+      s: 1.1,
+    },
+    {
+      x: 1440,
+      y: 860,
+      s: 1.02,
+    },
+    {
+      x: 1085,
+      y: 770,
+      s: 0.88,
+    },
+    {
+      x: 1310,
+      y: 745,
+      s: 0.86,
+    },
+    {
+      x: 1525,
+      y: 720,
+      s: 0.8,
+    },
+    {
+      x: 1190,
+      y: 670,
+      s: 0.7,
+    },
   ];
 
-  const FOE_LAND = FOE.map((p) => ({ ...p }));
-  const BACK_LAND = BACK.map((p) => ({ ...p })),
-    LOAF_LAND = LOAF.map((p) => ({ ...p }));
+  const FOE_LAND = FOE.map((p) => ({
+    ...p,
+  }));
+  const BACK_LAND = BACK.map((p) => ({
+      ...p,
+    })),
+    LOAF_LAND = LOAF.map((p) => ({
+      ...p,
+    }));
   const BACK_RIVER = spread(818, 1002);
   const FOE_RIVER = [
-    { x: 1205, y: 950, s: 1.1 },
-    { x: 1465, y: 905, s: 1.02 },
-    { x: 1100, y: 845, s: 0.93 },
-    { x: 1335, y: 825, s: 0.9 },
-    { x: 1575, y: 815, s: 0.88 },
-    { x: 1700, y: 915, s: 0.98 },
+    {
+      x: 1205,
+      y: 950,
+      s: 1.1,
+    },
+    {
+      x: 1465,
+      y: 905,
+      s: 1.02,
+    },
+    {
+      x: 1100,
+      y: 845,
+      s: 0.93,
+    },
+    {
+      x: 1335,
+      y: 825,
+      s: 0.9,
+    },
+    {
+      x: 1575,
+      y: 815,
+      s: 0.88,
+    },
+    {
+      x: 1700,
+      y: 915,
+      s: 0.98,
+    },
   ];
 
   const FOE_LOW = [
-    { x: 1195, y: 950, s: 1 },
-    { x: 1430, y: 885, s: 0.94 },
-    { x: 1090, y: 850, s: 0.86 },
-    { x: 1320, y: 830, s: 0.84 },
-    { x: 1540, y: 815, s: 0.8 },
-    { x: 1215, y: 800, s: 0.76 },
+    {
+      x: 1195,
+      y: 950,
+      s: 1,
+    },
+    {
+      x: 1430,
+      y: 885,
+      s: 0.94,
+    },
+    {
+      x: 1090,
+      y: 850,
+      s: 0.86,
+    },
+    {
+      x: 1320,
+      y: 830,
+      s: 0.84,
+    },
+    {
+      x: 1540,
+      y: 815,
+      s: 0.8,
+    },
+    {
+      x: 1215,
+      y: 800,
+      s: 0.76,
+    },
   ];
 
   const FOE_MINE = [
-    { x: 1195, y: 950, s: 1 },
-    { x: 1405, y: 900, s: 0.94 },
-    { x: 1090, y: 860, s: 0.86 },
-    { x: 1290, y: 835, s: 0.84 },
-    { x: 1150, y: 790, s: 0.78 },
-    { x: 1295, y: 800, s: 0.76 },
+    {
+      x: 1195,
+      y: 950,
+      s: 1,
+    },
+    {
+      x: 1405,
+      y: 900,
+      s: 0.94,
+    },
+    {
+      x: 1090,
+      y: 860,
+      s: 0.86,
+    },
+    {
+      x: 1290,
+      y: 835,
+      s: 0.84,
+    },
+    {
+      x: 1150,
+      y: 790,
+      s: 0.78,
+    },
+    {
+      x: 1295,
+      y: 800,
+      s: 0.76,
+    },
   ];
   function foeTerrain(terrain) {
     let icon = "";
@@ -279,26 +488,40 @@
     const river = icon === "river",
       src = river && !low ? FOE_RIVER : FOE_LOW;
     (terrain === "Шахта" ? FOE_MINE : src).forEach((p, i) => {
-      FOE[i] = { ...p };
+      FOE[i] = {
+        ...p,
+      };
     });
 
     (river ? BACK_RIVER : BACK_LAND).forEach((p, i) => {
-      BACK[i] = { ...p };
+      BACK[i] = {
+        ...p,
+      };
     });
     LOAF_LAND.forEach((p, i) => {
-      LOAF[i] = { ...p, y: river ? Math.max(p.y, 812) : p.y };
+      LOAF[i] = {
+        ...p,
+        y: river ? Math.max(p.y, 812) : p.y,
+      };
     });
 
     const ok = window.QScene && window.QScene.standOk;
     if (ok)
-      for (const A of [BACK, LOAF])
+      for (const A of [
+        BACK,
+        LOAF,
+      ])
         A.forEach((p, i) => {
           if (ok(terrain, p.x, p.y, p.s)) return;
           for (let k = 1; k <= 40; k++) {
             const y = Math.min(1040, p.y + k * 8),
               x = p.x + Math.max(0, k * 8 - (1040 - p.y));
             if (ok(terrain, x, y, p.s)) {
-              A[i] = { ...p, x, y };
+              A[i] = {
+                ...p,
+                x,
+                y,
+              };
               return;
             }
           }
@@ -307,18 +530,64 @@
 
   let TWO = false;
   const FOE_TWO = [
-    { x: 1440, y: 838, s: 1, side: "R" },
-    { x: 480, y: 838, s: 1, flip: true, side: "L" },
-    { x: 1630, y: 775, s: 0.9, side: "R" },
-    { x: 290, y: 775, s: 0.9, flip: true, side: "L" },
-    { x: 1790, y: 722, s: 0.8, side: "R" },
-    { x: 130, y: 722, s: 0.8, flip: true, side: "L" },
+    {
+      x: 1440,
+      y: 838,
+      s: 1,
+      side: "R",
+    },
+    {
+      x: 480,
+      y: 838,
+      s: 1,
+      flip: true,
+      side: "L",
+    },
+    {
+      x: 1630,
+      y: 775,
+      s: 0.9,
+      side: "R",
+    },
+    {
+      x: 290,
+      y: 775,
+      s: 0.9,
+      flip: true,
+      side: "L",
+    },
+    {
+      x: 1790,
+      y: 722,
+      s: 0.8,
+      side: "R",
+    },
+    {
+      x: 130,
+      y: 722,
+      s: 0.8,
+      flip: true,
+      side: "L",
+    },
   ];
   const wing = (sd) => {
     const L = sd === "L",
-      xs = L ? [650, 738] : [1270, 1182];
-    return [0, 1].flatMap((k) =>
-      [...Array(5)].map((_, i) => {
+      xs = L
+        ? [
+            650,
+            738,
+          ]
+        : [
+            1270,
+            1182,
+          ];
+    return [
+      0,
+      1,
+    ].flatMap((k) =>
+      [
+        ...Array(5),
+      ].map((_, i) => {
         const t = i / 4;
         return {
           x: xs[k] + (L ? -1 : 1) * Math.round(t * 24),
@@ -331,7 +600,9 @@
   };
   const FRONT_L = wing("L"),
     FRONT_R = wing("R");
-  const BACK_TWO = [...Array(30)].map((_, i) => {
+  const BACK_TWO = [
+    ...Array(30),
+  ].map((_, i) => {
     const r = Math.floor(i / 5),
       c = i % 5,
       t = r / 5,
@@ -344,7 +615,9 @@
       flip: c < 2,
     };
   });
-  const LOAF_TWO = [...Array(10)].map((_, i) => ({
+  const LOAF_TWO = [
+    ...Array(10),
+  ].map((_, i) => ({
     x: 830 + ((i * 97) % 280),
     y: 1000 + ((i * 23) % 40),
     s: 0.74 + ((i * 7) % 4) * 0.04,
@@ -363,14 +636,26 @@
     if (b) return b;
     const k = boss ? 1.25 : 1,
       hpY = -(top(type, !!boss) + 34) * k;
-    b = { x0: -130 * k, x1: 130 * k, y0: hpY, y1: 8 * k };
+    b = {
+      x0: -130 * k,
+      x1: 130 * k,
+      y0: hpY,
+      y1: 8 * k,
+    };
     try {
       const NS = "http://www.w3.org/2000/svg",
         sv = document.createElementNS(NS, "svg");
       sv.setAttribute("width", "10");
       sv.setAttribute("height", "10");
       sv.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden";
-      sv.innerHTML = `<g>${foe(type, 0, 0, 1, { boss: !!boss, ...(seed != null ? { seed } : {}) })}</g>`;
+      sv.innerHTML = `<g>${foe(type, 0, 0, 1, {
+        boss: !!boss,
+        ...(seed != null
+          ? {
+              seed,
+            }
+          : {}),
+      })}</g>`;
       document.body.appendChild(sv);
       const r = sv.firstElementChild && sv.firstElementChild.getBBox();
       sv.remove();
@@ -417,7 +702,10 @@
   function layout(terrain, two, crowd, foes) {
     const nFoes = Array.isArray(foes) ? foes.length : +foes || 0;
     FOE_T = Array.isArray(foes)
-      ? foes.map((e) => ({ type: e && e.type, boss: !!(e && e.boss) }))
+      ? foes.map((e) => ({
+          type: e && e.type,
+          boss: !!(e && e.boss),
+        }))
       : [];
     FOE.length = FOE_N;
     try {
@@ -426,12 +714,23 @@
     TWO = !!two;
     if (TWO)
       FOE_TWO.forEach((p, i) => {
-        FOE[i] = { ...p };
+        FOE[i] = {
+          ...p,
+        };
       });
     CROWD = null;
     const C = window.QBattleCrowd;
     if (!crowd || !C) return;
-    const fronts = TWO ? ["L", "R"] : crowd.fronts && crowd.fronts.length ? crowd.fronts : ["R"];
+    const fronts = TWO
+      ? [
+          "L",
+          "R",
+        ]
+      : crowd.fronts && crowd.fronts.length
+        ? crowd.fronts
+        : [
+            "R",
+          ];
     CROWD = {
       cam: +crowd.cam || 1,
       cap: +crowd.cap || 200,
@@ -451,8 +750,16 @@
         x: p.x,
         y: p.y,
         s: +p.s.toFixed(3),
-        ...(p.flip ? { flip: true } : {}),
-        ...(p.side ? { side: p.side } : {}),
+        ...(p.flip
+          ? {
+              flip: true,
+            }
+          : {}),
+        ...(p.side
+          ? {
+              side: p.side,
+            }
+          : {}),
       }),
     );
   }
@@ -488,7 +795,11 @@
         x: q.x,
         y: q.y,
         s: q.s,
-        ...(q.wing === "L" ? { flip: true } : {}),
+        ...(q.wing === "L"
+          ? {
+              flip: true,
+            }
+          : {}),
         wing: q.wing || "R",
       },
       front: true,
@@ -511,7 +822,12 @@
         nm = String((pl.p && (pl.p.name || pl.p.login)) || "").slice(0, 14),
         tw = pl.named || (pl.p && pl.p.roller) ? (nm.length + 2) * 8.2 + 16 : nm.length * 6.9 + 14,
         hw = Math.max(60 * s, tw / 2 + 2);
-      return { x0: x - hw, x1: x + hw, y0: pl.st.y - 164 * s, y1: pl.st.y + 31 };
+      return {
+        x0: x - hw,
+        x1: x + hw,
+        y0: pl.st.y - 164 * s,
+        y1: pl.st.y + 31,
+      };
     };
     const hits = (r) =>
       avoid.find((a) => r.x0 < a.x1 + 6 && a.x0 < r.x1 + 6 && r.y0 < a.y1 + 6 && a.y0 < r.y1 + 6);
@@ -525,7 +841,11 @@
         x += dir * 8;
         a = hits(rectOf(pl, x));
       }
-      if (!a) pl.st = { ...pl.st, x: Math.round(x) };
+      if (!a)
+        pl.st = {
+          ...pl.st,
+          x: Math.round(x),
+        };
     }
     return out;
   }
@@ -540,40 +860,81 @@
       for (const p of formation || []) {
         if (p.reserve) continue;
         if (p.loaf && q < LOAF_TWO.length) {
-          out.push({ p, st: LOAF_TWO[q++], loaf: true });
+          out.push({
+            p,
+            st: LOAF_TWO[q++],
+            loaf: true,
+          });
           continue;
         }
         if (p.side === "L" && iL < FRONT_L.length) {
           const k = iL++;
-          out.push({ p, st: FRONT_L[k], front: true, named: true });
+          out.push({
+            p,
+            st: FRONT_L[k],
+            front: true,
+            named: true,
+          });
           continue;
         }
         if (p.side !== "L" && iR < FRONT_R.length) {
           const k = iR++;
-          out.push({ p, st: FRONT_R[k], front: true, named: true });
+          out.push({
+            p,
+            st: FRONT_R[k],
+            front: true,
+            named: true,
+          });
           continue;
         }
-        if (j < BACK_TWO.length) out.push({ p, st: BACK_TWO[j++], front: false, named: false });
+        if (j < BACK_TWO.length)
+          out.push({
+            p,
+            st: BACK_TWO[j++],
+            front: false,
+            named: false,
+          });
       }
       return unclash(out);
     }
     const out = [],
-      fr = [...FRONT, ...BACK];
+      fr = [
+        ...FRONT,
+        ...BACK,
+      ];
     let i = 0,
       j = 0;
     for (const p of formation || []) {
       if (p.reserve) continue;
-      if (p.loaf && j < LOAF.length) out.push({ p, st: LOAF[j++], loaf: true });
+      if (p.loaf && j < LOAF.length)
+        out.push({
+          p,
+          st: LOAF[j++],
+          loaf: true,
+        });
       else if (i < fr.length) {
         const k = i++;
-        out.push({ p, st: fr[k], front: k < FRONT.length, named: k < FRONT.length });
+        out.push({
+          p,
+          st: fr[k],
+          front: k < FRONT.length,
+          named: k < FRONT.length,
+        });
       }
     }
     return unclash(out);
   }
   const keep = () => [
-    [150, 1010, 690],
-    [960, 1640, 630],
+    [
+      150,
+      1010,
+      690,
+    ],
+    [
+      960,
+      1640,
+      630,
+    ],
   ];
 
   window.QBattle = {

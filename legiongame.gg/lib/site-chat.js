@@ -1,7 +1,14 @@
 (() => {
   const esc = window.LGSiteUi.esc;
 
-  const EMO = { e: null, v: "", at: 0, busy: false, failAt: 0, subs: new Set() };
+  const EMO = {
+    e: null,
+    v: "",
+    at: 0,
+    busy: false,
+    failAt: 0,
+    subs: new Set(),
+  };
   const EMO_MS = 15 * 60000;
   const EMO_ID = /^[0-9A-Za-z]{20,32}$/;
   const hasOwn = Object.prototype.hasOwnProperty;
@@ -99,7 +106,9 @@
           EMO.v = String(r.v || "") + ":" + n;
           EMO.at = Date.now();
           if (was !== EMO.v)
-            for (const f of [...EMO.subs]) {
+            for (const f of [
+              ...EMO.subs,
+            ]) {
               try {
                 f();
               } catch (x) {
@@ -118,11 +127,26 @@
   }
 
   const TABS = [
-    ["g", "Общий"],
-    ["tr", "Торговля"],
-    ["mn", "Ремёсла"],
-    ["gl", "Гильдия"],
-    ["dm", "Личные"],
+    [
+      "g",
+      "Общий",
+    ],
+    [
+      "tr",
+      "Торговля",
+    ],
+    [
+      "mn",
+      "Ремёсла",
+    ],
+    [
+      "gl",
+      "Гильдия",
+    ],
+    [
+      "dm",
+      "Личные",
+    ],
   ];
   const SEND_ICO =
     '<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 10h11M10 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -179,23 +203,71 @@
     };
 
     const MUTES = [
-      [5, "5 мин"],
-      [30, "30 мин"],
-      [60, "1 ч"],
-      [1440, "1 день"],
-      [10080, "7 дней"],
+      [
+        5,
+        "5 мин",
+      ],
+      [
+        30,
+        "30 мин",
+      ],
+      [
+        60,
+        "1 ч",
+      ],
+      [
+        1440,
+        "1 день",
+      ],
+      [
+        10080,
+        "7 дней",
+      ],
     ];
     const MUTE_MENU = [
-      [1, "1 мин"],
-      [5, "5 мин"],
-      [10, "10 мин"],
-      [30, "30 мин"],
-      [60, "1 ч"],
-      [360, "6 ч"],
-      [1440, "24 ч"],
-      [10080, "7 дней"],
+      [
+        1,
+        "1 мин",
+      ],
+      [
+        5,
+        "5 мин",
+      ],
+      [
+        10,
+        "10 мин",
+      ],
+      [
+        30,
+        "30 мин",
+      ],
+      [
+        60,
+        "1 ч",
+      ],
+      [
+        360,
+        "6 ч",
+      ],
+      [
+        1440,
+        "24 ч",
+      ],
+      [
+        10080,
+        "7 дней",
+      ],
     ];
-    const ROLE_ICO = { own: ["👑", "админ чата"], mod: ["🛡", "модератор чата"] };
+    const ROLE_ICO = {
+      own: [
+        "👑",
+        "админ чата",
+      ],
+      mod: [
+        "🛡",
+        "модератор чата",
+      ],
+    };
 
     const noEv = (L) => (L || []).filter((m) => !(m && m.ev));
     const tabOf = (m) =>
@@ -252,7 +324,12 @@
         try {
           const o = JSON.parse(localStorage.getItem(k) || "null");
           if (o && typeof o === "object" && Number.isFinite(o.x) && Number.isFinite(o.y))
-            v = { x: +o.x, y: +o.y, w: Math.max(0, num(o.w)), h: Math.max(0, num(o.h)) };
+            v = {
+              x: +o.x,
+              y: +o.y,
+              w: Math.max(0, num(o.w)),
+              h: Math.max(0, num(o.h)),
+            };
         } catch (e) {
           v = null;
         }
@@ -339,7 +416,12 @@
     const wSaid = (box, end) => {
       try {
         box.dispatchEvent(
-          new CustomEvent("cy-chat-size", { bubbles: true, detail: { end: !!end } }),
+          new CustomEvent("cy-chat-size", {
+            bubbles: true,
+            detail: {
+              end: !!end,
+            },
+          }),
         );
       } catch (e) {
         console.error("[чат] размер", e);
@@ -379,7 +461,12 @@
           const r = box.getBoundingClientRect(),
             cur = wCur(box);
           wShift(box, cur.x, cur.y + d.r.top - r.top);
-          d.v = { x: Math.round(d.r.left), y: Math.round(d.r.top), w, h };
+          d.v = {
+            x: Math.round(d.r.left),
+            y: Math.round(d.r.top),
+            w,
+            h,
+          };
         } else {
           const c = wClamp(d.r, d.c0, d.r.left + d.px - d.sx, d.r.top + d.py - d.sy);
           wShift(box, c.x, c.y);
@@ -403,7 +490,10 @@
         if (e.button !== 0 || !box.classList.contains("cy-rz")) return;
         if (d) end(null);
         const r = box.getBoundingClientRect(),
-          v0 = wGet() || { w: 0, h: 0 };
+          v0 = wGet() || {
+            w: 0,
+            h: 0,
+          };
         d = {
           id: e.pointerId,
           el: e.currentTarget || box,
@@ -418,7 +508,11 @@
           w: r.width,
           h: b.getBoundingClientRect().height,
           moved: !!rz,
-          v: { ...v0, x: Math.round(r.left), y: Math.round(r.top) },
+          v: {
+            ...v0,
+            x: Math.round(r.left),
+            y: Math.round(r.top),
+          },
         };
         box._lgDrag = true;
         if (rz) {
@@ -485,7 +579,12 @@
       };
       g.addEventListener("pointerdown", (e) => down(e, true));
 
-      for (const side of ["l", "r", "b", "t"]) {
+      for (const side of [
+        "l",
+        "r",
+        "b",
+        "t",
+      ]) {
         const eg = document.createElement("i");
         eg.className = "cy-chat-eg";
         eg.dataset.e = side;
@@ -538,7 +637,9 @@
         () => {
           if (box.classList.contains("cy-mv")) refit();
         },
-        { passive: true },
+        {
+          passive: true,
+        },
       );
       if (window.ResizeObserver) {
         const ro = new ResizeObserver(() => {
@@ -576,16 +677,23 @@
     function tabsApply(box, order) {
       const bar = box.querySelector(".cy-chat-tabs");
       if (!bar) return;
-      const all = [...bar.querySelectorAll("[data-tab]")];
+      const all = [
+        ...bar.querySelectorAll("[data-tab]"),
+      ];
       if (!box._lgTabDef) box._lgTabDef = all.map((b) => b.dataset.tab);
       const def = box._lgTabDef,
         O = order || [];
       const rk = (t) => (t === PIN ? -1 : O.includes(t) ? O.indexOf(t) : 1000 + def.indexOf(t));
-      const want = [...all].sort((a, b) => rk(a.dataset.tab) - rk(b.dataset.tab));
+      const want = [
+        ...all,
+      ].sort((a, b) => rk(a.dataset.tab) - rk(b.dataset.tab));
       if (want.every((b, i) => b === all[i])) return;
       for (const b of want) bar.appendChild(b);
     }
-    const tabsVis = (bar) => [...bar.querySelectorAll("[data-tab]")].filter((x) => !x.hidden);
+    const tabsVis = (bar) =>
+      [
+        ...bar.querySelectorAll("[data-tab]"),
+      ].filter((x) => !x.hidden);
 
     const tabsKeep = (bar) =>
       tabsSave(
@@ -664,7 +772,10 @@
           sl = bar.scrollLeft;
         const R = vs.map((b) => {
           const r = b.getBoundingClientRect();
-          return { l: r.left - br.left + sl, w: r.width };
+          return {
+            l: r.left - br.left + sl,
+            w: r.width,
+          };
         });
         const gap = R.length > 1 ? Math.max(0, R[1].l - R[0].l - R[0].w) : 2;
         Object.assign(p, {
@@ -899,7 +1010,9 @@
         (e) => {
           if (p && p.mode === "reo" && e.cancelable) e.preventDefault();
         },
-        { passive: false },
+        {
+          passive: false,
+        },
       );
       bar.addEventListener("contextmenu", (e) => {
         if (p && e.target.closest && e.target.closest('[role="tab"]')) e.preventDefault();
@@ -922,7 +1035,9 @@
           bar.scrollLeft += e.deltaY;
           e.preventDefault();
         },
-        { passive: false },
+        {
+          passive: false,
+        },
       );
 
       bar.addEventListener("keydown", (e) => {
@@ -950,7 +1065,9 @@
         bar.insertBefore(b, e.key === "ArrowRight" ? vs[j].nextSibling : vs[j]);
         tabsKeep(bar);
         try {
-          b.focus({ preventScroll: true });
+          b.focus({
+            preventScroll: true,
+          });
         } catch (x) {
           console.warn("[чат] фокус вкладки", x);
         }
@@ -980,10 +1097,19 @@
           panel: false,
           info: null,
           tab: K.lastTab || "g",
-          un: { g: 0, tr: 0, dm: 0, mn: 0, gl: 0 },
+          un: {
+            g: 0,
+            tr: 0,
+            dm: 0,
+            mn: 0,
+            gl: 0,
+          },
           peer: null,
           ign: new Set(),
-          mutes: { city: null, mine: null },
+          mutes: {
+            city: null,
+            mine: null,
+          },
         };
       St().chat.on = on;
       box.hidden = !on;
@@ -1034,14 +1160,18 @@
           () => {
             if (l.scrollTop < 40) chatOlder();
           },
-          { passive: true },
+          {
+            passive: true,
+          },
         );
         l.addEventListener(
           "wheel",
           (e) => {
             if (e.deltaY < 0 && l.scrollTop <= 0) chatOlder();
           },
-          { passive: true },
+          {
+            passive: true,
+          },
         );
       }
       box.querySelector(".cy-chat-t").onclick = () => chatOpen(!St().chat.open);
@@ -1050,7 +1180,9 @@
       box.querySelector(".cy-chat-x").onclick = () => {
         chatOpen(false);
         try {
-          box.querySelector(".cy-chat-t").focus({ preventScroll: true });
+          box.querySelector(".cy-chat-t").focus({
+            preventScroll: true,
+          });
         } catch {}
       };
 
@@ -1059,7 +1191,9 @@
           chatPanel(false);
           return;
         }
-        modOpen({ from: e.currentTarget });
+        modOpen({
+          from: e.currentTarget,
+        });
       };
 
       let tabTyping = false;
@@ -1081,8 +1215,19 @@
 
       box.querySelector(".cy-chat-tabs").addEventListener("keydown", (e) => {
         const b = e.target.closest && e.target.closest("[data-tab]");
-        if (!b || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
-        const bs = [...box.querySelectorAll(".cy-chat-tabs [data-tab]")].filter((x) => !x.hidden),
+        if (
+          !b ||
+          ![
+            "ArrowLeft",
+            "ArrowRight",
+            "Home",
+            "End",
+          ].includes(e.key)
+        )
+          return;
+        const bs = [
+            ...box.querySelectorAll(".cy-chat-tabs [data-tab]"),
+          ].filter((x) => !x.hidden),
           i = bs.indexOf(b);
         if (!bs.length) return;
         e.preventDefault();
@@ -1097,7 +1242,9 @@
           ];
         chatTab(nx.dataset.tab);
         try {
-          nx.focus({ preventScroll: true });
+          nx.focus({
+            preventScroll: true,
+          });
         } catch (x) {
           console.warn("[чат] фокус вкладки", x);
         }
@@ -1243,7 +1390,11 @@
       });
       pn.addEventListener("click", (e) => {
         const a = e.target.closest("[data-cact]");
-        if (a) chatAct(a.dataset.cact, { login: a.dataset.l, n: a.dataset.l });
+        if (a)
+          chatAct(a.dataset.cact, {
+            login: a.dataset.l,
+            n: a.dataset.l,
+          });
         if (e.target.closest("[data-pback]")) chatPanel(false);
       });
       pn.addEventListener("keydown", (e) => {
@@ -1259,7 +1410,13 @@
         const fm = e.target.form;
         if (fm) {
           if (fm.requestSubmit) fm.requestSubmit();
-          else fm.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+          else
+            fm.dispatchEvent(
+              new Event("submit", {
+                bubbles: true,
+                cancelable: true,
+              }),
+            );
         }
       });
       pn.addEventListener("submit", (e) => {
@@ -1268,14 +1425,26 @@
           nick = (fm.querySelector("input").value || "").trim().replace(/^@/, "").toLowerCase();
         if (!nick) return;
         if (fm.matches("[data-pmod]"))
-          chatAct("mod", { login: nick, n: nick }, () => {
-            fm.reset();
-          });
+          chatAct(
+            "mod",
+            {
+              login: nick,
+              n: nick,
+            },
+            () => {
+              fm.reset();
+            },
+          );
         else {
           const v = fm.querySelector("select").value;
           chatAct(
             v === "ban" ? "ban" : "mute",
-            { login: nick, n: nick, min: +v || undefined, reason: "" },
+            {
+              login: nick,
+              n: nick,
+              min: +v || undefined,
+              reason: "",
+            },
             () => {
               fm.reset();
             },
@@ -1305,7 +1474,9 @@
       document.removeEventListener("keydown", m.key, true);
       if (back && m.from && m.from.isConnected)
         try {
-          m.from.focus({ preventScroll: true });
+          m.from.focus({
+            preventScroll: true,
+          });
         } catch {}
     }
     function nickMenu(nk, name, cx, cy, from) {
@@ -1320,36 +1491,94 @@
         mm = !me && !gl && modTarget(nk);
       const glLi = gl && from && from.closest ? from.closest("li[data-mid]") : null;
       const glMid = glLi && /^g\d+$/.test(glLi.dataset.mid || "") ? glLi.dataset.mid.slice(1) : "";
-      if (window.LGProfile && window.LGProfile.on() !== false) items.push(["pf", "Профиль"]);
-      if (!me) items.push(["reply", "Ответить"]);
-      if (!me && C.dm) items.push(["dm", window.LGDm ? "Написать" : "Написать в личку"]);
-      if (!me && !gl && C.dm && window.LGDm) items.push(["dmrep", "Пожаловаться"]);
-      if (!me && K.trade && h && h.tr && window.LGTrade) items.push(["trade", "Предложить обмен"]);
+      if (window.LGProfile && window.LGProfile.on() !== false)
+        items.push([
+          "pf",
+          "Профиль",
+        ]);
+      if (!me)
+        items.push([
+          "reply",
+          "Ответить",
+        ]);
+      if (!me && C.dm)
+        items.push([
+          "dm",
+          window.LGDm ? "Написать" : "Написать в личку",
+        ]);
+      if (!me && !gl && C.dm && window.LGDm)
+        items.push([
+          "dmrep",
+          "Пожаловаться",
+        ]);
+      if (!me && K.trade && h && h.tr && window.LGTrade)
+        items.push([
+          "trade",
+          "Предложить обмен",
+        ]);
       if (!me && window.LGFriends) for (const it of window.LGFriends.menuItems(nk)) items.push(it);
       if (!me && window.LGCityMon && window.LGCityMon.menuItems)
         for (const it of window.LGCityMon.menuItems(nk)) items.push(it);
-      if (!me && gl && glMid) items.push(["gl-rep", "Пожаловаться на сообщение"]);
-      if (gl && glMid && !C.glMod && C.glLead) items.push(["gl-del", "🧹 Удалить сообщение"]);
+      if (!me && gl && glMid)
+        items.push([
+          "gl-rep",
+          "Пожаловаться на сообщение",
+        ]);
+      if (gl && glMid && !C.glMod && C.glLead)
+        items.push([
+          "gl-del",
+          "🧹 Удалить сообщение",
+        ]);
       if (!me && gl && C.glMod) {
-        if (glMid) items.push(["gl-del", "🧹 Удалить сообщение"]);
+        if (glMid)
+          items.push([
+            "gl-del",
+            "🧹 Удалить сообщение",
+          ]);
         items.push(
-          ["gl-mute", "🔇 Мут в чатах гильдий: 1 ч"],
-          ["gl-ban", "⛔ Бан в чатах гильдий"],
+          [
+            "gl-mute",
+            "🔇 Мут в чатах гильдий: 1 ч",
+          ],
+          [
+            "gl-ban",
+            "⛔ Бан в чатах гильдий",
+          ],
         );
         if (window.LGGuilds && window.LGGuilds.mod)
-          items.push(["gl-modwin", "🛡 Модерация гильдий"]);
+          items.push([
+            "gl-modwin",
+            "🛡 Модерация гильдий",
+          ]);
       }
       if (mm) {
         items.push(
-          ["md-purge", "🧹 Удалить сообщения"],
-          ["md-mute", "🔇 Мут…"],
-          ["md-ban", "⛔ Бан чата"],
+          [
+            "md-purge",
+            "🧹 Удалить сообщения",
+          ],
+          [
+            "md-mute",
+            "🔇 Мут…",
+          ],
+          [
+            "md-ban",
+            "⛔ Бан чата",
+          ],
         );
-        if (C.modUi) items.push(["md-open", "🛡 Открыть в модерации"]);
+        if (C.modUi)
+          items.push([
+            "md-open",
+            "🛡 Открыть в модерации",
+          ]);
       }
 
       const gi = me ? null : ginvFor(nk);
-      if (gi && gi.show) items.splice(1, 0, ["g-inv", "Пригласить в гильдию"]);
+      if (gi && gi.show)
+        items.splice(1, 0, [
+          "g-inv",
+          "Пригласить в гильдию",
+        ]);
       if (!items.length) return;
       const el = document.createElement("div");
       el.className = "cy-nm";
@@ -1380,12 +1609,19 @@
         }
         if (e.key === "ArrowDown" || e.key === "ArrowUp") {
           e.preventDefault();
-          const bs = [...el.querySelectorAll("button")],
+          const bs = [
+              ...el.querySelectorAll("button"),
+            ],
             i = bs.indexOf(document.activeElement);
           bs[(i + (e.key === "ArrowDown" ? 1 : bs.length - 1)) % bs.length].focus();
         }
       };
-      St().nickM = { el, out, key, from };
+      St().nickM = {
+        el,
+        out,
+        key,
+        from,
+      };
 
       setTimeout(() => {
         if (St() && St().nickM && St().nickM.el === el)
@@ -1424,10 +1660,24 @@
         else if (k.startsWith("cmp-") && window.LGCityMon && window.LGCityMon.menuAct)
           window.LGCityMon.menuAct(k, nk, name);
         else if (k === "md-purge")
-          chatAct("purge", { login: nk, n: name || nk, id: mm && mm.id, rm: mm && mm.rm });
+          chatAct("purge", {
+            login: nk,
+            n: name || nk,
+            id: mm && mm.id,
+            rm: mm && mm.rm,
+          });
         else if (k === "md-ban")
-          chatAct("ban", { login: nk, n: name || nk, id: mm && mm.id, rm: mm && mm.rm });
-        else if (k === "md-open") modOpen({ l: nk, from });
+          chatAct("ban", {
+            login: nk,
+            n: name || nk,
+            id: mm && mm.id,
+            rm: mm && mm.rm,
+          });
+        else if (k === "md-open")
+          modOpen({
+            l: nk,
+            from,
+          });
         else if (k.startsWith("gl-")) glModAct(k, nk, name, glMid);
         else if (k === "md-mute") {
           const r0 = from && from.isConnected ? from.getBoundingClientRect() : null;
@@ -1435,7 +1685,9 @@
         }
       });
       try {
-        el.querySelector("button").focus({ preventScroll: true });
+        el.querySelector("button").focus({
+          preventScroll: true,
+        });
       } catch {}
       if (gi && gi.then)
         gi.then((r) => {
@@ -1458,7 +1710,10 @@
         });
     }
 
-    const GINV = { m: new Map(), no: 0 };
+    const GINV = {
+      m: new Map(),
+      no: 0,
+    };
     function ginvFor(nk) {
       const h = X.hero(),
         C = St().chat;
@@ -1474,9 +1729,17 @@
       if (c && Date.now() - c.at < 45000) return c.p || c.r;
       const p = X.api("/api/guilds/invitable?login=" + encodeURIComponent(nk)).then(
         (r) => {
-          const v = r && r.ok ? r : { show: false };
+          const v =
+            r && r.ok
+              ? r
+              : {
+                  show: false,
+                };
           if (r && r.ok && r.me === false) GINV.no = Date.now() + 60000;
-          GINV.m.set(nk, { at: Date.now(), r: v });
+          GINV.m.set(nk, {
+            at: Date.now(),
+            r: v,
+          });
           if (GINV.m.size > 300) GINV.m.delete(GINV.m.keys().next().value);
           return v;
         },
@@ -1486,7 +1749,10 @@
           return null;
         },
       );
-      GINV.m.set(nk, { at: Date.now(), p });
+      GINV.m.set(nk, {
+        at: Date.now(),
+        p,
+      });
       return p;
     }
     async function ginvSend(nk, name) {
@@ -1508,7 +1774,12 @@
       GINV.m.delete(nk);
       if (!St() || !St().chat) return;
       if (r && r.ok) {
-        GINV.m.set(nk, { at: Date.now(), r: { show: false } });
+        GINV.m.set(nk, {
+          at: Date.now(),
+          r: {
+            show: false,
+          },
+        });
         chatErr(`Приглашение отправлено: ${name || nk}`, true);
       } else chatErr(`Пригласить ${name || nk} не вышло - ${(r && r.error) || "нет связи"}`);
     }
@@ -1535,12 +1806,13 @@
           return;
         }
         el.classList.add("busy");
-        const r = await X.api("/api/guilds/act", { op: b.dataset.gi, guild: String(d.g) }).catch(
-          (er) => {
-            console.warn("[чат] гильдия: ответ на приглашение", er);
-            return null;
-          },
-        );
+        const r = await X.api("/api/guilds/act", {
+          op: b.dataset.gi,
+          guild: String(d.g),
+        }).catch((er) => {
+          console.warn("[чат] гильдия: ответ на приглашение", er);
+          return null;
+        });
         el.classList.remove("busy");
         if (!r || !r.ok) {
           el.querySelector(".cy-ginv-e").textContent = (r && r.error) || "не вышло - нет связи";
@@ -1557,7 +1829,9 @@
         }
       });
       try {
-        el.querySelector("button").focus({ preventScroll: true });
+        el.querySelector("button").focus({
+          preventScroll: true,
+        });
       } catch (er) {
         console.warn("[чат] фокус плашки", er);
       }
@@ -1594,12 +1868,19 @@
         }
         if (e.key === "ArrowDown" || e.key === "ArrowUp") {
           e.preventDefault();
-          const bs = [...el.querySelectorAll("button")],
+          const bs = [
+              ...el.querySelectorAll("button"),
+            ],
             i = bs.indexOf(document.activeElement);
           bs[(i + (e.key === "ArrowDown" ? 1 : bs.length - 1)) % bs.length].focus();
         }
       };
-      St().nickM = { el, out, key, from };
+      St().nickM = {
+        el,
+        out,
+        key,
+        from,
+      };
       setTimeout(() => {
         if (St() && St().nickM && St().nickM.el === el)
           document.addEventListener("pointerdown", out, true);
@@ -1618,7 +1899,9 @@
         });
       });
       try {
-        el.querySelector("button").focus({ preventScroll: true });
+        el.querySelector("button").focus({
+          preventScroll: true,
+        });
       } catch (e) {
         console.warn("[чат] фокус меню мута", e);
       }
@@ -1632,7 +1915,11 @@
         if (m && !m.sys && m.k !== "dm" && m.tb !== "gl" && m.l === nk) return canMod(m) ? m : null;
       }
 
-      return { l: nk, id: null, rm: K.one ? tabRoom(C.tab) : "city" };
+      return {
+        l: nk,
+        id: null,
+        rm: K.one ? tabRoom(C.tab) : "city",
+      };
     }
 
     const modSubs = new Set();
@@ -1687,7 +1974,9 @@
             rel: "stylesheet",
             href: "/lib/mod-ui.css" + (v.css ? "?v=" + v.css : ""),
           }),
-          add("script", { src: "/lib/mod-ui.js" + (v.js ? "?v=" + v.js : "") }),
+          add("script", {
+            src: "/lib/mod-ui.js" + (v.js ? "?v=" + v.js : ""),
+          }),
         ]).then(
           () => !!window.LGModWin,
           (e) => {
@@ -1726,7 +2015,12 @@
       GL_SLOW = 120000,
       GL_LFAST = 60000,
       GL_LSLOW = 180000;
-    const GL_BACK = [5000, 10000, 30000, 60000];
+    const GL_BACK = [
+      5000,
+      10000,
+      30000,
+      60000,
+    ];
     let glFails = 0;
     const glJit = (ms) => Math.round(ms * (0.8 + 0.4 * Math.random()));
     const glLiveOk = () => {
@@ -1762,7 +2056,10 @@
         return;
       }
       if (d.k === "in") {
-        C.glOv = { on: true, at: Date.now() };
+        C.glOv = {
+          on: true,
+          at: Date.now(),
+        };
         if (C.gl && C.glG && C.glG !== String(d.g)) glDrop(C);
         C.gl = true;
         glSchedule(0);
@@ -1771,7 +2068,10 @@
       }
       if (d.k === "out") {
         if (C.glG && d.g && C.glG !== String(d.g)) return;
-        C.glOv = { on: false, at: Date.now() };
+        C.glOv = {
+          on: false,
+          at: Date.now(),
+        };
         if (C.gl) glDrop(C);
         C.gl = false;
         glStop();
@@ -1798,12 +2098,19 @@
             pd = true;
           }
         }
-        if (L.length) chatApply({ chat: L });
+        if (L.length)
+          chatApply({
+            chat: L,
+          });
         if (pd) chatRender();
         return;
       }
       if (d.k === "del") {
-        chatApply({ chatDel: ["g" + String(d.id)] });
+        chatApply({
+          chatDel: [
+            "g" + String(d.id),
+          ],
+        });
         return;
       }
       if (d.k === "drop") {
@@ -1820,8 +2127,16 @@
           d.mute && typeof d.mute === "object"
             ? {
                 until: +d.mute.until || 0,
-                ...(d.mute.gmute ? { gmute: true } : {}),
-                ...(d.mute.reason ? { reason: String(d.mute.reason) } : {}),
+                ...(d.mute.gmute
+                  ? {
+                      gmute: true,
+                    }
+                  : {}),
+                ...(d.mute.reason
+                  ? {
+                      reason: String(d.mute.reason),
+                    }
+                  : {}),
               }
             : null;
         if (C.glMute && C.tab === "gl")
@@ -1897,7 +2212,12 @@
             return;
           }
           if (r.guild) C2.glG = String(r.guild);
-          C2.glName = r.name ? { name: String(r.name), tag: r.tag ? String(r.tag) : "" } : null;
+          C2.glName = r.name
+            ? {
+                name: String(r.name),
+                tag: r.tag ? String(r.tag) : "",
+              }
+            : null;
           C2.glLead = r.lead || null;
           C2.glMute = r.mute || null;
           C2.glMod = !!r.mod;
@@ -1908,7 +2228,10 @@
             C2.list.push(...L);
             chatTrim();
             chatRender();
-          } else if (L.length) chatApply({ chat: L });
+          } else if (L.length)
+            chatApply({
+              chat: L,
+            });
         } else if (r && (r.closed || r.unavailable)) {
           C2.gl = false;
           chatRender();
@@ -1941,12 +2264,33 @@
           yes: "Пожаловаться",
         });
         if (why === null) return;
-        b = { op: "report", kind: "chat", msg: mid, reason: why };
-      } else if (k === "gl-del") b = { op: "chatDel", msg: mid };
+        b = {
+          op: "report",
+          kind: "chat",
+          msg: mid,
+          reason: why,
+        };
+      } else if (k === "gl-del")
+        b = {
+          op: "chatDel",
+          msg: mid,
+        };
       else if (k === "gl-mute") {
-        const w = await askWhy({ n: who, what: "мут в чатах гильдий на 1 ч" });
+        const w = await askWhy({
+          n: who,
+          what: "мут в чатах гильдий на 1 ч",
+        });
         if (w === null) return;
-        b = { op: "chatMute", login: nk, min: 60, ...(w ? { reason: w } : {}) };
+        b = {
+          op: "chatMute",
+          login: nk,
+          min: 60,
+          ...(w
+            ? {
+                reason: w,
+              }
+            : {}),
+        };
       } else if (k === "gl-ban") {
         if (
           !(await window.LGSiteUi.ask({
@@ -1957,7 +2301,10 @@
           }))
         )
           return;
-        b = { op: "chatBan", login: nk };
+        b = {
+          op: "chatBan",
+          login: nk,
+        };
       }
       if (!b) return;
       const r = await X.api("/api/guilds/mod", b).catch((e) => {
@@ -1996,7 +2343,10 @@
       chatTab("dm", true);
     }
     async function chatIgnore(nk, on) {
-      const r = await X.api(baseOf("city") + "/ignore", { login: nk, on });
+      const r = await X.api(baseOf("city") + "/ignore", {
+        login: nk,
+        on,
+      });
       if (!St() || !St().chat) return;
       if (!r || !r.ok) {
         chatErr(chatErrOf(r, "не вышло"));
@@ -2026,7 +2376,9 @@
       );
       if (i && !window.LGSiteUi.is("touch"))
         try {
-          i.focus({ preventScroll: true });
+          i.focus({
+            preventScroll: true,
+          });
         } catch {}
     }
     function chatOpen(on) {
@@ -2045,7 +2397,9 @@
         );
         if (i && !window.LGSiteUi.is("touch"))
           try {
-            i.focus({ preventScroll: true });
+            i.focus({
+              preventScroll: true,
+            });
           } catch {}
       }
     }
@@ -2062,14 +2416,26 @@
           const keep = St().chat.list.filter(
             (m) => m.tb === "gl" || (m.rm || "city") !== (rm || "city"),
           );
-          St().chat.list = [...keep, ...nw].sort((a, b) => (a.at || 0) - (b.at || 0));
+          St().chat.list = [
+            ...keep,
+            ...nw,
+          ].sort((a, b) => (a.at || 0) - (b.at || 0));
           chatTrim();
         } else {
           const keepGl = St().chat.list.filter((m) => m.tb === "gl");
-          St().chat.list = [...nw, ...keepGl];
+          St().chat.list = [
+            ...nw,
+            ...keepGl,
+          ];
           chatTrim();
           St().chat.unread = 0;
-          St().chat.un = { g: 0, tr: 0, dm: 0, mn: 0, gl: 0 };
+          St().chat.un = {
+            g: 0,
+            tr: 0,
+            dm: 0,
+            mn: 0,
+            gl: 0,
+          };
         }
       }
       if (Array.isArray(r.ign)) St().chat.ign = new Set(r.ign);
@@ -2163,7 +2529,11 @@
       });
     }
 
-    const OLD_TABS = ["g", "tr", "mn"];
+    const OLD_TABS = [
+      "g",
+      "tr",
+      "mn",
+    ];
     async function chatOlder() {
       const C = St() && St().chat;
       if (!K.older || !C || !C.on || !C.open || C.panel || C.oldBusy || !OLD_TABS.includes(C.tab))
@@ -2190,7 +2560,10 @@
       const have = new Set(C2.list.map((m) => m.id)),
         add = noEv(r.chat).filter((m) => m && m.id && !have.has(m.id));
       if (!add.length) return;
-      C2.list = [...add, ...C2.list];
+      C2.list = [
+        ...add,
+        ...C2.list,
+      ];
       if (C2.tab === tab) chatRender();
     }
     const chatVis = () => {
@@ -2228,7 +2601,9 @@
           : peers.length
             ? '<span class="cy-chat-tw">Выбери, кому писать</span>'
             : "") +
-        [...C.ign]
+        [
+          ...C.ign,
+        ]
           .slice(0, 5)
           .map(
             (p) =>
@@ -2294,19 +2669,30 @@
       for (const li of l.children) {
         if (!li.dataset || !li.dataset.mid) continue;
         const r = li.getBoundingClientRect();
-        if (r.bottom > t0 + 1) return { id: li.dataset.mid, off: r.top - t0 };
+        if (r.bottom > t0 + 1)
+          return {
+            id: li.dataset.mid,
+            off: r.top - t0,
+          };
       }
       return null;
     }
     function anchorBack(l, a) {
       if (!a) return;
-      const li = [...l.children].find((x) => x.dataset && x.dataset.mid === a.id);
+      const li = [
+        ...l.children,
+      ].find((x) => x.dataset && x.dataset.mid === a.id);
       if (li) l.scrollTop += li.getBoundingClientRect().top - l.getBoundingClientRect().top - a.off;
     }
     let HM = null;
     const hm = (t) => {
       try {
-        HM = HM || new Intl.DateTimeFormat("ru-RU", { hour: "2-digit", minute: "2-digit" });
+        HM =
+          HM ||
+          new Intl.DateTimeFormat("ru-RU", {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
         return HM.format(new Date(t));
       } catch {
         return "";
@@ -2452,7 +2838,10 @@
         "#c98a1a",
         '<ellipse cx="60" cy="18" rx="16" ry="4" fill="none" stroke="#ffd23f" stroke-width="3"/>',
       ],
-      rogue: ["#3a3a4a", '<path d="M38 40q22-30 44 0v6q-22-10-44 0z" fill="#26262f"/>'],
+      rogue: [
+        "#3a3a4a",
+        '<path d="M38 40q22-30 44 0v6q-22-10-44 0z" fill="#26262f"/>',
+      ],
       necro: [
         "#3f2a5a",
         '<g transform="translate(78 60)"><circle r="8" fill="#eee"/><circle cx="-3" cy="-1" r="2" fill="#222"/><circle cx="3" cy="-1" r="2" fill="#222"/></g>',
@@ -2467,20 +2856,61 @@
       ],
     };
     const STK = {
-      leg_hi: ["leg", "Привет!"],
-      arch_gg: ["arch", "GG"],
-      mage_wow: ["mage", "Ого!"],
-      priest_heal: ["priest", "Лечу!"],
-      leg_win: ["leg", "Победа!"],
-      arch_miss: ["arch", "Мимо..."],
-      mage_boom: ["mage", "Бум!"],
-      priest_pray: ["priest", "Помолимся"],
-      rogue_sneak: ["rogue", "Тсс..."],
-      necro_boo: ["necro", "Бу!"],
-      pal_shine: ["pal", "Сияю!"],
-      recruit_lol: ["recruit", "Ахаха"],
+      leg_hi: [
+        "leg",
+        "Привет!",
+      ],
+      arch_gg: [
+        "arch",
+        "GG",
+      ],
+      mage_wow: [
+        "mage",
+        "Ого!",
+      ],
+      priest_heal: [
+        "priest",
+        "Лечу!",
+      ],
+      leg_win: [
+        "leg",
+        "Победа!",
+      ],
+      arch_miss: [
+        "arch",
+        "Мимо...",
+      ],
+      mage_boom: [
+        "mage",
+        "Бум!",
+      ],
+      priest_pray: [
+        "priest",
+        "Помолимся",
+      ],
+      rogue_sneak: [
+        "rogue",
+        "Тсс...",
+      ],
+      necro_boo: [
+        "necro",
+        "Бу!",
+      ],
+      pal_shine: [
+        "pal",
+        "Сияю!",
+      ],
+      recruit_lol: [
+        "recruit",
+        "Ахаха",
+      ],
     };
-    const STK_FREE = ["leg_hi", "arch_gg", "mage_wow", "priest_heal"];
+    const STK_FREE = [
+      "leg_hi",
+      "arch_gg",
+      "mage_wow",
+      "priest_heal",
+    ];
     const stkSvg = (id) => {
       const s = STK[id],
         c = s && STK_CLS[s[0]];
@@ -2667,7 +3097,9 @@
               add = (v && !/\s$/.test(v) ? " " : "") + ":" + a.dataset.emo + ": ";
             inp.value = (v + add).slice(0, 200);
             try {
-              inp.focus({ preventScroll: true });
+              inp.focus({
+                preventScroll: true,
+              });
             } catch (er) {}
           }
           if (b && !b.disabled) {
@@ -2676,7 +3108,11 @@
             close();
             f.requestSubmit
               ? f.requestSubmit()
-              : f.dispatchEvent(new Event("submit", { cancelable: true }));
+              : f.dispatchEvent(
+                  new Event("submit", {
+                    cancelable: true,
+                  }),
+                );
             setTimeout(() => {
               if (!inp.value) inp.value = was;
             }, 0);
@@ -2875,7 +3311,10 @@
       const sl = C.modUi && window.LGModWin && canMod(m) ? window.LGModWin.handle(modCtx(), m) : "";
       const cls2a = sl ? (cls ? cls + " mw-has" : "mw-has") : cls;
 
-      const cls2 = [cls2a, m.pm && /^[a-z]{2,10}$/.test(m.pm) ? "pmf pmf-" + m.pm : ""]
+      const cls2 = [
+        cls2a,
+        m.pm && /^[a-z]{2,10}$/.test(m.pm) ? "pmf pmf-" + m.pm : "",
+      ]
         .filter(Boolean)
         .join(" ");
       const pnc = m.pn && /^[a-z]{2,10}$/.test(m.pn) ? ` pnc pnc-${m.pn}` : "";
@@ -2925,7 +3364,11 @@
       }
       const k = r.chat,
         a = k.appeal,
-        ST = { new: "на рассмотрении", lifted: "бан снят", rejected: "отказано" };
+        ST = {
+          new: "на рассмотрении",
+          lifted: "бан снят",
+          rejected: "отказано",
+        };
       const info = a
         ? `<p>Твоё обжалование - <b>${esc(ST[a.st] || a.st)}</b></p><p class="q">${esc(a.text)}</p>${a.answer ? `<p><b>Ответ:</b> ${esc(a.answer)}</p>` : ""}`
         : "";
@@ -2944,7 +3387,10 @@
         max: r.max || 500,
         empty: "Напиши, почему бан стоит снять.",
         send: (text) =>
-          X.api("/api/appeal", { kind: "chat", text }).then((x) => {
+          X.api("/api/appeal", {
+            kind: "chat",
+            text,
+          }).then((x) => {
             if (x && x.ok) chatErr("Обжалование отправлено", true);
             return x;
           }),
@@ -3011,7 +3457,10 @@
           return false;
         }
         if (!needNick()) return false;
-        return chatAct(cmd, { login: nick, n: nick });
+        return chatAct(cmd, {
+          login: nick,
+          n: nick,
+        });
       }
 
       if (cmd === "mute") {
@@ -3022,11 +3471,20 @@
           return false;
         }
         const why = t.slice(1).trim().split(/\s+/).slice(3).join(" ").slice(0, 200);
-        return chatAct("mute", { login: nick, n: nick, min: m, reason: why });
+        return chatAct("mute", {
+          login: nick,
+          n: nick,
+          min: m,
+          reason: why,
+        });
       }
       if (cmd === "ban" || cmd === "unban") {
         if (!needNick()) return false;
-        return chatAct(cmd, { login: nick, n: nick, sure: cmd === "ban" });
+        return chatAct(cmd, {
+          login: nick,
+          n: nick,
+          sure: cmd === "ban",
+        });
       }
       chatErr(`нет такой команды: /${cmd}. Список — /help`);
       return false;
@@ -3044,7 +3502,11 @@
       chatRender(true);
     }
 
-    const PEND_TABS = ["g", "tr", "mn"];
+    const PEND_TABS = [
+      "g",
+      "tr",
+      "mn",
+    ];
     function pendAdd(t, tab) {
       const C = St().chat,
         me = String(X.login() || "").toLowerCase(),
@@ -3059,8 +3521,16 @@
         t,
         at: Date.now(),
         tb: tab,
-        ...(tab === "mn" && K.one ? { rm: "mine" } : {}),
-        ...(tab === "tr" ? { k: "tr" } : {}),
+        ...(tab === "mn" && K.one
+          ? {
+              rm: "mine",
+            }
+          : {}),
+        ...(tab === "tr"
+          ? {
+              k: "tr",
+            }
+          : {}),
       });
       chatTrim();
       chatRender(true);
@@ -3072,7 +3542,12 @@
       if (!t) {
         try {
           inp.dispatchEvent(
-            new CustomEvent("lg-chat-sent", { bubbles: true, detail: { empty: true } }),
+            new CustomEvent("lg-chat-sent", {
+              bubbles: true,
+              detail: {
+                empty: true,
+              },
+            }),
           );
         } catch (e) {
           console.warn("чат: событие пустой отправки", e);
@@ -3098,11 +3573,22 @@
         const C0 = St().chat,
           pid = "gp" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
           me = String(X.login() || "").toLowerCase();
-        C0.list.push({ id: pid, pend: true, s: 0, l: me, n: me, t, at: Date.now(), tb: "gl" });
+        C0.list.push({
+          id: pid,
+          pend: true,
+          s: 0,
+          l: me,
+          n: me,
+          t,
+          at: Date.now(),
+          tb: "gl",
+        });
         inp.value = "";
         chatTrim();
         chatRender(true);
-        const r = await X.api("/api/guilds/say", { t });
+        const r = await X.api("/api/guilds/say", {
+          t,
+        });
         if (!St() || !St().chat) return;
         const C1 = St().chat;
         C1.list = C1.list.filter((m) => m.id !== pid);
@@ -3110,10 +3596,18 @@
         if (r && r.ok && r.msg) {
           const gm = glMsg(r.msg);
           if (gm.gid && (!C1.glLast || +gm.gid > +C1.glLast)) C1.glLast = gm.gid;
-          chatApply({ chat: [gm] });
+          chatApply({
+            chat: [
+              gm,
+            ],
+          });
           chatRender(true);
           try {
-            inp.dispatchEvent(new CustomEvent("lg-chat-sent", { bubbles: true }));
+            inp.dispatchEvent(
+              new CustomEvent("lg-chat-sent", {
+                bubbles: true,
+              }),
+            );
           } catch (e) {
             console.warn("чат: событие отправки", e);
           }
@@ -3123,8 +3617,16 @@
         if (r && r.until != null)
           C1.glMute = {
             until: +r.until || 0,
-            ...(r.gmute ? { gmute: true } : {}),
-            ...(r.reason ? { reason: String(r.reason) } : {}),
+            ...(r.gmute
+              ? {
+                  gmute: true,
+                }
+              : {}),
+            ...(r.reason
+              ? {
+                  reason: String(r.reason),
+                }
+              : {}),
           };
         chatRender();
         chatErr((r && r.error) || "не отправилось - нет связи");
@@ -3152,12 +3654,20 @@
         ...(dest
           ? dest.body
           : tab0 === "tr"
-            ? { k: "tr" }
+            ? {
+                k: "tr",
+              }
             : tab0 === "dm"
-              ? { to: St().chat.peer }
+              ? {
+                  to: St().chat.peer,
+                }
               : {}),
       });
-      if (r && r.ok && r.msg && K.tag) r = { ...r, msg: K.tag(r.msg, tabRoom(tab0)) };
+      if (r && r.ok && r.msg && K.tag)
+        r = {
+          ...r,
+          msg: K.tag(r.msg, tabRoom(tab0)),
+        };
       if (!St() || !St().chat) return;
       if (pid) {
         const C1 = St().chat,
@@ -3167,10 +3677,18 @@
       } else St().chat.sending = false;
       if (r && r.ok && r.msg) {
         if (!pid) inp.value = "";
-        chatApply({ chat: [r.msg] });
+        chatApply({
+          chat: [
+            r.msg,
+          ],
+        });
         chatRender(true);
         try {
-          inp.dispatchEvent(new CustomEvent("lg-chat-sent", { bubbles: true }));
+          inp.dispatchEvent(
+            new CustomEvent("lg-chat-sent", {
+              bubbles: true,
+            }),
+          );
         } catch (e) {
           console.warn("чат: событие отправки", e);
         }
@@ -3182,7 +3700,12 @@
       }
       const er = (r && r.error) || "не отправилось — нет связи";
       if (/запретил/.test(er)) {
-        setMuted(tabRoom(St().chat.tab), St().chat.muted || { until: 0 });
+        setMuted(
+          tabRoom(St().chat.tab),
+          St().chat.muted || {
+            until: 0,
+          },
+        );
         chatRender();
       }
       if (K.onError) K.onError(er);
@@ -3192,10 +3715,16 @@
     const muteWhat = (min) =>
       "мут " +
       (MUTES.find((x) => x[0] === min) ||
-        MUTE_MENU.find((x) => x[0] === min) || [0, leftT(min * 60000)])[1];
+        MUTE_MENU.find((x) => x[0] === min) || [
+          0,
+          leftT(min * 60000),
+        ])[1];
     const askWhy = (o) =>
       window.LGSiteUi && window.LGSiteUi.askReason
-        ? window.LGSiteUi.askReason({ who: o.n || o.login, what: o.what || muteWhat(o.min) })
+        ? window.LGSiteUi.askReason({
+            who: o.n || o.login,
+            what: o.what || muteWhat(o.min),
+          })
         : Promise.resolve("");
     const whyTail = (m) => (m && m.reason ? `. Причина: ${m.reason}` : "");
     async function chatAct(op, o, done) {
@@ -3213,7 +3742,10 @@
       if (op === "mute" && o.reason === undefined) {
         const w = await askWhy(o);
         if (w === null) return false;
-        o = { ...o, reason: w };
+        o = {
+          ...o,
+          reason: w,
+        };
       }
       if (!St() || !St().chat) return false;
       const rm = o.rm || (K.one ? tabRoom(St().chat.tab) : "city");
@@ -3222,7 +3754,11 @@
         id: o.id && rm === "mine" ? String(o.id).replace(/^m:/, "") : (o.id ?? undefined),
         login: o.login,
         min: o.min,
-        ...(op === "mute" && o.reason ? { reason: o.reason } : {}),
+        ...(op === "mute" && o.reason
+          ? {
+              reason: o.reason,
+            }
+          : {}),
       });
       if (!St() || !St().chat) return;
       if (!r || !r.ok) {
@@ -3230,14 +3766,27 @@
         return false;
       }
       const pre = (id) => (K.one && rm === "mine" ? "m:" + id : id);
-      if (op === "del") chatApply({ chatDel: [pre(r.id)] });
-      if (r.gone && r.gone.length) chatApply({ chatDel: r.gone.map(pre) });
+      if (op === "del")
+        chatApply({
+          chatDel: [
+            pre(r.id),
+          ],
+        });
+      if (r.gone && r.gone.length)
+        chatApply({
+          chatDel: r.gone.map(pre),
+        });
       const who = o.n || o.login || "";
       chatErr(
         {
           purge: `${who}: сообщения удалены`,
           del: "Сообщение удалено",
-          mute: `${who}: мут ${(MUTES.find((x) => x[0] === o.min) || [0, leftT(o.min * 60000)])[1]}`,
+          mute: `${who}: мут ${
+            (MUTES.find((x) => x[0] === o.min) || [
+              0,
+              leftT(o.min * 60000),
+            ])[1]
+          }`,
           ban: `${who}: бан в чате`,
           unban: `${who}: снова может писать`,
           mod: `${who} — модератор чата`,
@@ -3337,5 +3886,11 @@
     };
   }
 
-  window.LGChat = { make, html, emoText, emoHtml, emoFill };
+  window.LGChat = {
+    make,
+    html,
+    emoText,
+    emoHtml,
+    emoFill,
+  };
 })();

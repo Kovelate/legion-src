@@ -5,7 +5,14 @@
   const esc = (s) =>
     String(s == null ? "" : s).replace(
       /[&<>"']/g,
-      (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      (c) =>
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
   const base = () => window.LG_BASE || "";
   async function j(r) {
@@ -15,7 +22,10 @@
         ? window.LGSiteUi && window.LGSiteUi.withCode
           ? window.LGSiteUi.withCode(x)
           : x
-        : { ok: false, error: "нет ответа" };
+        : {
+            ok: false,
+            error: "нет ответа",
+          };
     } catch {
       return {
         ok: false,
@@ -24,7 +34,9 @@
     }
   }
   const apiGet = () =>
-    fetch(base() + "/api/dailies", { credentials: "same-origin" }).then(j, () => ({
+    fetch(base() + "/api/dailies", {
+      credentials: "same-origin",
+    }).then(j, () => ({
       ok: false,
       error: "нет связи",
     }));
@@ -32,9 +44,14 @@
     fetch(base() + "/api/dailies/act", {
       method: "POST",
       credentials: "same-origin",
-      headers: { "content-type": "application/json" },
+      headers: {
+        "content-type": "application/json",
+      },
       body: JSON.stringify(b),
-    }).then(j, () => ({ ok: false, error: "нет связи" }));
+    }).then(j, () => ({
+      ok: false,
+      error: "нет связи",
+    }));
   const money = (n) => (H && typeof H.money === "function" ? H.money(n) : esc(n) + " бронзы");
   const toast = (t, bad) => {
     if (H && typeof H.toast === "function") H.toast(t, bad);
@@ -48,9 +65,20 @@
       (a === 1 && b !== 11 ? "день" : a >= 2 && a <= 4 && (b < 12 || b > 14) ? "дня" : "дней")
     );
   };
-  const ITEM_RU = { enchant_sphere: "Сфера сохранения", enchant_star: "Счастливая звезда" };
+  const ITEM_RU = {
+    enchant_sphere: "Сфера сохранения",
+    enchant_star: "Счастливая звезда",
+  };
 
-  const GST = ["legion", "cats", "monkeys", "veggies", "42brothers", "cherts", "ugabugi"];
+  const GST = [
+    "legion",
+    "cats",
+    "monkeys",
+    "veggies",
+    "42brothers",
+    "cherts",
+    "ugabugi",
+  ];
   const gst = () => {
     let s = "";
     try {
@@ -111,7 +139,19 @@
         const ico = m.st === 2 ? ICO().ok : m.it ? ICO().i : ICO().c,
           what = `${money(m.c)}${m.it ? ` + ${esc(ITEM_RU[m.it] || m.it)}` : ""}`;
         return (
-          `<li class="dlc-m is-${["off", "ready", "got"][m.st] || "off"}"><span class="dlm-m is-${["off", "ready", "got"][m.st] || "off"}">${ico}</span><b>${esc(m.p)}%</b><span class="dlc-mw">${what}</span>` +
+          `<li class="dlc-m is-${
+            [
+              "off",
+              "ready",
+              "got",
+            ][m.st] || "off"
+          }"><span class="dlm-m is-${
+            [
+              "off",
+              "ready",
+              "got",
+            ][m.st] || "off"
+          }">${ico}</span><b>${esc(m.p)}%</b><span class="dlc-mw">${what}</span>` +
           (m.st === 1
             ? `<button type="button" class="dlc-get" data-dl-claim="${esc(m.i)}">Забрать</button>`
             : `<span class="dlc-ms">${m.st === 2 ? "забрано" : ""}</span>`) +
@@ -215,9 +255,21 @@
     gold: "Золотой сундук",
   };
   const KIND_C = {
-    wood: ["#b9773f", "#7a4a22", "#e2b07a"],
-    silver: ["#c9d2da", "#7d8a96", "#f4f8fb"],
-    gold: ["#f2c443", "#a8741a", "#fff0a8"],
+    wood: [
+      "#b9773f",
+      "#7a4a22",
+      "#e2b07a",
+    ],
+    silver: [
+      "#c9d2da",
+      "#7d8a96",
+      "#f4f8fb",
+    ],
+    gold: [
+      "#f2c443",
+      "#a8741a",
+      "#fff0a8",
+    ],
   };
 
   function chestSvg(k, size = 40) {
@@ -294,7 +346,10 @@
     busy = true;
     b.disabled = true;
     const i = b.getAttribute("data-gq-open");
-    apiAct({ op: "gift", i: i === "all" ? "all" : +i }).then((r) => {
+    apiAct({
+      op: "gift",
+      i: i === "all" ? "all" : +i,
+    }).then((r) => {
       busy = false;
       if (r && r.ok) {
         gdata = r;

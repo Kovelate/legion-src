@@ -62,11 +62,28 @@
 
     const v3 = (h) => !!(h && h.av && fgInv2(h));
     const v3on = (P) => !!(P && P.querySelector(".cyf-wrap.cyf-v3"));
-    const BOOST = { star: "Счастливая звезда", sphere: "Сфера сохранения", seal: "Печать Ауруса" };
+    const BOOST = {
+      star: "Счастливая звезда",
+      sphere: "Сфера сохранения",
+      seal: "Печать Ауруса",
+    };
     const BART = {
-      star: { slot: "material", mat: "star", rarity: "uncommon" },
-      sphere: { slot: "material", mat: "sphere", rarity: "rare" },
-      seal: { slot: "material", mat: "seal", seal: 5, rarity: "epic" },
+      star: {
+        slot: "material",
+        mat: "star",
+        rarity: "uncommon",
+      },
+      sphere: {
+        slot: "material",
+        mat: "sphere",
+        rarity: "rare",
+      },
+      seal: {
+        slot: "material",
+        mat: "seal",
+        seal: 5,
+        rarity: "epic",
+      },
     };
     const isBoost = (it) => !!(it && !it.on && BOOST[it.mat] && (it.mat !== "seal" || it.seal));
 
@@ -83,19 +100,42 @@
       ((h && h.items) || []).filter((x) => isBoost(x) && x.mat === way).length;
 
     const awayUids = (h) =>
-      [FX.uid, FX.boost ? (boostItem(h, FX.boost) || {}).uid : null].filter(Boolean);
+      [
+        FX.uid,
+        FX.boost ? (boostItem(h, FX.boost) || {}).uid : null,
+      ].filter(Boolean);
 
     const GEARK = {
-      weapon: ["w", "wr", "wg"],
-      shield: ["s", "sr"],
-      armor: ["a", "ar", "am"],
-      helmet: ["h", "hr"],
-      trinket: ["t", "tr", "tc"],
+      weapon: [
+        "w",
+        "wr",
+        "wg",
+      ],
+      shield: [
+        "s",
+        "sr",
+      ],
+      armor: [
+        "a",
+        "ar",
+        "am",
+      ],
+      helmet: [
+        "h",
+        "hr",
+      ],
+      trinket: [
+        "t",
+        "tr",
+        "tc",
+      ],
     };
     function gearAway(h, away) {
       const off = (h.items || []).filter((x) => x.on && away.includes(x.uid) && GEARK[x.slot]);
       if (!off.length) return h.gear;
-      const g = { ...(h.gear || {}) };
+      const g = {
+        ...(h.gear || {}),
+      };
       for (const x of off) for (const k of GEARK[x.slot]) delete g[k];
       return g;
     }
@@ -107,7 +147,14 @@
 
       const its = V ? (h.items || []).filter((x) => !away.includes(x.uid)) : h.items || [];
       const data = {
-        hero: V && away.length ? { ...h, items: its, gear: gearAway(h, away) } : h,
+        hero:
+          V && away.length
+            ? {
+                ...h,
+                items: its,
+                gear: gearAway(h, away),
+              }
+            : h,
         items: its,
         stack: h.sg ? h.sg.bs : 20,
         bagCap: h.sg ? h.sg.cap : null,
@@ -130,7 +177,10 @@
         variant: "full",
         mode: "pick",
         data,
-        actions: { pick: put, drop: put },
+        actions: {
+          pick: put,
+          drop: put,
+        },
         options: {
           header: false,
           vitals: false,
@@ -290,8 +340,50 @@
       const one = (it, n, nm) =>
         `<span class="cyf-mat${n ? "" : " none"}" title="${esc(nm)}: ${n}"><span class="cy-gi">${C.X.art(it)}</span><b>×${n}</b><small>${esc(nm)}</small></span>`;
       return (
-        `<div class="cyf-mats" role="group" aria-label="Материалы заточки" title="Звёзды и сферы не продаются - их находят в походе, у боссов, в Шахте и на рыбалке">${one({ slot: "material", mat: "star", rarity: "uncommon" }, m.star, "Счастливая звезда")}${one({ slot: "material", mat: "sphere", rarity: "rare" }, m.sphere, "Сфера сохранения")}` +
-        `${seals.length ? seals.map((n) => one({ slot: "material", mat: "seal", seal: n, rarity: "epic" }, m.seals[n], `Печать Ауруса ${n}`)).join("") : one({ slot: "material", mat: "seal", seal: 5, rarity: "epic" }, 0, "Печать Ауруса")}</div>`
+        `<div class="cyf-mats" role="group" aria-label="Материалы заточки" title="Звёзды и сферы не продаются - их находят в походе, у боссов, в Шахте и на рыбалке">${one(
+          {
+            slot: "material",
+            mat: "star",
+            rarity: "uncommon",
+          },
+          m.star,
+          "Счастливая звезда",
+        )}${one(
+          {
+            slot: "material",
+            mat: "sphere",
+            rarity: "rare",
+          },
+          m.sphere,
+          "Сфера сохранения",
+        )}` +
+        `${
+          seals.length
+            ? seals
+                .map((n) =>
+                  one(
+                    {
+                      slot: "material",
+                      mat: "seal",
+                      seal: n,
+                      rarity: "epic",
+                    },
+                    m.seals[n],
+                    `Печать Ауруса ${n}`,
+                  ),
+                )
+                .join("")
+            : one(
+                {
+                  slot: "material",
+                  mat: "seal",
+                  seal: 5,
+                  rarity: "epic",
+                },
+                0,
+                "Печать Ауруса",
+              )
+        }</div>`
       );
     }
 
@@ -343,7 +435,15 @@
       }
       put(
         ".cyf-dollbox",
-        !C.X.doll ? "" : C.X.doll(h, { forge: true, sel: FX.uid, can, still: true, kit: "battle" }),
+        !C.X.doll
+          ? ""
+          : C.X.doll(h, {
+              forge: true,
+              sel: FX.uid,
+              can,
+              still: true,
+              kit: "battle",
+            }),
       );
       const cs = L.cells(h.items || [], h.sg ? h.sg.bs : 20);
       put(
@@ -448,7 +548,10 @@
           const f = C.X.tipFor && C.X.tipFor();
           if (f && P.contains(f)) C.X.tipHide();
         },
-        { passive: true, capture: true },
+        {
+          passive: true,
+          capture: true,
+        },
       );
       P.addEventListener("click", (e) => {
         if (e.target.closest("[data-anvoff]")) {
@@ -463,7 +566,11 @@
         }
         if (e.target.closest("[data-anvgo]")) {
           const c = P.querySelector(".cyf-ctl");
-          if (c) c.scrollIntoView({ behavior: reduce() ? "auto" : "smooth", block: "start" });
+          if (c)
+            c.scrollIntoView({
+              behavior: reduce() ? "auto" : "smooth",
+              block: "start",
+            });
         }
       });
     }
@@ -505,8 +612,22 @@
           }
           const slot = t.classList.contains("lgi-slot");
           anvClear(P);
-          if (slot && !it.on && C.X.act) C.X.act("/api/equip", { uid: it.uid }, "Надето");
-          else if (!slot && it.on && C.X.act) C.X.act("/api/unequip", { slot: it.slot }, "Снято");
+          if (slot && !it.on && C.X.act)
+            C.X.act(
+              "/api/equip",
+              {
+                uid: it.uid,
+              },
+              "Надето",
+            );
+          else if (!slot && it.on && C.X.act)
+            C.X.act(
+              "/api/unequip",
+              {
+                slot: it.slot,
+              },
+              "Снято",
+            );
         },
         tap: (src) => {
           const it = itemOf(hero(), src.dataset.ig);
@@ -570,13 +691,19 @@
 
       const host = P.querySelector(".cyf-ctl");
       if (host) {
-        if (v3on(P)) C.X.forgeOpen(uid, host, { way: FX.boost || "plain" });
+        if (v3on(P))
+          C.X.forgeOpen(uid, host, {
+            way: FX.boost || "plain",
+          });
         else C.X.forgeOpen(uid, host);
       }
 
       try {
         if (host && window.LGSiteUi.is("narrow") && host.scrollIntoView)
-          host.scrollIntoView({ behavior: "auto", block: "start" });
+          host.scrollIntoView({
+            behavior: "auto",
+            block: "start",
+          });
       } catch (e) {}
     }
 
@@ -658,7 +785,11 @@
         if (big) big.textContent = "";
         const n = tg <= 3 ? 2 : tg <= 6 ? 3 : tg <= 10 ? 4 : 5,
           beat = reduce() ? 250 : 620;
-        FX.cur = it ? { ...it } : null;
+        FX.cur = it
+          ? {
+              ...it,
+            }
+          : null;
         FX.n = n;
         FX.anim = null;
         FX.last = null;
@@ -731,7 +862,10 @@
         st.classList.remove("work", "wait");
 
         const c = x.out === "up" ? "ok" : x.out === "broken" ? "bad" : "save";
-        FX.anim = { c, t: Date.now() + 1500 };
+        FX.anim = {
+          c,
+          t: Date.now() + 1500,
+        };
         if (x.out === "broken") FX.keep = FX.cur;
         FX.last = {
           c,
@@ -769,7 +903,11 @@
       },
     };
 
-    const MAGIC_ROLES = ["mage", "necromancer", "priest"];
+    const MAGIC_ROLES = [
+      "mage",
+      "necromancer",
+      "priest",
+    ];
 
     function kindOf(it) {
       if (!it) return "metal";
