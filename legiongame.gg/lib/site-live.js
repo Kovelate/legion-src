@@ -21,6 +21,14 @@
   const EV = '{"op":"ev","e":"',
     EVD = '","d":';
 
+  const LOCAL = new Set([
+    "open",
+    "busy",
+    "hi",
+    "down",
+  ]);
+  const watchers = new Set();
+
   function open(o) {
     const WS = o.WebSocket || root.WebSocket,
       ES = o.EventSource || root.EventSource;
@@ -42,7 +50,7 @@
           H.set(n, [
             fn,
           ]);
-          if (es && n !== "open" && n !== "busy" && n !== "hi") sseOn(es, n);
+          if (es && !LOCAL.has(n)) sseOn(es, n);
         }
       },
       close() {
@@ -291,6 +299,7 @@
         } catch (e) {
           log("onerror", e);
         }
+        emit("down", why);
       }
       clrT(timer);
       timer = setT(
@@ -482,7 +491,7 @@
         return down("sse");
       }
       es = s;
-      for (const n of H.keys()) if (n !== "open" && n !== "busy" && n !== "hi") sseOn(s, n);
+      for (const n of H.keys()) if (!LOCAL.has(n)) sseOn(s, n);
 
       s.addEventListener("hi", (e) => {
         if (g !== gen) return;
@@ -515,11 +524,21 @@
           } catch (e) {
             log("onerror", e);
           }
+          emit("down", "sse");
         }
         if (s.readyState === 2 || ++errs >= T.sseErrs) down("sse");
       };
     }
 
+    for (const f of [
+      ...watchers,
+    ]) {
+      try {
+        f(L);
+      } catch (e) {
+        log("watch", e);
+      }
+    }
     connect();
     API.last = L;
     return L;
@@ -555,10 +574,22 @@
     return out;
   }
 
+  function watch(fn) {
+    watchers.add(fn);
+    if (API.last) {
+      try {
+        fn(API.last);
+      } catch (e) {
+        if (root.console) root.console.error("[живой канал] watch", e);
+      }
+    }
+    return () => watchers.delete(fn);
+  }
   const API = {
     open,
     T,
     meApply,
+    watch,
     last: null,
   };
   return API;

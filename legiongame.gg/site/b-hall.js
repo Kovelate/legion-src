@@ -10,18 +10,55 @@
       return `${say("Склад Ратуши: сюда скупщик шахты этого города свозит всё, что сдали игроки. Потратить на город можно будет позже.")}<div class="cy-hall" aria-busy="true"><p class="note">Писарь листает книгу склада…</p></div><p class="note">Скоро: город можно будет укреплять всем каналом — и защищать от набегов.</p>`;
     }
 
-    let hallT = 0;
-    async function hallLoad() {
-      clearTimeout(hallT);
-      const box = C.S && C.S.panel && C.S.panel.querySelector(".cy-hall");
+    let hallP = null;
+    const hallBox = () => C.S && C.S.panel && C.S.panel.querySelector(".cy-hall");
+    function hallStop() {
+      if (hallP) {
+        hallP.stop();
+        hallP = null;
+      }
+    }
+    function hallLoad() {
+      const box = hallBox();
       if (!box) return;
 
       hall2Wide(hall2On());
-      const c = inTown() ? C.TOWN.id : "home";
-      try {
-        if (C.X.mineFiles) await C.X.mineFiles();
-      } catch (e) {}
-      const r = await C.X.api("/api/mine/hall?c=" + encodeURIComponent(c));
+      if (hallP && hallP.box === box) {
+        hallP.now();
+        return;
+      }
+      hallStop();
+      const ask = async () => {
+        const c = inTown() ? C.TOWN.id : "home";
+        try {
+          if (C.X.mineFiles) await C.X.mineFiles();
+        } catch (e) {}
+        return C.X.api("/api/mine/hall?c=" + encodeURIComponent(c));
+      };
+      const alive = () => !!(C.S && C.S.panelId === "hall" && box.isConnected);
+      const SU = window.LGSiteUi;
+      if (!SU || !SU.poll) {
+        void ask().then((r) => {
+          if (alive()) hallShow(box, r);
+        });
+        return;
+      }
+      const show = (r) => hallShow(box, r && typeof r === "object" && "ok" in r ? r : null);
+      const P = SU.poll({
+        fetch: ask,
+        ms: 30000,
+        alive,
+        onData: show,
+        onError: show,
+      });
+      hallP = {
+        box,
+        now: P.now,
+        stop: P.stop,
+      };
+    }
+
+    function hallShow(box, r) {
       if (!C.S || C.S.panelId !== "hall" || !box.isConnected) return;
       box.removeAttribute("aria-busy");
       if (r && r.ok) HV.r = r;
@@ -61,9 +98,6 @@
             : "Ратуша: казна канала, мэр и стройки города. Казну пополняют скупщик, сборы на лифт и буровые и взносы зрителей.";
         }
       }
-      hallT = setTimeout(() => {
-        if (C.S && C.S.panelId === "hall") hallLoad();
-      }, 30000);
     }
     function hallHtml(r) {
       if (!r) return '<p class="note">Книга склада не открылась - попробуй ещё раз.</p>';
@@ -1258,7 +1292,7 @@
       after: () => hallLoad(),
       hero: () => hall2Hero(),
       off: () => {
-        clearTimeout(hallT);
+        hallStop();
         hall2Off();
         hall2Wide(false);
       },

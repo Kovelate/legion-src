@@ -81,25 +81,63 @@
       base: "/api/city/chat",
       baseFor: (rm) => (rm === "mine" ? "/api/mine/chat" : "/api/city/chat"),
       say: "/api/chat/say",
-      sayTo: (tab) => ({
-        url: "/api/chat/say",
-        body:
-          tab === "mn"
-            ? {
-                room: "mine",
-              }
-            : {
-                room: "city",
-                ...(tab === "tr"
-                  ? {
-                      k: "tr",
-                    }
-                  : {}),
+      sayTo: (tab) =>
+        V.on
+          ? {
+              url: "/api/msg/say",
+              body: {
+                id: CHAN_OF[tab] || "city:g",
+                cid: cidNew(),
               },
-      }),
-      tag: (m, rm) => (rm === "mine" ? tagM(m) : m),
+            }
+          : {
+              url: "/api/chat/say",
+              body:
+                tab === "mn"
+                  ? {
+                      room: "mine",
+                    }
+                  : {
+                      room: "city",
+                      ...(tab === "tr"
+                        ? {
+                            k: "tr",
+                          }
+                        : {}),
+                    },
+            },
+      tag: (m, rm) =>
+        V.on && m && typeof m.c === "string" && TAB_OF(m.c)
+          ? fromSvc(m)
+          : rm === "mine"
+            ? tagM(m)
+            : m,
+
+      svc: () => V.on,
+      glSay: (t) => svcGlSay(t),
+      onTab: (t) => {
+        if (V.on && t === "gl") svcGlMeta();
+        if (V.on) svcPollSet();
+      },
+      glIn: () => {
+        if (V.on) svcList(true);
+      },
+      onError: (er) => {
+        if (V.on && DOWN_RE.test(String(er || ""))) svcDown();
+      },
 
       older: async (tab, before) => {
+        if (V.on) {
+          const r = await S.ctx.api(
+            `/api/msg/feed?id=${encodeURIComponent(CHAN_OF[tab] || "city:g")}&before=${encodeURIComponent(before)}`,
+          );
+          return r && r.ok
+            ? {
+                chat: (r.msgs || []).map(fromSvc),
+                more: !!r.more,
+              }
+            : null;
+        }
         const room = tab === "mn" ? "mine" : "city",
           r = await S.ctx.api(
             `/api/chat/feed?room=${room}&before=${encodeURIComponent(before)}${tab === "tr" ? "&k=tr" : ""}`,
@@ -126,7 +164,7 @@
         key: "lgChatOneWin",
       },
       bubble: (l, t, id) => {
-        if (String(id).startsWith("m:")) return;
+        if (String(id).startsWith("m:") || String(id).startsWith("mine#")) return;
         const C = root.LGCity;
         if (C && C.bubble) C.bubble(l, t, id);
       },
@@ -146,6 +184,7 @@
     if (!on()) {
       hide();
       stopAll();
+      svcStop();
       return;
     }
     const box = S.box;
@@ -275,7 +314,7 @@
   }
 
   function resync() {
-    if (!on() || !S.ctx) return;
+    if (!on() || !S.ctx || V.on) return;
     if (Date.now() - S.syncAt < 3000) return;
     S.syncAt = Date.now();
     if (isOpen()) {
@@ -295,7 +334,7 @@
     });
 
   function onFeed(room, d) {
-    if (!on() || !d) return;
+    if (!on() || !d || V.on) return;
     const mine = room === "mine";
 
     if (d.c != null && S.c[room] != null && +d.c < +S.c[room] && !S.fullT)
@@ -330,7 +369,7 @@
   }
 
   function enterFeed(room, r) {
-    if (!on() || !r) return;
+    if (!on() || !r || V.on) return;
     S.inst.enter(
       {
         ...r,
@@ -345,7 +384,16 @@
   function sync() {
     if (!on()) {
       stopAll();
+      svcStop();
       return;
+    }
+    if (svcWant()) {
+      svcSync();
+      return;
+    }
+    if (V.on) {
+      svcStop();
+      S.inst.init();
     }
     const R = rooms(),
       key = isOpen() ? R.join(",") : "";
@@ -416,6 +464,616 @@
 
     if (r.city) S.loaded.city = false;
     if (r.mine) S.loaded.mine = false;
+  }
+
+  const CHAN_OF = {
+    g: "city:g",
+    tr: "city:tr",
+    mn: "mine",
+  };
+  const TAB_OF = (id) =>
+    id === "city:g"
+      ? "g"
+      : id === "city:tr"
+        ? "tr"
+        : id === "mine"
+          ? "mn"
+          : /^guild:\d+$/.test(id)
+            ? "gl"
+            : "";
+  const ROOM_OF = (id) =>
+    id === "mine" ? "mine" : id === "city:g" || id === "city:tr" ? "city" : "gl";
+  const DOWN_RE = /сейчас недоступ/;
+  const idGt = (a, b) => {
+    a = String(a || "");
+    b = String(b || "");
+    return a.length !== b.length ? a.length > b.length : a > b;
+  };
+  const cidNew = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const V = {
+    on: false,
+    down: false,
+    listing: false,
+    listed: false,
+    gid: "",
+    ch: {},
+    me: {},
+    meK: {},
+    ign: null,
+    L: null,
+    key: "",
+    busy: false,
+    again: false,
+    pollT: 0,
+    metaG: "",
+    fk: "",
+    loading: {},
+    unwatch: null,
+    offBg: null,
+    subd: "",
+  };
+  const svcWant = () => {
+    const h = S.ctx && S.ctx.hero();
+    return !!(h && h.sv) && !V.down;
+  };
+  const svcVis = () => {
+    const B = root.LGSiteUi && root.LGSiteUi.bg;
+    return !((B && B.state && B.state() === "hidden") || (D() && D().hidden));
+  };
+  const svcLive = () => !!(V.L && V.L.ok && V.L.sid);
+
+  const BADGES = [
+    "aw",
+    "r",
+    "cn",
+    "gt",
+    "pn",
+    "pm",
+    "pe",
+    "st",
+  ];
+  const gcOf = (m) => ({
+    id: String(m.id),
+    tid: m.s ? "0" : String(m.a || ""),
+    l: String(m.l || ""),
+    n: String(m.n || m.l || ""),
+    t: String(m.t || ""),
+    at: +m.at || Date.now(),
+  });
+  function fromSvc(m) {
+    const c = String(m.c || ""),
+      tab = TAB_OF(c);
+    if (tab === "gl") return S.inst.glMsg(gcOf(m));
+    const x = {
+      id: c + "#" + m.id,
+      mid: String(m.id),
+      s: +m.id || 0,
+      l: String(m.l || "").toLowerCase(),
+      n: String(m.n || m.l || ""),
+      t: String(m.t || ""),
+      at: +m.at || Date.now(),
+      tb: tab,
+    };
+    for (const k of BADGES) if (m[k] != null) x[k] = m[k];
+    if (m.cl != null) x.c = m.cl;
+    if (tab === "tr") x.k = "tr";
+    else if (tab === "mn") x.rm = "mine";
+    if (m.s) x.ev = 1;
+    return x;
+  }
+  function svcHook() {
+    const LL = root.LGLiveLink;
+    if (!V.unwatch && LL && LL.watch) {
+      V.unwatch = LL.watch((L) => {
+        V.L = L;
+        V.key = "";
+        L.addEventListener("msg", (e) => {
+          if (V.L === L && V.on) svcEv(e);
+        });
+
+        const up = () => {
+          if (V.L === L && V.on) {
+            V.key = "";
+            svcSync();
+          }
+        };
+        L.addEventListener("hi", up);
+        L.addEventListener("open", up);
+        L.addEventListener("down", () => {
+          if (V.L === L && V.on) {
+            V.key = "";
+            svcPollSet();
+          }
+        });
+      });
+    }
+
+    if (!V.offBg) {
+      const B = root.LGSiteUi && root.LGSiteUi.bg;
+      if (B && B.on)
+        V.offBg = B.on(() => {
+          if (V.on) svcSync();
+        });
+    }
+  }
+  function svcSync() {
+    if (!on() || !svcWant()) return;
+    if (!V.on) {
+      V.on = true;
+      stopAll();
+      svcHook();
+    }
+    if (!V.listed) {
+      svcList(false);
+      return;
+    }
+    const F = flags(S.ctx.hero()),
+      fk = [
+        F.g,
+        F.tr,
+        F.mn,
+        F.gl,
+      ]
+        .map(Number)
+        .join("");
+    if (V.fk && fk !== V.fk) {
+      V.fk = fk;
+      svcList(true);
+      return;
+    }
+    V.fk = fk;
+    if (isOpen() && svcVis()) {
+      const need = new Set();
+      for (const id of svcIds(F)) {
+        const x = V.ch[id];
+        if (!x.loaded && Date.now() - x.failAt > 60000) need.add(ROOM_OF(id));
+      }
+      for (const room of need) svcLoad(room);
+      if (H.chat && H.chat.tab === "gl") svcGlMeta();
+    }
+    svcPollSet();
+
+    if (!Object.keys(V.loading).some((k) => V.loading[k])) svcSub(false);
+  }
+
+  function svcIds(F) {
+    return Object.keys(V.ch).filter((id) => {
+      const t = V.ch[id].tab;
+      return (
+        (t === "g" && F.g) || (t === "tr" && F.tr) || (t === "mn" && F.mn) || (t === "gl" && F.gl)
+      );
+    });
+  }
+  function svcPlan() {
+    const F = flags(S.ctx.hero()),
+      full = isOpen() && svcVis(),
+      ch = {},
+      mode = {};
+    for (const id of svcIds(F)) {
+      const x = V.ch[id];
+      if (full) {
+        if (x.loaded) {
+          ch[id] = x.last;
+          mode[id] = "full";
+        }
+      } else if (x.tab === "gl") {
+        ch[id] = x.last;
+        mode[id] = "n";
+      }
+    }
+    return {
+      ch,
+      mode,
+    };
+  }
+  async function svcList(re) {
+    if (V.listing) return;
+    V.listing = true;
+    const [r, ig] = await Promise.all([
+      S.ctx.api("/api/msg/list"),
+      V.ign ? null : S.ctx.api("/api/msg/ignore?id=city:g"),
+    ]);
+    V.listing = false;
+    if (!V.on) return;
+    if (!r || !r.ok || !Array.isArray(r.list)) {
+      if (re && !(r && DOWN_RE.test(String(r.error || "")))) return;
+      svcDown();
+      return;
+    }
+    if (ig && ig.ok && Array.isArray(ig.ign)) V.ign = ig.ign;
+    const seen = new Set();
+    for (const c of r.list) {
+      const id = String((c && c.id) || ""),
+        tab = TAB_OF(id);
+      if (!tab) continue;
+      seen.add(id);
+      if (!V.ch[id])
+        V.ch[id] = {
+          tab,
+          last: c.last != null ? String(c.last) : "",
+          loaded: false,
+          mode: "",
+          nSeen: 0,
+          failAt: 0,
+        };
+      if (tab === "gl" && V.gid !== id.slice(6)) {
+        V.gid = id.slice(6);
+        V.metaG = "";
+        const m = /^\[(.+)\]/.exec(String(c.name || ""));
+        S.inst.glSet({
+          g: V.gid,
+          name: m
+            ? {
+                name: String(c.name),
+                tag: m[1],
+              }
+            : null,
+        });
+      }
+    }
+    for (const id of Object.keys(V.ch)) if (!seen.has(id)) svcGone(id, true);
+    V.listed = true;
+    V.key = "";
+    svcSync();
+  }
+
+  async function svcLoad(room) {
+    if (V.loading[room]) return;
+    const F = flags(S.ctx.hero()),
+      ids = svcIds(F).filter((id) => ROOM_OF(id) === room);
+    if (!ids.length) return;
+    V.loading[room] = true;
+    const rs = await Promise.all(
+      ids.map((id) => S.ctx.api("/api/msg/feed?id=" + encodeURIComponent(id))),
+    );
+    V.loading[room] = false;
+    if (!V.on) return;
+    if (rs.some((r) => r && !r.ok && DOWN_RE.test(String(r.error || "")))) {
+      svcDown();
+      return;
+    }
+    const all = [];
+    ids.forEach((id, i) => {
+      const r = rs[i],
+        x = V.ch[id];
+      if (!x) return;
+      if (!r || !r.ok) {
+        x.failAt = Date.now();
+        return;
+      }
+      const L = Array.isArray(r.msgs) ? r.msgs : [];
+
+      x.loaded = true;
+      x.failAt = 0;
+      x.nSeen = 0;
+      for (const m of L) if (!x.last || idGt(m.id, x.last)) x.last = String(m.id);
+      all.push(...L);
+    });
+    if (room === "gl")
+      S.inst.glSet({
+        msgs: all.map(gcOf),
+        reset: true,
+      });
+    else
+      S.inst.enter(
+        {
+          chat: all.map(fromSvc),
+          ...(V.me[room] || {}),
+          ...(room === "city" && V.ign
+            ? {
+                ign: V.ign,
+              }
+            : {}),
+        },
+        room,
+      );
+    svcSync();
+  }
+
+  async function svcSub(force) {
+    const L = V.L;
+    if (!L || !L.sid || typeof L.msub !== "function") {
+      V.key = "";
+      return;
+    }
+    const p = svcPlan(),
+      key =
+        L.sid +
+        "|" +
+        Object.keys(p.ch)
+          .sort()
+          .map((id) => id + ":" + p.mode[id])
+          .join(",");
+    if (!force && key === V.key) return;
+    if (!Object.keys(p.ch).length && V.subd !== L.sid) {
+      V.key = key;
+      return;
+    }
+    if (V.busy) {
+      V.again = true;
+      return;
+    }
+    V.busy = true;
+    V.key = key;
+
+    for (const id of Object.keys(V.ch)) {
+      const x = V.ch[id];
+      if (x.nSeen) S.inst.unAdd(x.tab, -x.nSeen);
+      x.nSeen = 0;
+      x.mode = p.mode[id] || "";
+    }
+    let r = null;
+    try {
+      r = await L.msub(p);
+    } catch (e) {
+      r = {
+        ok: false,
+        error: String((e && e.message) || e),
+      };
+    }
+    V.busy = false;
+    if (!V.on) return;
+    if (!r || !r.ok) {
+      if (r && DOWN_RE.test(String(r.error || ""))) {
+        svcDown();
+        return;
+      }
+      V.key = "";
+      V.again = false;
+      return;
+    }
+    V.subd = Object.keys(p.ch).length ? L.sid : "";
+    if (V.L === L) svcIn(r, p, L.sid);
+    if (V.again) {
+      V.again = false;
+      svcSub(false);
+    }
+  }
+  function svcIn(r, p, sid) {
+    for (const id of Object.keys(r.gone || {})) svcGone(id);
+    const reload = new Set();
+    for (const id of Object.keys(r.gap || {})) {
+      const x = V.ch[id];
+      if (x && x.mode === "full") {
+        x.loaded = false;
+        reload.add(ROOM_OF(id));
+      }
+    }
+
+    for (const id of Object.keys(p.ch)) {
+      const x = V.ch[id];
+      if (!x || p.mode[id] !== "full") continue;
+      if (!x.last && x.sid && x.sid !== sid) {
+        x.loaded = false;
+        reload.add(ROOM_OF(id));
+      }
+      x.sid = sid;
+    }
+    for (const id of Object.keys(r.miss || {})) if (!r.gap || !r.gap[id]) svcMsgs(id, r.miss[id]);
+    for (const id of Object.keys(r.n || {})) svcN(id, r.n[id]);
+    for (const id of Object.keys(r.me || {})) svcMe(id, r.me[id]);
+    for (const room of reload) svcLoad(room);
+  }
+  function svcMsgs(id, L) {
+    const x = V.ch[id];
+    if (!x || !Array.isArray(L)) return;
+    const fresh = L.filter((m) => m && m.id != null && (!x.last || idGt(m.id, x.last)));
+    if (!fresh.length) return;
+    for (const m of fresh) if (!x.last || idGt(m.id, x.last)) x.last = String(m.id);
+    if (x.tab === "gl")
+      S.inst.apply({
+        chat: fresh.map(fromSvc),
+      });
+    else
+      S.inst.apply(
+        {
+          chat: fresh.map(fromSvc),
+        },
+        ROOM_OF(id),
+      );
+  }
+  function svcN(id, n) {
+    const x = V.ch[id];
+    if (!x || x.mode !== "n") return;
+    const d = (+n || 0) - x.nSeen;
+    if (d > 0) S.inst.unAdd(x.tab, d);
+    x.nSeen = +n || 0;
+  }
+  function svcMe(id, me) {
+    const room = ROOM_OF(id);
+    if (room === "gl" || !me || typeof me !== "object") return;
+    const k = JSON.stringify(me);
+    if (V.meK[room] === k) return;
+    V.meK[room] = k;
+    V.me[room] = {
+      mod: me.mod || null,
+      muted: me.muted || null,
+    };
+    S.inst.apply(
+      {
+        chatMe: me,
+      },
+      room,
+    );
+  }
+
+  function svcGone(id, quiet) {
+    const x = V.ch[id];
+    if (!x) return;
+    if (x.nSeen) S.inst.unAdd(x.tab, -x.nSeen);
+    delete V.ch[id];
+    if (x.tab === "gl") {
+      V.gid = "";
+      V.metaG = "";
+      if (!quiet) S.inst.glOff();
+    }
+  }
+  function svcEv(e) {
+    let d = null;
+    try {
+      d = JSON.parse(e.data);
+    } catch (er) {
+      d = null;
+    }
+    if (!d || typeof d !== "object") return;
+    if (d.resync) {
+      svcSub(true);
+      return;
+    }
+    const id = String(d.c || ""),
+      x = V.ch[id];
+    if (!x) return;
+    if (Array.isArray(d.m)) {
+      if (x.mode === "full") svcMsgs(id, d.m);
+      return;
+    }
+    if (Array.isArray(d.del)) {
+      const ids = d.del.map((n) => (x.tab === "gl" ? "g" + n : id + "#" + n));
+      if (x.tab === "gl")
+        S.inst.apply({
+          chatDel: ids,
+        });
+      else
+        S.inst.apply(
+          {
+            chatDel: ids,
+          },
+          ROOM_OF(id),
+        );
+      return;
+    }
+    if (d.n != null) {
+      svcN(id, d.n);
+      return;
+    }
+    if (d.me) {
+      svcMe(id, d.me);
+      return;
+    }
+    if (d.gone) svcGone(id);
+  }
+
+  function svcPollSet() {
+    const want = V.on && V.listed && isOpen() && svcVis() && !svcLive();
+    if (want && !V.pollT) V.pollT = setInterval(svcPoll, +root.LG_CHAT_POLL_MS || 15000);
+    else if (!want && V.pollT) {
+      clearInterval(V.pollT);
+      V.pollT = 0;
+    }
+  }
+  async function svcPoll() {
+    if (!V.on || !isOpen() || !svcVis() || svcLive()) {
+      svcPollSet();
+      return;
+    }
+
+    if (V.L && S.ctx.pollOk && !S.ctx.pollOk()) return;
+    const U = root.LGSiteUi;
+    if (U && U.hold && U.hold.left && U.hold.left()) return;
+    const tab = H.chat && H.chat.tab,
+      id = Object.keys(V.ch).find((k) => V.ch[k].tab === tab);
+    if (!id) return;
+    const x = V.ch[id];
+    if (!x.loaded) {
+      svcLoad(ROOM_OF(id));
+      return;
+    }
+    const r = await S.ctx.api(
+      "/api/msg/feed?id=" +
+        encodeURIComponent(id) +
+        (x.last ? "&after=" + encodeURIComponent(x.last) : ""),
+    );
+    if (!V.on) return;
+    if (r && !r.ok && DOWN_RE.test(String(r.error || ""))) {
+      svcDown();
+      return;
+    }
+    if (r && r.ok) svcMsgs(id, r.msgs);
+  }
+
+  async function svcGlMeta() {
+    if (!V.on || !V.gid || V.metaG === V.gid) return;
+    const gid = V.gid;
+    V.metaG = gid;
+    const x = V.ch["guild:" + gid],
+      r = await S.ctx.api(
+        "/api/guilds/chat" + (x && x.last ? "?after=" + encodeURIComponent(x.last) : ""),
+      );
+    if (!V.on || V.gid !== gid || !r || !r.ok || (r.guild != null && String(r.guild) !== gid))
+      return;
+    S.inst.glSet({
+      ...(r.name
+        ? {
+            name: {
+              name: String(r.name),
+              tag: r.tag ? String(r.tag) : "",
+            },
+          }
+        : {}),
+      mute: r.mute || null,
+      mod: !!r.mod,
+      lead: r.lead || null,
+    });
+  }
+
+  function svcGlSay(t) {
+    if (!V.on || !V.gid) return null;
+    return S.ctx
+      .api("/api/msg/say", {
+        id: "guild:" + V.gid,
+        t,
+        cid: cidNew(),
+      })
+      .then((r) =>
+        r && r.ok && r.msg
+          ? {
+              ...r,
+              msg: gcOf(r.msg),
+            }
+          : r,
+      );
+  }
+  function svcStop() {
+    if (!V.on) return;
+    V.on = false;
+    V.key = "";
+    V.again = false;
+    if (V.pollT) {
+      clearInterval(V.pollT);
+      V.pollT = 0;
+    }
+    if (V.L && V.L.sid && V.subd === V.L.sid && typeof V.L.msub === "function")
+      V.L.msub({
+        ch: {},
+        mode: {},
+      });
+    V.subd = "";
+    for (const id of Object.keys(V.ch)) {
+      const x = V.ch[id];
+      if (x.nSeen) S.inst.unAdd(x.tab, -x.nSeen);
+    }
+    V.listed = false;
+    V.ch = {};
+    V.gid = "";
+    V.me = {};
+    V.meK = {};
+    V.metaG = "";
+    V.fk = "";
+    V.loading = {};
+    S.loaded = {
+      city: false,
+      mine: false,
+    };
+    S.watching = "";
+  }
+
+  function svcDown() {
+    if (V.down) return;
+    V.down = true;
+    if (root.console) root.console.info("[чат] сервис сообщений недоступен - прежний чат");
+    svcStop();
+    if (S.inst) S.inst.init();
+    sync();
   }
 
   function dock(k, sceneRoot) {
@@ -551,6 +1209,7 @@
     resync,
     state: () => H.chat,
     rooms,
+    svc: () => V.on,
     tabsReset: () => {
       if (S.inst) S.inst.tabsReset();
     },

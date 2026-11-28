@@ -300,6 +300,10 @@
     const tabOn = (C, t) =>
       t === "g" || ((t === "tr" || t === "dm" || t === "mn" || t === "lg" || t === "gl") && !!C[t]);
     const baseOf = (rm) => (K.baseFor ? K.baseFor(rm || "city") : K.base);
+
+    const svc = () => !!(K.svc && K.svc());
+    const svcChan = (rm) => ((rm || "city") === "mine" ? "mine" : "city:g");
+    const modUrl = (rm) => (svc() ? "/api/msg/mod?id=" + svcChan(rm) : baseOf(rm) + "/mod");
     const setMuted = (rm, v) => {
       const C = St().chat;
       if (K.one) {
@@ -1114,7 +1118,7 @@
       St().chat.on = on;
       box.hidden = !on;
       St().chat.tr = !!F.tr;
-      St().chat.dm = !!F.dm;
+      St().chat.dm = !!F.dm && !!window.LGDm;
 
       St().chat.mn = !!F.mn;
       St().chat.g = F.g !== false;
@@ -1127,7 +1131,7 @@
         const gOn = C0.glOv ? C0.glOv.on : f;
         if (C0.gl && !gOn) glDrop(C0);
         C0.gl = gOn;
-        if (gOn) glStart();
+        if (gOn && !svc()) glStart();
         else glStop();
       }
       if (!tabOn(St().chat, St().chat.tab)) St().chat.tab = "g";
@@ -1949,7 +1953,7 @@
             modSubs.add(f);
             return () => modSubs.delete(f);
           },
-          info: () => X.api(baseOf(K.one ? "city" : "city") + "/mod"),
+          info: () => X.api(modUrl("city")),
           menu: (nk, name, x, y, from) => nickMenu(nk, name, x, y, from),
           api: (u, b) => X.api(u, b),
         };
@@ -2051,8 +2055,10 @@
       }
       const C = St() && St().chat;
       if (!C || !d || typeof d !== "object") return;
+
+      const sv = svc();
       if (d.k === "re") {
-        if (C.gl) glSchedule(500 + Math.round(Math.random() * 10000));
+        if (C.gl && !sv) glSchedule(500 + Math.round(Math.random() * 10000));
         return;
       }
       if (d.k === "in") {
@@ -2062,7 +2068,9 @@
         };
         if (C.gl && C.glG && C.glG !== String(d.g)) glDrop(C);
         C.gl = true;
-        glSchedule(0);
+        if (sv) {
+          if (K.glIn) K.glIn();
+        } else glSchedule(0);
         chatRender();
         return;
       }
@@ -2079,6 +2087,7 @@
         return;
       }
       if (!C.gl) return;
+      if (sv && (d.k === "msgs" || d.k === "del")) return;
       if (d.k === "msgs") {
         if (!C.glInit || (C.glG && String(d.g) !== C.glG)) {
           glSchedule(0);
@@ -2191,6 +2200,7 @@
     }
     async function glPoll() {
       glT = 0;
+      if (svc()) return;
       const C = St() && St().chat;
       if (!C || !C.on || !C.gl) return;
       if (!document.hidden || !C.glInit) {
@@ -2343,9 +2353,14 @@
       chatTab("dm", true);
     }
     async function chatIgnore(nk, on) {
-      const r = await X.api(baseOf("city") + "/ignore", {
+      const r = await X.api(svc() ? "/api/msg/ignore" : baseOf("city") + "/ignore", {
         login: nk,
         on,
+        ...(svc()
+          ? {
+              id: "city:g",
+            }
+          : {}),
       });
       if (!St() || !St().chat) return;
       if (!r || !r.ok) {
@@ -2369,7 +2384,8 @@
       C.un[t] = 0;
       C.ren = null;
       chatRender(true);
-      if (t === "gl") glSchedule(0);
+      if (t === "gl" && !svc()) glSchedule(0);
+      if (K.onTab) K.onTab(t);
       if (!focus) return;
       const i = St().el.querySelector(
         St().chat.tab === "dm" && window.LGDm ? ".cy-chat-dmx .dm-f input" : ".cy-chat-f input",
@@ -3330,7 +3346,7 @@
       }
       const pn = St().el.querySelector(".cy-chat-p");
       pn.innerHTML = '<p class="cy-chat-pl">Загружаю…</p>';
-      const r = await X.api(baseOf(tabRoom(St().chat.tab)) + "/mod");
+      const r = await X.api(modUrl(tabRoom(St().chat.tab)));
       if (!St() || !St().chat || !St().chat.panel) return;
       if (!r || !r.ok) {
         pn.innerHTML = `<p class="cy-chat-pl">${esc(chatErrOf(r, "не загрузилось"))}</p><button type="button" class="cy-chat-pb" data-pback>← К чату</button>`;
@@ -3438,7 +3454,7 @@
           chatErr("список модераторов — у админа чата");
           return false;
         }
-        const r = await X.api(baseOf("city") + "/mod");
+        const r = await X.api(modUrl("city"));
         if (!St() || !St().chat) return false;
         if (!r || !r.ok) {
           chatErr(chatErrOf(r, "не вышло"));
@@ -3586,9 +3602,11 @@
         inp.value = "";
         chatTrim();
         chatRender(true);
-        const r = await X.api("/api/guilds/say", {
-          t,
-        });
+        const gs = svc() && K.glSay ? K.glSay(t) : null;
+        const r = await (gs ||
+          X.api("/api/guilds/say", {
+            t,
+          }));
         if (!St() || !St().chat) return;
         const C1 = St().chat;
         C1.list = C1.list.filter((m) => m.id !== pid);
@@ -3657,11 +3675,7 @@
             ? {
                 k: "tr",
               }
-            : tab0 === "dm"
-              ? {
-                  to: St().chat.peer,
-                }
-              : {}),
+            : {}),
       });
       if (r && r.ok && r.msg && K.tag)
         r = {
@@ -3749,30 +3763,51 @@
       }
       if (!St() || !St().chat) return false;
       const rm = o.rm || (K.one ? tabRoom(St().chat.tab) : "city");
-      const r = await X.api(baseOf(rm) + "/mod", {
-        op,
-        id: o.id && rm === "mine" ? String(o.id).replace(/^m:/, "") : (o.id ?? undefined),
-        login: o.login,
-        min: o.min,
-        ...(op === "mute" && o.reason
-          ? {
-              reason: o.reason,
-            }
-          : {}),
-      });
+
+      const sv = svc(),
+        sm = sv && o.id ? /^(.+)#(\d+)$/.exec(String(o.id)) : null;
+      const r = sv
+        ? await X.api("/api/msg/mod", {
+            id: sm ? sm[1] : svcChan(rm),
+            op,
+            ...(sm
+              ? {
+                  mid: sm[2],
+                }
+              : {}),
+            login: o.login,
+            min: o.min,
+            ...(op === "mute" && o.reason
+              ? {
+                  reason: o.reason,
+                }
+              : {}),
+          })
+        : await X.api(baseOf(rm) + "/mod", {
+            op,
+            id: o.id && rm === "mine" ? String(o.id).replace(/^m:/, "") : (o.id ?? undefined),
+            login: o.login,
+            min: o.min,
+            ...(op === "mute" && o.reason
+              ? {
+                  reason: o.reason,
+                }
+              : {}),
+          });
       if (!St() || !St().chat) return;
       if (!r || !r.ok) {
         chatErr(chatErrOf(r, "не вышло"));
         return false;
       }
       const pre = (id) => (K.one && rm === "mine" ? "m:" + id : id);
+
       if (op === "del")
         chatApply({
           chatDel: [
-            pre(r.id),
+            sv ? String(o.id) : pre(r.id),
           ],
         });
-      if (r.gone && r.gone.length)
+      if (!sv && r.gone && r.gone.length)
         chatApply({
           chatDel: r.gone.map(pre),
         });
@@ -3856,10 +3891,44 @@
         St();
         const C = St() && St().chat;
         if (!C || !n) return;
-        C.un[t] = (C.un[t] || 0) + n;
-        C.unread += n;
+        C.un[t] = Math.max(0, (C.un[t] || 0) + n);
+        C.unread = Math.max(0, C.unread + n);
         const box = St().el.querySelector(".cy-chat");
         if (box) chatBadges(box, C);
+      },
+
+      glSet: (o) => {
+        St();
+        const C = St() && St().chat;
+        if (!C || !o) return;
+        if (o.g != null) {
+          if (C.glG && C.glG !== String(o.g)) {
+            glDrop(C);
+            C.gl = true;
+          }
+          C.glG = String(o.g);
+        }
+        if (o.name !== undefined) C.glName = o.name;
+        if ("mute" in o) C.glMute = o.mute || null;
+        if ("mod" in o) C.glMod = !!o.mod;
+        if ("lead" in o) C.glLead = o.lead || null;
+        if (Array.isArray(o.msgs)) {
+          if (o.reset) C.list = C.list.filter((m) => m.tb !== "gl");
+          const have = new Set(C.list.map((m) => m.id));
+          for (const m of o.msgs.map(glMsg)) if (!have.has(m.id)) C.list.push(m);
+          for (const m of o.msgs) if (!C.glLast || +m.id > +C.glLast) C.glLast = String(m.id);
+          C.glInit = true;
+          chatTrim();
+        }
+        C.ren = null;
+        if (C.on) chatRender();
+      },
+      glMsg: (x) => glMsg(x),
+      glOff: () => {
+        St();
+        glLive({
+          k: "out",
+        });
       },
       render: (e) => {
         St();

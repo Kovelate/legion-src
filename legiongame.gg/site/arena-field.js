@@ -97,6 +97,10 @@ window.LGArenaField = (() => {
   const icon = (role) =>
     `<svg class="af-ico" viewBox="0 0 24 24" aria-hidden="true">${ICON[KIND[role] || "melee"]}</svg>`;
 
+  const heroAlive = (h) => {
+    const U = window.LGSiteUi;
+    return U && U.heroAlive ? U.heroAlive(h) : true;
+  };
   function figure(h) {
     try {
       const D = window.MDDoodle;
@@ -113,7 +117,7 @@ window.LGArenaField = (() => {
             "stern",
             false,
             {
-              alive: true,
+              alive: heroAlive(h),
               armed: true,
               gear: h.gear || {},
               who: String(h.login).toLowerCase(),

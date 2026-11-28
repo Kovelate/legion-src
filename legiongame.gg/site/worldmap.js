@@ -54,7 +54,8 @@ window.LGWorld = (() => {
     timer = 0,
     vis = false,
     loading = null,
-    stillRO = null;
+    stillRO = null,
+    feedOff = null;
 
   const esc = window.LGSiteUi.esc;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -1664,15 +1665,16 @@ window.LGWorld = (() => {
     failT = setTimeout(
       () => {
         failT = 0;
-        if (S && !S.built && vis && !document.hidden) refresh();
+        if (S && !S.built && vis && !document.hidden) refresh(true);
       },
       Math.min(REFRESH_MS, 1000 * 2 ** Math.min(failN++, 6)),
     );
   }
-  async function refresh() {
+
+  async function refresh(force) {
     if (!S || loading) return loading;
     loading = (async () => {
-      const d = await X.api("/api/world");
+      const d = X.world ? await X.world(!!force) : await X.api("/api/world");
       if (!d || d.ok === false) {
         if (!D)
           S.msg(
@@ -1818,6 +1820,11 @@ window.LGWorld = (() => {
     open(el, ctx) {
       X = ctx;
       vis = true;
+
+      if (!feedOff && X.onWorld)
+        feedOff = X.onWorld((d) => {
+          if (S && S.built && vis && !loading && d && d.ok !== false) apply(d);
+        });
       if (!S || S.el !== el) {
         S = {
           el,

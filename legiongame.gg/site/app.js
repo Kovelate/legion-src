@@ -9796,6 +9796,8 @@
     api: (p) => api(p),
     now: () => now(),
     toast: (t, bad) => toast(t, bad),
+    world: (force) => worldFeed(force),
+    onWorld: (fn) => worldFeedSub(fn),
 
     openTown: (id, why) => {
       if (cityLocked() && why !== "party") {
@@ -9826,6 +9828,80 @@
     window.LGWorld.open(el, WX);
   }
 
+  const WF = {
+    d: null,
+    at: 0,
+    p: null,
+    fns: new Set(),
+    on: false,
+    t: 0,
+  };
+  const WF_MS = 60000,
+    WF_PUSH_MS = 5 * 60000,
+    WF_JITTER_MS = 2000;
+  const worldFeedMs = () => (window.LGPushOn && window.LGPushOn("worldmap") ? WF_PUSH_MS : WF_MS);
+
+  function worldFeed(force) {
+    if (WF.p) return WF.p;
+    if (!force && WF.d && Date.now() - WF.at < worldFeedMs()) return Promise.resolve(WF.d);
+    WF.p = Promise.resolve()
+      .then(() => api("/api/world"))
+      .catch((e) => ({
+        ok: false,
+        error: (e && e.message) || "нет связи с сайтом",
+      }))
+      .then((d) => {
+        WF.p = null;
+        WF.at = Date.now();
+        WF.d = d;
+        for (const fn of [
+          ...WF.fns,
+        ]) {
+          try {
+            fn(d);
+          } catch (e) {
+            console.warn("карта мира: подписчик", e);
+          }
+        }
+        return d;
+      });
+    return WF.p;
+  }
+  function worldFeedPoke() {
+    if (!WF.fns.size || WF.t) return;
+    if (document.hidden) {
+      WF.at = 0;
+      return;
+    }
+    WF.t = setTimeout(
+      () => {
+        WF.t = 0;
+        if (document.hidden) {
+          WF.at = 0;
+          return;
+        }
+        worldFeed(true);
+      },
+      Math.floor(Math.random() * WF_JITTER_MS),
+    );
+  }
+
+  function worldFeedSub(fn) {
+    WF.fns.add(fn);
+    if (!WF.on) {
+      WF.on = true;
+      window.addEventListener("lg-snap", (e) => {
+        const x = e.detail;
+        if (x && x.n === "worldmap") worldFeedPoke();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && WF.fns.size && WF.d && !WF.at) worldFeed(true);
+      });
+    }
+    return () => {
+      WF.fns.delete(fn);
+    };
+  }
   let mmLoading = null;
   function mmFiles() {
     if (window.LGMiniMap) return Promise.resolve();
@@ -9840,6 +9916,8 @@
     api: (p) => api(p),
     rootApi: (p) => api(DEMO ? p : location.origin + p),
     now: () => now(),
+    world: (force) => worldFeed(force),
+    onWorld: (fn) => worldFeedSub(fn),
     me: () =>
       ME && ME.user
         ? {
@@ -11024,10 +11102,21 @@
     off: !!window.LGTavern,
     win: null,
   };
-  const TVE_TTL = 60e3;
+  const TVE_TTL = 300e3;
+
+  function tveHero() {
+    try {
+      if (typeof ME === "undefined" || !ME) return null;
+      if (!ME.user) return false;
+      return ME.hero ? !!ME.hero.tv : null;
+    } catch (e) {
+      console.warn("[таверна] герой", e);
+      return null;
+    }
+  }
   function tveIndex(force) {
     const I = TVE.IDX,
-      ttl = I && !I.ok && (I.closed || I.error === "войди через Twitch") ? 10 * TVE_TTL : TVE_TTL;
+      ttl = I && !I.ok && (I.closed || I.error === "войди через Twitch") ? 2 * TVE_TTL : TVE_TTL;
     if (!force && I && Date.now() - TVE.idxAt < ttl) return Promise.resolve(I);
     if (TVE.idxP) return TVE.idxP;
     TVE.idxP = fetch((window.LG_BASE || "") + "/api/tavern", {
@@ -11087,7 +11176,9 @@
       lite: true,
 
       on() {
-        if (!TVE.IDX || Date.now() - TVE.idxAt > TVE_TTL * (TVE.IDX.ok ? 1 : 10)) void tveIndex();
+        const h = tveHero();
+        if (h != null) return h;
+        if (!TVE.IDX || Date.now() - TVE.idxAt > TVE_TTL * (TVE.IDX.ok ? 1 : 2)) void tveIndex();
         return TVE.IDX ? !!TVE.IDX.ok : null;
       },
       index: (force) => tveIndex(force),
@@ -11099,6 +11190,7 @@
         return {
           IDX: TVE.IDX,
           idxAt: TVE.idxAt,
+          hero: tveHero,
         };
       },
     };

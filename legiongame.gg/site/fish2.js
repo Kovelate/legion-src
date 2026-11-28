@@ -5761,6 +5761,7 @@
   }
   const onVis = () => {
     if (document.hidden) onLeave();
+    else if (!bgUn) onBack();
   };
   function openCatch() {
     $("bBag").click();
@@ -7156,8 +7157,105 @@
   }
 
   let last = 0,
-    raf = 0,
-    viewT = 0;
+    raf = 0;
+
+  const SUI = () => window.LGSiteUi || null;
+  const bgHidden = () => {
+    const u = SUI();
+    try {
+      return u && u.bg && u.bg.state ? u.bg.state() === "hidden" : !!document.hidden;
+    } catch (e) {
+      return !!document.hidden;
+    }
+  };
+  const holdLeft = () => {
+    const u = SUI();
+    try {
+      return u && u.hold ? Math.max(0, +u.hold.left() || 0) : 0;
+    } catch (e) {
+      return 0;
+    }
+  };
+  const POLL_MS = 30000,
+    NEXT_STEPS = [
+      5000,
+      10000,
+      20000,
+      40000,
+    ];
+  let pollIdle = false,
+    bgUn = null,
+    nextBo = null,
+    nextTry = 0,
+    nextKey = "";
+  const nbo = () =>
+    nextBo ||
+    (nextBo =
+      SUI() && SUI().backoff
+        ? SUI().backoff({
+            steps: NEXT_STEPS,
+            jitter: 0.2,
+            up: true,
+          })
+        : (() => {
+            let n = 0;
+            return {
+              next: () => NEXT_STEPS[Math.min(n++, NEXT_STEPS.length - 1)],
+              reset() {
+                n = 0;
+              },
+            };
+          })());
+  const pollOk = () => !!(R && S && (S.st === "idle" || S.st === "reel") && !S.actBusy);
+  function pollArm(ms) {
+    clearTimeout(poll);
+    poll = setTimeout(pollTick, Math.max(ms, holdLeft()));
+  }
+
+  function pollTick() {
+    poll = 0;
+    if (!R) return;
+    if (bgHidden()) {
+      pollIdle = true;
+      return;
+    }
+    const hl = holdLeft();
+    if (hl > 0) {
+      pollArm(hl);
+      return;
+    }
+    if (pollOk()) refresh();
+    pollArm(POLL_MS);
+  }
+
+  function onBack() {
+    if (!R || !pollIdle || bgHidden()) return;
+    pollIdle = false;
+    const hl = holdLeft();
+    if (hl > 0) {
+      pollArm(hl);
+      return;
+    }
+    if (pollOk()) refresh();
+    pollArm(POLL_MS);
+  }
+
+  function nextDue() {
+    const key = `${+V.nextAt}/${vCasts()}`;
+    if (key !== nextKey) {
+      nextKey = key;
+      nbo().reset();
+    }
+    const t = Date.now();
+    if (t < nextTry || bgHidden()) return;
+    const hl = holdLeft();
+    if (hl > 0) {
+      nextTry = t + hl;
+      return;
+    }
+    nextTry = t + nbo().next();
+    refresh();
+  }
   function frame(now) {
     if (!R) return;
     const dt = Math.min(0.05, (now - (last || now)) / 1000);
@@ -7167,10 +7265,7 @@
     if (Math.floor(S.clock * 2) !== Math.floor((S.clock - dt) * 2)) {
       castsText();
 
-      if (V && V.nextAt && Date.now() >= +V.nextAt && vCasts() < vMax() && S.clock - viewT > 5) {
-        viewT = S.clock;
-        refresh();
-      }
+      if (V && V.nextAt && Date.now() >= +V.nextAt && vCasts() < vMax()) nextDue();
       if (S.net && S.netUntil && !S.netReady) {
         const left = Math.max(0, Math.ceil((S.netUntil - Date.now()) / 1000));
         const mm = Math.floor(left / 60),
@@ -7546,18 +7641,32 @@
         : "Загружаем озеро…",
     );
     refresh();
-    clearInterval(poll);
-    poll = setInterval(() => {
-      if (R && S && (S.st === "idle" || S.st === "reel") && !S.actBusy) refresh();
-    }, 30000);
+    pollIdle = false;
+    nextTry = 0;
+    nextKey = "";
+    pollArm(POLL_MS);
+    {
+      const u = SUI();
+      if (bgUn) bgUn();
+      bgUn = u && u.bg && u.bg.on ? u.bg.on(onBack) : null;
+    }
     last = 0;
     raf = requestAnimationFrame(frame);
   }
   function close() {
     if (!R) return;
     cancelAnimationFrame(raf);
-    clearInterval(poll);
+    clearTimeout(poll);
+    poll = 0;
     clearTimeout(viewRetry);
+    if (bgUn) {
+      try {
+        bgUn();
+      } catch (e) {
+        console.warn("[рыбалка] фон", e);
+      }
+      bgUn = null;
+    }
     removeEventListener("resize", resize);
     removeEventListener("keydown", onKeyDown, true);
     removeEventListener("keyup", onKeyUp, true);

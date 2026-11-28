@@ -198,6 +198,11 @@
       /<(animate|animateTransform|animateMotion|set)\b[^>]*?(\/>|>[\s\S]*?<\/\1>)/g,
       "",
     );
+
+  const heroAlive = (u) => {
+    const U = window.LGSiteUi;
+    return U && U.heroAlive ? U.heroAlive(u) : true;
+  };
   function heroFig(u) {
     const D = window.MDDoodle;
     if (D && D.jDoodle) {
@@ -209,7 +214,7 @@
             "stern",
             false,
             {
-              alive: u.hp > 0,
+              alive: heroAlive(u),
               armed: true,
               gear: lk.g || {},
               who: String(u.login || ""),
@@ -668,7 +673,7 @@
             const k = u.hpMax ? Math.max(0, Math.min(1, u.hp / u.hpMax)) : 1,
               dl = lastHit.get(u.id);
             return (
-              `<div class="grd-h${u.hp > 0 ? "" : " dead"}${u.login === (S.d.me && S.d.me.login) ? " me" : ""}" title="${esc(u.name)}${u.role ? " - " + esc(ROLE_RU[u.role] || u.role) : ""}">` +
+              `<div class="grd-h${heroAlive(u) ? "" : " dead"}${u.login === (S.d.me && S.d.me.login) ? " me" : ""}" title="${esc(u.name)}${u.role ? " - " + esc(ROLE_RU[u.role] || u.role) : ""}">` +
               `<span class="grd-fig">${heroFig(u)}</span><b>${esc(u.name)}</b>${f ? `<i class="grd-mini"><u style="width:${(k * 100).toFixed(0)}%"></u></i>` : ""}` +
               `${dl && S.lastR !== f.round ? `<em class="${dl > 0 ? "heal" : ""}">${dl > 0 ? "+" : ""}${dl}</em>` : ""}</div>`
             );
@@ -809,5 +814,6 @@
     open,
     close,
     _bossArt: bossArt,
+    _heroFig: heroFig,
   };
 })();

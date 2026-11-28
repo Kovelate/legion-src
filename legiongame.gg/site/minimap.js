@@ -323,16 +323,36 @@ window.LGMiniMap = (() => {
       });
     return box.p;
   }
-  const worldLoad = (force) =>
-    load(
+
+  const worldLoad = (force) => {
+    feedOn();
+    return load(
       W,
       async () => {
-        const d = await X.api("/api/world");
+        const d = X.world ? await X.world(!!force) : await X.api("/api/world");
         if (d && d.ok) await geoLoad(d.geo || (window.LG_WORLDV || {}).geo);
         return d;
       },
-      force,
+      X.world ? true : force,
     );
+  };
+
+  let feedOff = null;
+  function feedOn() {
+    if (feedOff || !X || !X.onWorld) return;
+    feedOff = X.onWorld((d) => {
+      if (!d || !d.ok || d === W.d || W.p) return;
+      geoLoad(d.geo || (window.LG_WORLDV || {}).geo)
+        .then(() => {
+          W.d = d;
+          W.err = "";
+          W.at = Date.now();
+          if (win) render();
+          widgetsDraw();
+        })
+        .catch((e) => console.warn("мини-карта: геометрия", e));
+    });
+  }
   const socLoad = (force) => load(SOC, () => X.api("/api/soc"), force);
   const carryLoad = (force) =>
     X.me && X.me()

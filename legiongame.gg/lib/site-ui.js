@@ -1046,6 +1046,200 @@
     }
   }
 
+  function poll(o) {
+    o = o || {};
+    const get = typeof o.fetch === "function" ? o.fetch : null;
+    if (!get) throw new Error("site-ui poll: нужна функция fetch");
+    const good = typeof o.ok === "function" ? o.ok : (d) => d != null && d.ok !== false;
+    const rnd = o.rnd || Math.random,
+      jit = o.jitter == null ? 0.1 : Math.max(0, +o.jitter || 0);
+    const period = (d) => {
+      let v = 0;
+      try {
+        v = typeof o.ms === "function" ? o.ms(d) : o.ms;
+      } catch (e) {
+        console.error("[сайт] опрос: срок", e);
+      }
+      return v > 0 ? +v : 0;
+    };
+    const base = typeof o.ms === "number" && o.ms > 0 ? o.ms : 0;
+    const steps =
+      Array.isArray(o.steps) && o.steps.length
+        ? o.steps
+        : [
+            Math.max(base, 5000),
+            Math.max(base * 2, 10000),
+            Math.max(base * 4, 30000),
+            Math.max(base, 60000),
+          ].map((x) => Math.min(x, Math.max(base, 60000)));
+    const bo = backoff({
+      steps,
+      jitter: 0.5,
+      up: true,
+      rnd,
+    });
+    const topics = o.topic == null || o.topic === "" ? null : [].concat(o.topic).map(String);
+    let T = 0,
+      busy = false,
+      again = false,
+      idle = false,
+      dead = false;
+    const hidden = () => bg.state() === "hidden";
+    const live = () => {
+      if (dead) return false;
+      if (!o.alive) return true;
+      try {
+        return !!o.alive();
+      } catch (e) {
+        console.error("[сайт] опрос: alive", e);
+        return false;
+      }
+    };
+    const call = (f, x) => {
+      if (typeof f !== "function") return;
+      try {
+        f(x);
+      } catch (e) {
+        console.error("[сайт] опрос: окно", e);
+      }
+    };
+    const arm = (ms) => {
+      clearTimeout(T);
+      T = 0;
+      if (dead || !(ms > 0)) return;
+      if (hidden()) {
+        idle = true;
+        return;
+      }
+      T = setTimeout(go, Math.max(ms, hold.left()));
+    };
+    function go() {
+      clearTimeout(T);
+      T = 0;
+      if (!live()) {
+        stop();
+        return;
+      }
+      if (busy) {
+        again = true;
+        return;
+      }
+      if (hidden()) {
+        idle = true;
+        return;
+      }
+      const h = hold.left();
+      if (h > 0) {
+        T = setTimeout(go, h);
+        return;
+      }
+      busy = true;
+      again = false;
+      idle = false;
+      let p;
+      try {
+        p = Promise.resolve(get());
+      } catch (e) {
+        p = Promise.reject(e);
+      }
+      p.then(
+        (d) => [
+          good(d),
+          d,
+        ],
+        (e) => [
+          false,
+          e,
+        ],
+      ).then(([ok, d]) => {
+        busy = false;
+        if (!live()) {
+          stop();
+          return;
+        }
+        let next;
+        if (ok) {
+          bo.reset();
+          call(o.onData, d);
+          const ms = period(d);
+          next = ms ? Math.round(ms * (1 + jit * rnd())) : 0;
+        } else {
+          call(o.onError, d);
+          next = bo.next();
+          again = false;
+        }
+        if (dead) return;
+        if (again) {
+          again = false;
+          go();
+          return;
+        }
+        arm(next);
+      });
+    }
+    const now = () => {
+      if (dead) return;
+      if (busy) {
+        again = true;
+        return;
+      }
+      go();
+    };
+    const offBg = bg.on((s) => {
+      if (dead) return;
+      if (s === "hidden") {
+        if (T) {
+          clearTimeout(T);
+          T = 0;
+          idle = true;
+        }
+        return;
+      }
+      if (idle && !busy) {
+        idle = false;
+        go();
+      }
+    });
+    const onSnap = (e) => {
+      const d = e && e.detail;
+      if (!d || topics.indexOf(String(d.n)) < 0) return;
+      if (o.snap) {
+        try {
+          if (!o.snap(d)) return;
+        } catch (x) {
+          console.error("[сайт] опрос: толчок", x);
+          return;
+        }
+      }
+      now();
+    };
+    if (topics && root && root.addEventListener) root.addEventListener("lg-snap", onSnap);
+    function stop() {
+      if (dead) return;
+      dead = true;
+      clearTimeout(T);
+      T = 0;
+      offBg();
+      if (topics && root && root.removeEventListener) root.removeEventListener("lg-snap", onSnap);
+    }
+    if (o.first === false) arm(period(undefined));
+    else go();
+    return {
+      stop,
+      now,
+      busy: () => busy,
+    };
+  }
+
+  function heroAlive(u) {
+    if (!u || typeof u !== "object") return true;
+    if (u.dead === true || u.ghost === true || u.alive === false) return false;
+    const hp = u.hp;
+    if (hp == null || hp === "") return true;
+    const n = +hp;
+    return Number.isFinite(n) ? n > 0 : true;
+  }
+
   const CODE_RE = /^[A-Z]\d{2}$/;
 
   function closedCode(r) {
@@ -1116,9 +1310,11 @@
     retryAfterMs,
     hold,
     holdFrom,
+    poll,
     LIVE_STEPS,
     POLL_STEPS,
     closedCode,
     withCode,
+    heroAlive,
   };
 });

@@ -189,6 +189,7 @@ window.LGArena2 = (() => {
   async function load() {
     if (busy) return;
     busy = true;
+    loadAt = Date.now();
     TOPR = null;
     let r = null;
     try {
@@ -865,7 +866,29 @@ window.LGArena2 = (() => {
     chatScroll();
   }
 
-  let clkT = 0;
+  let clkT = 0,
+    clkR = 0,
+    clkLast = -Infinity,
+    clkN = 0,
+    loadAt = -Infinity;
+  const CLK_GAP = 5000,
+    CLK_GAP_MAX = 60000;
+  function clkReload() {
+    if (clkR) return;
+    const wait = Math.max(
+      1000 + Math.floor(Math.random() * 9000),
+      clkLast + Math.min(CLK_GAP_MAX, CLK_GAP * 2 ** clkN) - Date.now(),
+      loadAt + CLK_GAP - Date.now(),
+    );
+    clkR = setTimeout(() => {
+      clkR = 0;
+      const BG = SU.bg;
+      if (!opened || W || document.hidden || (BG && BG.state && BG.state() === "hidden")) return;
+      if (Date.now() - clkLast < CLK_GAP_MAX) clkN++;
+      clkLast = Date.now();
+      void load();
+    }, wait);
+  }
   function clk() {
     clearTimeout(clkT);
     clkT = 0;
@@ -874,16 +897,16 @@ window.LGArena2 = (() => {
       ...((W && W.dim.querySelectorAll(".av-clk[data-until]")) || []),
     ];
     if (!els.length || !opened) return;
-    let done = false;
+    let done = false,
+      soon = Infinity;
     for (const el of els) {
       const left = +el.dataset.until - Date.now();
       if (left <= 0) done = true;
+      soon = Math.min(soon, left);
       el.textContent = hms(left);
     }
-    if (done && !W) {
-      void load();
-      return;
-    }
+    if (soon > CLK_GAP_MAX) clkN = 0;
+    if (done && !W) clkReload();
     const BG = SU.bg,
       hidden = !!(BG && BG.state && BG.state() === "hidden");
     clkT = setTimeout(clk, hidden ? 5000 : 1000);
@@ -3150,6 +3173,8 @@ window.LGArena2 = (() => {
       chatT = 0;
       clearTimeout(clkT);
       clkT = 0;
+      clearTimeout(clkR);
+      clkR = 0;
       tipHide();
       removeEventListener("resize", onResize);
       if (darkMo) {

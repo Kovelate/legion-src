@@ -1745,7 +1745,7 @@
       () => {
         if (S !== S0 || !S.wait) return;
         S.wait = 0;
-        if (!S.raf) S.raf = requestAnimationFrame(frame);
+        if (!S.raf && !document.hidden) S.raf = requestAnimationFrame(frame);
       },
       Math.max(0, w),
     );
@@ -1890,8 +1890,16 @@
       },
     );
   }
+
   function kick() {
-    if (S && !S.raf && !S.wait && !S.inFrame && (!S.gl || S.root.classList.contains("on"))) {
+    if (
+      S &&
+      !S.raf &&
+      !S.wait &&
+      !S.inFrame &&
+      !document.hidden &&
+      (!S.gl || S.root.classList.contains("on"))
+    ) {
       S.last = 0;
       S.raf = requestAnimationFrame(frame);
     }
@@ -2130,6 +2138,12 @@
       hud();
       return;
     }
+
+    if (d.re) {
+      for (const w of S.others.values()) drop(w);
+      S.others.clear();
+      S.ghosts.clear();
+    }
     for (const l of d.g || []) {
       const w = S.others.get(l);
       if (w) {
@@ -2297,6 +2311,7 @@
 
   function remember(d) {
     const now = Date.now();
+    if (d.re) S.ghosts.clear();
     for (const l of d.g || []) S.ghosts.delete(l);
     for (const e of d.a || [])
       if (e.l !== X.login())
@@ -5415,13 +5430,14 @@
     townGo(id);
     return true;
   }
+
   function posCatch() {
-    if (!S || !S.me || !S.map || meJail() || S.panelId) return;
+    if (!S || !S.me || !S.map || meJail() || S.panelId) return false;
     const p = posGet();
-    if (!p || !(+p[2] > (S.posAt || 0))) return;
+    if (!p || !(+p[2] > (S.posAt || 0))) return false;
     S.posAt = +p[2];
     const [x, y] = S.map.nearest(p[0], p[1]);
-    if (Math.hypot(x - S.me.x, y - S.me.y) < 2) return;
+    if (Math.hypot(x - S.me.x, y - S.me.y) < 2) return false;
     S.me.path = null;
     S.arrive = null;
     setMoving(S.me, false);
@@ -5430,6 +5446,7 @@
     place(S.me);
     S.camFree = false;
     centerOn(x, y);
+    return true;
   }
 
   function posForget(keys) {
@@ -6162,27 +6179,52 @@
     MINE_FROM = null;
     if (root && X && !S && root.isConnected && root.classList.contains("on")) open(root, X);
   }
+
+  const BG_LEAVE_MS = 150000;
+  function bgAway() {
+    savePos();
+    timers(false);
+    const s = S;
+    clearTimeout(s.bgT);
+    s.bgT = setTimeout(() => {
+      s.bgT = 0;
+      if (S === s && document.hidden) leave();
+    }, BG_LEAVE_MS);
+  }
+
+  async function bgFresh() {
+    const U = window.LGSiteUi;
+    if (U && U.hold && U.hold.left()) return;
+    const s = S,
+      r = await X.api("/api/city/state" + (s.chat && s.chat.on ? "?c=" + s.chat.c : ""));
+    if (S !== s || !s.inCity || qOut(r)) return;
+    if (r && r.ok) apply(r);
+    else if (r && /не в городе/.test(r.error || "")) {
+      s.inCity = false;
+      enter();
+    }
+  }
   document.addEventListener("visibilitychange", () => {
     if (!S || !S.root.isConnected || !S.root.classList.contains("on")) return;
     if (document.hidden) {
-      savePos();
-      leave();
-      timers(false);
+      bgAway();
       return;
     }
+    clearTimeout(S.bgT);
+    S.bgT = 0;
 
     srvLoad(true).then(() => {
-      if (
-        !S ||
-        document.hidden ||
-        S.inCity ||
-        !S.root.isConnected ||
-        !S.root.classList.contains("on")
-      )
-        return;
+      if (!S || document.hidden || !S.root.isConnected || !S.root.classList.contains("on")) return;
       if (srvGo()) return;
-      posCatch();
-      enter();
+      const moved = posCatch();
+      if (S.inCity && moved && !S.entering) S.inCity = false;
+      if (!S.inCity) {
+        enter();
+        kick();
+        return;
+      }
+      timers(true);
+      bgFresh();
       kick();
     });
   });

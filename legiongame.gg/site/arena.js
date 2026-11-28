@@ -296,6 +296,7 @@ window.LGArena = (() => {
   async function load() {
     if (!S || S.busy) return;
     S.busy = true;
+    loadAt = Date.now();
     let r = null;
     try {
       r = await X.api("/api/arena");
@@ -459,7 +460,35 @@ window.LGArena = (() => {
       : `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
   };
 
-  let clkT = 0;
+  let clkT = 0,
+    clkR = 0,
+    clkLast = -Infinity,
+    clkN = 0,
+    loadAt = -Infinity;
+  const CLK_GAP = 5000,
+    CLK_GAP_MAX = 60000;
+  function clkReload() {
+    if (clkR) return;
+    const wait = Math.max(
+      1000 + Math.floor(Math.random() * 9000),
+      clkLast + Math.min(CLK_GAP_MAX, CLK_GAP * 2 ** clkN) - Date.now(),
+      loadAt + CLK_GAP - Date.now(),
+    );
+    clkR = setTimeout(() => {
+      clkR = 0;
+      const BG = SU.bg;
+      if (
+        !S ||
+        S.screen !== "main" ||
+        document.hidden ||
+        (BG && BG.state && BG.state() === "hidden")
+      )
+        return;
+      if (Date.now() - clkLast < CLK_GAP_MAX) clkN++;
+      clkLast = Date.now();
+      void load();
+    }, wait);
+  }
   function clkTick() {
     clearTimeout(clkT);
     clkT = 0;
@@ -468,16 +497,16 @@ window.LGArena = (() => {
       ...((modal && modal.w.querySelectorAll(".arb-clk[data-until]")) || []),
     ];
     if (!els.length) return;
-    let done = false;
+    let done = false,
+      soon = Infinity;
     for (const el of els) {
       const left = +el.dataset.until - Date.now();
       if (left <= 0) done = true;
+      soon = Math.min(soon, left);
       el.textContent = hms(left);
     }
-    if (done && S && S.screen === "main") {
-      void load();
-      return;
-    }
+    if (soon > CLK_GAP_MAX) clkN = 0;
+    if (done && S && S.screen === "main") clkReload();
     const BG = SU.bg,
       hidden = !!(BG && BG.state && BG.state() === "hidden");
     clkT = setTimeout(clkTick, hidden ? 5000 : 1000);
@@ -2236,6 +2265,8 @@ window.LGArena = (() => {
       refT = 0;
       clearTimeout(clkT);
       clkT = 0;
+      clearTimeout(clkR);
+      clkR = 0;
       if (mwRo) {
         mwRo.disconnect();
         mwRo = null;

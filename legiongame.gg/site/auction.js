@@ -76,8 +76,7 @@
     sellUid = null,
     msg = null,
     hist = null,
-    timer = 0,
-    soon = [];
+    timer = 0;
   const F = {
     q: "",
     slot: "",
@@ -280,16 +279,107 @@
     ...it,
   });
 
+  const UI = () => window.LGSiteUi || null;
+  const POLL_MS = 15000,
+    AFTER_MS = 4000,
+    GAP_MS = 2000,
+    BO_STEPS = [
+      15000,
+      30000,
+      60000,
+      120000,
+    ];
+  let boX = null,
+    planAt = 0,
+    lastAt = 0,
+    live = false,
+    idle = false,
+    inFlight = false,
+    bgSub = false;
+  const bo = () =>
+    boX ||
+    (boX =
+      UI() && UI().backoff
+        ? UI().backoff({
+            steps: BO_STEPS,
+            jitter: 0.5,
+            up: true,
+          })
+        : (() => {
+            let n = 0;
+            return {
+              next: () => BO_STEPS[Math.min(n++, BO_STEPS.length - 1)],
+              reset() {
+                n = 0;
+              },
+              fails: () => n,
+            };
+          })());
+  const fails = () => {
+    const b = bo();
+    return b.fails ? b.fails() : 0;
+  };
+  const hidden = () => {
+    const u = UI();
+    return u && u.bg && u.bg.state ? u.bg.state() === "hidden" : !!document.hidden;
+  };
+  const holdLeft = () => {
+    const u = UI();
+    try {
+      return u && u.hold ? u.hold.left() : 0;
+    } catch (e) {
+      return 0;
+    }
+  };
+  const holdFrom = (res) => {
+    const u = UI();
+    try {
+      if (u && u.holdFrom) u.holdFrom(res);
+    } catch (e) {}
+    return res;
+  };
+
+  function plan(ms, sure) {
+    if (!live || (!sure && fails() > 0)) return;
+    const t = Date.now() + Math.max(0, ms, holdLeft());
+    if (timer && t >= planAt) return;
+    clearTimeout(timer);
+    planAt = t;
+    timer = setTimeout(tick, t - Date.now());
+  }
+  function tick() {
+    timer = 0;
+    if (!live) return;
+    if (hidden()) {
+      idle = true;
+      return;
+    }
+    load();
+  }
   async function load() {
+    if (inFlight) return;
+    inFlight = true;
+    lastAt = Date.now();
     let r = null;
     try {
-      const res = await fetch((window.LG_BASE || "") + "/api/auction", {
-        cache: "no-cache",
-        credentials: "same-origin",
-      });
+      const res = holdFrom(
+        await fetch((window.LG_BASE || "") + "/api/auction", {
+          cache: "no-cache",
+          credentials: "same-origin",
+        }),
+      );
       r = await res.json();
-    } catch {
+    } catch (e) {
       r = null;
+    }
+    inFlight = false;
+    if (r && r.ok) {
+      bo().reset();
+      plan(POLL_MS, true);
+    } else {
+      clearTimeout(timer);
+      timer = 0;
+      plan(bo().next(), true);
     }
     if (!box || !box.isConnected) return;
     if (r && r.ok) {
@@ -303,24 +393,25 @@
     }
   }
   function poll(on) {
-    clearInterval(timer);
+    clearTimeout(timer);
     timer = 0;
-    soon.forEach(clearTimeout);
-    soon = [];
-    if (on)
-      timer = setInterval(() => {
-        if (!document.hidden) load();
-      }, 15000);
+    live = !!on;
+    idle = false;
+    if (on && !bgSub) {
+      bgSub = true;
+      const back = () => {
+        if (live && idle && !hidden()) {
+          idle = false;
+          plan(0, true);
+        }
+      };
+      const u = UI();
+      if (u && u.bg && u.bg.on) u.bg.on(back);
+      else if (document.addEventListener) document.addEventListener("visibilitychange", back);
+    }
   }
 
-  const refreshSoon = () => {
-    soon.forEach(clearTimeout);
-    soon = [
-      1500,
-      4000,
-      9000,
-    ].map((ms) => setTimeout(load, ms));
-  };
+  const refreshSoon = () => plan(AFTER_MS);
 
   let busyUntil = 0,
     laterT = 0,
@@ -1179,15 +1270,15 @@
       opt = o;
       try {
         if (X.tips) X.tips(el);
-      } catch {}
+      } catch (e) {}
       draw.done = false;
       sel = null;
       sure = null;
       sellUid = null;
       msg = null;
       if (D) draw();
-      load();
       poll(true);
+      load();
     },
 
     update() {
@@ -1199,7 +1290,7 @@
       )
         return;
       safeDraw();
-      load();
+      plan(lastAt + GAP_MS - Date.now());
     },
     close() {
       poll(false);

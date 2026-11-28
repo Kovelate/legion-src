@@ -3939,8 +3939,19 @@
   let IDX = lite && lite.IDX ? lite.IDX : null,
     idxAt = lite ? lite.idxAt || 0 : 0,
     idxP = null;
+
+  const heroOn = () => {
+    try {
+      return lite && typeof lite.hero === "function" ? lite.hero() : null;
+    } catch (e) {
+      console.warn("[таверна] герой", e);
+      return null;
+    }
+  };
+  const IDX_TTL = 300e3;
   function index(force) {
-    if (!force && IDX && Date.now() - idxAt < (IDX.ok ? 60e3 : 600e3)) return Promise.resolve(IDX);
+    if (!force && IDX && Date.now() - idxAt < (IDX.ok ? IDX_TTL : 2 * IDX_TTL))
+      return Promise.resolve(IDX);
     if (idxP) return idxP;
     idxP = api(null).then((r) => {
       IDX = r;
@@ -4824,13 +4835,21 @@
   function onVis() {
     if (!game) return;
     game.classList.toggle("paused", document.hidden);
-    if (document.hidden)
+
+    if (document.hidden) {
+      presRun(false);
       void api({
         op: "leave",
       });
-    else {
-      presence();
-      kick();
+      return;
+    }
+    presRun(true);
+    presAt = 0;
+    presence();
+    kick();
+    if ((PV.id || PV.watch) && (PV.idle || !PV.t)) {
+      PV.idle = 0;
+      pvpTick(true);
     }
   }
 
@@ -8160,46 +8179,119 @@
         : null,
     });
   }
+
+  const PV_LIVE_MS = 15e3,
+    PV_MS = 750,
+    PV_BO = [
+      2000,
+      5000,
+      10000,
+      30000,
+    ];
+  const pushOn = (w) => !!(window.LGPushOn && window.LGPushOn(w));
+  const holdLeft = () => {
+    try {
+      const u = window.LGSiteUi;
+      return u && u.hold && u.hold.left ? +u.hold.left() || 0 : 0;
+    } catch (e) {
+      return 0;
+    }
+  };
+  function pvpArm() {
+    clearTimeout(PV.t);
+    PV.t = setTimeout(pvpTick, Math.max(0, Math.min(1000, PV.due - Date.now())));
+  }
+  function pvpLater(ms) {
+    PV.due = Date.now() + Math.max(ms, holdLeft());
+    pvpArm();
+  }
+  function pvpNext() {
+    return pushOn("tavernPvp") ? PV_LIVE_MS : Math.round(PV_MS * (1 + 0.3 * Math.random()));
+  }
   function pvpPoll() {
-    clearInterval(PV.t);
-    PV.t = setInterval(async () => {
-      const id = PV.id || PV.watch;
-      if (!id || !OPEN || document.hidden || PV.busy) return;
-      if (GW && GW.busy && !GW.watch) return;
-      PV.busy = true;
-      const r = await api({
-        op: "pvp.state",
-        id,
-      });
-      PV.busy = false;
-      if ((PV.id || PV.watch) !== id) return;
-      if (!r || !r.ok || !r.m) {
-        if (r && r.gone) {
-          pvpStop();
-          if (PV.dice && modal) PV.dice.re("");
-        }
+    PV.fail = 0;
+    PV.idle = 0;
+    PV.at = Date.now();
+    pvpLater(pvpNext());
+  }
+
+  async function pvpTick(force) {
+    clearTimeout(PV.t);
+    PV.t = 0;
+    const id = PV.id || PV.watch;
+    if (!id || !OPEN) return;
+    if (document.hidden) {
+      PV.idle = 1;
+      return;
+    }
+    if (force !== true && Date.now() < PV.due) {
+      if (!PV.fail && !pushOn("tavernPvp"))
+        PV.due = Math.min(PV.due, (PV.at || 0) + Math.round(PV_MS * (1 + 0.3 * Math.random())));
+      if (Date.now() < PV.due) return pvpArm();
+    }
+    if (PV.busy || (GW && GW.busy && !GW.watch)) {
+      PV.again = 1;
+      return pvpLater(PV_MS);
+    }
+    PV.busy = true;
+    PV.again = 0;
+    PV.at = Date.now();
+    const r = await api({
+      op: "pvp.state",
+      id,
+    });
+    PV.busy = false;
+    if ((PV.id || PV.watch) !== id) return;
+    if (!r || !r.ok || !r.m) {
+      if (r && r.gone) {
+        pvpStop();
+        if (PV.dice && modal) PV.dice.re("");
         return;
       }
-      if (r.m.kind === "gw") pvpGw(r.m);
-      else if (r.m.kind === "arm") {
-        if (PV.arm) PV.arm.upd(r.m);
-      } else if (PV.dice && (r.m.v !== PV.dice.m.v || r.m.over !== PV.dice.m.over)) {
-        PV.dice.m = r.m;
-        if (alive(PV.dice.modal)) PV.dice.re("");
-      }
-      if (r.m.over && r.m.kind !== "arm") {
-        if (r.m.me && r.m.winner === 0 && r.m.kind === "dice") heroCheer();
-        pvpStop();
-        refresh();
-      }
-    }, 1000);
+      const ms = PV_BO[Math.min(PV.fail++, PV_BO.length - 1)];
+      return pvpLater(Math.round(ms * (0.75 + 0.5 * Math.random())));
+    }
+    PV.fail = 0;
+    if (r.m.kind === "gw") pvpGw(r.m);
+    else if (r.m.kind === "arm") {
+      if (PV.arm) PV.arm.upd(r.m);
+    } else if (PV.dice && (r.m.v !== PV.dice.m.v || r.m.over !== PV.dice.m.over)) {
+      PV.dice.m = r.m;
+      if (alive(PV.dice.modal)) PV.dice.re("");
+    }
+    if (r.m.over && r.m.kind !== "arm") {
+      if (r.m.me && r.m.winner === 0 && r.m.kind === "dice") heroCheer();
+      pvpStop();
+      refresh();
+      return;
+    }
+    if (!(PV.id || PV.watch)) return;
+    if (PV.again) return pvpTick(true);
+    pvpLater(pvpNext());
   }
   function pvpStop() {
-    clearInterval(PV.t);
+    clearTimeout(PV.t);
     PV.t = 0;
     PV.id = "";
     PV.watch = "";
+    PV.idle = 0;
   }
+
+  window.addEventListener("lg-snap", (e) => {
+    const d = e && e.detail;
+    if (!d || !OPEN) return;
+    if (d.n === "tavernPvp" && (PV.id || PV.watch)) {
+      if (document.hidden) {
+        PV.idle = 1;
+        return;
+      }
+      if (PV.busy) {
+        PV.again = 1;
+        return;
+      }
+      pvpTick(true);
+    } else if (d.n === "tavern") presPoke();
+  });
 
   function winPvpArm(m0) {
     const st = {
@@ -8433,19 +8525,79 @@
     );
   }
 
-  const PRES_MS = 3000,
-    LOOK = new Map(),
+  const PRES_STAY_MS = 10e3,
+    PRES_OLD_MS = 3000,
+    PRES_MOVE_MS = 1000,
+    PRES_TICK_MS = 250,
+    PRES_DX = 40,
+    PRES_BO = [
+      2000,
+      5000,
+      10000,
+      30000,
+    ];
+  const PRES_CROWD_UP = 20,
+    PRES_CROWD_DOWN = 15,
+    PRES_CROWD_MS = 2500,
+    PRES_NEAR_DX = 1800;
+
+  const nearN = () => {
+    let n = 0;
+    for (const w of others.values())
+      if (w.lvl === hero.lvl && Math.abs(w.tx - hero.x) <= PRES_NEAR_DX) n++;
+    return n;
+  };
+
+  function crowdSync() {
+    const n = nearN();
+    S.crowd = S.crowd ? n >= PRES_CROWD_DOWN : n > PRES_CROWD_UP;
+    return S.crowd;
+  }
+  const moveMs = () => (S.crowd ? PRES_CROWD_MS : PRES_MOVE_MS);
+  const LOOK = new Map(),
     others = new Map();
   let presT = 0,
     presBusy = false,
-    looksBusy = false;
+    looksBusy = false,
+    presAt = 0,
+    presSig = "",
+    presWant = false,
+    presFail = 0,
+    presHold = 0;
+  const presSigNow = () => `${hero.lvl}|${Math.round(hero.x / PRES_DX)}|${S.act || ""}`;
+
+  function presDue(t) {
+    if (t < presHold) return false;
+    const gap = t - presAt;
+    if (gap >= (pushOn("tavern") ? PRES_STAY_MS : PRES_OLD_MS)) return true;
+    return gap >= moveMs() && (presWant || presSigNow() !== presSig);
+  }
+  function presTick() {
+    if (OPEN && !document.hidden && presDue(Date.now())) void presence();
+  }
+
+  function presRun(on) {
+    clearInterval(presT);
+    presT = on ? setInterval(presTick, PRES_TICK_MS) : 0;
+  }
+
+  function presPoke() {
+    presWant = true;
+    if (OPEN && !document.hidden && !presBusy && Date.now() - presAt >= moveMs()) void presence();
+  }
   async function presence(first) {
     if (first) {
-      clearInterval(presT);
-      presT = setInterval(() => presence(), PRES_MS);
+      presAt = 0;
+      presSig = "";
+      presFail = 0;
+      presHold = 0;
+      presRun(true);
     }
     if (!OPEN || document.hidden || presBusy || !heroEl) return;
     presBusy = true;
+    presWant = false;
+    const sig = presSigNow();
+    presAt = Date.now();
     const r = await api({
       op: "here",
       town: S.town,
@@ -8454,8 +8606,17 @@
       act: S.act || "",
     });
     presBusy = false;
-    if (!OPEN || !r || !r.ok) return;
+    if (!OPEN) return;
+    if (!r || !r.ok) {
+      const ms = PRES_BO[Math.min(presFail++, PRES_BO.length - 1)];
+      presHold = Date.now() + Math.round(ms * (0.75 + 0.5 * Math.random())) + holdLeft();
+      return;
+    }
+    presFail = 0;
+    presHold = 0;
+    presSig = sig;
     syncOthers(r.online || [], r.n || 0);
+    crowdSync();
     pvpSync(r);
   }
   function otherSvg(w, mood) {
@@ -8760,9 +8921,9 @@
     armStop();
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
-    clearInterval(presT);
-    presT = 0;
+    presRun(false);
     others.clear();
+    S.crowd = false;
     void api({
       op: "leave",
     });
@@ -8796,7 +8957,9 @@
 
   window.LGTavern = {
     on() {
-      if (!IDX || Date.now() - idxAt > (IDX.ok ? 60e3 : 600e3)) void index();
+      const h = heroOn();
+      if (h != null) return h;
+      if (!IDX || Date.now() - idxAt > (IDX.ok ? IDX_TTL : 2 * IDX_TTL)) void index();
       return IDX ? !!IDX.ok : null;
     },
     index: (force) => index(force),
@@ -8805,6 +8968,7 @@
     open: () => OPEN,
 
     debug: () => ({
+      crowd: !!S.crowd,
       others: [
         ...others.values(),
       ].map((w) => ({

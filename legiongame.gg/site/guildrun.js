@@ -181,6 +181,11 @@
       /<(animate|animateTransform|animateMotion|set)\b[^>]*?(\/>|>[\s\S]*?<\/\1>)/g,
       "",
     );
+
+  const heroAlive = (u) => {
+    const U = window.LGSiteUi;
+    return U && U.heroAlive ? U.heroAlive(u) : true;
+  };
   function heroSvg(u) {
     const D = window.MDDoodle;
     if (!D || !D.jDoodle) return "";
@@ -192,7 +197,7 @@
           "stern",
           false,
           {
-            alive: u.hp == null || u.hp > 0,
+            alive: heroAlive(u),
             armed: true,
             gear: lk.g || {},
             who: String(u.login || ""),
@@ -939,10 +944,10 @@
     if (f && (run.phase === "fight" || run.st === "done" || (run.phase === "show" && f.over))) {
       const pu = f.units
         .filter((u) => u.side === "p")
-        .sort((a, b) => (b.login === run.me) - (a.login === run.me) || (b.hp > 0) - (a.hp > 0));
+        .sort((a, b) => (b.login === run.me) - (a.login === run.me) || heroAlive(b) - heroAlive(a));
       const fu = f.units
         .filter((u) => u.side === "f")
-        .sort((a, b) => b.boss - a.boss || (b.hp > 0) - (a.hp > 0));
+        .sort((a, b) => b.boss - a.boss || heroAlive(b) - heroAlive(a));
       const ps = pu.slice(0, K),
         rest = pu.slice(K),
         fk = Math.max(2, Math.min(fu.length, K <= 5 ? 4 : 10)),
@@ -960,12 +965,12 @@
           ],
         );
       const [rh, rm] = sum(rest),
-        alive = rest.filter((u) => u.hp > 0).length;
+        alive = rest.filter(heroAlive).length;
       P.innerHTML =
         ps
           .map(
             (u) =>
-              `<div class="gr-u${u.hp > 0 ? "" : " dead"}${f.acted.includes(u.login) ? " acted" : ""}${u.login === run.me ? " me" : ""}" data-u="${esc(u.id)}"><span class="gr-fig">${heroSvg(u)}</span><b>${esc(u.name)}</b>${hp(u)}</div>`,
+              `<div class="gr-u${heroAlive(u) ? "" : " dead"}${f.acted.includes(u.login) ? " acted" : ""}${u.login === run.me ? " me" : ""}" data-u="${esc(u.id)}"><span class="gr-fig">${heroSvg(u)}</span><b>${esc(u.name)}</b>${hp(u)}</div>`,
           )
           .join("") +
         more(
@@ -980,12 +985,12 @@
         fs
           .map(
             (u) =>
-              `<div class="gr-u${u.hp > 0 ? "" : " dead"}${u.boss ? " boss" : ""}${u.name && /великан/.test(u.name) ? " big" : ""}" data-u="${esc(u.id)}"><span class="gr-fig">${foeSvg(u)}</span><b>${esc(u.name)}</b>${hp(u)}</div>`,
+              `<div class="gr-u${heroAlive(u) ? "" : " dead"}${u.boss ? " boss" : ""}${u.name && /великан/.test(u.name) ? " big" : ""}" data-u="${esc(u.id)}"><span class="gr-fig">${foeSvg(u)}</span><b>${esc(u.name)}</b>${hp(u)}</div>`,
           )
           .join("") +
         more(
           frest.length,
-          `живы ${frest.filter((u) => u.hp > 0).length}`,
+          `живы ${frest.filter(heroAlive).length}`,
           frest.length
             ? `<div class="gr-hp" data-hpsum="f"><i style="transform:scaleX(${fm ? (fh / fm).toFixed(3) : 0})"></i></div>`
             : "",
@@ -1029,7 +1034,7 @@
         m = r.reduce((s, u) => s + u.hpMax, 0);
       x.style.transform = `scaleX(${m ? (h / m).toFixed(3) : 0})`;
       const lb = x.closest(".gr-more") && x.closest(".gr-more").querySelector(":scope > b");
-      if (lb) lb.textContent = `живы ${r.filter((u) => u.hp > 0).length}`;
+      if (lb) lb.textContent = `живы ${r.filter(heroAlive).length}`;
     }
     for (const u of f.units) {
       const x = S.el.querySelector(`[data-u="${CSS.escape(u.id)}"]`);
@@ -1038,7 +1043,7 @@
         s = x.querySelector(".gr-hp small");
       if (i) i.style.transform = `scaleX(${u.hpMax ? Math.max(0, u.hp / u.hpMax).toFixed(3) : 0})`;
       if (s) s.textContent = `${u.hp}/${u.hpMax}`;
-      x.classList.toggle("dead", !(u.hp > 0));
+      x.classList.toggle("dead", !heroAlive(u));
     }
   }
 
@@ -1082,7 +1087,7 @@
     const f = run.fight,
       my = f.my || {};
     const acts = my.acts || [];
-    const head = `<div class="gr-foot"><span>Раунд ${f.round} из ${f.max} · ходы: ${f.acted.length} из ${f.units.filter((u) => u.side === "p" && u.hp > 0).length}</span><span class="gr-left" data-until="${f.until}"></span></div>`;
+    const head = `<div class="gr-foot"><span>Раунд ${f.round} из ${f.max} · ходы: ${f.acted.length} из ${f.units.filter((u) => u.side === "p" && heroAlive(u)).length}</span><span class="gr-left" data-until="${f.until}"></span></div>`;
     if (f.phase !== "act") {
       panel.innerHTML = `<div class="gr-card gr-act">${head}<p class="gr-sub">Раунд считается…</p></div>`;
       return;
@@ -1133,6 +1138,7 @@
     close,
     tab,
     banner,
+    _heroSvg: heroSvg,
     state: () =>
       S.data
         ? {
