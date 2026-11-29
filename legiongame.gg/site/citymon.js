@@ -980,6 +980,8 @@
   };
 
   const cmTtl = () => (window.LGPushOn && window.LGPushOn("citymon") ? 300000 : 60000);
+
+  const BACK_GAP_MS = 10000;
   async function load(force, sv) {
     if (S.busy) {
       if (sv) S.again = sv;
@@ -1739,29 +1741,30 @@
     S.W = W;
     S.X = W.X;
     if (S.retryAt && S.rt !== String(W.town || "")) S.retryAt = 0;
+
     const back =
       S.view &&
       [
         ...(S.view.soon || []),
         ...(S.view.eSoon || []),
       ].length &&
-      nextBack() <= 0;
+      nextBack() <= 0 &&
+      Date.now() - S.at > BACK_GAP_MS;
 
-    const tot =
-      S.view && S.view.daily
-        ? S.view.daily.tot != null
-          ? S.view.daily.tot
-          : S.view.daily.n
-        : null;
+    const cmN = h.cm && h.cm.n != null ? h.cm.n : null,
+      cmMoved = S.cmN !== undefined && cmN !== S.cmN;
     if (
       (!S.view ||
         back ||
         S.vt !== String(W.town || "") ||
         Date.now() - S.at > cmTtl() ||
-        (h.cm && tot != null && h.cm.n !== tot)) &&
+        cmMoved) &&
       Date.now() >= (S.retryAt || 0)
-    )
+    ) {
+      const at0 = S.at;
       await load(true);
+      if (S.at !== at0) S.cmN = cmN;
+    } else if (S.cmN === undefined && S.view) S.cmN = cmN;
     draw();
     await ptick(h);
   }
@@ -2734,7 +2737,9 @@
         });
 
         if (pane._cmBusy || (S.dlg && S.dlg.isConnected)) return;
-        if (out || ++n >= liveS(false)) {
+
+        if ((out && Date.now() - (pane._cmOutAt || 0) >= BACK_GAP_MS) || ++n >= liveS(false)) {
+          if (out) pane._cmOutAt = Date.now();
           n = 0;
           pane._cmBusy = true;
           void lobbies(pane, opt).finally(() => {

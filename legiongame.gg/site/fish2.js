@@ -1485,7 +1485,10 @@
     return "";
   }
 
-  const retryOk = (op, soft) => soft === "busy" || ((op === "view" || op === "cat") && !!soft);
+  const retryOk = (op, soft, r) =>
+    soft === "busy" ||
+    (soft === "wait" && !!(r && r.load)) ||
+    ((op === "view" || op === "cat") && !!soft);
   const RETRY_MS = [
     600,
     1400,
@@ -1529,7 +1532,7 @@
     for (let k = 0; ; k++) {
       r = await post(op, body);
       soft = r && r.ok ? "" : softOf(r);
-      if (!soft || !retryOk(op, soft) || k >= RETRY_MS.length) break;
+      if (!soft || !retryOk(op, soft, r) || k >= RETRY_MS.length) break;
       const ra = r && +r.retryAfter > 0 ? Math.min(3000, +r.retryAfter * 1000) : 0;
       await sleep(Math.max(RETRY_MS[k], ra) + Math.random() * 300);
       if (X !== x0 || !X || !X.api)

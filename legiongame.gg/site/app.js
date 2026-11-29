@@ -6418,7 +6418,19 @@
       fgRender();
       return null;
     }
-    FG.wait = r.id;
+
+    const direct = !r.id && !!(r.x && typeof r.x === "object");
+    if (!r.id && !direct) {
+      if (r.hero) {
+        ME.hero = r.hero;
+        last = "";
+        renderHero();
+      }
+      fgRender();
+      return r;
+    }
+    const id = r.id || `d${Date.now()}${Math.random().toString(36).slice(2, 8)}`;
+    FG.wait = id;
     FG.waitAt = Date.now();
     if (r.hero) {
       ME.hero = r.hero;
@@ -6432,8 +6444,16 @@
         window.LGCity.forgeStart(it, ((it && it.en) || 0) + 1);
       } catch {}
     }
+    if (direct) {
+      forgeDone({
+        id,
+        ok: true,
+        x: r.x,
+      });
+      fgRender();
+      return r;
+    }
     fgRender();
-    const id = r.id;
     setTimeout(() => {
       if (FG.wait === id) toast("Сохранено — кузнец ударит, когда игра стримера будет в сети");
     }, 9000);

@@ -772,7 +772,7 @@
       `<li class="gl-g${g.free > 0 ? "" : " full"}" data-gid="${esc(g.id)}">` +
       `<span class="gl-emb" aria-hidden="true">${emb(g.emblem, 40)}</span>` +
       `<button type="button" class="gl-gn" data-see="${esc(g.id)}"><b>${g.tag ? `<small class="gl-tg">[${esc(g.tag)}]</small> ` : ""}${esc(g.name)}</b>` +
-      `<small>ур. ${g.level} · ${g.count} из ${lim} · ${how}${g.minLevel > 1 ? ` · с ${g.minLevel} ур. героя` : ""}${markTag(g.id)}</small></button>` +
+      `<small>ур. ${g.level} · ${g.count} из ${g.limit || lim} · ${how}${g.minLevel > 1 ? ` · с ${g.minLevel} ур. героя` : ""}${markTag(g.id)}</small></button>` +
       (b
         ? `<button type="button" class="gl-btn${g.action === "cancel" ? " ghost" : ""}" data-op="${b[1]}" data-g="${esc(g.id)}">${b[0]}</button>`
         : g.action === "full"
@@ -6492,9 +6492,10 @@
       badgeSoon();
   }
   setInterval(badgeTick, 5e3);
+
   window.addEventListener("lg-snap", (e) => {
     if (e.detail && e.detail.n === "guildBadge" && document.querySelector('[data-gu="guild"]'))
-      badgeSoon(30);
+      badgeSoon(Math.max(30, badgeAt + 10e3 - Date.now()));
   });
 
   const OPEN_MS = [
