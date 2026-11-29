@@ -67,6 +67,8 @@
     trade: "Торговля",
     mine: "Шахта",
     dm: "Личные",
+    guild: "Гильдия",
+    arena: "Отряд",
   };
   const ROLE = {
     pa: "админ игры",
@@ -99,6 +101,10 @@
       "Модерация",
     ],
     [
+      "rep",
+      "Жалобы чата",
+    ],
+    [
       "req",
       "Запросы на снятие блокировки",
     ],
@@ -123,6 +129,7 @@
   ];
   const ICO = {
     mod: "🛡",
+    rep: "🚩",
     req: "📨",
     com: "👥",
     log: "📜",
@@ -994,7 +1001,7 @@
   function feedLi(x) {
     if (x.src === "mod") return logLi(x);
     if (x.src === "report")
-      return `<li><b>жалоба</b> на <span class="mw-l" data-open="${esc(x.l)}" role="button" tabindex="0">${esc(x.l)}</span> от ${esc(x.to)} <span class="mw-tag${x.st === "new" ? " warn" : ""}">${x.st === "new" ? "новая" : "разобрана"}</span>${x.reason ? `<div class="mw-t">${esc(x.reason)}</div>` : ""}<div class="mw-when">${esc(when(x.at))}</div></li>`;
+      return `<li><b>жалоба</b>${x.room && ROOM[x.room] ? ` <span class="mw-tag">${esc(ROOM[x.room])}</span>` : ""} на <span class="mw-l" data-open="${esc(x.l)}" role="button" tabindex="0">${esc(x.l)}</span> от ${esc(x.to)} <span class="mw-tag${x.st === "new" ? " warn" : ""}">${x.st === "new" ? "новая" : "разобрана"}</span>${x.reason ? `<div class="mw-t">${esc(x.reason)}</div>` : ""}<div class="mw-when">${esc(when(x.at))}</div></li>`;
     if (x.src === "spam")
       return `<li><b>спам-фильтр</b>: ${esc(SPAM[x.kind] || x.kind)} · <span class="mw-l" data-open="${esc(x.l)}" role="button" tabindex="0">${esc(x.l)}</span>${x.until ? " · блок " + esc(until(x.until)) : ""}${x.t ? `<div class="mw-t">${esc(x.t)}</div>` : ""}<div class="mw-when">${esc(when(x.at))}</div></li>`;
     return `<li><span class="mw-when">${esc(when(x.at))} · ${esc(ROOM[x.room] || x.room)}</span> <span class="mw-l" data-open="${esc(x.l)}" role="button" tabindex="0">${esc(x.l)}</span><div class="mw-t">${esc(x.t)}</div></li>`;
@@ -1920,6 +1927,302 @@
 })();
 
 (() => {
+  const CHIP = {
+    g: "Общий",
+    tr: "Торговля",
+    mine: "Ремёсла",
+    guild: "Гильдия",
+    dm: "Личные",
+    arena: "Отряд",
+  };
+  const ORDER = [
+    "g",
+    "tr",
+    "mine",
+    "guild",
+    "dm",
+    "arena",
+  ];
+  const MUTES = [
+    [
+      10,
+      "10 мин",
+    ],
+    [
+      60,
+      "1 ч",
+    ],
+    [
+      1440,
+      "24 ч",
+    ],
+    [
+      10080,
+      "7 дней",
+    ],
+  ];
+
+  const DEL_CHAN = new Set([
+    "city:g",
+    "city:tr",
+    "mine",
+  ]);
+  const S = {
+    st: "new",
+    chip: "",
+    list: [],
+  };
+
+  function render(box, api) {
+    const esc = api.esc;
+    box.innerHTML = `<h2>Жалобы чата</h2>
+      <p class="mw-muted mw-rep-hint">Одна очередь жалоб со всех чатов. Видно только то, что прислано жалобой - сообщения канала на момент жалобы.</p>
+      <div class="mw-rep-bar"><div class="mw-rep-seg" role="tablist" aria-label="Какие"><button type="button" data-st="new" role="tab">Новые</button><button type="button" data-st="done" role="tab">Разобранные</button></div></div>
+      <div class="mw-rep-chips" role="group" aria-label="Чат"></div>
+      <ul class="mw-list mw-rep-l"><li class="mw-muted">Загрузка…</li></ul><p class="mw-msg mw-rep-msg" role="status"></p>`;
+    const list = box.querySelector(".mw-rep-l"),
+      chips = box.querySelector(".mw-rep-chips"),
+      msg = box.querySelector(".mw-rep-msg");
+    const say = (t, bad) => {
+      msg.textContent = t || "";
+      msg.classList.toggle("bad", !!bad);
+    };
+    const seg = () => {
+      for (const b of box.querySelectorAll("[data-st]")) {
+        const on = b.dataset.st === S.st;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-selected", String(on));
+      }
+    };
+    const chipTag = (c) =>
+      `<span class="mw-tag mw-rep-c" data-c="${esc(c)}">${esc(CHIP[c] || c)}</span>`;
+    function drawChips() {
+      const n = {};
+      for (const r of S.list) n[r.chip] = (n[r.chip] || 0) + 1;
+      const one = (c, t, k) =>
+        `<button type="button" data-chip="${esc(c)}" aria-pressed="${S.chip === c}" class="${S.chip === c ? "on" : ""}">${esc(t)}${k ? `<b>${k}</b>` : ""}</button>`;
+      chips.innerHTML =
+        one("", "Все", S.list.length) +
+        ORDER.filter((c) => n[c] || S.chip === c)
+          .map((c) => one(c, CHIP[c], n[c] || 0))
+          .join("");
+    }
+    const snapHtml = (r) => {
+      if (r.src === "guild" && r.kind === "name" && r.snap)
+        return `<div class="mw-when">название: «${esc(r.snap.name)}»${r.snap.tag ? " [" + esc(r.snap.tag) + "]" : ""}</div>`;
+      const L = r.msgs || [];
+      if (!L.length) return "";
+      const one = (m) =>
+        `<li class="${m.l === r.l ? "tg" : ""}${r.mid && m.id === r.mid ? " hit" : ""}"><span class="mw-when">${esc(api.when(m.at))}</span> <b>${esc(m.n || m.l)}</b> ${esc(m.t)}</li>`;
+      return `<details class="mw-rep-d"${r.st === "new" ? " open" : ""}><summary>Переписка (${L.length})</summary><ul class="mw-rep-snap">${L.map(one).join("")}</ul></details>`;
+    };
+    const canDel = (r) => !!r.mid && (r.src === "guild" ? r.kind === "chat" : DEL_CHAN.has(r.chan));
+    const canPunish = (r) => !!r.l && !(r.src === "guild" && r.kind === "name");
+    function li(r) {
+      const where =
+        r.chip === "guild"
+          ? [
+              r.guild || "",
+              r.kind === "name" ? "название" : "",
+            ]
+              .filter(Boolean)
+              .join(" · ")
+          : "";
+      const head = `<div class="mw-rep-h">${chipTag(r.chip)}<span class="mw-rep-w">${where ? `<span class="mw-rep-g">${esc(where)}</span> ` : ""}на ${r.l ? api.nick(r.l) : "-"} от ${esc(r.from)}</span>
+        ${r.st === "done" ? `<span class="mw-tag${r.res === "done" ? " ok" : ""}">${r.res === "reject" ? "отклонена" : "приняты меры"}</span>` : r.taken ? `<span class="mw-tag warn">взял ${esc(r.taken.by)}</span>` : ""}<span class="mw-when">${esc(api.when(r.at))}</span></div>`;
+      const body = `${r.reason ? `<div class="mw-t mw-rep-why">${esc(r.reason)}</div>` : ""}${snapHtml(r)}`;
+      if (r.st === "done")
+        return `<li class="mw-rep-i" data-chip="${esc(r.chip)}">${head}${body}${r.note ? `<div><b>Заметка:</b> ${esc(r.note)}</div>` : ""}<div class="mw-when">${r.doneBy ? esc(r.doneBy) + " · " : ""}${esc(api.when(r.done))}</div></li>`;
+      const guild = r.src === "guild" || r.chip === "guild";
+      const acts =
+        canPunish(r) || canDel(r)
+          ? `<div class="mw-rep-a">${canDel(r) ? '<button type="button" data-a="del">Удалить сообщение</button>' : ""}
+        ${
+          canPunish(r)
+            ? `<select data-v="min" aria-label="Мут - срок">${MUTES.map(([m, t]) => `<option value="${m}">${t}</option>`).join("")}</select><button type="button" data-a="mute">Мут</button>
+        <button type="button" class="bad" data-a="ban">Бан</button>${guild ? '<span class="mw-when">мут и бан - в чатах гильдий альянса</span>' : ""}`
+            : ""
+        }</div>`
+          : "";
+      return `<li class="mw-rep-i" data-rp="${esc(r.id)}" data-src="${esc(r.src)}" data-chip="${esc(r.chip)}">${head}${body}${acts}
+        <form class="mw-rep-f">${r.taken && r.taken.by === api.me.me ? "" : '<button type="button" data-op="take">Взять</button>'}<input name="note" maxlength="200" placeholder="заметка" aria-label="Заметка">
+        <button type="submit" data-op="done">Приняты меры</button><button type="submit" class="bad" data-op="reject">Отклонить</button></form></li>`;
+    }
+    function draw() {
+      drawChips();
+      const L = S.chip ? S.list.filter((r) => r.chip === S.chip) : S.list;
+      list.innerHTML = L.length
+        ? L.map(li).join("")
+        : `<li class="mw-muted">${S.st === "new" ? "Новых жалоб нет." : "Пусто."}</li>`;
+    }
+    async function load() {
+      seg();
+      say("");
+      list.innerHTML = '<li class="mw-muted">Загрузка…</li>';
+      try {
+        const j = await api.modc("/reports?st=" + S.st);
+        if (!api.alive(list)) return;
+        S.list = j.list || [];
+        draw();
+      } catch (e) {
+        if (api.alive(list)) list.innerHTML = `<li class="mw-muted">${esc(e.message)}</li>`;
+      }
+    }
+    const byId = (li) => S.list.find((r) => r.id === li.dataset.rp && r.src === li.dataset.src);
+
+    async function punish(r, a, min) {
+      const ctx = api.ctx,
+        why = ("жалоба" + (r.reason ? ": " + r.reason : "")).slice(0, 200);
+      if (
+        a === "ban" &&
+        !(await window.LGSiteUi.ask({
+          title: `Бан «${r.l}»${r.chip === "guild" ? " в чатах гильдий" : " в чате"}?`,
+          yes: "Забанить",
+          danger: true,
+        }))
+      )
+        return null;
+      if (r.chip === "guild") {
+        const body =
+          a === "del"
+            ? {
+                op: "chatDel",
+                msg: r.mid,
+              }
+            : a === "mute"
+              ? {
+                  op: "chatMute",
+                  login: r.l,
+                  min,
+                  reason: why,
+                }
+              : {
+                  op: "chatBan",
+                  login: r.l,
+                  reason: why,
+                };
+        const j = await ctx.api("/api/guilds/mod", body);
+        if (!j || !j.ok) {
+          say((j && j.error) || "Не вышло.", true);
+          return false;
+        }
+        return true;
+      }
+      if (a === "del") {
+        const j = await ctx.api("/api/msg/mod", {
+          id: r.chan,
+          op: "del",
+          mid: r.mid,
+        });
+        if (!j || !j.ok) {
+          say((j && j.error) || "Не вышло.", true);
+          return false;
+        }
+        return true;
+      }
+      return ctx.act(a, {
+        login: r.l,
+        n: r.l,
+        min: a === "mute" ? min : undefined,
+        reason: a === "mute" ? why : undefined,
+        sure: true,
+      });
+    }
+
+    box.addEventListener("click", async (e) => {
+      const t = e.target.closest("[data-st]"),
+        c = e.target.closest("[data-chip]:not(li)");
+      if (t) {
+        S.st = t.dataset.st;
+        S.chip = "";
+        load();
+        return;
+      }
+      if (c) {
+        S.chip = c.dataset.chip;
+        draw();
+        return;
+      }
+      const tk = e.target.closest('[data-op="take"]');
+      if (tk) {
+        const li = tk.closest("[data-rp]");
+        close(
+          {
+            src: li.dataset.src,
+            id: li.dataset.rp,
+            op: "take",
+          },
+          tk,
+        );
+        return;
+      }
+      const b = e.target.closest("[data-a]");
+      if (b) {
+        const li = b.closest("[data-rp]"),
+          r = li && byId(li);
+        if (!r) return;
+        const min = Number((li.querySelector('[data-v="min"]') || {}).value) || 10;
+        b.disabled = true;
+        say("");
+        try {
+          const ok = await punish(r, b.dataset.a, min);
+          if (ok)
+            say(
+              {
+                del: "Сообщение удалено.",
+                mute: `${r.l}: мут.`,
+                ban: `${r.l}: бан.`,
+              }[b.dataset.a],
+            );
+          else if (ok === false && !msg.textContent)
+            say("Не вышло - смотри сообщение в чате.", true);
+        } finally {
+          b.disabled = false;
+        }
+      }
+    });
+    box.addEventListener("submit", (e) => {
+      const f = e.target.closest(".mw-rep-f");
+      if (!f) return;
+      e.preventDefault();
+      const op = (e.submitter && e.submitter.dataset.op) || "done",
+        btn = e.submitter || f.querySelector('button[type="submit"]'),
+        li = f.closest("[data-rp]");
+      close(
+        {
+          src: li.dataset.src,
+          id: li.dataset.rp,
+          op,
+          note: String(f.elements.note.value || "").trim(),
+        },
+        btn,
+      );
+    });
+    async function close(body, btn) {
+      if (btn) btn.disabled = true;
+      try {
+        await api.post("/reports", body);
+        say(
+          {
+            reject: "Жалоба отклонена.",
+            take: "Жалоба взята.",
+            done: "Жалоба закрыта: приняты меры.",
+          }[body.op] || "Готово.",
+        );
+        await load();
+      } catch (e) {
+        say(e.message, true);
+        if (btn) btn.disabled = false;
+      }
+    }
+    load();
+  }
+  window.LGModWin.addTab("rep", {
+    render,
+  });
+})();
+
+(() => {
   const KR = {
     chat: "бан чата",
     channel: "тюрьма канала",
@@ -1930,22 +2233,14 @@
     lifted: "бан снят",
     rejected: "отказано",
   };
-  const RK = {
-    dm: "личка",
-    name: "название гильдии",
-    chat: "чат гильдии",
-  };
   const S = {
-    sec: "ap",
     st: "new",
   };
 
   function render(box, api) {
     const esc = api.esc;
     box.innerHTML = `<h2>Запросы на снятие блокировки</h2>
-      <div class="mw-req-bar"><div class="mw-req-seg" role="tablist" aria-label="Раздел">
-        <button type="button" data-sec="ap" role="tab">Обжалования</button><button type="button" data-sec="rp" role="tab">Жалобы</button></div>
-        <div class="mw-req-seg" role="tablist" aria-label="Какие"><button type="button" data-st="new" role="tab">Новые</button><button type="button" data-st="done" role="tab">Разобранные</button></div></div>
+      <div class="mw-req-bar"><div class="mw-req-seg" role="tablist" aria-label="Какие"><button type="button" data-st="new" role="tab">Новые</button><button type="button" data-st="done" role="tab">Разобранные</button></div></div>
       <ul class="mw-list mw-req-l"><li class="mw-muted">Загрузка…</li></ul><p class="mw-msg mw-req-msg" role="status"></p>`;
     const list = box.querySelector(".mw-req-l"),
       msg = box.querySelector(".mw-req-msg");
@@ -1954,11 +2249,6 @@
       msg.classList.toggle("bad", !!bad);
     };
     const seg = () => {
-      for (const b of box.querySelectorAll("[data-sec]")) {
-        const on = b.dataset.sec === S.sec;
-        b.classList.toggle("on", on);
-        b.setAttribute("aria-selected", String(on));
-      }
       for (const b of box.querySelectorAll("[data-st]")) {
         const on = b.dataset.st === S.st;
         b.classList.toggle("on", on);
@@ -1977,69 +2267,25 @@
         <form class="mw-req-f" data-f="ap"><input name="answer" maxlength="300" placeholder="ответ игроку (для отказа - обязательно)" aria-label="Ответ игроку">
         <button type="submit" data-op="lift">Снять бан</button><button type="submit" class="bad" data-op="reject">Отказать</button></form></li>`;
     };
-    const snapHtml = (r) => {
-      const L = Array.isArray(r.snap)
-        ? r.snap
-        : r.snap && Array.isArray(r.snap.list)
-          ? r.snap.list
-          : [];
-      const one = (x) =>
-        `<li><b>${esc(x.fl || x.l || x.from_login || x.n || "")}</b> ${esc(x.t || x.text || "")}</li>`;
-      if (r.src === "guild" && r.kind === "name" && r.snap)
-        return `<div class="mw-when">название: «${esc(r.snap.name || "")}»${r.snap.tag ? " [" + esc(r.snap.tag) + "]" : ""}</div>`;
-      return L.length
-        ? `<details><summary>Переписка (${L.length})</summary><ul class="mw-req-snap">${L.map(one).join("")}</ul></details>`
-        : "";
-    };
-    const rpLi = (r) => {
-      const head = `<div class="mw-req-h"><span class="mw-tag">${esc(RK[r.kind] || r.kind)}${r.guild ? " · " + esc(r.guild) : ""}</span> на ${r.l ? api.nick(r.l) : "-"} от ${esc(r.from)}
-        ${r.st === "done" ? `<span class="mw-tag${r.res === "done" ? " ok" : ""}">${r.res === "reject" ? "отклонена" : "приняты меры"}</span>` : r.taken ? `<span class="mw-tag warn">взял ${esc(r.taken.by)}</span>` : ""}<span class="mw-when">${esc(api.when(r.at))}</span></div>`;
-      const body = `${r.reason ? `<div class="mw-t">${esc(r.reason)}</div>` : ""}${snapHtml(r)}`;
-      if (r.st === "done")
-        return `<li class="mw-req-i">${head}${body}${r.note ? `<div><b>Заметка:</b> ${esc(r.note)}</div>` : ""}<div class="mw-when">${r.doneBy ? esc(r.doneBy) + " · " : ""}${esc(api.when(r.done))}</div></li>`;
-      return `<li class="mw-req-i" data-rp="${esc(r.id)}" data-src="${esc(r.src)}">${head}${body}
-        <form class="mw-req-f" data-f="rp">${r.taken && r.taken.by === api.me.me ? "" : '<button type="button" data-op="take">Взять</button>'}<input name="note" maxlength="200" placeholder="заметка" aria-label="Заметка">
-        <button type="submit" data-op="done">Принять меры</button><button type="submit" class="bad" data-op="reject">Отклонить</button></form></li>`;
-    };
     async function load() {
       seg();
       say("");
       list.innerHTML = '<li class="mw-muted">Загрузка…</li>';
       try {
-        const j = await api.modc((S.sec === "ap" ? "/appeals" : "/reports") + "?st=" + S.st);
+        const j = await api.modc("/appeals?st=" + S.st);
         if (!api.alive(list)) return;
         list.innerHTML = j.list.length
-          ? j.list.map(S.sec === "ap" ? apLi : rpLi).join("")
-          : `<li class="mw-muted">${S.st === "new" ? (S.sec === "ap" ? "Новых обжалований нет." : "Новых жалоб нет.") : "Пусто."}</li>`;
+          ? j.list.map(apLi).join("")
+          : `<li class="mw-muted">${S.st === "new" ? "Новых обжалований нет." : "Пусто."}</li>`;
       } catch (e) {
         if (api.alive(list)) list.innerHTML = `<li class="mw-muted">${esc(e.message)}</li>`;
       }
     }
     box.addEventListener("click", (e) => {
-      const s = e.target.closest("[data-sec]"),
-        t = e.target.closest("[data-st]");
-      if (s) {
-        S.sec = s.dataset.sec;
-        load();
-        return;
-      }
+      const t = e.target.closest("[data-st]");
       if (t) {
         S.st = t.dataset.st;
         load();
-        return;
-      }
-      const tk = e.target.closest('[data-op="take"]');
-      if (tk) {
-        const li = tk.closest("[data-rp]");
-        act(
-          {
-            src: li.dataset.src,
-            id: li.dataset.rp,
-            op: "take",
-          },
-          tk,
-          "/reports",
-        );
       }
     });
     box.addEventListener("submit", (e) => {
@@ -2065,18 +2311,6 @@
           btn,
           "/appeals",
         );
-      } else {
-        const li = f.closest("[data-rp]");
-        act(
-          {
-            src: li.dataset.src,
-            id: li.dataset.rp,
-            op,
-            note: String(f.elements.note.value || "").trim(),
-          },
-          btn,
-          "/reports",
-        );
       }
     });
     async function act(body, btn, path) {
@@ -2086,9 +2320,7 @@
         say(
           {
             lift: "Бан снят, игрок увидит ответ.",
-            reject: path === "/appeals" ? "Отказано, игрок увидит ответ." : "Жалоба отклонена.",
-            take: "Жалоба взята.",
-            done: "Отмечено: приняты меры.",
+            reject: "Отказано, игрок увидит ответ.",
           }[body.op] || "Готово.",
         );
         await load();
