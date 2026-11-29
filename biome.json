@@ -4,7 +4,7 @@
     "enabled": true,
     "indentStyle": "space",
     "expand": "always",
-    "indentWidth": 2,
+    "indentWidth": 4,
     "lineWidth": 100
   },
   "javascript": {
