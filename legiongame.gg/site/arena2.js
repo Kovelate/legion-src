@@ -207,6 +207,7 @@ window.LGArena2 = (() => {
       if (window.LGArena && window.LGArena.back) window.LGArena.back(r);
       return;
     }
+    cardStale(ME() && ME().login);
     render();
     chatPoll();
   }
@@ -229,12 +230,20 @@ window.LGArena2 = (() => {
 
   const CARDS = new Map(),
     CARDQ = new Map(),
-    CARD_ERR_MS = 20e3;
+    CARD_ERR_MS = 20e3,
+    CARD_OK_MS = 60e3;
 
-  function cardNow(login) {
+  function cardNow(login, then) {
     const c = CARDS.get(login);
     if (!c) return null;
-    return c.h && c.h.err && Date.now() - c.at >= CARD_ERR_MS ? null : c.h;
+    if (c.h && c.h.err) return Date.now() - c.at >= CARD_ERR_MS ? null : c.h;
+    if (then && Date.now() - c.at >= CARD_OK_MS) cardLoad(login, then);
+    return c.h;
+  }
+
+  function cardStale(login) {
+    const c = login && CARDS.get(login);
+    if (c && c.h && !c.h.err) c.at = 0;
   }
 
   function cardLoad(login, then) {
@@ -242,17 +251,25 @@ window.LGArena2 = (() => {
   }
   function card(login) {
     const c = CARDS.get(login);
-    if (c && Date.now() - c.at < (c.h && c.h.err ? CARD_ERR_MS : 60e3)) return Promise.resolve(c.h);
+    if (c && Date.now() - c.at < (c.h && c.h.err ? CARD_ERR_MS : CARD_OK_MS))
+      return Promise.resolve(c.h);
     const q = CARDQ.get(login);
     if (q) return q;
     const p = X.api("/api/arena/hero?login=" + encodeURIComponent(login))
       .then((r) => {
+        const was = CARDS.get(login);
+
+        if (!(r && r.ok) && was && was.h && !was.h.err) {
+          was.at = Date.now() - CARD_OK_MS + CARD_ERR_MS;
+          return was.h;
+        }
         const h =
           r && r.ok
             ? r.hero
             : {
                 err: errText(r),
               };
+        CARDS.delete(login);
         CARDS.set(login, {
           at: Date.now(),
           h,
@@ -1636,7 +1653,9 @@ window.LGArena2 = (() => {
   }
 
   function heroSide(h, tags, flip, sm) {
-    const hc = cardNow(h.login);
+    const hc = cardNow(h.login, () => {
+      if (W && W.redraw) W.redraw();
+    });
 
     const pf = window.LGProfile && window.LGProfile.on() !== false && h.login && !(hc && hc.bot);
     const head = `<div class="av-hsh">${pf ? `<button type="button" class="av-hn av-pf" data-apf="${esc(h.login)}" title="Профиль">${esc(h.name)}</button>` : `<b class="av-hn">${esc(h.name)}</b>`}<div class="av-tags">${tags.map((t) => `<span class="av-tag">${esc(t)}</span>`).join("")}</div></div>`;
@@ -2850,11 +2869,11 @@ window.LGArena2 = (() => {
               10,
               Math.min(wr.width - PWW - 14, br.left - wr.left + br.width / 2 - PWW / 2),
             );
-          const hc = cardNow(h.login);
-          if (!hc)
-            cardLoad(h.login, () => {
-              if (W && W.win === w) draw();
-            });
+          const redo = () => {
+            if (W && W.win === w) draw();
+          };
+          const hc = cardNow(h.login, redo);
+          if (!hc) cardLoad(h.login, redo);
           w.querySelector(".av-wpops").innerHTML =
             `<div class="av-pop av-wpop" style="width:${PWW}px;left:${left}px;top:${br.bottom - wr.top + w.scrollTop + 6}px"><h6>${esc(h.name)} · ${esc(ROLE[h.role] || h.role)} ${h.level} ур.</h6>${hc ? (hc.err ? `<div class="av-hint">${esc(hc.err)}</div>` : `<div class="av-rbody">${pdoll(hc.items, h, false, true)}<div><h6>Навыки Арены</h6>${skillsHtml(hc.ab, h.login)}</div></div>`) : '<div class="av-hint">Загружаем героя…</div>'}</div>`;
           const pp = w.querySelector(".av-wpop"),
@@ -3150,6 +3169,7 @@ window.LGArena2 = (() => {
       MODE = modeNow();
       if (v) {
         V = v;
+        cardStale(ME() && ME().login);
         render();
         chatPoll();
       } else void load();
