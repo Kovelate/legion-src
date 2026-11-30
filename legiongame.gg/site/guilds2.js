@@ -204,6 +204,7 @@
     const NET = {
         ok: false,
         error: "нет связи",
+        net: 1,
     };
 
     const BACKOFF = [
@@ -313,7 +314,22 @@
             get(`/tops?kind=${encodeURIComponent(kind)}&period=${per === "all" ? "all" : "week"}`),
 
         war: (name, q) => get("/war/" + name + (q ? "?" + new URLSearchParams(q).toString() : "")),
-        warAct: (b) => post("/war/act", b),
+
+        warAct: (b) => {
+            const x = {
+                    ...b,
+                    rq: window.LGActId
+                        ? window.LGActId()
+                        : Date.now().toString(36) + Math.random().toString(36).slice(2, 12),
+                },
+                R = window.LGCoreRetry;
+            return R
+                ? R(() => post("/war/act", x), {
+                      net: true,
+                      any: true,
+                  })
+                : post("/war/act", x);
+        },
 
         log: (before, cat, q) =>
             get(

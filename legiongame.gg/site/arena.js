@@ -332,6 +332,10 @@ window.LGArena = (() => {
         if (btn) btn.disabled = false;
         const a = root.querySelector(".ar");
         if (a) a.removeAttribute("data-busy");
+        if (r && r.ok && r.dup) {
+            void load();
+            return null;
+        }
         if (!r || !r.ok) {
             X.toast(errText(r), true);
 

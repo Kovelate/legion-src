@@ -204,6 +204,7 @@
     const NET = {
         ok: false,
         error: "нет связи",
+        net: 1,
     };
 
     const BACKOFF = [
@@ -285,7 +286,22 @@
         guild: (id) => get("/guild?id=" + encodeURIComponent(id)),
         act: (b) => post("/act", b),
         war: (name, q) => get("/war/" + name + (q ? "?" + new URLSearchParams(q).toString() : "")),
-        warAct: (b) => post("/war/act", b),
+
+        warAct: (b) => {
+            const x = {
+                    ...b,
+                    rq: window.LGActId
+                        ? window.LGActId()
+                        : Date.now().toString(36) + Math.random().toString(36).slice(2, 12),
+                },
+                R = window.LGCoreRetry;
+            return R
+                ? R(() => post("/war/act", x), {
+                      net: true,
+                      any: true,
+                  })
+                : post("/war/act", x);
+        },
         log: (before) => get("/log" + (before ? "?before=" + encodeURIComponent(before) : "")),
 
         mod: (b) => post("/mod", b),

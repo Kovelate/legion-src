@@ -1550,8 +1550,16 @@
                     "trade",
                     "Предложить обмен",
                 ]);
+
+            const blk = !me && svc() && K.block;
             if (!me && window.LGFriends)
-                for (const it of window.LGFriends.menuItems(nk)) items.push(it);
+                for (const it of window.LGFriends.menuItems(nk))
+                    if (!blk || (it[0] !== "fr-blk" && it[0] !== "fr-unb")) items.push(it);
+            if (blk)
+                items.push([
+                    "blk",
+                    C.ign.has(nk) ? "Снять блок" : "Блок",
+                ]);
             if (!me && window.LGCityMon && window.LGCityMon.menuItems)
                 for (const it of window.LGCityMon.menuItems(nk)) items.push(it);
             if (!me && gl && glMid)
@@ -1694,6 +1702,7 @@
                     });
                 else if (k === "trade") window.LGTrade.invite(nk, X);
                 else if (k === "g-inv") ginvSend(nk, name);
+                else if (k === "blk") K.block(nk, !C.ign.has(nk), name);
                 else if (k.startsWith("fr-") && window.LGFriends) window.LGFriends.menuAct(k, nk);
                 else if (k.startsWith("cmp-") && window.LGCityMon && window.LGCityMon.menuAct)
                     window.LGCityMon.menuAct(k, nk, name);
@@ -2401,6 +2410,10 @@
             chatTab("dm", true);
         }
         async function chatIgnore(nk, on) {
+            if (svc() && K.block) {
+                K.block(nk, on);
+                return;
+            }
             const r = await X.api(svc() ? "/api/msg/ignore" : baseOf("city") + "/ignore", {
                 login: nk,
                 on,
@@ -3969,6 +3982,16 @@
             tab: (t) => {
                 St();
                 if (St() && St().chat) chatTab(t);
+            },
+
+            ignSet: (list, msg) => {
+                St();
+                const C = St() && St().chat;
+                if (!C || !Array.isArray(list)) return;
+                C.ign = new Set(list);
+                if (msg) chatErr(msg, true);
+                C.ren = null;
+                chatRender(true);
             },
             unAdd: (t, n) => {
                 St();

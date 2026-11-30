@@ -236,7 +236,7 @@
         }
         if (r.with && r.with.name) S.names.set(l, r.with.name);
         if (r.blocked) S.blk.add(l);
-        else if (r.blocked === false) S.blk.delete(l);
+        else if (r.blocked === false && !S.blockFn) S.blk.delete(l);
         if (!S.conv.has(l)) S.conv.set(l, []);
         const n = add(l, r.list || [], !!older);
         S.more.set(l, !!r.more);
@@ -293,6 +293,7 @@
         const mine = String(m.fl).toLowerCase() === S.me,
             l = nick(mine ? m.tl : m.fl);
         if (!l) return;
+        if (!mine && S.blockFn && S.blk.has(l)) return;
         if (!mine) S.names.set(l, String(m.fn || l));
         if (!mine) S.shut = false;
         if (S.pat) S.pat.set(l, Math.max(S.pat.get(l) || 0, +m.at || 0));
@@ -537,6 +538,7 @@
 
     async function block(l, on = !S.blk.has(l)) {
         if (!S.ctx || !S.ctx.api || !l) return false;
+        if (S.blockFn) return S.blockFn(l, on, S.names.get(l) || l);
         const nm = S.names.get(l) || l;
         if (
             on &&
@@ -636,7 +638,13 @@
         if (l) {
             el.querySelector(".dm-who").textContent = S.names.get(l) || l;
             const bb = el.querySelector('[data-dma="block"]');
-            bb.textContent = S.blk.has(l) ? "Разблокировать" : "Заблокировать";
+            bb.textContent = S.blockFn
+                ? S.blk.has(l)
+                    ? "Снять блок"
+                    : "Блок"
+                : S.blk.has(l)
+                  ? "Разблокировать"
+                  : "Заблокировать";
             bb.setAttribute("aria-pressed", String(S.blk.has(l)));
         }
         if (S.dmBan && S.dmBan.until && S.dmBan.until <= Date.now()) S.dmBan = null;
@@ -766,6 +774,35 @@
         b.textContent = n > 99 ? "99+" : String(n);
     }
 
+    function useBlock(fn) {
+        S.blockFn = typeof fn === "function" ? fn : null;
+        render();
+    }
+    function blkSet(list) {
+        S.blk = new Set((Array.isArray(list) ? list : []).map(nick).filter(Boolean));
+        let ch = false;
+        for (const l of [
+            ...S.tabs,
+        ])
+            if (S.blk.has(l)) {
+                close(l);
+                ch = true;
+            }
+        if (!ch) render();
+    }
+    function banSet(b, say) {
+        const ban =
+            b && typeof b === "object"
+                ? {
+                      until: +b.until || 0,
+                  }
+                : null;
+        if (!!ban === !!S.dmBan && (!ban || ban.until === S.dmBan.until)) return;
+        S.dmBan = ban;
+        if (say) err(ban ? "Модератор закрыл тебе личку" : "Личка снова открыта", !ban);
+        render();
+    }
+
     root.LGDm = {
         init,
         open,
@@ -782,6 +819,9 @@
         place,
         on,
         unread,
+        useBlock,
+        blkSet,
+        banSet,
         tabs: () => S.tabs.slice(),
         active: () => S.active,
         has: (l) => S.tabs.includes(nick(l)),

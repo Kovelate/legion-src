@@ -59,6 +59,18 @@
         ];
     };
     const D = () => root.document;
+    const esc = (s) =>
+        String(s ?? "").replace(
+            /[&<>"']/g,
+            (c) =>
+                ({
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;",
+                })[c],
+        );
 
     function make() {
         if (S.inst || !root.LGChat || !D()) return S.inst;
@@ -125,6 +137,7 @@
             onError: (er) => {
                 if (V.on && DOWN_RE.test(String(er || ""))) svcDown();
             },
+            block: (nk, on, name) => svcBlock(nk, on, name),
 
             older: async (tab, before) => {
                 if (V.on) {
@@ -221,11 +234,25 @@
                     el.innerHTML =
                         `<p class="co-set-t">Вкладки чата можно менять местами: потяни вкладку (на телефоне - подержи) или Alt+стрелка. «Общий» всегда первый.</p>` +
                         `<button type="button" class="btn ghost sm" data-a="tabs-reset"${own ? "" : " disabled"}>Сбросить порядок вкладок</button>` +
-                        `<p class="co-set-m" role="status">${msg || (own ? "" : "Сейчас порядок по умолчанию.")}</p>`;
+                        `<p class="co-set-m" role="status">${msg || (own ? "" : "Сейчас порядок по умолчанию.")}</p>` +
+                        (V.on && V.ign && V.ign.length
+                            ? `<p class="co-set-t">В блоке - не видно в чатах, не пишут тебе лично:</p><p class="co-set-b">${V.ign
+                                  .slice(0, 50)
+                                  .map(
+                                      (l) =>
+                                          `<button type="button" class="btn ghost sm" data-unblk="${esc(l)}" title="Снять блок">${esc(l)} ×</button>`,
+                                  )
+                                  .join(" ")}</p>`
+                            : "");
                     el.querySelector('[data-a="tabs-reset"]').onclick = () => {
                         if (S.inst) S.inst.tabsReset();
                         draw("Порядок вкладок сброшен.");
                     };
+                    for (const b of el.querySelectorAll("[data-unblk]"))
+                        b.onclick = () => {
+                            const l = b.dataset.unblk;
+                            svcBlock(l, false).then((ok) => draw(ok ? `${l}: блок снят.` : ""));
+                        };
                 };
                 draw("");
             },
@@ -513,6 +540,9 @@
         unwatch: null,
         offBg: null,
         subd: "",
+        ignAt: 0,
+        ignBusy: false,
+        dmBanK: null,
     };
     const svcWant = () => {
         const h = S.ctx && S.ctx.hero();
@@ -593,8 +623,11 @@
         if (!V.offBg) {
             const B = root.LGSiteUi && root.LGSiteUi.bg;
             if (B && B.on)
-                V.offBg = B.on(() => {
-                    if (V.on) svcSync();
+                V.offBg = B.on((st) => {
+                    if (V.on) {
+                        svcSync();
+                        if (st !== "hidden") svcIgnRe();
+                    }
                 });
         }
     }
@@ -685,7 +718,7 @@
             svcDown();
             return;
         }
-        if (ig && ig.ok && Array.isArray(ig.ign)) V.ign = ig.ign;
+        if (ig && ig.ok && Array.isArray(ig.ign)) svcIgn(ig.ign);
         const seen = new Set();
         for (const c of r.list) {
             const id = String((c && c.id) || ""),
@@ -888,6 +921,15 @@
     function svcMe(id, me) {
         const room = ROOM_OF(id);
         if (room === "gl" || !me || typeof me !== "object") return;
+
+        if ("dmBan" in me && root.LGDm && root.LGDm.banSet) {
+            const k = JSON.stringify(me.dmBan || null);
+            if (V.dmBanK !== k) {
+                const say = V.dmBanK !== null;
+                V.dmBanK = k;
+                root.LGDm.banSet(me.dmBan || null, say);
+            }
+        }
         const k = JSON.stringify(me);
         if (V.meK[room] === k) return;
         V.meK[room] = k;
@@ -1039,8 +1081,114 @@
                     : r,
             );
     }
+
+    function svcIgn(list, msg) {
+        V.ign = list.map((x) => String(x).toLowerCase());
+        V.ignAt = Date.now();
+        if (S.inst) S.inst.ignSet(V.ign, msg);
+        const M = root.LGDm;
+        if (M && M.useBlock) {
+            M.useBlock(svcBlock);
+            M.blkSet(V.ign);
+        }
+    }
+
+    async function svcIgnRe() {
+        if (!V.on || !V.listed || V.ignBusy || Date.now() - V.ignAt < 60000 || !svcVis()) return;
+        V.ignBusy = true;
+        const r = await S.ctx.api("/api/msg/ignore?id=city:g");
+        V.ignBusy = false;
+        if (!V.on) return;
+        if (r && r.ok && Array.isArray(r.ign)) {
+            if (r.ign.join() !== (V.ign || []).join()) svcIgn(r.ign);
+            else V.ignAt = Date.now();
+        }
+    }
+    const toast = (t, bad) => {
+        const U = root.LGSiteUi;
+        if (U && U.toast) U.toast(t, bad);
+    };
+
+    async function svcBlock(nk, on, name) {
+        const l = String(nk || "")
+            .toLowerCase()
+            .replace(/^@/, "")
+            .trim();
+        if (!l || !V.on || !S.ctx) return false;
+        const who = name || l,
+            U = root.LGSiteUi;
+        if (
+            on &&
+            U &&
+            U.ask &&
+            !(await U.ask({
+                title: `Блок: ${who}?`,
+                text: "Его сообщений не будет видно ни в одном чате, писать тебе в личку и звать в друзья он не сможет. Дружба и заявки между вами пропадут.",
+                note: "Снять - здесь же: меню ника → «Снять блок».",
+                yes: "Блок",
+                danger: true,
+            }))
+        )
+            return false;
+        const r = await S.ctx.api("/api/msg/ignore", {
+            login: l,
+            on: !!on,
+            id: "city:g",
+        });
+        if (!V.on) return false;
+        if (!r || !r.ok) {
+            if (r && DOWN_RE.test(String(r.error || ""))) {
+                svcDown();
+                toast("Чат сейчас недоступен - попробуй ещё раз", true);
+                return false;
+            }
+            toast((r && r.error) || "не вышло - нет связи", true);
+            return false;
+        }
+        let ign = Array.isArray(r.ign) ? r.ign : V.ign || [];
+        if (on) {
+            let b = await S.ctx.api("/api/dm/block", {
+                login: l,
+                on: true,
+            });
+
+            while (V.on && (!b || !b.ok)) {
+                console.warn("[чат] блок платформы не поставлен", b && b.error);
+                const again =
+                    U &&
+                    U.ask &&
+                    (await U.ask({
+                        title: "Блок поставлен не везде",
+                        text: `Здесь ${who} тебе не напишет, но на других каналах писать в личку и звать в друзья пока может.`,
+                        yes: "Повторить",
+                        no: "Позже",
+                    }));
+                if (!again) {
+                    toast(`${who}: блок только на этом канале - повтори позже`, true);
+                    break;
+                }
+                b = await S.ctx.api("/api/dm/block", {
+                    login: l,
+                    on: true,
+                });
+            }
+            if (!ign.includes(l))
+                ign = [
+                    ...ign,
+                    l,
+                ];
+        }
+        svcIgn(ign, on ? `${who}: блок - не видно и не пишет тебе лично` : `${who}: блок снят`);
+        return true;
+    }
     function svcStop() {
         if (!V.on) return;
+        if (root.LGDm && root.LGDm.useBlock) {
+            root.LGDm.useBlock(null);
+            root.LGDm.blkSet([]);
+        }
+        V.ign = null;
+        V.dmBanK = null;
         V.on = false;
         V.key = "";
         V.again = false;

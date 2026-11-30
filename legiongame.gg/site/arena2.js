@@ -223,6 +223,10 @@ window.LGArena2 = (() => {
             r = await X.api("/api/arena/act", body);
         }
         if (btn && btn.isConnected) btn.disabled = false;
+        if (r && r.ok && r.dup) {
+            void load();
+            return null;
+        }
         if (!r || !r.ok) {
             X.toast(errText(r), true);
             if (r && (r.inSquad || /в отряде|не в отряде/.test(String(r.error || "")))) void load();

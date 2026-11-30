@@ -869,6 +869,7 @@
     const NET = {
         ok: false,
         error: "Нет связи - попробуй ещё раз",
+        net: 1,
     };
     const api = (p, b) =>
         cityX()
@@ -902,6 +903,43 @@
                   },
                   () => NET,
               );
+
+    const newRq = () =>
+        window.LGActId
+            ? window.LGActId()
+            : Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+    async function cmAct(b, again) {
+        const x = {
+                ...b,
+                rq: newRq(),
+            },
+            R = window.LGCoreRetry;
+        const r =
+            cityX() || !R
+                ? await api("/api/citymon/act", x)
+                : await R(() => api("/api/citymon/act", x), {
+                      net: true,
+                      any: true,
+                  });
+        if (!(r && r.ok && r.dup)) return r;
+        if (b.op === "elist")
+            return again
+                ? {
+                      ok: false,
+                      error: "Не вышло - попробуй позже",
+                  }
+                : cmAct(b, true);
+        S.view = null;
+        void load(true).then(draw);
+        if (PT.v) void pload(true).then(pdraw);
+        return {
+            ok: false,
+            dup: true,
+            error: "",
+        };
+    }
+
+    const errOf = (r) => (r && r.dup ? "" : (r && r.error) || "не вышло");
     const toast = (t, bad) => {
         try {
             if (S.X && S.X.toast) S.X.toast(t, bad);
@@ -1930,7 +1968,7 @@
             const b = e.currentTarget;
             b.disabled = true;
             b.textContent = "Секунду…";
-            const r = await api("/api/citymon/act", {
+            const r = await cmAct({
                 op: "attack",
                 ...(P.pid
                     ? {
@@ -1946,7 +1984,7 @@
             if (!r || !r.ok) {
                 b.disabled = false;
                 b.textContent = goT;
-                d.querySelector(".cm-err").textContent = (r && r.error) || "не вышло";
+                d.querySelector(".cm-err").textContent = errOf(r);
                 if (r && r.gone) {
                     S.view = null;
                     void load(true).then(draw);
@@ -2503,7 +2541,7 @@
         d.querySelector("[data-go]").addEventListener("click", async (e) => {
             const b = e.currentTarget;
             b.disabled = true;
-            const r = await api("/api/citymon/act", {
+            const r = await cmAct({
                 op: "ecreate",
                 eid: key,
                 ...(S.vt
@@ -2514,7 +2552,7 @@
             });
             if (!r || !r.ok) {
                 b.disabled = false;
-                d.querySelector(".cm-err").textContent = (r && r.error) || "не вышло";
+                d.querySelector(".cm-err").textContent = errOf(r);
                 return;
             }
             S.view = null;
@@ -2580,7 +2618,7 @@
             if (asking || gone || !d.isConnected) return;
             asking = true;
             mine = 0;
-            void api("/api/citymon/act", {
+            void cmAct({
                 op: "elist",
             })
                 .finally(() => {
@@ -2632,12 +2670,12 @@
             const b = e.target.closest("[data-op]");
             if (!b) return;
             b.disabled = true;
-            const r = await api("/api/citymon/act", {
+            const r = await cmAct({
                 op: b.dataset.op,
             });
             if (!r || !r.ok) {
                 b.disabled = false;
-                d.querySelector(".cm-err").textContent = (r && r.error) || "не вышло";
+                d.querySelector(".cm-err").textContent = errOf(r);
                 return;
             }
             gone = true;
@@ -2656,7 +2694,7 @@
 
     async function lobbies(pane, opt) {
         if (!pane.querySelector(".cm-lobs")) pane.innerHTML = '<p class="cm-note">Загрузка…</p>';
-        const r = await api("/api/citymon/act", {
+        const r = await cmAct({
             op: "elist",
         });
         if (!pane.isConnected) return 0;
@@ -2711,8 +2749,7 @@
             if (!j && !o) return;
             const b = j || o;
             b.disabled = true;
-            const x = await api(
-                "/api/citymon/act",
+            const x = await cmAct(
                 j
                     ? {
                           op: "ejoin",
@@ -2724,7 +2761,7 @@
             );
             if (!x || !x.ok) {
                 b.disabled = false;
-                pane.querySelector(".cm-err").textContent = (x && x.error) || "не вышло";
+                pane.querySelector(".cm-err").textContent = errOf(x);
                 return;
             }
             if (x.fight) {
@@ -2778,7 +2815,7 @@
     }
 
     async function openCount() {
-        const r = await api("/api/citymon/act", {
+        const r = await cmAct({
             op: "elist",
         });
         return r && r.ok ? r.open || 0 : 0;
@@ -2976,7 +3013,7 @@
     const srvNowP = () => (PT.v && PT.v.now ? PT.v.now + (Date.now() - PT.at) : Date.now());
     async function pact(b, btn) {
         if (btn) btn.disabled = true;
-        const r = await api("/api/citymon/act", b);
+        const r = await cmAct(b);
         if (btn && btn.isConnected) btn.disabled = false;
         if (r && r.ok) {
             if (r.party !== undefined || r.inv) {
@@ -2987,7 +3024,7 @@
                 if (!r.party) delete PT.v.party;
                 PT.at = Date.now();
             } else await pload(true);
-        } else toast((r && r.error) || "не вышло", true);
+        } else if (!(r && r.dup)) toast(errOf(r), true);
         pdraw();
         return r;
     }

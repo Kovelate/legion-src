@@ -16,6 +16,7 @@
     const NET = {
         ok: false,
         error: "Нет связи - попробуй ещё раз",
+        net: 1,
     };
     const j = (r) =>
         r.json().catch(() => ({
@@ -338,6 +339,24 @@
         (S.el || document.body).appendChild(x);
         setTimeout(() => x.remove(), 2600);
     }
+
+    const newRq = () =>
+        window.LGActId
+            ? window.LGActId()
+            : Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+    const postAct = (b) => {
+        const x = {
+                ...b,
+                rq: newRq(),
+            },
+            R = window.LGCoreRetry;
+        return R
+            ? R(() => post(x), {
+                  net: true,
+                  any: true,
+              })
+            : post(x);
+    };
     async function load(cheap) {
         const r = await get(cheap && S.d && S.pv != null ? S.pv : null);
         if (r && r.ok && r.same) {
@@ -356,7 +375,12 @@
         if (S.busy) return null;
         S.busy = true;
         try {
-            const r = await post(b);
+            const r = await postAct(b);
+            if (r && r.ok && r.dup) {
+                await load();
+                paint();
+                return r;
+            }
             if (r && r.ok) {
                 S.d = r;
                 S.pv = r.pv != null ? r.pv : null;

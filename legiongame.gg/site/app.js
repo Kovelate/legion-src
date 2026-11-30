@@ -109,7 +109,8 @@
         "craftSell",
         "craftF2",
     ]);
-    const ACT_WIN = /\/api\/(?:healer|abtokens|skmap)\/act$/;
+
+    const ACT_WIN = /\/api\/(?:healer|abtokens|skmap|arena|citymon)\/act$/;
     const actId = () => {
         try {
             if (window.crypto && typeof crypto.randomUUID === "function")
@@ -142,9 +143,126 @@
             if (typeof window.LG_ME_RELOAD === "function") window.LG_ME_RELOAD();
         }, 300);
     };
+
+    const RETRY_MS = [
+        1000,
+        2000,
+        4000,
+    ];
+    const RETRY_TOTAL_MS = 15000;
+    const RETRY_FAIL = "Не вышло - попробуй позже";
+    const bgHidden = () => {
+        try {
+            const B = window.LGSiteUi && window.LGSiteUi.bg;
+            return B ? B.state() === "hidden" : !!document.hidden;
+        } catch (e) {
+            return false;
+        }
+    };
+
+    let waitN = 0,
+        waitEl = null;
+    const waitGst = () => {
+        try {
+            const v =
+                (window.MDDoodle && window.MDDoodle.active) ||
+                (window.LG_STYLES && window.LG_STYLES[0]) ||
+                "legion";
+            return /^[\w-]{1,24}$/.test(v) ? v : "legion";
+        } catch (e) {
+            return "legion";
+        }
+    };
+    const waitShow = (on) => {
+        waitN = Math.max(0, waitN + (on ? 1 : -1));
+        if (window.LG_DOCK || typeof document === "undefined" || !document.body) return;
+        if (!waitEl && waitN) {
+            waitEl = document.createElement("div");
+            waitEl.className = "lg-retry gw-tok gw-dk";
+            waitEl.setAttribute("role", "status");
+            waitEl.setAttribute("aria-live", "polite");
+            waitEl.textContent = "Загрузка…";
+            document.body.appendChild(waitEl);
+        }
+        if (!waitEl) return;
+        if (waitN) waitEl.dataset.gst = waitGst();
+        if (waitN) void waitEl.offsetWidth;
+        waitEl.classList.toggle("on", waitN > 0);
+    };
+    window.LGRetryWait = {
+        n: () => waitN,
+    };
+    const coreRetry = (once, o) => {
+        o = o || {};
+
+        const again = (r) =>
+            !!r &&
+            r.ok === false &&
+            !r.busy &&
+            (!!(r.net && o.net) || (+r.retryAfter > 0 && !!(o.any || r.code === "core_busy")));
+        let i = 0,
+            t0 = 0;
+        const end = (r) => {
+            if (i) waitShow(false);
+            return r;
+        };
+        const stop = () => bgHidden() || (o.alive && !o.alive());
+        const holdLeft = () => {
+            try {
+                const H = window.LGSiteUi && window.LGSiteUi.hold;
+                return H ? +H.left() || 0 : 0;
+            } catch (e) {
+                return 0;
+            }
+        };
+        const step = (r) => {
+            if (!again(r)) return end(r);
+            if (i >= RETRY_MS.length || stop())
+                return end(
+                    i
+                        ? {
+                              ...r,
+                              error: RETRY_FAIL,
+                          }
+                        : r,
+                );
+            if (!i) t0 = Date.now();
+
+            const ms = Math.min(
+                10000,
+                Math.max(
+                    Math.round(RETRY_MS[i] * (0.8 + 0.4 * Math.random())),
+                    (+r.retryAfter || 0) * 1000,
+                    holdLeft(),
+                ),
+            );
+            if (Date.now() - t0 + ms > RETRY_TOTAL_MS)
+                return end({
+                    ...r,
+                    error: RETRY_FAIL,
+                });
+            if (!i) waitShow(true);
+            i++;
+
+            return new Promise((ok) => setTimeout(ok, ms)).then(() =>
+                stop()
+                    ? end({
+                          ...r,
+                          error: RETRY_FAIL,
+                      })
+                    : Promise.resolve(once()).then(step, (e) => {
+                          end(null);
+                          throw e;
+                      }),
+            );
+        };
+        return Promise.resolve(once()).then(step);
+    };
+    window.LGCoreRetry = coreRetry;
     const apiNet = (p, body) => {
         const f = actField(p, body);
-        if (!f) return apiOnce(p, body);
+
+        if (!f) return coreRetry(() => apiOnce(p, body));
         const b =
             body[f] != null && body[f] !== ""
                 ? body
@@ -152,16 +270,26 @@
                       ...body,
                       [f]: f === "rid" ? actId().slice(0, 32) : actId(),
                   };
-        return apiOnce(p, b)
-            .then((r) =>
-                r && (r.net || (r.ok === false && r.retryAfter))
-                    ? new Promise((ok) => setTimeout(ok, 1200)).then(() => apiOnce(p, b))
-                    : r,
-            )
-            .then((r) => {
-                if (r && r.ok && r.lookRefresh) lookReload();
-                return r;
-            });
+        return coreRetry(() => apiOnce(p, b), {
+            net: true,
+            any: true,
+        }).then((r) => {
+            if (r && r.ok && r.lookRefresh) lookReload();
+
+            if (r && r.ok && r.dup && f === "id") {
+                lookReload();
+                try {
+                    window.dispatchEvent(
+                        new CustomEvent("lg-act-dup", {
+                            detail: {
+                                path: String(p).split("?")[0],
+                            },
+                        }),
+                    );
+                } catch (e) {}
+            }
+            return r;
+        });
     };
 
     window.LG_ME_RELOAD = async () => {
