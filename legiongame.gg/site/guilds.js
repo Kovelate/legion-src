@@ -1723,6 +1723,22 @@
                 () => NET,
             )
             .catch(() => NET);
+
+    const xact = (p, b) => {
+        const x = {
+                ...b,
+                rq: window.LGActId
+                    ? window.LGActId()
+                    : Date.now().toString(36) + Math.random().toString(36).slice(2, 12),
+            },
+            R = window.LGCoreRetry;
+        return R
+            ? R(() => xpost(p, x), {
+                  net: true,
+                  any: true,
+              })
+            : xpost(p, x);
+    };
     async function runView() {
         try {
             const r = await xget("/api/guildrun");
@@ -3701,11 +3717,11 @@
                           op: "sign",
                       })
                     : k === "cm"
-                      ? xpost("/api/citymon/act", {
+                      ? xact("/api/citymon/act", {
                             op: "ejoin",
                             id: d.id,
                         })
-                      : xpost("/api/guildrun/act", {
+                      : xact("/api/guildrun/act", {
                             op: "join",
                         }),
             mark: () => {

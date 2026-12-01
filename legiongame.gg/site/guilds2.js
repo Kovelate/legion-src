@@ -2372,6 +2372,22 @@
                 () => NET,
             )
             .catch(() => NET);
+
+    const xact = (p, b) => {
+        const x = {
+                ...b,
+                rq: window.LGActId
+                    ? window.LGActId()
+                    : Date.now().toString(36) + Math.random().toString(36).slice(2, 12),
+            },
+            R = window.LGCoreRetry;
+        return R
+            ? R(() => xpost(p, x), {
+                  net: true,
+                  any: true,
+              })
+            : xpost(p, x);
+    };
     async function runView() {
         try {
             const r = await xget("/api/guildrun");
@@ -2733,7 +2749,7 @@
             const b = e.target.closest("[data-cm]");
             if (!b || b.disabled) return;
             b.disabled = true;
-            const r = await xpost(
+            const r = await xact(
                 "/api/citymon/act",
                 b.dataset.cm === "ejoin"
                     ? {
@@ -3399,7 +3415,7 @@
             return;
         if (!W) return;
         if (t) t.disabled = true;
-        const r = await xpost(
+        const r = await xact(
             "/api/guildrun/act",
             body ||
                 (k === "will"
@@ -6063,11 +6079,11 @@
                           op: "sign",
                       })
                     : k === "cm"
-                      ? xpost("/api/citymon/act", {
+                      ? xact("/api/citymon/act", {
                             op: "ejoin",
                             id: d.id,
                         })
-                      : xpost("/api/guildrun/act", {
+                      : xact("/api/guildrun/act", {
                             op: "join",
                         }),
             mark: () => {
